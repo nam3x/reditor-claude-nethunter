@@ -16,7 +16,9 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
 - Setelah naskah voiceover selesai: berhenti, tunggu VO pengguna.
 - **Kepala Divisi** (`kepala`) memegang kemauan pengguna: menerjemahkannya jadi arahan (`reditor lapor kepala ... --arahan ...`), membagi tugas, dan memeriksa tiap serah terima. Tiap agen membaca `reditor lapor --lihat-arahan` sebelum mulai.
 - Selesai tiap agen: `reditor lapor <kepala|ide|niche|naskah|editor|vfx|sfx> "ringkasan" ...` (dashboard `kantor/`, jangan ubah kode kantor kecuali diminta).
-- `kantor/` adalah proyek Vite terpisah (aturan di `kantor/AGENTS.md`); kredit & lisensi Maliki Saputra wajib dipertahankan.
+- Kantor buka 24 jam (`BUKA_24_JAM` di `kantor/src/config.ts`). Tombol "📣 Perintah ke Kepala Divisi" di web (`kantor/kepala-api.ts`, hanya saat `reditor kantor dev`)
+  menjalankan `claude -p` sebagai Kepala Divisi di root repo; pengguna tidak bisa menjawab prompt izin, jadi tulis pilihan bernomor + `--menunggu`.
+- `kantor/` adalah proyek Vite terpisah (aturan di `kantor/AGENTS.md`); kredit tampilan (watermark) dihapus atas keputusan pengguna untuk pemakaian lokal; file LICENSE & komentar kredit di kode tetap ada — kembalikan kredit tampilan bila kantor dibagikan/dipublikasikan.
 
 ## Peta kode (graphify)
 - Sebelum membaca banyak file, baca `graphify-out/GRAPH_REPORT.md` atau jalankan `graphify explain "NamaKomponen"` /

@@ -19,10 +19,12 @@ t('jadwal pagi, laporan, belajar, libur', () => {
   assert.equal(O.agentDoing('vfx', 1, '15:50').activity, 'laporan');
   assert.equal(O.agentDoing('sfx', 6, '21:00').activity, 'belajar');
   assert.equal(O.agentDoing('ide', 1, '10:00').activity, 'siaga');
-  assert.equal(O.agentDoing('ide', 1, '23:00').activity, 'pulang');
+  assert.equal(O.agentDoing('ide', 1, '23:00').activity, 'siaga'); // kantor 24 jam
+  assert.equal(O.agentDoing('ide', 1, '23:00').label, 'jaga shift malam');
   assert.equal(O.agentDoing('kepala', 1, '07:35').label, 'briefing & bagi arahan…');
   assert.equal(O.agentDoing('kepala', 1, '15:50').activity, 'laporan');
-  assert.equal(O.agentDoing('ide', 6, '07:40').activity, 'pulang');
+  assert.equal(O.agentDoing('ide', 6, '07:40').activity, 'siaga');
+  assert.equal(O.agentDoing('sfx', 7, '03:00').activity, 'siaga');
   assert.equal(O.agentDoing('ide', 6, '07:40', true).activity, 'kerja');
 });
 t('timelapse tiga babak, berulang', () => {
@@ -39,8 +41,8 @@ t('agen santai pergi dan kembali', () => {
 t('meja dan Mission Board', () => {
   const desks = O.officeDesks(1, '10:00');
   assert.equal(desks.length, 7);
-  assert.ok(desks.every((d) => d.bubble));
-  assert.ok(O.missionBoard(desks).items.length >= 4);
+  assert.ok(desks.every((d) => !!d.bubble === (d.waiting.length + d.urgent.length > 0))); // selesai semua -> tanpa gelembung
+  assert.equal(O.missionBoard(desks).items.length, desks.reduce((n, d) => n + d.waiting.length, 0)); // SPK = semua butir menunggu
 });
 t('parameter URL', () => {
   assert.deepEqual(O.params(new URLSearchParams('timelapse=1&rekam=1&jam=08.10')), { lapse: true, rec: true, time: '08:10', alwaysWork: true });

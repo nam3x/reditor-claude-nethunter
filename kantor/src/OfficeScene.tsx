@@ -13,7 +13,10 @@ import {
   type Material,
   type BufferGeometry,
   OrthographicCamera,
+  PlaneGeometry,
   PointLight,
+  SRGBColorSpace,
+  TextureLoader,
   Scene,
   Vector3,
   WebGLRenderer,
@@ -142,6 +145,19 @@ export default function OfficeScene({ desks, night, boardCount, anchors, boardAn
       box(2.6, 0.02, 1.8, mat(r.rug, 'karpet'), (r.x0 + r.x1) / 2, 0.012, 0.8);
       return { m, r };
     });
+    // Karpet berlogo Cetakinds di ruang tengah (tekstur: public/brand/karpet-cetakinds.png).
+    const tengah = ROOMS[1];
+    if (tengah) {
+      const tex = new TextureLoader().load(`${import.meta.env.BASE_URL}brand/karpet-cetakinds.png`, () => void (live.current.dirty = true));
+      tex.colorSpace = SRGBColorSpace;
+      tex.anisotropy = 4;
+      const karpetM = new MeshLambertMaterial({ map: tex, transparent: true });
+      const karpet = new Mesh(geo(new PlaneGeometry(2.4, 1.6)), karpetM);
+      karpet.rotation.x = -Math.PI / 2;
+      karpet.position.set((tengah.x0 + tengah.x1) / 2, 0.026, 0.8);
+      kantor.add(karpet);
+      disposables.push(tex, karpetM);
+    }
     box(14.6, 0.5, Z1 - Z0 + 0.6, mat('#3a2a5c', 'alas'), 0, -0.4, (Z0 + Z1) / 2 + 0.15);
     const wallM = mat('#fbf6ef', 'dinding');
     const wallSideM = mat('#f1e8dc', 'dinding');

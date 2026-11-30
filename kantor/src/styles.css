@@ -680,3 +680,86 @@ body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; overflow: hidden
 /* Arahan Kepala Divisi */
 .ko-arahan { margin: 0 0 6px; padding: 0; list-style: none; font-size: 0.85em; }
 .ko-arahan li { margin: 2px 0; padding: 3px 6px; border-left: 3px solid #1d3557; background: rgba(29, 53, 87, 0.1); border-radius: 4px; }
+
+/* ---------- Tampilan bersih: HUD ringkas + laci SPK/Chat ---------- */
+.ko[data-laci] .ko-brand { padding: 6px 12px; }
+.ko[data-laci] .ko-brand b { font-size: 0.9375rem; }
+.ko[data-laci] .ko-brand small { font-size: 0.6875rem; }
+.ko[data-laci] .ko-clock b { font-size: clamp(1.5rem, 4.5vw, 2.25rem); }
+.ko[data-laci] .ko-clock small { font-size: 0.6875rem; }
+.ko[data-laci='penuh'] .ko-layer { opacity: 0.25; transition: opacity 0.3s; }
+
+.ko-laci { position: absolute; left: 50%; bottom: 0; z-index: 6; transform: translateX(-50%); width: min(640px, 100vw); display: grid; grid-template-rows: auto 1fr;
+  border-radius: 20px 20px 0 0; background: rgb(255 255 255 / 0.97); color: #1b1330; box-shadow: 0 -10px 40px rgb(0 0 0 / 0.22);
+  height: 58px; transition: height 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); padding-bottom: env(safe-area-inset-bottom); }
+.ko-laci { height: 62px; }
+.ko-laci[data-pos='naik'] { height: min(48vh, 460px); }
+.ko-laci[data-pos='penuh'] { height: min(86vh, 860px); }
+.ko-laci-head { position: relative; display: flex; align-items: center; gap: 8px; padding: 14px 12px 8px; }
+.ko-laci-grip { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 120px; height: 16px; border: 0; background: none; cursor: grab; touch-action: none; }
+.ko-laci-grip span { display: block; width: 44px; height: 5px; margin: 6px auto 0; border-radius: 3px; background: #c9c1d6; }
+.ko-laci-tabs { display: flex; gap: 6px; flex: 1; }
+.ko-laci-tabs button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 0; border-radius: 999px; background: #f1ecf8; color: inherit; font: inherit; font-size: 0.8125rem; font-weight: 700; cursor: pointer; }
+.ko-laci-tabs button[aria-selected='true'] { background: #1d3557; color: #fff; }
+.ko-laci-tabs i { font-style: normal; min-width: 18px; padding: 0 5px; border-radius: 9px; background: #f08a24; color: #fff; font-size: 0.6875rem; line-height: 18px; text-align: center; }
+.ko-laci-tabs i.ko-run { background: none; color: #f08a24; animation: ko-blink 1s steps(2) infinite; }
+@keyframes ko-blink { 50% { opacity: 0.2; } }
+.ko-laci-ctl { display: flex; gap: 4px; }
+.ko-laci-ctl button { width: 34px; height: 30px; border: 1px solid #e2dcea; border-radius: 9px; background: #fff; color: inherit; font-size: 0.75rem; cursor: pointer; }
+.ko-laci-ctl button:disabled { opacity: 0.35; cursor: default; }
+.ko-laci-body { overflow: auto; padding: 4px 16px 16px; min-height: 0; }
+
+.ko-spk header { border-bottom: 2px solid #1d3557; padding-bottom: 8px; margin-bottom: 10px; }
+.ko-spk h2 { margin: 0; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; color: #1d3557; }
+.ko-spk header small { font-size: 0.6875rem; opacity: 0.65; }
+.ko-spk h3 { margin: 14px 0 6px; font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.55; }
+.ko-spk-sum { margin: 0; padding: 8px 12px; border-left: 3px solid #f08a24; background: #fff7ee; border-radius: 6px; font-size: 0.875rem; }
+.ko-spk ol, .ko-spk ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 0.8125rem; line-height: 1.45; }
+.ko-spk-tunggu { list-style: '☐  '; }
+.ko-spk-tim { list-style: none; padding-left: 0 !important; }
+.ko-spk-tim li { display: flex; align-items: center; gap: 8px; }
+.ko-spk-tim span:not(.ko-dot) { opacity: 0.65; }
+.ko-spk-tim em { color: #dc2626; font-style: normal; font-size: 0.75rem; }
+.ko-spk .ko-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.ko-spk-angka { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin: 14px 0 0; }
+.ko-spk-angka div { padding: 8px 10px; border-radius: 10px; background: #f4f1f8; }
+.ko-spk-angka dd { margin: 0; font-weight: 800; font-size: 1rem; }
+.ko-spk-angka dt { font-size: 0.6875rem; opacity: 0.6; }
+.ko-spk-gaya { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 0.75rem; opacity: 0.8; }
+.ko-spk-gaya select { padding: 4px 8px; border: 1px solid #e2dcea; border-radius: 8px; font: inherit; background: #fff; color: inherit; }
+
+.ko-chat { display: grid; grid-template-rows: 1fr auto auto; height: 100%; gap: 8px; min-height: 0; }
+.ko-chat-log { overflow: auto; display: grid; gap: 8px; align-content: start; min-height: 0; }
+.ko-msg { max-width: 88%; }
+.ko-msg small { display: block; font-size: 0.625rem; opacity: 0.55; margin: 0 4px 2px; }
+.ko-msg p { margin: 0; padding: 8px 12px; border-radius: 14px; background: #f4f1f8; font-size: 0.8125rem; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+.ko-msg-user { justify-self: end; }
+.ko-msg-user p { background: #1d3557; color: #fff; }
+.ko-msg-user[data-src='term'] p { background: #3b4f6b; }
+.ko-msg-text[data-src='web'] p { background: #fff3e6; }
+.ko-msg-tool p, .ko-msg-result p { background: none; padding: 0 12px; font-size: 0.6875rem; opacity: 0.6; }
+.ko-msg-result p { color: #16a34a; opacity: 1; }
+.ko-msg-error p { background: #fef2f2; color: #dc2626; }
+.ko-chat-off, .ko-chat-err { margin: 0; font-size: 0.8125rem; opacity: 0.7; }
+.ko-chat-err { color: #dc2626; opacity: 1; }
+.ko-chat-input textarea { width: 100%; box-sizing: border-box; resize: none; padding: 10px 12px; border: 1px solid #d6cfe2; border-radius: 14px; font: inherit; font-size: 0.875rem; }
+.ko-chat-row { display: flex; gap: 6px; margin-top: 6px; }
+.ko-chat-row select { flex: 1; min-width: 0; padding: 7px; border: 1px solid #e2dcea; border-radius: 10px; font: inherit; font-size: 0.75rem; background: #fff; color: inherit; }
+.ko-chat-row button { padding: 7px 14px; border: 1px solid #e2dcea; border-radius: 10px; background: #fff; color: inherit; font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+.ko-chat-row .ko-chat-send { background: #1d3557; border-color: #1d3557; color: #fff; }
+.ko-chat-row .ko-chat-send:disabled { opacity: 0.4; cursor: default; }
+/* Kredit template tetap tampil, dipindah ke kanan atas (di bawah jam) supaya tidak tertutup laci. */
+/* HP: label aktivitas di nama disembunyikan agar kantor bersih (detail ada di SPK › Status tim). */
+@media (max-width: 767px) {
+  .ko[data-laci] .ko-name-act { display: none; }
+  .ko[data-laci] .ko-bubble { max-width: 220px; font-size: 0.75rem; }
+}
+
+.ko-spk-tunggu li { display: flex; align-items: flex-start; gap: 8px; }
+.ko-spk-tunggu li > span { flex: 1; }
+.ko-spk-desak { list-style: '⚠  '; }
+.ko-ok { flex: none; padding: 2px 9px; border: 1px solid #bbf7d0; border-radius: 999px; background: #f0fdf4; color: #15803d; font: inherit; font-size: 0.6875rem; font-weight: 700; cursor: pointer; }
+.ko-ok:disabled { opacity: 0.5; }
+.ko-spk-kosong { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: #f0fdf4; color: #15803d; font-size: 0.8125rem; font-weight: 600; }
+.ko-spk-tutup { display: block; width: 100%; margin-top: 16px; padding: 10px; border: 0; border-radius: 12px; background: #16a34a; color: #fff; font: inherit; font-weight: 700; font-size: 0.875rem; cursor: pointer; }
+.ko-spk-tutup:disabled { opacity: 0.6; }

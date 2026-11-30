@@ -40,3 +40,4 @@ kantor/node_modules/
 kantor/dist/
 kantor/tsconfig.tsbuildinfo
 kantor/src/laporan.json.tmp
+kantor/.kepala/

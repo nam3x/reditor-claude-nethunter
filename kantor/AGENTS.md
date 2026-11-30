@@ -9,6 +9,8 @@ Template Kantor AI 3D: React + Vite + Three.js. `CLAUDE.md` dan `GEMINI.md` hany
 - `src/gaya/`: 16 gaya 3D + asli (`alat.ts` = tipe Kit & helper, `kakilima.ts` = tekstur & perabot gaya kaki lima, `daftar.ts` = data pemilih, `<id>.ts` = pembangun). Pilih lewat `GAYA` di config atau `?gaya=`.
 - `src/OfficeScene.tsx`: scene 3D (semua bentuk/bahan lewat kit gaya). `src/App.tsx`: label, HUD, Mission Board.
 - `scripts/rekam.mjs`: rekam timelapse jadi MP4.
+- `kepala-api.ts` (plugin Vite, hanya `npm run dev`) + `src/Perintah.tsx`: kotak perintah ke Kepala Divisi → `claude -p` di root repo.
+  Butuh header `X-Kantor-Token` (token di `.kepala/token`, disisipkan ke HTML); log di `.kepala/log.jsonl`. Jangan buka server ke jaringan.
 
 ## Perintah
 - `npm run dev` (http://localhost:5173, `?timelapse=1`, `?jam=08.10`), `npm test`, `npm run build`,

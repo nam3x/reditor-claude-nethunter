@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { GAYA, KANTOR, LAPORAN, TAMPIL_PEMILIH_GAYA } from './config';
 import { DAFTAR_GAYA, KUNCI_SIMPAN, cariGaya, gayaAwal, type GayaId } from './gaya/daftar';
+import { Laci, useKepala, type Posisi } from './Laci';
 import { IDLE_LABEL, idleAt, isNight, isoDay, lapseAt, missionBoard, officeDesks, params as readParams, type DeskState, type IdleSpot } from './office';
 
 const OfficeScene = lazy(() => import('./OfficeScene'));
@@ -27,10 +28,8 @@ export default function App() {
     }
     return gayaAwal(new URLSearchParams(location.search).get('gaya'), simpanan, GAYA);
   });
-  const [pilihBuka, setPilihBuka] = useState(false);
   const gantiGaya = (id: GayaId) => {
     setGaya(id);
-    setPilihBuka(false);
     try {
       localStorage.setItem(KUNCI_SIMPAN, id);
     } catch {
@@ -63,7 +62,28 @@ export default function App() {
 
   const lapse = p.lapse ? lapseAt(t) : null;
   const time = lapse?.time ?? p.time ?? hm(now);
-  const desks = officeDesks(isoDay(now), time, p.alwaysWork);
+  const kepala = useKepala();
+  const [posisi, setPosisiRaw] = useState<Posisi>(() => {
+    const q = new URLSearchParams(location.search).get('laci');
+    if (q === 'turun' || q === 'naik' || q === 'penuh') return q;
+    try {
+      const v = localStorage.getItem('kantor-laci');
+      return v === 'naik' || v === 'penuh' ? v : 'turun';
+    } catch {
+      return 'turun';
+    }
+  });
+  const setPosisi = (v: Posisi) => {
+    setPosisiRaw(v);
+    try {
+      localStorage.setItem('kantor-laci', v);
+    } catch {
+      /* abaikan */
+    }
+  };
+  const desks = officeDesks(isoDay(now), time, p.alwaysWork).map((d) =>
+    d.desk.key === 'kepala' && kepala.running ? { ...d, doing: { activity: 'kerja' as const, label: 'mengerjakan perintahmu…' } } : d,
+  );
   const board = missionBoard(desks);
   const night = isNight(time);
   const withBubble = desks.filter((d) => d.bubble);
@@ -73,7 +93,7 @@ export default function App() {
   const latar = g.latar && (night ? g.latar.malam : g.latar.siang);
 
   return (
-    <div className="ko" data-night={night || !!g.malam || undefined} data-gaya={gaya} style={latar ? { background: latar } : undefined}>
+    <div className="ko" data-laci={p.rec ? undefined : posisi} data-night={night || !!g.malam || undefined} data-gaya={gaya} style={latar ? { background: latar } : undefined}>
       <div className="ko-stage">
         <Suspense fallback={<div className="ko-loading">Menyiapkan kantor…</div>}>
           <OfficeScene
@@ -101,7 +121,7 @@ export default function App() {
             />
           ))}
           <span className="ko-board-pin" ref={(el) => void (boardAnchor.current = el)}>
-            Mission Board
+            SPK
           </span>
         </div>
       </div>
@@ -112,7 +132,7 @@ export default function App() {
           <div>
             <b>{KANTOR.nama}</b>
             <small>
-              {KANTOR.subjudul} · {working} bekerja · {idle} santai · {board.items.length} misi
+              {working} kerja · {idle} siaga · {board.items.length} menunggu
             </small>
           </div>
         </div>
@@ -130,8 +150,9 @@ export default function App() {
         </p>
       )}
 
+      {p.rec && (
       <aside className="ko-mini">
-        <h2>Mission Board</h2>
+        <h2>SPK</h2>
         {(LAPORAN.kepala?.arahan?.length ?? 0) > 0 && (
           <ol className="ko-arahan" aria-label="Arahan Kepala Divisi">
             {LAPORAN.kepala!.arahan!.slice(0, 3).map((x, i) => (
@@ -157,25 +178,17 @@ export default function App() {
           </dl>
         )}
       </aside>
+      )}
 
-      {TAMPIL_PEMILIH_GAYA && !p.rec && (
-        <nav className="ko-gaya" aria-label="Gaya 3D">
-          {pilihBuka && (
-            <ul>
-              {DAFTAR_GAYA.map((x) => (
-                <li key={x.id}>
-                  <button type="button" aria-pressed={x.id === gaya} title={x.ket} onClick={() => gantiGaya(x.id as GayaId)}>
-                    {x.nama}
-                    {x.jenis === 'paduan' && <small>dunia</small>}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <button type="button" className="ko-gaya-btn" aria-expanded={pilihBuka} onClick={() => setPilihBuka((b) => !b)}>
-            Gaya: {g.nama}
-          </button>
-        </nav>
+      {!p.rec && (
+        <Laci
+          posisi={posisi}
+          setPosisi={setPosisi}
+          desks={desks}
+          board={board}
+          kepala={kepala}
+          gaya={TAMPIL_PEMILIH_GAYA ? { id: gaya, nama: g.nama, pilihan: DAFTAR_GAYA.map((x) => ({ id: x.id, nama: x.nama })), ganti: (id) => gantiGaya(id as GayaId) } : undefined}
+        />
       )}
 
       {open && (

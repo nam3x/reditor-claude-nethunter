@@ -1,5 +1,5 @@
 /** Logika kantor (murni, dites di scripts/test.mjs): siapa sedang apa jam berapa, timelapse, dan aktivitas santai. */
-import { AGEN, BABAK, JADWAL, JAM_KANTOR, LAPORAN, type Agen, type RoomKey } from './config';
+import { AGEN, BABAK, BUKA_24_JAM, JADWAL, JAM_KANTOR, LAPORAN, type Agen, type RoomKey } from './config';
 
 export type Activity = 'kerja' | 'laporan' | 'belajar' | 'siaga' | 'pulang';
 export interface Doing {
@@ -40,6 +40,7 @@ export function agentDoing(key: string, hari: number, time: string, selaluKerja 
     const s = toMin(j.mulai);
     if (t >= s && t < s + j.menit) return { activity: j.aktivitas, label: j.label };
   }
+  if (BUKA_24_JAM) return { activity: 'siaga', label: isNight(time) ? 'jaga shift malam' : 'siap menerima perintah' };
   if (wd <= 5 && t >= toMin(JAM_KANTOR.buka) && t < toMin(JAM_KANTOR.tutup)) return { activity: 'siaga', label: 'siap menerima perintah' };
   return { activity: 'pulang', label: wd > 5 ? 'libur akhir pekan' : 'di luar jam kerja' };
 }
@@ -55,7 +56,8 @@ export function officeDesks(hari: number, time: string, selaluKerja = false): De
       desk: { key: a.key, room: a.ruang, color: a.warna, x: a.x, z: a.z },
       agen: a,
       doing: agentDoing(a.key, hari, time, selaluKerja),
-      bubble: r.ringkasan ? clip(r.ringkasan, 110) : null,
+      // Gelembung pekerjaan hanya selama masih ada butir menunggu/mendesak; selesai semua -> tampil aktivitas biasa.
+      bubble: r.ringkasan && ((r.menunggu?.length ?? 0) > 0 || (r.mendesak?.length ?? 0) > 0) ? clip(r.ringkasan, 110) : null,
       waiting: r.menunggu ?? [],
       urgent: r.mendesak ?? [],
     };
@@ -89,7 +91,7 @@ export function lapseAt(t: number): { time: string; act: number; title: string; 
 /* ---------- agen santai: ngopi, lihat papan, ngobrol ---------- */
 
 export type IdleSpot = 'meja' | 'papan' | 'kopi' | 'sofa';
-export const IDLE_LABEL: Record<IdleSpot, string> = { meja: 'siap menerima perintah', papan: 'lihat Mission Board', kopi: 'ngopi dulu', sofa: 'ngobrol di sofa' };
+export const IDLE_LABEL: Record<IdleSpot, string> = { meja: 'siap menerima perintah', papan: 'lihat papan SPK', kopi: 'ngopi dulu', sofa: 'ngobrol di sofa' };
 const SPOTS: readonly IdleSpot[] = ['papan', 'kopi', 'sofa'];
 
 export function idleAt(key: string, t: number): { spot: IdleSpot; k: number; walking: boolean } {

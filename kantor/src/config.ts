@@ -43,7 +43,7 @@ export interface Agen {
 
 /** Kepala Divisi + enam agen. Tambah atau kurangi sesukamu (posisi meja jangan bertumpuk). */
 export const AGEN: Agen[] = [
-  { key: 'kepala', nama: 'Kepala Divisi', tugas: 'Arahan & koordinasi tim', ruang: 'bizdev', warna: '#1d3557', x: -4.2, z: 1.2 },
+  { key: 'kepala', nama: 'Kepala Divisi', tugas: 'Arahan & koordinasi tim', ruang: 'bizdev', warna: '#457b9d', x: -4.2, z: 1.2 },
   { key: 'ide', nama: 'Ide', tugas: 'Cari ide & tren', ruang: 'bizdev', warna: '#e4572e', x: -5.2, z: -1.4 },
   { key: 'niche', nama: 'Niche', tugas: 'Peta niche & pesaing', ruang: 'bizdev', warna: '#2a9d8f', x: -3.2, z: -1.4 },
   { key: 'naskah', nama: 'Naskah', tugas: 'Tulis naskah VO', ruang: 'keuangan', warna: '#f2b134', x: 0.1, z: -0.2 },
@@ -70,17 +70,19 @@ export const JADWAL: { agen: string[] | '*'; mulai: string; menit: number; hari:
 
 /** Jam kantor: di luar jadwal, agen "siap menerima perintah" (atau ngopi, lihat papan, ngobrol). */
 export const JAM_KANTOR = { buka: '07:30', tutup: '18:00' };
+/** true = kantor buka 24 jam tiap hari: agen tidak pernah pulang; di luar jadwal mereka siaga (shift malam). */
+export const BUKA_24_JAM = true;
 
 export interface Laporan {
   /** Ringkasan hari ini (gelembung di atas kepala). */
   ringkasan?: string;
-  /** Butir yang menunggu keputusanmu (tanda "!" dan Mission Board). */
+  /** Butir yang menunggu keputusanmu (tanda "!" dan SPK). */
   menunggu?: string[];
   /** Butir mendesak (mejanya berkedip). */
   mendesak?: string[];
-  /** Arahan Kepala Divisi untuk semua agen (hanya di laporan `kepala`; tampil di Mission Board). */
+  /** Arahan Kepala Divisi untuk semua agen (hanya di laporan `kepala`; tampil di SPK). */
   arahan?: string[];
-  /** Angka hari ini (Mission Board). Jangan isi nominal uang kalau videonya mau dibagikan. */
+  /** Angka hari ini (SPK). Jangan isi nominal uang kalau videonya mau dibagikan. */
   angka?: { label: string; nilai: string }[];
 }
 
