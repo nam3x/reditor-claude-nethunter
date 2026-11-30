@@ -21,18 +21,21 @@ const Hearts: React.FC<P> = ({ f, face, beatsF }) => {
       {items.map(({ bf, i }) => {
         const age = f - bf;
         const side = i % 4 === 0 ? 1 : -1;
-        const x = cx + side * (r * 1.6 + 20) + Math.sin(age / 5) * 10;
-        const y = cy - age * 6;
-        const s = 1 + 0.3 * Math.exp(-age / 6);
-        const filled = i % 6 === 0;
+        const x = cx + side * (r * 1.8 + 40) + Math.sin(age / 5) * 10;
+        const y = cy - r * 0.6 - age * 6;
+        const s = 2.4 * (1 + 0.3 * Math.exp(-age / 6)); // 2.4x: terbaca di layar HP
+        const filled = i % 4 === 0; // selang-seling: isi emas lembut / garis putih
         return (
           <path
             key={i}
             transform={`translate(${x} ${y}) scale(${s})`}
             d="M0 12 C -18 -4, -12 -22, 0 -10 C 12 -22, 18 -4, 0 12 Z"
             {...stroke}
-            fill={filled ? GOLD : 'none'}
+            strokeWidth={3}
+            fill={filled ? GOLD : 'rgba(255,255,255,.18)'}
+            fillOpacity={filled ? 0.85 : 1}
             opacity={fade(age, 40)}
+            style={{ filter: 'drop-shadow(0 2px 5px rgba(0,0,0,.45))' }} // kontras di atas baju putih
           />
         );
       })}

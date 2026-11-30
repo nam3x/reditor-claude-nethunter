@@ -8,6 +8,9 @@ const FILES: [string, string, string][] = [
   ['Inter', '700', 'inter-latin-700-normal.woff2'],
   ['Inter', '800', 'inter-latin-800-normal.woff2'],
   ['Poppins', '700', 'poppins-latin-700-normal.woff2'],
+  ['JetBrains Mono', '500', 'jetbrains-mono-latin-500-normal.woff2'],
+  ['JetBrains Mono', '700', 'jetbrains-mono-latin-700-normal.woff2'],
+  ['JetBrains Mono', '800', 'jetbrains-mono-latin-800-normal.woff2'],
 ];
 
 let started = false;

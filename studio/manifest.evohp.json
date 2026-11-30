@@ -1,0 +1,1551 @@
+{
+ "projectTitle": "Evolusi HP: dari 36 Kg sampai di Sakumu",
+ "mode": "full",
+ "fps": 30,
+ "audioPath": "audio/voiceover_evohp.mp3",
+ "musicPath": "evohp/music_bed.wav",
+ "musicVolume": 0.07,
+ "watermark": {
+  "text": "cetakinds",
+  "pos": "bottom-right",
+  "opacity": 0.5
+ },
+ "style": {
+  "name": "Evolusi per Era",
+  "look": "era",
+  "confirmed": true,
+  "palette": {
+   "retro": [
+    "#F3E7D3",
+    "#E07A2E",
+    "#2B2118"
+   ],
+   "lcd": [
+    "#9BBC0F",
+    "#2B4C7E",
+    "#0F380F"
+   ],
+   "glass": [
+    "#0B0F17",
+    "#38BDF8",
+    "#F8FAFC"
+   ]
+  },
+  "fonts": "Inter 800 (judul/takarir), JetBrains Mono 700 (tahun/spesifikasi)",
+  "graphics": "70% footage asli (stok Pixabay + foto/arsip Wikimedia Commons & NASA) / 30% animasi; palet berganti per era",
+  "motion": "potongan 3–6 dtk, cap tahun pop-in, kartu spesifikasi, takarir karaoke bawah tengah"
+ },
+ "disclaimer": null,
+ "voProcessing": null,
+ "sources": [
+  {
+   "short": "Wikipedia: Telephone",
+   "year": "",
+   "full": "Telephone — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Telephone",
+   "claim": "Bell mendapat paten telepon 1876",
+   "scenes": [
+    "s08-bell"
+   ]
+  },
+  {
+   "short": "Wikipedia: MTS",
+   "year": "",
+   "full": "Mobile Telephone Service — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mobile_Telephone_Service",
+   "claim": "MTS diluncurkan di St. Louis 17 Juni 1946; peralatan ±36 kg di mobil",
+   "scenes": [
+    "s12-stlouis",
+    "s14-36kg",
+    "s15-bagasi"
+   ]
+  },
+  {
+   "short": "Guinness World Records",
+   "year": "",
+   "full": "1973: First Mobile Phone Call — Guinness World Records (2015)",
+   "url": "https://www.guinnessworldrecords.com/news/2015/8/60/1973-first-mobile-phone-call-392969",
+   "claim": "Martin Cooper menelepon Joel Engel dari ponsel 3 April 1973",
+   "scenes": [
+    "s18-1973",
+    "s19-cooper",
+    "s20-saingan",
+    "s21-quote",
+    "s23-spek"
+   ]
+  },
+  {
+   "short": "Wikipedia: 1G",
+   "year": "",
+   "full": "1G — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1G",
+   "claim": "NTT meluncurkan jaringan seluler komersial pertama di Tokyo 1979",
+   "scenes": [
+    "s24-tokyo"
+   ]
+  },
+  {
+   "short": "Wikipedia: DynaTAC",
+   "year": "",
+   "full": "DynaTAC — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DynaTAC",
+   "claim": "DynaTAC 8000X 1984, $3.995, cas 10 jam, bicara 30 menit",
+   "scenes": [
+    "s01-harga",
+    "s02-baterai",
+    "s25-dynatac",
+    "s26-harga",
+    "s27-cas"
+   ]
+  },
+  {
+   "short": "Wikipedia: Telkomsel",
+   "year": "",
+   "full": "Telkomsel — Wikipedia bahasa Indonesia",
+   "url": "https://id.wikipedia.org/wiki/Telkomsel",
+   "claim": "BTS GSM pertama di Batam, Telkomsel lahir 26 Mei 1995, kartu Halo, Jakarta 1996",
+   "scenes": [
+    "s31-batam",
+    "s32-telkomsel",
+    "s33-halo",
+    "s34-jakarta"
+   ]
+  },
+  {
+   "short": "Wikipedia: SMS",
+   "year": "",
+   "full": "SMS — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SMS",
+   "claim": "SMS pertama 3 Desember 1992 oleh Neil Papworth: Merry Christmas",
+   "scenes": [
+    "s37-1992",
+    "s38-papworth",
+    "s39-sms"
+   ]
+  },
+  {
+   "short": "Wikipedia: IBM Simon",
+   "year": "",
+   "full": "IBM Simon — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IBM_Simon",
+   "claim": "IBM Simon 1994: layar sentuh, baterai ±1 jam, ±50.000 unit",
+   "scenes": [
+    "s41-simon",
+    "s42-simon2"
+   ]
+  },
+  {
+   "short": "Wikipedia: Snake",
+   "year": "",
+   "full": "Snake (video game genre) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Snake_(video_game_genre)",
+   "claim": "Snake di Nokia 6110 tahun 1998",
+   "scenes": [
+    "s45-snake"
+   ]
+  },
+  {
+   "short": "Wikipedia: Nokia 3310",
+   "year": "",
+   "full": "Nokia 3310 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nokia_3310",
+   "claim": "Nokia 3310 tahun 2000, Snake II, 126 juta unit bersama 3330",
+   "scenes": [
+    "s46-3310",
+    "s47-126jt"
+   ]
+  },
+  {
+   "short": "Wikipedia: Nokia 1100",
+   "year": "",
+   "full": "Nokia 1100 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nokia_1100",
+   "claim": "Nokia 1100 terjual lebih dari 250 juta unit",
+   "scenes": [
+    "s50-1100"
+   ]
+  },
+  {
+   "short": "Wikipedia: Camera phone",
+   "year": "",
+   "full": "Camera phone — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Camera_phone",
+   "claim": "Kyocera VP-210 (1999) dan Sharp J-SH04 (J-Phone)",
+   "scenes": [
+    "s53-vp210",
+    "s54-jsh04"
+   ]
+  },
+  {
+   "short": "Wikipedia: Razr V3",
+   "year": "",
+   "full": "Motorola Razr V3 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Motorola_Razr_V3",
+   "claim": "Razr V3 2004, ±130 juta unit",
+   "scenes": [
+    "s58-razr",
+    "s59-130jt"
+   ]
+  },
+  {
+   "short": "Wikipedia: iPhone (1st gen)",
+   "year": "",
+   "full": "iPhone (1st generation) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+   "claim": "Diumumkan 9 Jan 2007, dijual 29 Juni 2007, $499 kontrak 2 tahun",
+   "scenes": [
+    "s62-iphone",
+    "s64-499"
+   ]
+  },
+  {
+   "short": "Wikipedia: HTC Dream",
+   "year": "",
+   "full": "HTC Dream — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/HTC_Dream",
+   "claim": "HTC Dream/T-Mobile G1 Oktober 2008, ponsel Android pertama",
+   "scenes": [
+    "s65-android"
+   ]
+  },
+  {
+   "short": "Wikipedia: Galaxy Fold",
+   "year": "",
+   "full": "Samsung Galaxy Fold — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Fold",
+   "claim": "Galaxy Fold 2019",
+   "scenes": [
+    "s69-fold"
+   ]
+  },
+  {
+   "short": "Databoks · data.ai",
+   "year": "",
+   "full": "10 Negara Paling Kecanduan HP, Indonesia Peringkat Pertama — Databoks Katadata (22 Jan 2024), data data.ai State of Mobile 2024",
+   "url": "https://databoks.katadata.co.id/en/technology-telecommunications/statistics/28717c17f789012/10-countries-addicted-to-cell-phones-indonesia-ranks-first",
+   "claim": "Indonesia rata-rata 6,05 jam/hari di perangkat mobile (2023), tertinggi di dunia",
+   "scenes": [
+    "s72-605",
+    "s73-tertinggi"
+   ]
+  },
+  {
+   "short": "Wikipedia: Apollo Guidance Computer",
+   "year": "",
+   "full": "Apollo Guidance Computer — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer",
+   "claim": "AGC: 2048 kata memori kerja (RAM)",
+   "scenes": [
+    "s79-agc",
+    "s80-4kb",
+    "s81-2jt"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01-harga",
+   "era": "retro",
+   "er": "price",
+   "visualType": "era",
+   "captionText": "HP genggam pertama yang dijual harganya hampir empat ribu dolar.",
+   "image": "evohp/img/dynatac_5.jpg",
+   "stamp": "1984",
+   "energy": "T3",
+   "highlight": true
+  },
+  {
+   "id": "s02-baterai",
+   "era": "retro",
+   "er": "battery",
+   "visualType": "era",
+   "captionText": "Baterainya? Cuma kuat buat ngobrol setengah jam.",
+   "anchor": "baterainya cuma kuat",
+   "energy": "T2"
+  },
+  {
+   "id": "s03-bantal",
+   "era": "glass",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Sekarang, benda yang sama tidur di samping bantalmu setiap malam.",
+   "anchor": "sekarang benda yang",
+   "clips": [
+    {
+     "src": "evohp/f/151297.mp4"
+    },
+    {
+     "src": "evohp/f/202987.mp4",
+     "at": "bantalmu"
+    }
+   ]
+  },
+  {
+   "id": "s04-80th",
+   "era": "glass",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Dalam waktu kurang dari delapan puluh tahun, HP berubah dari barang aneh seberat koper, jadi benda yang hampir tidak pernah lepas dari tangan kita.",
+   "anchor": "dalam waktu kurang",
+   "clips": [
+    {
+     "src": "evohp/f/31140.mp4",
+     "in": 2
+    },
+    {
+     "src": "evohp/f/736.mp4",
+     "at": "jadi"
+    }
+   ],
+   "stamp": "< 80 TAHUN"
+  },
+  {
+   "id": "s05-kejutan",
+   "era": "glass",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Perjalanannya penuh kejutan: ada telepon yang harus dipasang di bagasi mobil, ada pesan pertama yang isinya ucapan Natal, dan ada satu HP yang terjual lebih dari dua ratus lima puluh juta unit.",
+   "anchor": "perjalanannya penuh kejutan",
+   "clips": [
+    {
+     "src": "evohp/f/31139.mp4"
+    },
+    {
+     "src": "evohp/f/6646.mp4",
+     "at": "pesan"
+    },
+    {
+     "src": "evohp/f/387303.mp4",
+     "at": "dan"
+    }
+   ],
+   "chips": [
+    {
+     "t": "36 kg di bagasi",
+     "at": "telepon"
+    },
+    {
+     "t": "SMS: Merry Christmas",
+     "at": "pesan"
+    },
+    {
+     "t": "250 juta unit",
+     "at": "250"
+    }
+   ]
+  },
+  {
+   "id": "s06-akhir",
+   "era": "glass",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Dan di akhir video, ada satu perbandingan yang bakal bikin kamu melihat HP di tanganmu dengan cara yang benar-benar berbeda.",
+   "anchor": "dan di akhir",
+   "clips": [
+    {
+     "src": "evohp/f/143598.mp4"
+    },
+    {
+     "src": "evohp/f/204527.mp4",
+     "at": "melihat"
+    }
+   ],
+   "label": "Tunggu sampai akhir"
+  },
+  {
+   "id": "s07-mundur",
+   "era": "retro",
+   "er": "rewind",
+   "visualType": "era",
+   "captionText": "Jadi, ayo kita mundur ke awal.",
+   "anchor": "jadi ayo kita",
+   "energy": "T2"
+  },
+  {
+   "id": "s08-bell",
+   "era": "retro",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Tahun seribu delapan ratus tujuh puluh enam, Alexander Graham Bell mendapat paten telepon listrik di Amerika.",
+   "anchor": "tahun 1876 alexander",
+   "image": "evohp/img/bell_1.jpg",
+   "stamp": "1876",
+   "label": "Alexander Graham Bell",
+   "chapter": "ERA 1 · TERIKAT KABEL"
+  },
+  {
+   "id": "s09-kabel",
+   "era": "retro",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Selama hampir seratus tahun setelahnya, telepon selalu terikat kabel di dinding.",
+   "anchor": "selama hampir 100",
+   "clips": [
+    {
+     "src": "evohp/f/119507.mp4"
+    },
+    {
+     "src": "evohp/f/257351.mp4",
+     "at": "terikat"
+    }
+   ]
+  },
+  {
+   "id": "s10-datang",
+   "era": "retro",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Mau menelepon? Kamu yang harus datang ke teleponnya, bukan sebaliknya.",
+   "anchor": "mau menelepon kamu",
+   "clips": [
+    {
+     "src": "evohp/f/130878.mp4",
+     "in": 10
+    }
+   ]
+  },
+  {
+   "id": "s11-tanya",
+   "era": "retro",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Lalu orang mulai bertanya: bagaimana kalau telepon bisa ikut ke mana pun kita pergi?",
+   "anchor": "lalu orang mulai",
+   "clips": [
+    {
+     "src": "evohp/f/1023.mp4"
+    }
+   ],
+   "label": "Bagaimana kalau telepon ikut ke mana pun?"
+  },
+  {
+   "id": "s12-stlouis",
+   "era": "retro",
+   "er": "map",
+   "visualType": "era",
+   "captionText": "Jawaban pertamanya muncul di Saint Louis, Amerika Serikat, pada tujuh belas Juni seribu sembilan ratus empat puluh enam.",
+   "anchor": "jawaban pertamanya muncul",
+   "place": "Saint Louis, AS",
+   "date": "17 JUNI 1946",
+   "pin": [
+    0.46,
+    0.44
+   ]
+  },
+  {
+   "id": "s13-mts",
+   "era": "retro",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Namanya Mobile Telephone Service, layanan telepon untuk mobil.",
+   "anchor": "namanya mobile telephone",
+   "clips": [
+    {
+     "src": "evohp/f/31136.mp4"
+    }
+   ],
+   "label": "Mobile Telephone Service"
+  },
+  {
+   "id": "s14-36kg",
+   "era": "retro",
+   "er": "weight",
+   "visualType": "era",
+   "captionText": "Masalahnya, peralatannya seberat tiga puluh enam kilogram. Tiga puluh enam kilo. Hampir sama dengan dua galon air isi penuh.",
+   "anchor": "masalahnya peralatannya seberat",
+   "energy": "T3",
+   "highlight": true
+  },
+  {
+   "id": "s15-bagasi",
+   "era": "retro",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Telepon itu tidak digenggam. Ia dipasang di bagasi mobil.",
+   "anchor": "telepon itu tidak",
+   "clips": [
+    {
+     "src": "evohp/f/31140.mp4",
+     "in": 12
+    }
+   ],
+   "label": "Dipasang di bagasi mobil"
+  },
+  {
+   "id": "s16-mobil",
+   "era": "retro",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Jadi telepon bergerak saat itu artinya: mobilnya yang bergerak, bukan teleponnya.",
+   "anchor": "jadi telepon bergerak",
+   "clips": [
+    {
+     "src": "evohp/f/31139.mp4",
+     "in": 6
+    }
+   ]
+  },
+  {
+   "id": "s17-nekat",
+   "era": "retro",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Tapi semuanya berubah karena satu panggilan nekat di trotoar New York.",
+   "anchor": "tapi semuanya berubah",
+   "clips": [
+    {
+     "src": "evohp/f/1044.mp4"
+    }
+   ],
+   "chapter": "ERA 2 · PANGGILAN NEKAT",
+   "highlight": true
+  },
+  {
+   "id": "s18-1973",
+   "era": "retro",
+   "er": "date",
+   "visualType": "era",
+   "captionText": "Tiga April, seribu sembilan ratus tujuh puluh tiga.",
+   "anchor": "3 april 1973",
+   "big": "3 APRIL 1973",
+   "small": "New York",
+   "highlight": true
+  },
+  {
+   "id": "s19-cooper",
+   "era": "retro",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Martin Cooper, insinyur Motorola, berdiri di trotoar New York sambil memegang benda sebesar batu bata.",
+   "anchor": "martin cooper insinyur",
+   "image": "evohp/img/dynatac_4.jpg",
+   "label": "Martin Cooper · Motorola",
+   "highlight": true
+  },
+  {
+   "id": "s20-saingan",
+   "era": "retro",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Ia menekan nomor, lalu menelepon saingannya sendiri: Joel Engel, kepala Bell Labs.",
+   "anchor": "ia menekan nomor",
+   "clips": [
+    {
+     "src": "evohp/f/6590.mp4"
+    }
+   ],
+   "label": "Joel Engel · Bell Labs",
+   "highlight": true
+  },
+  {
+   "id": "s21-quote",
+   "era": "retro",
+   "er": "quote",
+   "visualType": "era",
+   "captionText": "Kalimatnya kira-kira begini: Joel, ini Marty. Aku meneleponmu dari ponsel. Ponsel sungguhan, yang bisa digenggam.",
+   "anchor": "kalimatnya kirakira begini",
+   "quote": [
+    "Joel, ini Marty.",
+    "Aku meneleponmu dari ponsel.",
+    "Ponsel sungguhan, yang bisa digenggam."
+   ],
+   "at": [
+    "joel",
+    "aku",
+    "ponsel"
+   ],
+   "highlight": true
+  },
+  {
+   "id": "s22-joel",
+   "era": "retro",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Bayangkan jadi Joel. Kamu sedang berlomba membuat ponsel, lalu sainganmu menelepon cuma untuk bilang dia sudah duluan.",
+   "anchor": "bayangkan jadi joel",
+   "clips": [
+    {
+     "src": "evohp/f/86866.mp4"
+    },
+    {
+     "src": "evohp/f/204421.mp4",
+     "at": "sainganmu"
+    }
+   ],
+   "highlight": true
+  },
+  {
+   "id": "s23-spek",
+   "era": "retro",
+   "er": "spec",
+   "visualType": "era",
+   "captionText": "Ponsel itu beratnya sekitar satu koma satu kilogram, dan tingginya hampir tiga puluh sentimeter.",
+   "anchor": "ponsel itu beratnya",
+   "image": "evohp/img/dynatac_5.jpg",
+   "rows": [
+    {
+     "k": "Berat",
+     "v": "±1,1 kg",
+     "at": "beratnya"
+    },
+    {
+     "k": "Tinggi",
+     "v": "±30 cm",
+     "at": "tingginya"
+    }
+   ]
+  },
+  {
+   "id": "s24-tokyo",
+   "era": "retro",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Enam tahun kemudian, tahun seribu sembilan ratus tujuh puluh sembilan, perusahaan Jepang NTT meluncurkan jaringan seluler komersial pertama di dunia, dimulai dari Tokyo.",
+   "anchor": "6 tahun kemudian",
+   "clips": [
+    {
+     "src": "evohp/f/256109.mp4"
+    },
+    {
+     "src": "evohp/f/167404.mp4",
+     "at": "tokyo"
+    }
+   ],
+   "stamp": "1979",
+   "label": "NTT · jaringan seluler komersial pertama"
+  },
+  {
+   "id": "s25-dynatac",
+   "era": "retro",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Lalu tahun seribu sembilan ratus delapan puluh empat, versi jualannya akhirnya hadir: Motorola DynaTAC delapan ribu X.",
+   "anchor": "lalu tahun 1984",
+   "image": "evohp/img/dynatac_5.jpg",
+   "stamp": "1984",
+   "label": "Motorola DynaTAC 8000X"
+  },
+  {
+   "id": "s26-harga",
+   "era": "retro",
+   "er": "spec",
+   "visualType": "era",
+   "captionText": "Harganya tiga ribu sembilan ratus sembilan puluh lima dolar. Mengisi dayanya sekitar sepuluh jam. Waktu bicaranya? Cuma tiga puluh menit.",
+   "anchor": "harganya 3995 dolar",
+   "image": "evohp/img/dynatac_5.jpg",
+   "rows": [
+    {
+     "k": "Harga",
+     "v": "$3.995",
+     "at": "harganya"
+    },
+    {
+     "k": "Isi daya",
+     "v": "±10 jam",
+     "at": "mengisi"
+    },
+    {
+     "k": "Waktu bicara",
+     "v": "30 menit",
+     "at": "waktu"
+    }
+   ]
+  },
+  {
+   "id": "s27-cas",
+   "era": "retro",
+   "er": "charge",
+   "visualType": "era",
+   "captionText": "Sepuluh jam mengecas, untuk setengah jam ngobrol.",
+   "anchor": "10 jam mengecas",
+   "energy": "T2"
+  },
+  {
+   "id": "s28-bata",
+   "era": "retro",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Karena bentuknya, orang menjulukinya brick phone. HP batu bata.",
+   "anchor": "karena bentuknya orang",
+   "image": "evohp/img/dynatac_5.jpg",
+   "label": "Brick phone",
+   "tag": "HP BATU BATA",
+   "tagAt": "batu"
+  },
+  {
+   "id": "s29-status",
+   "era": "retro",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Nah, di sinilah anehnya: HP pertama bukan alat untuk semua orang. Ia simbol status.",
+   "anchor": "nah di sinilah",
+   "clips": [
+    {
+     "src": "evohp/f/10836.mp4"
+    },
+    {
+     "src": "evohp/f/42489.mp4",
+     "at": "ia"
+    }
+   ],
+   "tag": "SIMBOL STATUS",
+   "tagAt": "simbol"
+  },
+  {
+   "id": "s30-indonesia",
+   "era": "lcd",
+   "er": "chapterMap",
+   "visualType": "era",
+   "captionText": "Di Indonesia, kisahnya punya babak sendiri.",
+   "anchor": "di indonesia kisahnya",
+   "chapter": "ERA 3 · INDONESIA"
+  },
+  {
+   "id": "s31-batam",
+   "era": "lcd",
+   "er": "map",
+   "visualType": "era",
+   "captionText": "Pada malam tahun baru seribu sembilan ratus sembilan puluh empat, BTS pertama jaringan GSM Telkomsel dipasang di Batam.",
+   "anchor": "pada malam tahun",
+   "place": "Batam",
+   "date": "MALAM TAHUN BARU 1994",
+   "pin": [
+    0.3,
+    0.42
+   ],
+   "idmap": true,
+   "note": "BTS GSM pertama"
+  },
+  {
+   "id": "s32-telkomsel",
+   "era": "lcd",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Layanannya diuji coba di Batam, lalu perusahaannya, Telkomsel, resmi lahir pada dua puluh enam Mei seribu sembilan ratus sembilan puluh lima.",
+   "anchor": "layanannya diuji coba",
+   "clips": [
+    {
+     "src": "evohp/f/129409.mp4"
+    },
+    {
+     "src": "evohp/f/38944.mp4",
+     "at": "lalu"
+    }
+   ],
+   "stamp": "26 MEI 1995",
+   "stampAt": "lalu"
+  },
+  {
+   "id": "s33-halo",
+   "era": "lcd",
+   "er": "simcard",
+   "visualType": "era",
+   "captionText": "Produk pertamanya adalah kartu Halo, layanan pascabayar.",
+   "anchor": "produk pertamanya adalah",
+   "title": "kartu Halo",
+   "sub": "layanan pascabayar"
+  },
+  {
+   "id": "s34-jakarta",
+   "era": "lcd",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Jakarta sendiri baru kebagian layanan Telkomsel pada Mei seribu sembilan ratus sembilan puluh enam.",
+   "anchor": "jakarta sendiri baru",
+   "clips": [
+    {
+     "src": "evohp/f/163786.mp4"
+    }
+   ],
+   "stamp": "MEI 1996"
+  },
+  {
+   "id": "s35-ortu",
+   "era": "lcd",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Coba tanya orang tuamu. Mungkin mereka ingat masa ketika punya HP berarti kamu orang penting, dan setiap menit menelepon terasa mahal.",
+   "anchor": "coba tanya orang",
+   "clips": [
+    {
+     "src": "evohp/f/204421.mp4",
+     "in": 6
+    },
+    {
+     "src": "evohp/f/86866.mp4",
+     "in": 3,
+     "at": "setiap"
+    }
+   ]
+  },
+  {
+   "id": "s36-fungsi",
+   "era": "lcd",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Tapi HP saat itu masih punya satu fungsi: menelepon. Sampai sebuah pesan pendek mengubah cara kita bicara.",
+   "anchor": "tapi hp saat",
+   "clips": [
+    {
+     "src": "evohp/f/42408.mp4"
+    },
+    {
+     "src": "evohp/f/348444.mp4",
+     "at": "sampai"
+    }
+   ]
+  },
+  {
+   "id": "s37-1992",
+   "era": "lcd",
+   "er": "date",
+   "visualType": "era",
+   "captionText": "Tiga Desember seribu sembilan ratus sembilan puluh dua, di Inggris.",
+   "anchor": "3 desember 1992",
+   "big": "3 DESEMBER 1992",
+   "small": "Inggris",
+   "chapter": "ERA 4 · PESAN PENDEK"
+  },
+  {
+   "id": "s38-papworth",
+   "era": "lcd",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Seorang insinyur bernama Neil Papworth mengirim SMS pertama di dunia lewat jaringan Vodafone.",
+   "anchor": "seorang insinyur bernama",
+   "clips": [
+    {
+     "src": "evohp/f/3188.mp4"
+    }
+   ],
+   "label": "Neil Papworth · Vodafone"
+  },
+  {
+   "id": "s39-sms",
+   "era": "lcd",
+   "er": "sms",
+   "visualType": "era",
+   "captionText": "Ia mengetiknya dari komputer, dan pesannya masuk ke HP milik Richard Jarvis. Isinya cuma dua kata: Merry Christmas.",
+   "anchor": "ia mengetiknya dari",
+   "to": "Richard Jarvis",
+   "msg": "Merry Christmas",
+   "typeAt": "isinya",
+   "highlight": true
+  },
+  {
+   "id": "s40-budaya",
+   "era": "lcd",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Pesan sependek itu melahirkan budaya baru: singkatan, emotikon, dan kebiasaan memadatkan kalimat supaya muat satu pesan.",
+   "anchor": "pesan sependek itu",
+   "clips": [
+    {
+     "src": "evohp/f/387303.mp4"
+    },
+    {
+     "src": "evohp/f/348444.mp4",
+     "at": "kebiasaan"
+    }
+   ],
+   "chips": [
+    {
+     "t": "otw",
+     "at": "singkatan"
+    },
+    {
+     "t": ":-)",
+     "at": "emotikon"
+    },
+    {
+     "t": "160 karakter",
+     "at": "kebiasaan"
+    }
+   ]
+  },
+  {
+   "id": "s41-simon",
+   "era": "lcd",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Dua tahun kemudian, tahun seribu sembilan ratus sembilan puluh empat, IBM merilis Simon. Layarnya sudah layar sentuh, lengkap dengan pena stylus.",
+   "anchor": "dua tahun kemudian",
+   "image": "evohp/img/simon_1.jpg",
+   "stamp": "1994",
+   "label": "IBM Simon"
+  },
+  {
+   "id": "s42-simon2",
+   "era": "lcd",
+   "er": "spec",
+   "visualType": "era",
+   "captionText": "Banyak orang sekarang menyebutnya smartphone sejati pertama. Tapi baterainya hanya tahan sekitar satu jam, dan ia cuma terjual sekitar lima puluh ribu unit.",
+   "anchor": "banyak orang sekarang",
+   "image": "evohp/img/simon_1.jpg",
+   "rows": [
+    {
+     "k": "Layar sentuh",
+     "v": "+ stylus",
+     "at": "smartphone"
+    },
+    {
+     "k": "Baterai",
+     "v": "±1 jam",
+     "at": "baterainya"
+    },
+    {
+     "k": "Terjual",
+     "v": "±50.000 unit",
+     "at": "terjual"
+    }
+   ]
+  },
+  {
+   "id": "s43-belum",
+   "era": "lcd",
+   "er": "kinetic",
+   "visualType": "era",
+   "captionText": "Dunia ternyata belum siap.",
+   "anchor": "dunia ternyata belum",
+   "big": "DUNIA BELUM SIAP.",
+   "energy": "T2"
+  },
+  {
+   "id": "s44-ular",
+   "era": "lcd",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Yang siap justru HP sederhana yang baterainya awet berhari-hari, dan punya seekor ular.",
+   "anchor": "yang siap justru",
+   "image": "evohp/img/n6110_0.jpg",
+   "chapter": "ERA 5 · RAJA NOKIA",
+   "tag": "BATERAI BERHARI-HARI",
+   "tagAt": "baterainya"
+  },
+  {
+   "id": "s45-snake",
+   "era": "lcd",
+   "er": "snake",
+   "visualType": "era",
+   "captionText": "Tahun seribu sembilan ratus sembilan puluh delapan, game Snake dipasang di Nokia enam ribu seratus sepuluh. Hanya ular, titik makanan, dan layar monokrom. Tapi jutaan orang ketagihan.",
+   "anchor": "tahun 1998 game",
+   "stamp": "1998",
+   "label": "Snake · Nokia 6110",
+   "highlight": true
+  },
+  {
+   "id": "s46-3310",
+   "era": "lcd",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Lalu tahun dua ribu, lahirlah sebuah legenda: Nokia tiga tiga satu nol. Ia terkenal tahan banting, baterainya awet, dan ada game Snake dua di dalamnya.",
+   "anchor": "lalu tahun 2000",
+   "image": "evohp/img/n3310_2.jpg",
+   "stamp": "2000",
+   "label": "Nokia 3310",
+   "highlight": true
+  },
+  {
+   "id": "s47-126jt",
+   "era": "lcd",
+   "er": "sales",
+   "visualType": "era",
+   "captionText": "Bersama saudaranya, Nokia tiga tiga tiga nol, ia terjual seratus dua puluh enam juta unit.",
+   "anchor": "bersama saudaranya nokia",
+   "bars": [
+    {
+     "k": "Nokia 3310 + 3330",
+     "v": 126,
+     "at": "terjual"
+    }
+   ],
+   "unit": "juta unit",
+   "highlight": true
+  },
+  {
+   "id": "s48-batu",
+   "era": "lcd",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Sampai sekarang, internet masih bercanda bahwa HP ini tidak bisa dihancurkan.",
+   "anchor": "sampai sekarang internet",
+   "image": "evohp/img/n3310_5.jpg",
+   "tag": "TIDAK BISA DIHANCURKAN?",
+   "tagAt": "tidak"
+  },
+  {
+   "id": "s49-juara",
+   "era": "lcd",
+   "er": "kinetic",
+   "visualType": "era",
+   "captionText": "Tapi juaranya bukan dia.",
+   "anchor": "tapi juaranya bukan",
+   "big": "TAPI JUARANYA BUKAN DIA.",
+   "energy": "T2",
+   "highlight": true
+  },
+  {
+   "id": "s50-1100",
+   "era": "lcd",
+   "er": "sales",
+   "visualType": "era",
+   "captionText": "HP terlaris sepanjang masa adalah Nokia seribu seratus, yang terjual lebih dari dua ratus lima puluh juta unit.",
+   "anchor": "hp terlaris sepanjang",
+   "bars": [
+    {
+     "k": "Nokia 3310 + 3330",
+     "v": 126,
+     "at": "hp"
+    },
+    {
+     "k": "Nokia 1100",
+     "v": 250,
+     "at": "terjual",
+     "plus": true
+    }
+   ],
+   "unit": "juta unit",
+   "image": "evohp/img/n1100_1.jpg",
+   "energy": "T3",
+   "highlight": true
+  },
+  {
+   "id": "s51-hijau",
+   "era": "lcd",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Kecil, sederhana, layarnya hijau, dan mungkin salah satunya pernah ada di rumahmu.",
+   "anchor": "kecil sederhana layarnya",
+   "image": "evohp/img/n1100_1.jpg",
+   "label": "Nokia 1100",
+   "highlight": true
+  },
+  {
+   "id": "s52-mata",
+   "era": "lcd",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Sementara itu, di Jepang, sesuatu yang lebih besar sedang terjadi. HP mulai punya mata.",
+   "anchor": "sementara itu di",
+   "clips": [
+    {
+     "src": "evohp/f/181114.mp4"
+    },
+    {
+     "src": "evohp/f/8255.mp4",
+     "at": "hp"
+    }
+   ],
+   "chapter": "ERA 6 · KAMERA & GAYA"
+  },
+  {
+   "id": "s53-vp210",
+   "era": "lcd",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Mei seribu sembilan ratus sembilan puluh sembilan, Kyocera merilis VP dua ratus sepuluh di Jepang, HP pertama yang dijual dengan kamera berwarna.",
+   "anchor": "mei 1999 kyocera",
+   "image": "evohp/img/jsh04_0.jpg",
+   "stamp": "MEI 1999",
+   "label": "Kyocera VP-210"
+  },
+  {
+   "id": "s54-jsh04",
+   "era": "lcd",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Tak lama kemudian, Sharp membuat J SH nol empat, HP berkamera pertama yang lengkap dengan jaringannya, dipasarkan oleh J Phone.",
+   "anchor": "tak lama kemudian",
+   "image": "evohp/img/jsh04_0.jpg",
+   "label": "Sharp J-SH04 · J-Phone"
+  },
+  {
+   "id": "s55-kirim",
+   "era": "lcd",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Untuk pertama kalinya, kamu bisa memotret sesuatu lalu langsung mengirimnya.",
+   "anchor": "untuk pertama kalinya",
+   "clips": [
+    {
+     "src": "evohp/f/8255.mp4",
+     "in": 6
+    },
+    {
+     "src": "evohp/f/64594.mp4",
+     "at": "lalu"
+    }
+   ]
+  },
+  {
+   "id": "s56-kebiasaan",
+   "era": "lcd",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Dari sinilah lahir kebiasaan yang kita lakukan setiap hari: memotret makanan, swafoto, dan mengirim foto ke grup keluarga.",
+   "anchor": "dari sinilah lahir",
+   "clips": [
+    {
+     "src": "evohp/f/2339.mp4"
+    },
+    {
+     "src": "evohp/f/146063.mp4",
+     "at": "swafoto"
+    },
+    {
+     "src": "evohp/f/174004.mp4",
+     "at": "mengirim"
+    }
+   ]
+  },
+  {
+   "id": "s57-fesyen",
+   "era": "lcd",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Setelah itu, HP berubah jadi barang fesyen.",
+   "anchor": "setelah itu hp",
+   "clips": [
+    {
+     "src": "evohp/f/241224.mp4"
+    }
+   ]
+  },
+  {
+   "id": "s58-razr",
+   "era": "lcd",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Tahun dua ribu empat, Motorola Razr V tiga hadir: tipis, bisa dilipat, dan berkilau seperti logam.",
+   "anchor": "tahun 2004 motorola",
+   "image": "evohp/img/razr_2.jpg",
+   "stamp": "2004",
+   "label": "Motorola Razr V3"
+  },
+  {
+   "id": "s59-130jt",
+   "era": "lcd",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Banyak media menyebut penjualannya sekitar seratus tiga puluh juta unit.",
+   "anchor": "banyak media menyebut",
+   "image": "evohp/img/razr_5.jpg",
+   "tag": "±130 JUTA UNIT",
+   "tagAt": "130"
+  },
+  {
+   "id": "s60-gaya",
+   "era": "lcd",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Orang membeli HP bukan cuma karena fungsinya, tapi karena gayanya.",
+   "anchor": "orang membeli hp",
+   "clips": [
+    {
+     "src": "evohp/f/174009.mp4"
+    },
+    {
+     "src": "evohp/f/174005.mp4",
+     "at": "tapi"
+    }
+   ]
+  },
+  {
+   "id": "s61-tombol",
+   "era": "lcd",
+   "er": "buttons",
+   "visualType": "era",
+   "captionText": "Tapi semua HP itu masih punya satu kesamaan: tombol. Dan seseorang ingin menghapusnya.",
+   "anchor": "tapi semua hp",
+   "eraseAt": "menghapusnya",
+   "energy": "T2"
+  },
+  {
+   "id": "s62-iphone",
+   "era": "glass",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Sembilan Januari dua ribu tujuh. Steve Jobs naik ke panggung Macworld dan memperkenalkan iPhone. Tanpa keyboard fisik.",
+   "anchor": "9 januari 2007",
+   "image": "evohp/img/iphone_6.jpg",
+   "stamp": "9 JANUARI 2007",
+   "label": "Macworld 2007",
+   "chapter": "ERA 7 · LAYAR SENTUH"
+  },
+  {
+   "id": "s63-jari",
+   "era": "glass",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Satu layar besar, satu tombol, dan jari sebagai alatnya.",
+   "anchor": "satu layar besar",
+   "clips": [
+    {
+     "src": "evohp/f/6945.mp4"
+    }
+   ]
+  },
+  {
+   "id": "s64-499",
+   "era": "glass",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "iPhone mulai dijual di Amerika pada dua puluh sembilan Juni dua ribu tujuh, seharga empat ratus sembilan puluh sembilan dolar dengan kontrak dua tahun.",
+   "anchor": "iphone mulai dijual",
+   "image": "evohp/img/iphone_1.jpg",
+   "stamp": "29 JUNI 2007",
+   "tag": "$499 · KONTRAK 2 TAHUN",
+   "tagAt": "seharga"
+  },
+  {
+   "id": "s65-android",
+   "era": "glass",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Setahun kemudian, Oktober dua ribu delapan, HTC Dream, yang juga dikenal sebagai T Mobile G satu, menjadi HP pertama yang dijual dengan Android.",
+   "anchor": "setahun kemudian oktober",
+   "image": "evohp/img/htc_4.jpg",
+   "stamp": "OKTOBER 2008",
+   "label": "HTC Dream · T-Mobile G1"
+  },
+  {
+   "id": "s66-aplikasi",
+   "era": "glass",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Dari dua sistem inilah lahir dunia aplikasi yang kita kenal sekarang.",
+   "anchor": "dari dua sistem",
+   "clips": [
+    {
+     "src": "evohp/f/64594.mp4",
+     "in": 5
+    }
+   ]
+  },
+  {
+   "id": "s67-online",
+   "era": "glass",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Ojek online, belanja online, mobile banking, sampai video pendek.",
+   "anchor": "ojek online belanja",
+   "clips": [
+    {
+     "src": "evohp/f/21115.mp4"
+    },
+    {
+     "src": "evohp/f/174009.mp4",
+     "in": 4,
+     "at": "belanja"
+    },
+    {
+     "src": "evohp/f/204306.mp4",
+     "at": "mobile"
+    },
+    {
+     "src": "evohp/f/183448.mp4",
+     "at": "sampai"
+    }
+   ]
+  },
+  {
+   "id": "s68-saku",
+   "era": "glass",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "HP berhenti jadi alat untuk menelepon saja. Ia jadi dompet, peta, kamera, kantor, dan bioskop di dalam saku.",
+   "anchor": "hp berhenti jadi",
+   "clips": [
+    {
+     "src": "evohp/f/115465.mp4"
+    }
+   ],
+   "chips": [
+    {
+     "t": "dompet",
+     "at": "dompet"
+    },
+    {
+     "t": "peta",
+     "at": "peta"
+    },
+    {
+     "t": "kamera",
+     "at": "kamera"
+    },
+    {
+     "t": "kantor",
+     "at": "kantor"
+    },
+    {
+     "t": "bioskop",
+     "at": "bioskop"
+    }
+   ]
+  },
+  {
+   "id": "s69-fold",
+   "era": "glass",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Tahun dua ribu sembilan belas, Samsung merilis Galaxy Fold, smartphone dengan layar yang bisa dilipat seperti buku.",
+   "anchor": "tahun 2019 samsung",
+   "image": "evohp/img/fold_1.jpg",
+   "stamp": "2019",
+   "label": "Samsung Galaxy Fold"
+  },
+  {
+   "id": "s70-lipat",
+   "era": "glass",
+   "er": "compare",
+   "visualType": "era",
+   "captionText": "Bentuk lipat kembali lagi, seperti zaman Razr, tapi kali ini seluruhnya layar.",
+   "anchor": "bentuk lipat kembali",
+   "left": {
+    "image": "evohp/img/razr_2.jpg",
+    "k": "2004"
+   },
+   "right": {
+    "image": "evohp/img/fold_1.jpg",
+    "k": "2019",
+    "at": "kali"
+   }
+  },
+  {
+   "id": "s71-arti",
+   "era": "glass",
+   "er": "kinetic",
+   "visualType": "era",
+   "captionText": "Nah, sekarang pertanyaannya: apa artinya semua ini buat kita?",
+   "anchor": "nah sekarang pertanyaannya",
+   "big": "APA ARTINYA BUAT KITA?",
+   "chapter": "ERA 8 · KITA HARI INI"
+  },
+  {
+   "id": "s72-605",
+   "era": "glass",
+   "er": "chart",
+   "visualType": "era",
+   "captionText": "Menurut laporan State of Mobile dua ribu dua puluh empat dari data dot ai, orang Indonesia rata-rata memakai perangkat mobile enam koma nol lima jam sehari sepanjang dua ribu dua puluh tiga.",
+   "anchor": "menurut laporan state",
+   "value": 6.05,
+   "valueAt": "6,05",
+   "energy": "T3",
+   "highlight": true
+  },
+  {
+   "id": "s73-tertinggi",
+   "era": "glass",
+   "er": "chart",
+   "visualType": "era",
+   "captionText": "Itu yang tertinggi di dunia. Indonesia jadi satu-satunya negara yang melewati enam jam per hari.",
+   "anchor": "itu yang tertinggi",
+   "value": 6.05,
+   "line": 6,
+   "rank": true,
+   "highlight": true
+  },
+  {
+   "id": "s74-jam",
+   "era": "glass",
+   "er": "clock",
+   "visualType": "era",
+   "captionText": "Coba hitung. Kalau kamu tidur delapan jam, berarti lebih dari sepertiga waktu bangunmu habis di layar.",
+   "anchor": "coba hitung kalau",
+   "sleepAt": "tidur",
+   "screenAt": "sepertiga",
+   "highlight": true
+  },
+  {
+   "id": "s75-buka",
+   "era": "glass",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Kita membuka HP saat bangun tidur, saat makan, saat menunggu, bahkan saat sedang ngobrol dengan orang lain.",
+   "anchor": "kita membuka hp",
+   "clips": [
+    {
+     "src": "evohp/f/151295.mp4"
+    },
+    {
+     "src": "evohp/f/172686.mp4",
+     "at": "makan"
+    },
+    {
+     "src": "evohp/f/3616.mp4",
+     "at": "menunggu"
+    },
+    {
+     "src": "evohp/f/130213.mp4",
+     "at": "bahkan"
+    }
+   ],
+   "highlight": true
+  },
+  {
+   "id": "s76-genggam",
+   "era": "glass",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Benda yang dulu seberat tiga puluh enam kilo dan cuma bisa dipasang di mobil, sekarang hampir tidak pernah lepas dari genggaman.",
+   "anchor": "benda yang dulu",
+   "clips": [
+    {
+     "src": "evohp/f/31140.mp4",
+     "in": 18
+    },
+    {
+     "src": "evohp/f/202987.mp4",
+     "in": 5,
+     "at": "sekarang"
+    }
+   ]
+  },
+  {
+   "id": "s77-tunggu",
+   "era": "glass",
+   "er": "kinetic",
+   "visualType": "era",
+   "captionText": "Tapi tunggu. Ada satu perbandingan yang jauh lebih gila.",
+   "anchor": "tapi tunggu ada",
+   "big": "TAPI TUNGGU…",
+   "energy": "T2",
+   "highlight": true
+  },
+  {
+   "id": "s78-bulan",
+   "era": "glass",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Tahun seribu sembilan ratus enam puluh sembilan, manusia pertama kali mendarat di Bulan.",
+   "anchor": "tahun 1969 manusia",
+   "clips": [
+    {
+     "src": "evohp/f/apollo.mp4"
+    }
+   ],
+   "stamp": "1969",
+   "label": "Apollo 11 · NASA",
+   "highlight": true
+  },
+  {
+   "id": "s79-agc",
+   "era": "glass",
+   "er": "photo",
+   "visualType": "era",
+   "captionText": "Komputer pemandu Apollo yang ikut mengantar mereka hanya punya dua ribu empat puluh delapan kata memori kerja.",
+   "anchor": "komputer pemandu apollo",
+   "image": "evohp/img/agc_2.jpg",
+   "label": "Apollo Guidance Computer",
+   "tag": "2.048 KATA MEMORI",
+   "tagAt": "2048",
+   "highlight": true
+  },
+  {
+   "id": "s80-4kb",
+   "era": "glass",
+   "er": "memory",
+   "visualType": "era",
+   "captionText": "Kalau diubah ke ukuran sekarang, itu kira-kira empat kilobyte saja. Sekarang bandingkan dengan HP kelas menengah yang punya RAM delapan gigabyte.",
+   "anchor": "kalau diubah ke",
+   "aAt": "4",
+   "bAt": "sekarang",
+   "highlight": true
+  },
+  {
+   "id": "s81-2jt",
+   "era": "glass",
+   "er": "times",
+   "visualType": "era",
+   "captionText": "Memori kerjanya sekitar dua juta kali lebih besar dari komputer yang ikut membawa manusia ke Bulan. Dua juta kali.",
+   "anchor": "memori kerjanya sekitar",
+   "big": "× 2.000.000",
+   "energy": "T3",
+   "highlight": true
+  },
+  {
+   "id": "s82-tenaga",
+   "era": "glass",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Artinya, benda yang kamu pakai untuk scroll video sebelum tidur punya tenaga yang dulu bahkan tak terbayangkan oleh para insinyur luar angkasa.",
+   "anchor": "artinya benda yang",
+   "clips": [
+    {
+     "src": "evohp/f/3180.mp4"
+    },
+    {
+     "src": "evohp/f/143598.mp4",
+     "in": 8,
+     "at": "punya"
+    }
+   ],
+   "highlight": true
+  },
+  {
+   "id": "s83-rekap",
+   "era": "glass",
+   "er": "recap",
+   "visualType": "era",
+   "captionText": "Dari telepon seberat tiga puluh enam kilo di bagasi mobil, ke batu bata seharga hampir empat ribu dolar, lalu ular di layar hijau, sampai komputer super di dalam sakumu.",
+   "anchor": "dari telepon seberat",
+   "steps": [
+    {
+     "k": "36 kg",
+     "s": "1946",
+     "at": "telepon"
+    },
+    {
+     "k": "$3.995",
+     "s": "1984",
+     "at": "batu"
+    },
+    {
+     "k": "Snake",
+     "s": "1998",
+     "at": "ular"
+    },
+    {
+     "k": "Super",
+     "s": "sekarang",
+     "at": "komputer"
+    }
+   ],
+   "highlight": true
+  },
+  {
+   "id": "s84-80",
+   "era": "glass",
+   "er": "years",
+   "visualType": "era",
+   "captionText": "Semua itu terjadi dalam waktu kurang dari delapan puluh tahun. Dan perjalanannya belum selesai.",
+   "anchor": "semua itu terjadi",
+   "highlight": true
+  },
+  {
+   "id": "s85-giliran",
+   "era": "glass",
+   "er": "foot",
+   "visualType": "era",
+   "captionText": "Sekarang giliranmu. HP pertamamu apa? Tulis di kolom komentar, dan kita lihat siapa yang paling jadul.",
+   "anchor": "sekarang giliranmu hp",
+   "clips": [
+    {
+     "src": "evohp/f/130212.mp4"
+    }
+   ],
+   "tag": "HP PERTAMAMU APA?",
+   "tagAt": "hp",
+   "highlight": true
+  },
+  {
+   "id": "s86-end",
+   "era": "glass",
+   "er": "end",
+   "visualType": "era",
+   "captionText": "Pencet tombol ikuti buat tambah wawasan bareng Cetakinds.",
+   "anchor": "pencet tombol ikuti",
+   "highlight": true
+  }
+ ]
+}

@@ -7,8 +7,13 @@ import { theme } from './theme';
 import { KaraokeCaption } from './components/KaraokeCaption';
 import { VfxOverlay } from './components/VfxOverlay';
 import { useTransitionIn } from './components/transitions';
+import { BlueprintScene } from './blueprint/BlueprintScene';
+import { KraftScene } from './kraft/KraftScene';
+import { EraScene, ERA, eraOf } from './era/EraScene';
+import timelineJson from './timeline.generated.json';
+import type { Source } from './types';
 
-export const StoryScene: React.FC<{ scene: Scene }> = ({ scene }) => {
+export const StoryScene: React.FC<{ scene: Scene; index?: number; total?: number }> = ({ scene, index = 0, total = 1 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const isVertical = height > width;
@@ -22,6 +27,18 @@ export const StoryScene: React.FC<{ scene: Scene }> = ({ scene }) => {
   const head = spring({ frame, fps, config: theme.springs.snappy });
   const sub = spring({ frame: frame - 5, fps, config: theme.springs.smooth });
   const float = Math.sin(frame / 18) * 6; // micro-motion saat diam
+
+  if (scene.visualType === 'era') {
+    // gaya "Evolusi per Era": adegan menggambar sendiri latar/footage/grafis; takarir diberi warna aksen era
+    const srcs = ((timelineJson as { sources?: Source[] }).sources ?? []);
+    return (
+      <AbsoluteFill style={{ ...t.style }}>
+        <EraScene scene={scene} sources={srcs} />
+        <KaraokeCaption words={scene.wordTimings} accent={ERA[eraOf(scene as unknown as Record<string, unknown>)].accent} backdrop />
+        {t.flash}
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill style={{ ...t.style }}>
@@ -43,6 +60,14 @@ export const StoryScene: React.FC<{ scene: Scene }> = ({ scene }) => {
       ) : null}
       {scene.visualType === 'footage' || scene.visualType === 'image' ? (
         <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%)' }} />
+      ) : null}
+
+      {scene.visualType === 'kraft' ? (
+        <KraftScene scene={scene} index={index} sources={((timelineJson as { sources?: Source[] }).sources ?? [])} />
+      ) : null}
+
+      {scene.visualType === 'blueprint' ? (
+        <BlueprintScene scene={scene} sheet={`LEMBAR ${String(index + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}`} />
       ) : null}
 
       {/* VFX per adegan (light leak, dust, grain, flare) */}

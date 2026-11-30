@@ -6,6 +6,7 @@ import { StoryScene } from './StoryScene';
 import { MovingGradient, ColorGrade, GrainVignette } from './components/Layers';
 import { SourceChip } from './components/SourceChip';
 import { Disclaimer } from './components/Disclaimer';
+import { Watermark } from './components/Watermark';
 
 const timeline = timelineJson as unknown as Timeline;
 
@@ -20,9 +21,9 @@ export const StoryComposition: React.FC<{ variant: 'full' | 'highlight' }> = ({ 
       <MovingGradient />
 
       {/* Lapis 2–3: adegan back-to-back, tanpa TransitionSeries */}
-      {scenes.map((scene) => (
+      {scenes.map((scene, i) => (
         <Sequence key={scene.id} from={scene.startFrame} durationInFrames={scene.durationInFrames} name={scene.id}>
-          <StoryScene scene={scene} />
+          <StoryScene scene={scene} index={i} total={scenes.length} />
           {variant === 'highlight' && timeline.audioPath ? (
             <Audio
               src={staticFile(timeline.audioPath)}
@@ -40,6 +41,7 @@ export const StoryComposition: React.FC<{ variant: 'full' | 'highlight' }> = ({ 
       {/* Lapis 4–5: grading + grain/vignette, sekali untuk seluruh video */}
       <ColorGrade />
       <GrainVignette />
+      {timeline.watermark ? <Watermark cfg={timeline.watermark} /> : null}
 
       {/* Audio: VO utuh untuk timeline penuh; musik di bawah VO dengan fade */}
       {variant === 'full' && timeline.audioPath ? <Audio src={staticFile(timeline.audioPath)} /> : null}

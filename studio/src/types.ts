@@ -5,8 +5,18 @@ export type Scene = {
   beat?: 'hook' | 'setup' | 'climax' | 'cta' | string;
   energy?: 'T1' | 'T2' | 'T3';
   highlight?: boolean;
-  /** 'kinetic' (default) | 'footage' | 'image' | '3d-showcase' */
+  /** 'kinetic' (default) | 'footage' | 'image' | '3d-showcase' | 'blueprint' | 'kraft' */
   visualType?: string;
+  /** gaya Blueprint teknis: nama adegan gambar (lihat src/blueprint/BlueprintScene.tsx) */
+  bp?: string;
+  /** gaya Kraft & CMYK: proof | full | gair | cmyk | end (lihat src/kraft/KraftScene.tsx) */
+  kr?: string;
+  /** potongan footage dalam satu adegan; at = indeks kata saat klip mulai tampil */
+  clips?: { src: string; in?: number; at?: number }[];
+  tag?: string;
+  label?: string;
+  endAt?: number;
+  halftone?: boolean;
   headline?: string;
   subtext?: string;
   captionText?: string;
@@ -41,4 +51,5 @@ export type Timeline = {
   highlightScenes: Scene[];
   sources?: Source[];
   disclaimer?: string;
+  watermark?: { file?: string; text?: string; pos?: string; width?: number; opacity?: number; margin?: number } | null;
 };
