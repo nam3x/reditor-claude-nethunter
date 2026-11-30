@@ -1,4 +1,17 @@
 {
+  "kepala": {
+    "ringkasan": "Contoh: brief episode dibagikan ke 6 agen; 1 serah terima dicek.",
+    "arahan": [
+      "Contoh: ikuti kemauan pengguna di brief episode ini",
+      "Contoh: Shorts 9:16 ±60 detik, gaya stick-figure"
+    ],
+    "angka": [
+      {
+        "label": "Arahan aktif",
+        "nilai": "2 arahan"
+      }
+    ]
+  },
   "ide": {
     "ringkasan": "Contoh: 5 ide baru dari berita minggu ini; 2 lolos cek sumber.",
     "menunggu": [

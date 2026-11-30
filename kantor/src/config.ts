@@ -41,8 +41,9 @@ export interface Agen {
   z: number;
 }
 
-/** Enam agen. Tambah atau kurangi sesukamu (posisi meja jangan bertumpuk). */
+/** Kepala Divisi + enam agen. Tambah atau kurangi sesukamu (posisi meja jangan bertumpuk). */
 export const AGEN: Agen[] = [
+  { key: 'kepala', nama: 'Kepala Divisi', tugas: 'Arahan & koordinasi tim', ruang: 'bizdev', warna: '#1d3557', x: -4.2, z: 1.2 },
   { key: 'ide', nama: 'Ide', tugas: 'Cari ide & tren', ruang: 'bizdev', warna: '#e4572e', x: -5.2, z: -1.4 },
   { key: 'niche', nama: 'Niche', tugas: 'Peta niche & pesaing', ruang: 'bizdev', warna: '#2a9d8f', x: -3.2, z: -1.4 },
   { key: 'naskah', nama: 'Naskah', tugas: 'Tulis naskah VO', ruang: 'keuangan', warna: '#f2b134', x: 0.1, z: -0.2 },
@@ -55,6 +56,8 @@ export type Aktivitas = 'kerja' | 'laporan' | 'belajar';
 
 /** Jadwal kerja (WIB). `agen: '*'` = semua agen. `hari` 1 = Senin … 7 = Minggu. `menit` = lama tampil. */
 export const JADWAL: { agen: string[] | '*'; mulai: string; menit: number; hari: number[]; aktivitas: Aktivitas; label: string }[] = [
+  { agen: ['kepala'], mulai: '07:30', menit: 20, hari: [1, 2, 3, 4, 5], aktivitas: 'kerja', label: 'briefing & bagi arahan…' },
+  { agen: ['kepala'], mulai: '08:30', menit: 30, hari: [1, 2, 3, 4, 5], aktivitas: 'kerja', label: 'cek hasil tiap agen…' },
   { agen: ['ide'], mulai: '07:32', menit: 30, hari: [1, 2, 3, 4, 5], aktivitas: 'kerja', label: 'radar tren & berita…' },
   { agen: ['niche'], mulai: '07:45', menit: 30, hari: [1, 2, 3, 4, 5], aktivitas: 'kerja', label: 'bedah video pesaing…' },
   { agen: ['naskah'], mulai: '08:00', menit: 40, hari: [1, 2, 3, 4, 5], aktivitas: 'kerja', label: 'menulis naskah…' },
@@ -75,6 +78,8 @@ export interface Laporan {
   menunggu?: string[];
   /** Butir mendesak (mejanya berkedip). */
   mendesak?: string[];
+  /** Arahan Kepala Divisi untuk semua agen (hanya di laporan `kepala`; tampil di Mission Board). */
+  arahan?: string[];
   /** Angka hari ini (Mission Board). Jangan isi nominal uang kalau videonya mau dibagikan. */
   angka?: { label: string; nilai: string }[];
 }

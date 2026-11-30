@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { GAYA, KANTOR, TAMPIL_PEMILIH_GAYA } from './config';
+import { GAYA, KANTOR, LAPORAN, TAMPIL_PEMILIH_GAYA } from './config';
 import { DAFTAR_GAYA, KUNCI_SIMPAN, cariGaya, gayaAwal, type GayaId } from './gaya/daftar';
 import { IDLE_LABEL, idleAt, isNight, isoDay, lapseAt, missionBoard, officeDesks, params as readParams, type DeskState, type IdleSpot } from './office';
 
@@ -132,6 +132,13 @@ export default function App() {
 
       <aside className="ko-mini">
         <h2>Mission Board</h2>
+        {(LAPORAN.kepala?.arahan?.length ?? 0) > 0 && (
+          <ol className="ko-arahan" aria-label="Arahan Kepala Divisi">
+            {LAPORAN.kepala!.arahan!.slice(0, 3).map((x, i) => (
+              <li key={i}>📣 {x}</li>
+            ))}
+          </ol>
+        )}
         <ul>
           {board.items.slice(0, 3).map((it, i) => (
             <li key={i}>
@@ -181,6 +188,13 @@ export default function App() {
               Sekarang: <b>{open.doing.label}</b>
             </p>
             {open.bubble && <p className="ko-sheet-sum">{open.bubble}</p>}
+            {(LAPORAN[open.agen.key]?.arahan?.length ?? 0) > 0 && (
+              <ol className="ko-arahan">
+                {LAPORAN[open.agen.key]!.arahan!.map((x, i) => (
+                  <li key={i}>📣 {x}</li>
+                ))}
+              </ol>
+            )}
             {open.urgent.length > 0 && <p className="ko-sheet-urgent">⚠ {open.urgent.join(' · ')}</p>}
             {open.waiting.length > 0 && (
               <ul>

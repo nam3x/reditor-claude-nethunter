@@ -7,7 +7,10 @@ Contoh:
   reditor lapor sfx --kosongkan          # hapus semua butir agen sfx
   reditor lapor --lihat                  # tampilkan laporan semua agen
 
-Kunci agen: ide, niche, naskah, editor, vfx, sfx.
+Kunci agen: kepala, ide, niche, naskah, editor, vfx, sfx.
+Arahan Kepala Divisi untuk semua agen (menggantikan arahan lama):
+  reditor lapor kepala "Episode es puter, Shorts 60 dtk" --arahan "Gaya stick-figure" --arahan "Tanpa musik ber-lirik"
+  reditor lapor --lihat-arahan    # tampilkan arahan aktif saja (dibaca tiap agen sebelum mulai)
 "menunggu" = butuh keputusan pengguna (tanda "!" + Mission Board); "mendesak" = meja berkedip.
 Jangan tulis nominal uang, nomor rekening, atau data pribadi (video kantor bisa dibagikan).
 """
@@ -16,7 +19,7 @@ import json
 import os
 import sys
 
-AGEN = ["ide", "niche", "naskah", "editor", "vfx", "sfx"]
+AGEN = ["kepala", "ide", "niche", "naskah", "editor", "vfx", "sfx"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE = os.path.join(ROOT, "kantor", "src", "laporan.json")
 
@@ -28,6 +31,8 @@ def main() -> int:
     ap.add_argument("--menunggu", action="append", default=None, help="butir yang menunggu keputusan (boleh berulang)")
     ap.add_argument("--mendesak", action="append", default=None, help="butir mendesak (boleh berulang)")
     ap.add_argument("--angka", action="append", default=None, help='"Label=nilai", mis. "Ide baru=5 ide"')
+    ap.add_argument("--arahan", action="append", default=None, help="arahan Kepala Divisi untuk semua agen (boleh berulang; hanya untuk kepala)")
+    ap.add_argument("--lihat-arahan", action="store_true", help="tampilkan arahan aktif Kepala Divisi")
     ap.add_argument("--kosongkan", action="store_true", help="hapus laporan agen ini")
     ap.add_argument("--lihat", action="store_true", help="tampilkan laporan semua agen")
     a = ap.parse_args()
@@ -37,10 +42,20 @@ def main() -> int:
         with open(FILE, encoding="utf-8") as f:
             data = json.load(f)
 
+    if a.lihat_arahan:
+        arahan = data.get("kepala", {}).get("arahan", [])
+        print("\n".join(f"{i}. {x}" for i, x in enumerate(arahan, 1)) if arahan else "(belum ada arahan Kepala Divisi)")
+        return 0
+    if a.arahan is not None and a.agen != "kepala":
+        print("--arahan hanya untuk agen kepala", file=sys.stderr)
+        return 2
+
     if a.lihat or not a.agen:
         for k in AGEN:
             r = data.get(k, {})
             print(f"[{k}] {r.get('ringkasan', '-')}")
+            for m in r.get("arahan", []):
+                print(f"   > {m}")
             for m in r.get("menunggu", []):
                 print(f"   ! {m}")
             for m in r.get("mendesak", []):
@@ -57,6 +72,8 @@ def main() -> int:
             r["menunggu"] = [m for m in a.menunggu if m.strip()]
         if a.mendesak is not None:
             r["mendesak"] = [m for m in a.mendesak if m.strip()]
+        if a.arahan is not None:
+            r["arahan"] = [m.strip() for m in a.arahan if m.strip()]
         if a.angka is not None:
             ang = []
             for item in a.angka:

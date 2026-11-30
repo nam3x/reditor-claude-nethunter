@@ -14,7 +14,8 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
 ## Tim agen & kantor
 - Permintaan channel (ide, niche, naskah, editing, VFX, SFX) → `references/tim-agen.md`; musik/SFX/mix → `references/sfx-spesialis.md`.
 - Setelah naskah voiceover selesai: berhenti, tunggu VO pengguna.
-- Selesai tiap agen: `reditor lapor <ide|niche|naskah|editor|vfx|sfx> "ringkasan" ...` (dashboard `kantor/`, jangan ubah kode kantor kecuali diminta).
+- **Kepala Divisi** (`kepala`) memegang kemauan pengguna: menerjemahkannya jadi arahan (`reditor lapor kepala ... --arahan ...`), membagi tugas, dan memeriksa tiap serah terima. Tiap agen membaca `reditor lapor --lihat-arahan` sebelum mulai.
+- Selesai tiap agen: `reditor lapor <kepala|ide|niche|naskah|editor|vfx|sfx> "ringkasan" ...` (dashboard `kantor/`, jangan ubah kode kantor kecuali diminta).
 - `kantor/` adalah proyek Vite terpisah (aturan di `kantor/AGENTS.md`); kredit & lisensi Maliki Saputra wajib dipertahankan.
 
 ## Peta kode (graphify)

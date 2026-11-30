@@ -1,9 +1,10 @@
-# Tim Agen Studio Cetakinds (6 agen)
+# Tim Agen Studio Cetakinds (Kepala Divisi + 6 agen)
 
-Mengurus channel YouTube **Cetakinds** dari cari ide sampai mix suara. Enam agen bekerja berurutan seperti tim produksi; tiap agen punya keluaran jelas dan menyerahkannya ke agen berikutnya. Status tiap agen tampil di **Kantor 3D** (`kantor/`) lewat `reditor lapor`.
+Mengurus channel YouTube **Cetakinds** dari cari ide sampai mix suara. Enam agen bekerja berurutan seperti tim produksi di bawah satu **Kepala Divisi** yang memegang kemauan pengguna; tiap agen punya keluaran jelas dan menyerahkannya ke agen berikutnya. Status tiap agen tampil di **Kantor 3D** (`kantor/`) lewat `reditor lapor`.
 
 | Ruangan | Agen (kunci) | Tugas | Keluaran | Mesin/alat reditor |
 |---|---|---|---|---|
+| Riset | **Kepala Divisi** (`kepala`) | Terjemahkan kemauan pengguna jadi arahan, bagi tugas, cek serah terima | brief + arahan aktif, keputusan lanjut/ulang | `reditor lapor kepala --arahan`, `--lihat-arahan` |
 | Riset | **Ide** (`ide`) | Cari ide & tren | 5 ide + sumber, 1–2 lolos cek | WebSearch/WebFetch |
 | Riset | **Niche** (`niche`) | Peta niche & pesaing | celah sudut, kata kunci, sudut terpilih | WebSearch/WebFetch |
 | Naskah | **Naskah** (`naskah`) | Tulis naskah VO | naskah siap rekam + tabel klaim → sumber | Fase 1 (Gaya Naskah Retensi), Tempo Voiceover |
@@ -16,10 +17,19 @@ Mengurus channel YouTube **Cetakinds** dari cari ide sampai mix suara. Enam agen
 2. **Tidak mengarang data.** Tren, views, volume pencarian, fakta, nama hanya dari halaman yang benar-benar dibuka. Tandai **[data]**, **[pengamatan]**, **[saran]**. Data tidak bisa diakses → tulis apa adanya.
 3. Semua Aturan Keras SKILL.md tetap berlaku (Gerbang Aset, Sumber Fakta, VO tidak diubah, musik/SFX di bawah VO).
 4. Satu agen sampai keluarannya jadi, lalu serahkan. Jangan loncat agen.
-5. Di awal tiap agen tulis satu baris `▸ [Agen] sedang …`; di akhir jalankan `reditor lapor <kunci> "<ringkasan>" [--menunggu ...] [--mendesak ...] [--angka "Label=nilai"]`. Tanpa nominal uang/data pribadi.
+5. **Arahan Kepala Divisi mengikat.** Sebelum mulai, tiap agen membaca `reditor lapor --lihat-arahan` dan bekerja sesuai arahan itu. Arahan bertentangan dengan Aturan Keras → Aturan Keras menang, dan Kepala Divisi menyampaikannya ke pengguna.
+6. Di awal tiap agen tulis satu baris `▸ [Agen] sedang …`; di akhir jalankan `reditor lapor <kunci> "<ringkasan>" [--menunggu ...] [--mendesak ...] [--angka "Label=nilai"]`. Tanpa nominal uang/data pribadi.
 
 ## Memulai
 Tanyakan sekaligus (maks. 3, AskUserQuestion bila ada) hanya yang belum jelas: mulai dari agen mana (Ide = belum ada topik; Naskah = topik ada; Editor/VFX = sudah ada VO/footage; SFX = video sudah dikunci), format (lihat Fase 0), durasi. "Terserah" atau pengguna tidak ada → mulai dari agen yang sesuai bahan yang ada, Shorts 9:16 ±60 dtk, sebut pilihan itu satu baris.
+
+## Kepala Divisi (`kepala`)
+Mengelola keenam agen sesuai kemauan pengguna. Tidak mengerjakan tugas agen lain sendiri.
+1. **Brief.** Di awal tiap permintaan, ringkas kemauan pengguna (topik, format, durasi, gaya, larangan, tenggat) jadi 3–7 butir arahan singkat yang bisa dicek. Yang belum jelas ditanyakan ke pengguna (lihat "Memulai"), tidak dikarang. Simpan: `reditor lapor kepala "<ringkasan brief>" --arahan "..." --arahan "..."` (menggantikan arahan lama).
+2. **Bagi tugas.** Tentukan agen awal dan urutan, satu baris per agen: `▸ [Kepala Divisi] Ide: …; Niche: …`.
+3. **Cek serah terima.** Setiap agen selesai, cocokkan keluarannya dengan arahan butir demi butir: lolos → serahkan ke agen berikutnya; tidak lolos → kembalikan ke agen itu dengan catatan konkret (maks. 2 putaran, lalu tanyakan pengguna).
+4. **Kemauan berubah.** Pengguna mengubah keinginan di tengah jalan → perbarui arahan dengan `reditor lapor kepala ... --arahan ...`, sebutkan agen mana yang perlu mengulang.
+5. Keputusan yang memang milik pengguna (pilih ide, rekam VO, setujui mix) dicatat sebagai `--menunggu`; Kepala Divisi tidak memutuskannya sendiri kecuali pengguna menyuruh jalan langsung. Aturan 1 (berhenti setelah naskah) tetap berlaku.
 
 ## Agen 1 · Ide
 1. Beberapa pencarian berbeda dalam satu giliran: berita terbaru, pertanyaan "kenapa / kok bisa / apakah benar", momen kalender, topik serupa di YouTube Indonesia.

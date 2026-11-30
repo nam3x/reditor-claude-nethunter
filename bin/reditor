@@ -47,7 +47,9 @@ ALUR SHORTS BEAT (video-editor-shorts: footage + musik, sinkron ketukan, kartu 3
 
 TIM AGEN & KANTOR 3D (Studio Cetakinds):
   reditor kantor [dev|build|test|rekam out.mp4]   dashboard 6 agen di http://localhost:5173 (buka di browser HP)
-  reditor lapor <agen> "ringkasan" [--menunggu X] [--mendesak X] [--angka "Label=nilai"]   agen: ide niche naskah editor vfx sfx
+  reditor lapor <agen> "ringkasan" [--menunggu X] [--mendesak X] [--angka "Label=nilai"]   agen: kepala ide niche naskah editor vfx sfx
+  reditor lapor kepala "ringkasan" --arahan X [--arahan Y]   Kepala Divisi memberi arahan ke semua agen
+  reditor lapor --lihat-arahan   tampilkan arahan aktif (dibaca tiap agen sebelum mulai)
   reditor lapor --lihat          tampilkan laporan semua agen
 
 SFX SPESIALIS (sound design 10 langkah, langkah 08–10):

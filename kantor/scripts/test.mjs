@@ -20,6 +20,8 @@ t('jadwal pagi, laporan, belajar, libur', () => {
   assert.equal(O.agentDoing('sfx', 6, '21:00').activity, 'belajar');
   assert.equal(O.agentDoing('ide', 1, '10:00').activity, 'siaga');
   assert.equal(O.agentDoing('ide', 1, '23:00').activity, 'pulang');
+  assert.equal(O.agentDoing('kepala', 1, '07:35').label, 'briefing & bagi arahan…');
+  assert.equal(O.agentDoing('kepala', 1, '15:50').activity, 'laporan');
   assert.equal(O.agentDoing('ide', 6, '07:40').activity, 'pulang');
   assert.equal(O.agentDoing('ide', 6, '07:40', true).activity, 'kerja');
 });
@@ -36,7 +38,7 @@ t('agen santai pergi dan kembali', () => {
 });
 t('meja dan Mission Board', () => {
   const desks = O.officeDesks(1, '10:00');
-  assert.equal(desks.length, 6);
+  assert.equal(desks.length, 7);
   assert.ok(desks.every((d) => d.bubble));
   assert.ok(O.missionBoard(desks).items.length >= 4);
 });
