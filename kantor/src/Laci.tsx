@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState, type PointerEvent as RPE } from 'react';
 import { LAPORAN } from './config';
+import channelJson from './channel.json';
+
+/** Statistik channel dari `reditor yt channel @handle` (kosong sampai kunci YouTube dipasang). */
+type Channel = { nama?: string; diambil?: string; subscriber?: number; views?: number; video?: number; median_views_10?: number; terbaru?: { judul: string; views: number; tayang: string }[] };
+const CH = channelJson as Channel;
+const ribu = (v = 0) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)} jt` : v >= 1e3 ? `${Math.round(v / 1e3)} rb` : String(v));
 import type { DeskState } from './office';
 
 /**
@@ -162,6 +168,21 @@ function Spk({ desks, board, gaya, bisa }: Pick<Props, 'desks' | 'board' | 'gaya
       )}
       {board.items.length === 0 && desak.length === 0 && <p className="ko-spk-kosong">✓ Semua pekerjaan selesai. Tidak ada yang menunggu keputusanmu.</p>}
       {galat && <p className="ko-chat-err">⚠ {galat}</p>}
+      {CH.nama && (
+        <>
+          <h3>Channel · {CH.nama} <small>({CH.diambil})</small></h3>
+          <dl className="ko-spk-angka">
+            <div><dd>{ribu(CH.subscriber)}</dd><dt>Subscriber</dt></div>
+            <div><dd>{ribu(CH.views)}</dd><dt>Total views</dt></div>
+            <div><dd>{ribu(CH.median_views_10)}</dd><dt>Median 10 video</dt></div>
+          </dl>
+          <ul className="ko-spk-tim">
+            {(CH.terbaru ?? []).slice(0, 5).map((v, i) => (
+              <li key={i}><b>{ribu(v.views)}</b> <span>{v.judul}</span></li>
+            ))}
+          </ul>
+        </>
+      )}
       <h3>Status tim</h3>
       <ul className="ko-spk-tim">
         {desks.map((d) => (
