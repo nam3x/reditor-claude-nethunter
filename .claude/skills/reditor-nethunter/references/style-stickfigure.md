@@ -4,7 +4,7 @@ Diturunkan dari 12 video referensi Shorts (warung buah "pisang tahanan", kampung
 
 ## 1. Format & audio
 - Default Mode A (9:16, 1080x1920, 30 fps), durasi 55–100 dtk (umumnya 60–75).
-- Tempo VO bahasa Indonesia di semua referensi 2,3–2,7 kata/dtk. Untuk preset ini, **anggaran kata = durasi × 2,5** (60 dtk ≈ 150 kata), dan tempo terukur 2,2–2,6 kata/dtk dianggap normal (tidak perlu ditawari rekam ulang). Audio tetap tidak diubah.
+- Tempo VO bahasa Indonesia di semua referensi 2,3–2,7 kata/dtk. Untuk preset ini, **anggaran kata = durasi × 2,5** (60 dtk ≈ 150 kata), dan tempo terukur 2,2–2,6 kata/dtk dianggap normal (tidak perlu ditawari rekam ulang). Olah VO hanya bila tempo < 2,2 kata/dtk (aturan Tempo & Intonasi Voiceover).
 - Musik dari kode: pizzicato + glockenspiel ceria (D minor untuk misteri, D mayor untuk payoff), string pad + denyut rendah untuk tegang, string + pizz jarang untuk malam, reed "jinjit" untuk mengendap. Mood berganti per babak. Musik ±20 LU di bawah VO dengan ducking. Puncak SFX dibuat −7 dB dari puncak VO agar tumpukan SFX tetap ≥ 6 dB di bawah VO.
 - SFX standar: whoosh di setiap whip, pop/bubble untuk label, stamp untuk cap, boing untuk bingung, riser sebelum reveal, thud + sparkle untuk angka besar, scribble untuk coretan, klik + ding saat tombol ikuti ditekan.
 

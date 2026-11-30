@@ -25,6 +25,9 @@ import shutil
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fx  # noqa: E402  pustaka efek ala CapCut
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 WORK = os.path.join(ROOT, ".reditor-work")
 VIDEO_EXT = (".mp4", ".mov", ".mkv", ".webm", ".m4v", ".avi", ".3gp")
@@ -140,24 +143,27 @@ def cmd_auto(a):
 
 
 # ----------------------------------------------------------------------------- render klip
-def clip_filter(c, w, h, fps, edit, dur):
-    motion = c.get("motion", "none")
-    f = []
-    # isi frame (cover) + crop ke rasio target; sedikit lebih besar untuk ruang gerak kamera
-    over = 1.12 if motion in ("kenburns", "punch") else 1.0
-    W2, H2 = int(w * over) // 2 * 2, int(h * over) // 2 * 2
-    f.append(f"scale={W2}:{H2}:force_original_aspect_ratio=increase:flags=bicubic,crop={W2}:{H2}")
-    f.append(f"fps={fps},setsar=1")
-    n = max(1, int(round(dur * fps)))
+def _motion_crop(motion, W2, H2, n, fps, cy=0.5):
     if motion == "kenburns":
         # zoom pelan 1.00 -> 1.10 di tengah (crop bergerak, lebih ringan dari zoompan)
-        f.append(f"crop=w='{W2}/(1+0.10*min(n/{n},1))':h='{H2}/(1+0.10*min(n/{n},1))':"
-                 f"x='(in_w-out_w)/2':y='(in_h-out_h)/2'")
-    elif motion == "punch":
+        return (f"crop=w='{W2}/(1+0.10*min(n/{n},1))':h='{H2}/(1+0.10*min(n/{n},1))':"
+                f"x='(in_w-out_w)/2':y='(in_h-out_h)*{cy}'")
+    if motion == "pullout":
+        # kebalikan kenburns: mulai 1.10 -> 1.00
+        return (f"crop=w='{W2}/(1.10-0.10*min(n/{n},1))':h='{H2}/(1.10-0.10*min(n/{n},1))':"
+                f"x='(in_w-out_w)/2':y='(in_h-out_h)*{cy}'")
+    if motion in ("panleft", "panright"):
+        sgn = "" if motion == "panright" else "1-"
+        return (f"crop=w='{W2}/1.10':h='{H2}/1.10':x='(in_w-out_w)*({sgn}min(n/{n},1))':y='(in_h-out_h)*{cy}'")
+    if motion == "punch":
         # punch-in cepat di awal (ease-out) lalu tahan — terasa "editan modern"
-        f.append(f"crop=w='{W2}/(1+0.08*(1-pow(1-min(n/{max(1, int(fps*0.5))},1),3)))':"
-                 f"h='{H2}/(1+0.08*(1-pow(1-min(n/{max(1, int(fps*0.5))},1),3)))':x='(in_w-out_w)/2':y='(in_h-out_h)/2'")
-    f.append(f"scale={w}:{h}:flags=bicubic")
+        return (f"crop=w='{W2}/(1+0.08*(1-pow(1-min(n/{max(1, int(fps*0.5))},1),3)))':"
+                f"h='{H2}/(1+0.08*(1-pow(1-min(n/{max(1, int(fps*0.5))},1),3)))':x='(in_w-out_w)/2':y='(in_h-out_h)*{cy}'")
+    return None
+
+
+def _grade(c, edit):
+    f = []
     lut = c.get("lut", edit.get("lut"))
     if lut and os.path.exists(P(lut)):
         strength = float(c.get("lutStrength", edit.get("lutStrength", 1.0)))
@@ -165,10 +171,57 @@ def clip_filter(c, w, h, fps, edit, dur):
             f.append(f"lut3d=file='{esc_filter_path(P(lut))}'")
         else:
             f.append(f"split[o][l];[l]lut3d=file='{esc_filter_path(P(lut))}'[g];[o][g]blend=all_expr='A*(1-{strength})+B*{strength}'")
+    grade = c.get("grade", edit.get("grade"))  # filter ffmpeg mentah (eq/curves/colorbalance), opsional
+    if grade:
+        f.append(grade)
+    return f
+
+
+def clip_filter(c, w, h, fps, edit, dur):
+    """Rantai filter satu klip. Opsi tambahan:
+    cx (0..1)      posisi horizontal pusat crop (default 0.5)
+    cy (0..1)      posisi vertikal pusat crop (default 0.5)
+    layout 'panel' sumber landscape tidak di-crop penuh: crop 3:4 (atau `panelAspect`) di cx, tampil 1080x1440
+                   di tengah di atas latar klip yang sama diblur+digelapkan (tetap tajam untuk sumber 480p)
+    speed          < 1 = slow-motion; diterapkan SEBELUM fps sehingga sumber 120/60 fps jadi slow-mo halus
+    """
+    motion = c.get("motion", "none")
+    n = max(1, int(round(dur * fps)))
+    pre = []
     if c.get("speed"):
-        f.append(f"setpts=PTS/{float(c['speed'])}")
-    f.append("format=yuv420p")
-    return ",".join(f)
+        pre.append(f"setpts=PTS/{float(c['speed'])}")
+    pre.append(f"fps={fps},setsar=1")
+    cx, cy = float(c.get("cx", 0.5)), float(c.get("cy", 0.5))
+    over = 1.12 if motion != "none" else 1.0
+    tail = ["setsar=1", "format=yuv420p"]
+    if c.get("layout") == "panel":
+        pa = c.get("panelAspect", [3, 4])
+        pw = w
+        ph = int(round(w * pa[1] / pa[0])) // 2 * 2
+        W2, H2 = int(pw * over) // 2 * 2, int(ph * over) // 2 * 2
+        fg = [f"scale={W2}:{H2}:force_original_aspect_ratio=increase:flags=lanczos",
+              f"crop={W2}:{H2}:x='(in_w-out_w)*{cx}':y='(in_h-out_h)*{cy}'"]
+        mc = _motion_crop(motion, W2, H2, n, fps, cy)
+        if mc:
+            fg.append(mc)
+        fg += [f"scale={pw}:{ph}:flags=lanczos", "unsharp=5:5:0.45"]
+        g = ",".join(_grade(c, edit))
+        bg = (f"scale={w//4}:{h//4}:force_original_aspect_ratio=increase,crop={w//4}:{h//4},gblur=sigma=12,"
+              f"eq=brightness=-0.12:saturation=1.1,scale={w}:{h}")
+        return (",".join(pre) + f",split[pfg][pbg];[pbg]{bg}[pbgo];[pfg]{','.join(fg)}[pfgo];"
+                f"[pbgo][pfgo]overlay=(W-w)/2:(H-h)/2" + (f",{g}" if g else "") + ",setsar=1,format=yuv420p")
+    W2, H2 = int(w * over) // 2 * 2, int(h * over) // 2 * 2
+    f = list(pre)
+    f.append(f"scale={W2}:{H2}:force_original_aspect_ratio=increase:flags=lanczos,"
+             f"crop={W2}:{H2}:x='(in_w-out_w)*{cx}':y='(in_h-out_h)*{cy}'")
+    mc = _motion_crop(motion, W2, H2, n, fps, cy)
+    if mc:
+        f.append(mc)
+    f.append(f"scale={w}:{h}:flags=lanczos")
+    if c.get("sharpen"):
+        f.append(f"unsharp=5:5:{float(c['sharpen'])}")
+    f += _grade(c, edit)
+    return ",".join(f + tail)
 
 
 def render_clip(i, c, edit, w, h, fps, preview):
@@ -183,7 +236,7 @@ def render_clip(i, c, edit, w, h, fps, preview):
     out = os.path.join(WORK, f"clip_{i:03d}_{key}.mp4")
     if os.path.exists(out) and probe_duration(out) > 0.1:
         print(f"  [cache] klip {i+1}: {c['src']}")
-        return out
+        return fx.matte_pass(out, list(c.get("effects", [])) + list(c.get("_edge", [])), w, h, fps, total, preview)
     is_img = c["src"].lower().endswith(IMAGE_EXT)
     speed = float(c.get("speed", 1.0))
     inp = (["-loop", "1", "-t", f"{total:.3f}", "-i", src] if is_img
@@ -208,6 +261,10 @@ def render_clip(i, c, edit, w, h, fps, preview):
                   f"format=gbrp,setsar=1[fx{k}];[{last}]format=gbrp[b{k}];"
                   f"[b{k}][fx{k}]blend=all_mode={mode}:all_opacity={op}:shortest=1,format=yuv420p[v{k}]")
         last = f"v{k}"
+    effects = list(c.get("effects", [])) + list(c.get("_edge", []))
+    part, last = fx.video_chain(last, effects, w, h, fps, total)
+    if part:
+        graph += ";" + part
     graph += f";[{last}]trim=duration={total:.3f},setpts=PTS-STARTPTS[vout]"
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inp, *extra_in,
            "-filter_complex", graph, "-map", "[vout]", "-an",
@@ -215,7 +272,7 @@ def render_clip(i, c, edit, w, h, fps, preview):
            "-pix_fmt", "yuv420p", "-r", str(fps), out]
     print(f"  klip {i+1}/{len(edit['clips'])}: {c['src']} ({total:.2f} dtk)")
     sh(cmd)
-    return out
+    return fx.matte_pass(out, effects, w, h, fps, total, preview)
 
 
 # ----------------------------------------------------------------------------- takarir ASS
@@ -267,6 +324,11 @@ def build_ass(edit, w, h, starts, total):
         if c.get("subtext"):
             lines.append(f"Dialogue: 2,{ass_time(st+0.2)},{ass_time(st+dur-0.1)},Sub,,0,0,0,,"
                          f"{{\\fad(200,150)\\pos({w//2},{cy+int(120*scale)})}}{c['subtext']}")
+    if edit.get("texts"):
+        st_, ev_ = fx.text_style_events(edit["texts"], w, h)
+        fmt_at = lines.index("[Events]") - 1
+        lines[fmt_at:fmt_at] = st_
+        lines += ev_
     tr = edit.get("transcript")
     if cap.get("enabled", True) and tr and os.path.exists(P(tr)):
         words = load_words(P(tr))
@@ -310,12 +372,38 @@ def build_ass(edit, w, h, starts, total):
 def plan(edit):
     clips = edit["clips"]
     # ekor klip i = durasi transisi klip i+1 (agar xfade tidak memendekkan timeline)
+    for c in clips:
+        c["_edge"] = []
     for i, c in enumerate(clips):
         nxt = clips[i + 1].get("transition") if i + 1 < len(clips) else None
-        c["_tail"] = float(nxt.get("duration", 0.35)) if nxt and nxt.get("type", "cut") != "cut" else 0.0
+        c["_tail"] = fx.resolve_transition(nxt)[1] if nxt else 0.0
     starts, t = [], 0.0
     for c in clips:
         starts.append(t); t += float(c.get("duration", 3))
+    edit["_autoSfx"] = []
+    for i in range(1, len(clips)):
+        xf, d, pre = fx.resolve_transition(clips[i].get("transition"))
+        if not pre:
+            continue
+        A, B = clips[i - 1], clips[i]
+        ed = float(pre.get("edgeD", 0.15))
+        if pre.get("edge"):
+            da = float(A.get("duration", 3))
+            A["_edge"].append({**pre["edge"], "start": max(0, da - ed), "end": da + d})
+            be = dict(pre["edge"])
+            if be["type"] == "zoomIn":
+                be["type"] = "zoomOut"
+            B["_edge"].append({**be, "start": 0, "end": d + ed})
+        if pre.get("head"):
+            B["_edge"].append({**pre["head"], "start": 0})
+        use = (B.get("transition") or {}).get("sfx", True)
+        if use and pre.get("sfx"):
+            f = use if isinstance(use, str) else f"VFX/sfx/{pre['sfx']}.wav"
+            edit["_autoSfx"].append({"file": f, "at": max(0, starts[i] - 0.08), "gainDb": -14})
+    for tx in edit.get("texts", []):
+        if tx.get("sfx"):
+            f = tx["sfx"] if "/" in str(tx["sfx"]) else f"VFX/sfx/{tx['sfx'] if isinstance(tx['sfx'], str) else 'pop'}.wav"
+            edit["_autoSfx"].append({"file": f, "at": float(tx.get("start", 0)), "gainDb": -16})
     return starts, t
 
 
@@ -328,6 +416,13 @@ def cmd_check(a, quiet=False):
         for v in c.get("vfx", []):
             if not os.path.exists(P(v["file"])):
                 errs.append(f"VFX hilang: {v['file']}")
+        for e in c.get("effects", []):
+            if e.get("type") not in fx.EFFECTS:
+                errs.append(f"efek tidak dikenal: {e.get('type')} (reditor fx list)")
+            if e.get("type") == "bgImage" and not os.path.exists(P(e.get("file", ""))):
+                errs.append(f"bgImage hilang: {e.get('file')}")
+    if edit.get("watermark") and not os.path.exists(P(edit["watermark"].get("file", ""))):
+        errs.append(f"watermark hilang: {edit['watermark'].get('file')}")
     for k in ("vo", "music", "lut", "transcript"):
         if edit.get(k) and not os.path.exists(P(edit[k])):
             errs.append(f"{k} hilang: {edit[k]}")
@@ -366,16 +461,16 @@ def cmd_render(a):
     for i, fpath in enumerate(files):
         inputs += ["-i", fpath]
     acc = float(edit["clips"][0].get("duration", 3))
-    last = "0:v"
+    for i in range(len(files)):  # seragamkan timebase (concat -> 1/1000000, xfade butuh sama)
+        graph.append(f"[{i}:v]settb=AVTB,setpts=PTS-STARTPTS[n{i}]")
+    last = "n0"
     for i in range(1, len(files)):
         c = edit["clips"][i]
-        tr = c.get("transition") or {}
-        typ = tr.get("type", "cut")
+        typ, d, _ = fx.resolve_transition(c.get("transition"))
         if typ == "cut":
-            graph.append(f"[{last}][{i}:v]concat=n=2:v=1:a=0[x{i}]")
+            graph.append(f"[{last}][n{i}]concat=n=2:v=1:a=0,settb=AVTB[x{i}]")
         else:
-            d = float(tr.get("duration", 0.35))
-            graph.append(f"[{last}][{i}:v]xfade=transition={typ}:duration={d}:offset={acc:.3f}[x{i}]")
+            graph.append(f"[{last}][n{i}]xfade=transition={typ}:duration={d}:offset={acc:.3f}[x{i}]")
         # setelah xfade, panjang = acc + durasi klip i + ekor klip i
         acc += float(c.get("duration", 3))
         last = f"x{i}"
@@ -395,6 +490,17 @@ def cmd_render(a):
     if vig > 0:
         graph.append(f"[{vlab}]vignette=angle={0.35 + vig*0.5:.3f}:mode=forward[vv]")
         vlab = "vv"
+    wm = edit.get("watermark")
+    if wm and os.path.exists(P(wm["file"])):
+        ww = int(float(wm.get("width", 0.16)) * w) // 2 * 2
+        m = int(float(wm.get("margin", 0.045)) * h)
+        pos = wm.get("pos", "top")
+        x = f"{int(m*0.6)}" if pos.endswith("left") else f"W-w-{int(m*0.6)}" if pos.endswith("right") else "(W-w)/2"
+        y = f"{m}" if pos.startswith("top") else f"H-h-{int(m*2.6)}"
+        inputs += ["-loop", "1", "-i", P(wm["file"])]
+        graph.append(f"[{n_in}:v]scale={ww}:-1,format=rgba,colorchannelmixer=aa={float(wm.get('opacity', 0.92))}[wm];"
+                     f"[{vlab}][wm]overlay={x}:{y}:shortest=1[vwm]")
+        vlab = "vwm"; n_in += 1
     ass = build_ass(edit, w, h, starts, final_dur)
     fontsdir = P("studio/public/fonts") if os.path.isdir(P("studio/public/fonts")) else None
     sub = f"subtitles='{esc_filter_path(ass)}'" + (f":fontsdir='{esc_filter_path(fontsdir)}'" if fontsdir else "")
@@ -408,11 +514,12 @@ def cmd_render(a):
         a_parts.append(f"[{vo_idx}:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[vo][vosc]")
         a_labels.append("[vo]")
     if edit.get("music") and os.path.exists(P(edit["music"])):
-        inputs += ["-stream_loop", "-1", "-i", P(edit["music"])]; m_idx = n_in; n_in += 1
-        gain = float(edit.get("musicGainDb", -20))
-        fade_out = max(0, final_dur - 1.0)
+        inputs += ["-ss", f"{float(edit.get('musicStart', 0)):.3f}", "-i", P(edit["music"])]; m_idx = n_in; n_in += 1
+        gain = float(edit.get("musicGainDb", -20 if vo else 0))
+        mfo = float(edit.get("musicFadeOut", 1.0))
+        fade_out = max(0, final_dur - mfo)
         a_parts.append(f"[{m_idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume={gain}dB,"
-                       f"atrim=duration={final_dur:.3f},afade=t=in:d=0.8,afade=t=out:st={fade_out:.3f}:d=1[mus]")
+                       f"atrim=duration={final_dur:.3f},afade=t=in:d={float(edit.get('musicFadeIn', 0.8))},afade=t=out:st={fade_out:.3f}:d={mfo}[mus]")
         if vo and edit.get("duck", True):
             a_parts.append("[mus][vosc]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=450:makeup=1[musd]")
             a_labels.append("[musd]")
@@ -422,7 +529,7 @@ def cmd_render(a):
                 a_parts.append("[vosc]anullsink")
     elif vo:
         a_parts.append("[vosc]anullsink")
-    for k, s in enumerate(edit.get("sfx", [])):
+    for k, s in enumerate(list(edit.get("sfx", [])) + edit.get("_autoSfx", [])):
         if not os.path.exists(P(s["file"])):
             continue
         inputs += ["-i", P(s["file"])]; idx = n_in; n_in += 1
@@ -441,7 +548,7 @@ def cmd_render(a):
         a_labels.append(f"[ca{i}]")
     if a_labels:
         a_parts.append(f"{''.join(a_labels)}amix=inputs={len(a_labels)}:duration=longest:normalize=0,"
-                       f"atrim=duration={final_dur:.3f},loudnorm=I=-14:TP=-1:LRA=11[aout]")
+                       f"atrim=duration={final_dur:.3f},loudnorm=I={float(edit.get('loudness', -14))}:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.78:attack=1:release=60:level=false[aout]")
     full_graph = ";".join(graph + a_parts)
     out = P(edit.get("output", "out/edit_final.mp4"))
     if a.preview:
@@ -452,7 +559,8 @@ def cmd_render(a):
     if a_labels:
         cmd += ["-map", "[aout]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000"]
     cmd += ["-c:v", "libx264", "-preset", "ultrafast" if a.preview else edit.get("preset", "medium"),
-            "-crf", str(edit.get("crf", 20)), "-pix_fmt", "yuv420p", "-r", str(fps),
+            "-crf", str(edit.get("crf", 18)), "-pix_fmt", "yuv420p", "-r", str(fps),
+            "-x264-params", "colorprim=bt709:transfer=bt709:colormatrix=bt709", "-color_range", "tv",
             "-movflags", "+faststart", "-t", f"{final_dur:.3f}", out]
     r = subprocess.run(cmd)
     if r.returncode != 0:

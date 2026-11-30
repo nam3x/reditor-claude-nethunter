@@ -194,6 +194,8 @@ def main():
         # reditor: diteruskan apa adanya dari manifest
         "sources": manifest.get("sources", []),
         "disclaimer": manifest.get("disclaimer"),
+        "watermark": manifest.get("watermark"),
+        "look": (manifest.get("style") or {}).get("look", "blueprint"),
         "musicPath": manifest.get("musicPath") if manifest.get("musicPath") and os.path.exists(os.path.join("public", manifest["musicPath"])) else None,
         "musicVolume": manifest.get("musicVolume", 0.08),
     }

@@ -14,7 +14,11 @@ plan.json:
 { "music": "Musik/lagu.mp3", "musicStart": 41.2, "title": "Judul", "artist": "Artis", "vo": null,
   "shots": [ {"src": "raw-footage/a.mp4", "srcStart": 12.3, "beats": 8, "cx": 0.5, "cy": 0.45,
               "section": "intro|drop|main|fast|outro", "speed": 1.0, "motion": "push|pull|pan|tilt",
-              "effect": null|"hearts"|"sparkle"|"halo"|"rings"|"burst"|"arcs", "outline": false} ] }
+              "effect": null|"hearts"|"sparkle"|"halo"|"rings"|"burst"|"arcs", "outline": false,
+              "fit": "cover"|"contain", "face": [cx, cy, w]} ] }
+  src boleh foto (.jpg/.png); "contain" = foto utuh + latar blur.
+  "face" = titik wajah manual (0–1 terhadap klip 3:4, w = lebar wajah) — menimpa hasil pelacak; cocok untuk foto.
+  Ubah efek/face saja tanpa potong ulang klip: python3 editor/shorts_plan.py fx
 """
 import argparse
 import json
@@ -27,6 +31,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 FPS = 30
 TAIL = 12  # frame ekor untuk crossfade
 VIDEO_EXT = (".mp4", ".mov", ".mkv", ".webm", ".m4v", ".avi", ".3gp")
+IMAGE_EXT = (".jpg", ".jpeg", ".png", ".webp")
+MEDIA_EXT = VIDEO_EXT + IMAGE_EXT
 AUDIO_EXT = (".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac", ".opus")
 PUB = os.path.join(ROOT, "studio", "public", "shorts")
 SRC = os.path.join(ROOT, "studio", "src")
@@ -45,9 +51,15 @@ def run(cmd):
     return r.stdout
 
 
+def is_image(path):
+    return path.lower().endswith(IMAGE_EXT)
+
+
 def probe(path):
+    """(w, h, durasi). Foto dianggap tanpa batas durasi (ditahan selama shot)."""
     from track import probe as _p
-    return _p(path)
+    w, h, dur = _p(P(path))
+    return w, h, (1e9 if is_image(path) else dur)
 
 
 def first(folder, exts):
@@ -69,6 +81,10 @@ def cmd_analyze(a):
     os.makedirs(P("analisis"), exist_ok=True)
     raw = P("raw-footage")
     vids = sorted(f for f in os.listdir(raw) if f.lower().endswith(VIDEO_EXT)) if os.path.isdir(raw) else []
+    imgs = sorted(f for f in os.listdir(raw) if f.lower().endswith(IMAGE_EXT)) if os.path.isdir(raw) else []
+    if imgs:
+        photo_grid([os.path.join(raw, f) for f in imgs], P("analisis/photos_grid.jpg"))
+        print(f"{len(imgs)} foto -> analisis/photos_grid.jpg (nomor = urutan nama file)")
     for v in vids:
         w, h, dur = probe(os.path.join(raw, v))
         step = max(1.0, dur / 25)  # 25 frame -> grid 5x5 dengan stempel waktu
@@ -88,6 +104,18 @@ def cmd_analyze(a):
         print(f"Musik {music}: {b['bpm']} BPM, {len(b['beats'])} beat, drop di {b['drops']}")
     else:
         print("[WARN] Musik/ kosong")
+
+
+def photo_grid(files, out, cell=300, cols=6):
+    from PIL import Image, ImageDraw
+    rows = (len(files) + cols - 1) // cols
+    sheet = Image.new("RGB", (cell * cols, cell * rows), "black"); d = ImageDraw.Draw(sheet)
+    for i, f in enumerate(files):
+        im = Image.open(f); im.draft("RGB", (cell * 2, cell * 2)); im = im.convert("RGB"); im.thumbnail((cell, cell))
+        x, y = (i % cols) * cell, (i // cols) * cell
+        sheet.paste(im, (x + (cell - im.width) // 2, y + (cell - im.height) // 2))
+        d.rectangle([x, y, x + 30, y + 22], fill="black"); d.text((x + 4, y + 4), str(i), fill="yellow")
+    sheet.save(out, quality=85)
 
 
 # ----------------------------------------------------------------------------- init
@@ -110,7 +138,7 @@ def cmd_init(a):
     period = 60 / b["bpm"]
     intro_beats = max(4, int(round((drop - music_start) / period)))
     raw = P("raw-footage")
-    vids = sorted(f for f in os.listdir(raw) if f.lower().endswith(VIDEO_EXT)) if os.path.isdir(raw) else []
+    vids = sorted(f for f in os.listdir(raw) if f.lower().endswith(MEDIA_EXT)) if os.path.isdir(raw) else []
     if not vids:
         sys.exit("[ERROR] raw-footage/ kosong")
     cursor = {v: 0.5 for v in vids}
@@ -128,7 +156,7 @@ def cmd_init(a):
         _, _, dur = probe(os.path.join(raw, v))
         speed = 0.7 if sec == "outro" else 1.0
         need = n * period * speed + 0.5
-        st = cursor[v] if cursor[v] + need < dur else 0.3
+        st = 0.0 if is_image(v) else (cursor[v] if cursor[v] + need < dur else 0.3)
         cursor[v] = st + need + 0.3
         tr = P(f"tracks/{os.path.splitext(v)[0]}.json")
         cx = 0.5
@@ -185,12 +213,17 @@ def cmd_sheet(a):
     plan = json.load(open(P("plan.json")))
     shots, *_ = timing(plan)
     os.makedirs(P("analisis/sheet"), exist_ok=True)
+    for f in os.listdir(P("analisis/sheet")):  # buang frame shot lama (plan bisa berkurang)
+        if f.startswith("s") and f.endswith(".jpg"):
+            os.remove(P(f"analisis/sheet/{f}"))
     for s in shots:
         w, h, _ = probe(P(s["src"]))
         cw, ch, x, y = crop_box(w, h, s["cx"], s.get("cy", 0.45))
         mid = s["srcStart"] + s["durF"] / FPS * s.get("speed", 1) / 2
-        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{mid:.2f}", "-i", P(s["src"]), "-frames:v", "1", "-vf",
-             f"drawbox=x={x}:y={y}:w={cw}:h={ch}:color=yellow@0.9:t=6,scale=360:-2,"
+        seek = [] if is_image(s["src"]) else ["-ss", f"{mid:.2f}"]
+        run(["ffmpeg", "-v", "error", "-y", *seek, "-i", P(s["src"]), "-frames:v", "1", "-vf",
+             f"drawbox=x={x}:y={y}:w={cw}:h={ch}:color=yellow@0.9:t={max(6, w // 150)},"
+             f"scale=360:640:force_original_aspect_ratio=decrease,pad=360:640:(ow-iw)/2:(oh-ih)/2,"
              f"drawtext=text='{s['id']} {s['section']}':x=6:y=6:fontsize=22:fontcolor=white:box=1:boxcolor=black",
              P(f"analisis/sheet/{s['id']}.jpg")])
     n = len(shots); cols = 4
@@ -210,6 +243,20 @@ def cut_clip(s, out):
     cw, ch, x, y = crop_box(w, h, s["cx"], s.get("cy", 0.45))
     sp = float(s.get("speed", 1.0))
     soft = "unsharp=5:5:0.5," if ch < 900 else ""  # sumber 480p: tajamkan sedikit
+    n = s["durF"] + TAIL
+    if is_image(s["src"]):  # foto: crop+scale sekali, lalu frame diulang (gerak kamera dari Remotion)
+        grade = "eq=contrast=1.04:saturation=1.06:gamma=1.02"
+        rep = f"setsar=1,format=yuv420p,loop=loop={n - 1}:size=1:start=0,setpts=N/{FPS}/TB"
+        if s.get("fit") == "contain":  # foto grup lanskap: utuh di tengah, latar = foto yang sama diblur
+            vf = (f"scale=1080:-2:flags=lanczos,{grade},split[a][b];"
+                  f"[a]scale=1080:1440:force_original_aspect_ratio=increase,crop=1080:1440,boxblur=30:2,"
+                  f"eq=brightness=-0.12:saturation=1.15[bg];[bg][b]overlay=(W-w)/2:(H-h)/2,{rep}")
+        else:
+            vf = f"crop={cw}:{ch}:{x}:{y},scale=1080:1440:flags=lanczos,{soft}{grade},{rep}"
+        run(["ffmpeg", "-v", "error", "-y", "-i", P(s["src"]), "-filter_complex", vf,
+             "-frames:v", str(n), "-r", str(FPS), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+             "-tune", "stillimage", "-pix_fmt", "yuv420p", out])
+        return
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['srcStart']:.3f}", "-i", P(s["src"]), "-vf",
          f"setpts=PTS/{sp},fps={FPS},crop={cw}:{ch}:{x}:{y},scale=1080:1440:flags=lanczos,{soft}"
          f"eq=contrast=1.04:saturation=1.06:gamma=1.02,setsar=1,tpad=stop_mode=clone:stop={s['durF'] + TAIL}",
@@ -255,6 +302,36 @@ def master_audio(plan, total_s, out):
          f"afade=t=in:d=0.15,afade=t=out:st={max(0, T - 3):.2f}:d=3", "-ar", "48000", "-c:a", "aac", "-b:a", "256k", out])
 
 
+def fixed_face(s):
+    cx, cy, w = s["face"]
+    return [[round(cx * 1080, 1), round(cy * 1440, 1), round(w / 2 * 1080, 1)]] * (s["durF"] + TAIL)
+
+
+def apply_face_overrides(shots, tracks):
+    for s in shots:
+        if not s.get("effect"):
+            continue
+        tr = tracks.setdefault(s["id"], {"fx": s["effect"]})
+        tr["fx"] = s["effect"]
+        if s.get("face"):
+            tr["face"] = fixed_face(s)
+            tr.setdefault("body", [[0, 0, 1080, 1440]] * (s["durF"] + TAIL))
+        elif "face" not in tr:
+            print(f"  [WARN] {s['id']}: efek {s['effect']} tanpa data wajah — jalankan build, atau isi \"face\"",
+                  file=sys.stderr)
+
+
+def cmd_fx(a):
+    """Perbarui efek & titik wajah di track.json dari plan.json tanpa memotong/melacak ulang."""
+    plan = json.load(open(P("plan.json")))
+    shots, *_ = timing(plan)
+    path = os.path.join(SRC, "track.json")
+    tracks = json.load(open(path)) if os.path.exists(path) else {}
+    apply_face_overrides(shots, tracks)
+    json.dump(tracks, open(path, "w"))
+    print("OK track.json: " + ", ".join(f"{k}={v.get('fx')}" for k, v in tracks.items()))
+
+
 def cmd_build(a):
     plan = json.load(open(P("plan.json")))
     shots, beatsF, dropF, totalF = timing(plan)
@@ -265,6 +342,8 @@ def cmd_build(a):
         out = os.path.join(PUB, f"{s['id']}.mp4")
         print(f"[klip] {s['id']} {s['section']:5s} {s['beats']} beat  {s['src']} @{s['srcStart']}s")
         cut_clip(s, out)
+        if s.get("face") and not s.get("outline"):  # titik wajah manual: pelacak tidak perlu
+            continue
         if (s.get("effect") or s.get("outline")) and not a.no_track:
             from track import track as do_track
             seg = bool(s.get("outline")) and not a.no_outline
@@ -277,6 +356,7 @@ def cmd_build(a):
                 run([sys.executable, os.path.join(ROOT, "editor", "outline.py"), "--clip", out,
                      "--track", P(f"tracks/shorts/{s['id']}.json"), "--mode", mode,
                      "--beats", ",".join(map(str, local))])
+    apply_face_overrides(shots, tracks)
     print("[audio] mastering musik")
     master_audio(plan, totalF / FPS, os.path.join(PUB, "audio_full.m4a"))
     data = {"fps": FPS, "totalF": totalF, "dropF": dropF, "beatsF": beatsF,
@@ -296,10 +376,10 @@ def main():
     s = sub.add_parser("analyze"); s.add_argument("--music")
     s = sub.add_parser("init"); s.add_argument("--music"); s.add_argument("--seconds", type=float, default=30)
     s.add_argument("--title", default=""); s.add_argument("--artist", default="")
-    sub.add_parser("sheet")
+    sub.add_parser("sheet"); sub.add_parser("fx")
     s = sub.add_parser("build"); s.add_argument("--no-track", action="store_true"); s.add_argument("--no-outline", action="store_true")
     a = ap.parse_args()
-    {"analyze": cmd_analyze, "init": cmd_init, "sheet": cmd_sheet, "build": cmd_build}[a.cmd](a)
+    {"analyze": cmd_analyze, "init": cmd_init, "sheet": cmd_sheet, "build": cmd_build, "fx": cmd_fx}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -11,10 +11,10 @@ Skill ini adalah turunan `remotion-storyteller` yang disesuaikan untuk berjalan 
 ```
 raw-footage/   klip & foto mentah dari pengguna            -> studio/public/footage/
 referensi/     gambar/video referensi gaya                  -> studio/public/images/ (video -> 12 frame ref_*.jpg)
-VO/            voiceover final pengguna (apa adanya)        -> studio/public/audio/voiceover.mp3
+VO/            voiceover final pengguna (asli, tidak ditimpa; olahan di VO/olahan/) -> studio/public/audio/voiceover.mp3
 Musik/         musik latar (pengguna / bed prosedural)      -> studio/public/music/
 VFX/           light-leaks, flares, dust, grain, textures, luts (.cube), transitions, sfx  -> studio/public/vfx/
-editor/        reditor_edit.py (editor ffmpeg), transcribe.py, gen_vfx.sh, gen_luts.py,
+editor/        reditor_edit.py (editor ffmpeg), fx.py (efek ala CapCut), transcribe.py, gen_vfx.sh, gen_luts.py,
                beats.py (BPM/beat/drop), track.py (wajah/badan), outline.py, shorts_plan.py (Mode Shorts Beat)
 analisis/      grid footage, beats.json, contact sheet shot (dibuat otomatis)
 plan.json      rencana shot Mode Shorts Beat (simpan untuk revisi)
@@ -24,6 +24,8 @@ kantor/        Kantor 3D Studio Cetakinds (React + Three.js): 6 agen, laporan di
 editor/lapor.py  tulis laporan agen ke kantor    editor/sfx_qc.sh  alat SFX (eq, jarak LU, mix+ducking, ukur, cek HP, fase)
 ```
 - File pendukung skill ada di `references/` (folder skill ini). Skrip & `theme.ts` SUDAH ada di proyek (`studio/scripts/`, `studio/src/theme.ts`) — jangan tulis ulang dari nol; edit seperlunya.
+- **Visual tajam & jelas (wajib di semua mesin):** baca `references/visual-tajam.md` sebelum menyusun visual dan sebelum render final (encoding CRF 18 + BT.709, ukuran teks minimal, safe zone, grain/gerak seperlunya, durasi & easing animasi, QC frame penuh).
+- **Referensi style (permintaan pengguna):** sebelum mengedit footage, tawarkan 3–4 style EDITING (E1–E8), dan sebelum membuat motion graphic, tawarkan 3–4 style ANIMASI (M1–M10), lengkap dengan contoh acuan dan tautan referensi dari `references/katalog-style.md`. Pengguna memilih atau mengirim video referensinya sendiri.
 - Saat melanjutkan proyek, cek `graphify-out/GRAPH_REPORT.md` / `graphify explain "Komponen"` sebelum membuka banyak file.
 
 ## Tim Agen Studio Cetakinds (mengurus channel YouTube)
@@ -43,12 +45,20 @@ Semua mesin memakai folder yang sama. Mode Editor & Remotion memakai VO + transk
 
 ## Mode Editor (ffmpeg) — alur
 1. Gerbang Aset tetap berlaku (raw footage pengguna = acuan visual; VO wajib kecuali montage musik yang dinyatakan pengguna tanpa narasi). Untuk Shorts sinkron beat dengan musik, pakai Mode Shorts Beat.
-2. `reditor transcribe` → `transcript.json` (faster-whisper int8, model `small`; HP RAM < 6 GB pakai `--model base`). Lalu ukur tempo (skrip mencetaknya) — audio tidak diubah.
+2. `reditor transcribe` → `transcript.json` (faster-whisper int8, model `small`; HP RAM < 6 GB pakai `--model base`). Lalu ukur tempo (skrip mencetaknya); bila perlu olah tempo/intonasi VO sesuai bagian Tempo & Intonasi Voiceover, lalu transkripsi ulang file olahan.
 3. `reditor edit auto 9:16` (atau `16:9`) → `edit.json`. Lalu **sutradarai** `edit.json` sesuai naskah/transkrip: urutan klip, `in` (detik mulai di klip), `duration`, `motion` (`kenburns`|`punch`|`none`), `transition` (`fade`, `smoothleft`, `smoothup`, `circleopen`, `zoomin`, `fadeblack`, `slideleft`, `dissolve`, `cut`), `headline`/`subtext`, `vfx` per klip, `audioGainDb` (ambience klip), `sfx` (`{file, at, gainDb}`), `lut`, `lutStrength`, `grain`, `vignette`, `music`, `musicGainDb`, `duck`.
    - Potongan jatuh di batas kalimat/jeda transkrip (lihat `transcript.json`), bukan di tengah kata. Ganti klip tiap 1,5–3,5 dtk untuk Shorts, 3–6 dtk untuk 16:9.
-   - Total `duration` boleh beda dari VO: video selalu mengikuti durasi VO (klip terakhir di-freeze/dipotong). VO tidak pernah dipotong/di-stretch.
+   - Total `duration` boleh beda dari VO: video selalu mengikuti durasi VO (klip terakhir di-freeze/dipotong). VO hanya boleh diolah sesuai bagian Tempo & Intonasi Voiceover (tetap sinkron, transkripsi ulang).
 4. `reditor edit check` → `reditor edit preview` (540p ultrafast) → periksa 4–6 frame dengan ffmpeg `select` + `tile` (satu gambar) → `reditor edit render` (1080p). Cache klip di `.reditor-work/` membuat render ulang hanya memproses klip yang berubah.
 5. Verifikasi `ffprobe` (durasi = VO + 0,3 dtk, ada stream audio) dan `ebur128` (≈ −14 LUFS). `reditor export` menyalin ke `/sdcard/Movies/reditor`.
+
+## Efek ala CapCut (Claude = editor seperti CapCut)
+WAJIB baca `references/efek-capcut.md` saat pengguna minta efek, transisi, atau teks animasi, atau menyebut CapCut.
+- Di `edit.json`, `clips[i].effects[]` berisi teks di belakang kepala (`textBehind`), `bgBlur`, `colorPop`, `outline`, `glow`, `shake`, `zoomPulse`, `glitch`, `vhs`, `flash`, `freeze`, dan lain-lain (`reditor fx list`).
+- `clips[i].transition.type` memakai preset (`whip`, `zoom`, `glitch`, `flash`, `spin`, …) yang membawa SFX otomatis. Global `texts[]` untuk teks animasi (`pop`, `bounce`, `typewriter`, …).
+- Sebelum render penuh, uji efek yang belum pernah dipakai pada klip itu dengan `reditor fx coba` dan periksa `out/fx_coba.jpg`.
+- Efek matte lambat di HP (±20 dtk per detik klip). Pakai hanya di klip yang perlu, dan sebutkan estimasi waktunya ke pengguna.
+- Jangan berlebihan: maksimal 1 efek "keras" (glitch/flash/shake) per 2–3 klip. Aturan VFX hemat di bawah tetap berlaku.
 
 ## Resep "Clean Modern" (berlaku untuk kedua mesin)
 - **Grading:** satu LUT untuk seluruh video (`clean_bright` default; `teal_orange` sinematik; `moody_film` cerita/emosional; `warm_soft` lifestyle; `bw_contrast` dramatis), `lutStrength` 0,6–0,85. Jangan campur LUT antar klip kecuali untuk flashback.
@@ -72,13 +82,13 @@ Dilarang menjalankan render dalam bentuk APA PUN — pratinjau skala 0.5, `make_
    - **a. Referensi gambar/footage dari pengguna:** minimal 1 file gambar (foto produk, gambar pendukung, atau referensi gaya) di folder `referensi/`, ATAU klip di `raw-footage/` (footage pengguna sendiri juga dihitung acuan visual). `reditor link` menyalinnya ke `studio/public/images/` dan `studio/public/footage/`. Video referensi dari pengguna juga dihitung: ambil 10–12 frame merata dengan ffmpeg, simpan sebagai `public/images/ref_*.jpg` (otomatis oleh `reditor link` untuk video di `referensi/`), lalu ringkas gayanya (dunia, tokoh, palet, posisi takarir, ritme potongan) sebagai style brief; ATAU
    - **b. Style yang disepakati (jika pengguna tidak punya gambar):**
      - Jika pengguna sudah menjelaskan gaya visual di inputnya (mis. "minimalis hitam-emas", "neon futuristik", "kartun flat cerah"), jadikan deskripsi itu acuan. Ringkas kembali menjadi *style brief* singkat dan minta pengguna mengonfirmasinya.
-     - Jika pengguna belum menyebut gaya, TAWARKAN 3–4 pilihan style yang cocok dengan topik video (gunakan AskUserQuestion bila tersedia). Tiap pilihan berisi: nama style, palet warna (3–5 hex), tipografi, gaya grafis/ilustrasi, dan nuansa gerak (mis. tenang/cepat/memantul). Pengguna boleh memilih salah satu atau menulis gayanya sendiri.
+     - Jika pengguna belum menyebut gaya, TAWARKAN 3–4 pilihan style (ambil dari `references/katalog-style.md`: E1–E8 untuk editing footage, M1–M10 untuk animasi, sertakan contoh acuan + tautan referensinya) yang cocok dengan topik video (gunakan AskUserQuestion bila tersedia). Tiap pilihan berisi: nama style, palet warna (3–5 hex), tipografi, gaya grafis/ilustrasi, dan nuansa gerak (mis. tenang/cepat/memantul). Pengguna boleh memilih salah satu atau menulis gayanya sendiri.
      - Jika topik berupa fakta unik, sains, "kok bisa", cerita tokoh lucu dengan pelajaran, skenario "bayangkan kalau…", atau tips (umumnya Shorts 9:16), salah satu pilihan WAJIB preset **Stick-figure Kok Bisa (Cetakinds)** (lihat `references/style-stickfigure.md`). Preset ini juga dipakai bila pengguna menyebut "stickman", "animasi doodle", "kepala bulat", atau "seperti video Cetakinds".
      - Jika topik berupa sejarah, peristiwa, konflik, geopolitik, biografi, atau "kenapa/kok bisa X terjadi", salah satu pilihan WAJIB preset **Explainer Sejarah Chibi** (lihat `references/style-explainer-sejarah.md`). Preset ini juga dipakai bila pengguna menyebut "gaya Kok Bisa", "chibi", "countryball", atau "seperti video referensi sejarah".
      - Jika pengguna menyebut kode gaya **A1–A8 atau B1–B7**, "stickman director", atau gaya seperti "pixel theater", "rubber hose", "TV retro", "amber noir", "hitam putih klasik", tawarkan atau pakai preset dari `references/stickman-director.md`. Untuk topik stickman umum, preset itu boleh menjadi pilihan tambahan di samping Stick-figure Kok Bisa. Sebelum dikonfirmasi, sebut tingkat kelayakannya di Remotion (Penuh / Mendekati / Terbatas) sesuai tabel di referensi itu.
      - Style yang sudah dikonfirmasi pengguna dicatat sebagai objek `"style"` di `manifest.json` (nama, palet, font, gaya grafis, nuansa gerak) dan diterapkan dengan menyesuaikan nilai di `theme.ts`. Visual dibuat murni dengan kode (bentuk, ikon SVG, gradien, tipografi kinetik, objek 3D primitif) mengikuti style tersebut.
      - Style yang belum dikonfirmasi pengguna TIDAK dihitung sebagai acuan visual.
-2. **Voiceover (wajib, tanpa pengganti)** — file audio voiceover final dari pengguna di folder `VO/` (disalin apa adanya ke `studio/public/audio/voiceover.mp3` oleh `reditor link`), beserta transkrip per kata (`reditor transcribe` → `transcript.json`, format WhisperX). Pengecualian hanya untuk edit musik tanpa narasi: **Mode Shorts Beat** (footage + musik), atau montage musik di Mode Editor yang dinyatakan pengguna tanpa voiceover.
+2. **Voiceover (wajib, tanpa pengganti)** — file audio voiceover final dari pengguna di folder `VO/` (disalin ke `studio/public/audio/voiceover.mp3` oleh `reditor link`; boleh diolah tempo/intonasinya sesuai bagian Tempo & Intonasi Voiceover), beserta transkrip per kata (`reditor transcribe` → `transcript.json`, format WhisperX). Pengecualian hanya untuk edit musik tanpa narasi: **Mode Shorts Beat** (footage + musik), atau montage musik di Mode Editor yang dinyatakan pengguna tanpa voiceover.
 
 Selama syarat belum lengkap:
 - BOLEH: menulis naskah voiceover, menawarkan/menyusun style brief, menyusun `manifest.json`/storyboard, menjalankan `sync_timeline.py` tanpa transkrip untuk estimasi, menulis kode komponen Remotion, dan mengambil aset yang SUDAH ADA di cache GitHub (cache HIT tidak termasuk render).
@@ -99,18 +109,33 @@ Setiap fakta asli di naskah (angka, tanggal, nama, tempat, peristiwa sejarah, se
 6. Topik tanpa fakta (tips perasaan, skenario fiksi) tidak butuh sumber, kecuali bagian yang berupa fakta (mis. "olahraga melepas endorfin" tetap diberi sumber).
 7. Naskah diserahkan bersama tabel **klaim → sumber**. Saat pengecekan contact sheet, chip sumber harus muncul tepat saat klaimnya diucapkan.
 
-## Tempo Voiceover: Diatur Lewat Naskah, Audio Tidak Diubah
-**ATURAN KERAS: voiceover dari pengguna dipakai apa adanya.** DILARANG mempercepat atau memperlambat VO dengan cara apa pun (`atempo`, `rubberband`, `asetrate`, time-stretch, atau setara), dan DILARANG memangkas jeda/hening di dalamnya (`silenceremove`, potong-sambung `atrim`/`concat`). Durasi video mengikuti durasi VO asli. Trek VO sendiri tidak diolah; yang boleh hanya menambahkan musik dan efek suara DI BAWAH VO (lihat Musik & Efek Suara) dan normalisasi loudness pada mix akhir (Fase 3), karena keduanya tidak mengubah kecepatan maupun timing VO.
+## Tempo & Intonasi Voiceover: Boleh Diolah Selama Tetap Sinkron
+**ATURAN (pengganti aturan lama "VO apa adanya"):** Claude BOLEH mengubah **kecepatan bicara** dan **intonasi** voiceover agar enak didengar, tanpa perlu bertanya dulu, SELAMA hasilnya tetap sinkron dengan takarir, animasi, SFX, dan musik. Syaratnya:
 
-Tempo yang enak didengar (**2,7–3,2 kata/detik**; konten energik/Shorts di sisi atas, penjelasan teknis di sisi bawah, tidak di bawah 2,5) dicapai lewat naskah dan arahan pengisi suara, bukan dengan mengolah audio.
+1. **File asli tidak pernah ditimpa.** `VO/<nama>.mp3` tetap utuh. Hasil olahan disimpan sebagai `VO/olahan/<nama>_olah.wav` (48 kHz) lalu disalin ke `studio/public/audio/voiceover.mp3`. Resep olahan dicatat di `manifest.json` → `"voProcessing": {"tempo": 1.2, "pitchSemitone": 0, "pauseMax": 0.35, "filter": "..."}` agar bisa diulang atau dibatalkan.
+2. **Yang boleh diolah:**
+   - **Kecepatan:** `atempo` (pitch tetap) atau `rubberband=tempo=` (kualitas lebih baik untuk suara). Rentang aman total **0,85–1,35×**; di luar itu suara terdengar robot/berdengung.
+   - **Jeda panjang:** jeda hening > 0,6 dtk boleh dipendekkan menjadi 0,25–0,4 dtk (`silenceremove` dengan `stop_duration`, atau potong-sambung di titik hening dengan crossfade 20–40 ms). DILARANG memotong di tengah kata atau napas yang menyatu dengan kata.
+   - **Intonasi:** `rubberband=pitch=` maksimal ±2 semitone untuk seluruh VO atau per kalimat, dengan `formant=preserved` agar suara tidak seperti tupai/raksasa. Penekanan kata/kalimat boleh lewat gain lokal ±3 dB, EQ (`equalizer`), dan kompresi ringan (`acompressor`). Dilarang mengganti suara pengguna dengan TTS/suara sintetis.
+3. **Wajib sinkron ulang setelah VO diolah** (inilah syarat "selagi masih sinkron"):
+   - Transkripsi ulang **file olahan** (`reditor transcribe` pada `voiceover.mp3` baru), JANGAN cukup mengalikan timing lama dengan faktor tempo (jeda yang dipendekkan membuat skala tidak linear).
+   - Jalankan ulang `sync_timeline.py --transcript`, perbarui cue SFX (`editor/story_sfx.py cues`), dan render ulang video karena durasi berubah.
+   - Verifikasi: cek ≥ 6 kata kunci di contact sheet/frame (takarir dan animasi muncul tepat saat kata diucapkan, toleransi ±2 frame), durasi video = VO olahan + ≤ 0,3 dtk.
+4. **Mutu:** setelah diolah, dengarkan ulang lewat pengukuran: tidak ada clipping (`astats` peak ≤ −1 dBFS sebelum loudnorm), tidak ada kata terpotong (jumlah kata transkrip olahan = transkrip asli ± 2%). Kalau gagal, kurangi intensitas olahan.
+5. **Laporkan ke pengguna** dalam 1–2 kalimat: apa yang diubah (mis. "tempo 1,52 → 2,6 kata/dtk lewat ×1,25 + jeda > 0,6 dtk dipendekkan; durasi 98 → 74 dtk"), dan tawarkan versi VO asli.
 
-1. **Saat menulis naskah (sebelum voiceover direkam):**
-   - Kalimat pendek, 6–12 kata per kalimat; buang kata pengisi ("jadi", "nah", "seperti yang kita ketahui", pengulangan).
-   - Anggaran kata = durasi target (detik) × 2,9. Contoh: video 45 detik ≈ 130 kata. Jika naskah melebihi anggaran, padatkan — jangan memperpanjang video.
-   - Sertakan catatan untuk pengisi suara di atas naskah: "Baca dengan tempo sedang-cepat dan bersemangat, jeda singkat antar kalimat, tanpa jeda panjang."
-2. **Setelah voiceover diterima, ukur temponya saja** dari transkrip: kata/detik = jumlah kata ÷ (waktu kata terakhir − waktu kata pertama), serta catat jeda antar kata yang lebih dari 0,6 detik. Saat menghitung kata, angka dihitung sesuai jumlah kata yang diucapkan ("1864" = 4 kata), bukan satu token. Salin file pengguna ke `public/audio/voiceover.mp3` tanpa diolah.
-3. **Jika tempo di bawah 2,6 kata/detik atau banyak jeda panjang**, JANGAN mengubah audio. Laporkan ke pengguna dalam satu kalimat (tempo terukur dan durasi VO), lalu tawarkan dua pilihan: lanjut dengan VO apa adanya (video mengikuti durasinya), atau rekam ulang dengan arahan tempo lebih cepat. Jika pengguna tidak ada untuk ditanya, lanjut dengan VO apa adanya.
-4. Untuk mengisi jeda panjang secara visual, jaga layar tetap hidup (micro-motion, kamera bergerak, elemen pop-in) — bukan dengan memotong audio.
+Target tempo yang enak didengar tetap **2,7–3,2 kata/detik** (Shorts energik di sisi atas, penjelasan teknis di sisi bawah, tidak di bawah 2,5).
+
+0. **Format naskah (wajib, permintaan pengguna):**
+   - **Tanpa angka digit.** Semua angka ditulis dengan huruf sesuai cara diucapkan: "15" → "lima belas", "1879" → "seribu delapan ratus tujuh puluh sembilan", "4 tinta" → "empat tinta", "50%" → "lima puluh persen". Ini juga mencegah pengisi suara salah baca. Angka digit hanya boleh muncul di GRAFIS video (mis. stempel "1879") dan di TAKARIR (takarir boleh tetap angka, mis. "Tahun 1879," — lebih ringkas dibaca), bukan di naskah.
+   - Ejaan dan tanda baca rapi: kapital di awal kalimat, koma untuk jeda pendek, titik di akhir kalimat, tanpa spasi ganda.
+   - **Naskah disajikan dalam satu blok kode** (```text ... ```) berisi naskah saja, satu kalimat/adegan per paragraf, tanpa nomor, tanpa arahan, tanpa markdown, supaya mudah disalin dengan sekali tekan. Arahan baca, tabel visual, dan tabel sumber ditaruh DI LUAR blok kode.
+   - Simpan juga sebagai file teks: `studio/out/naskah_<proyek>.txt` (disalin ke `/sdcard/Movies/reditor/`).
+   - Naskah final setelah video jadi = apa yang benar-benar diucapkan di VO (dari transkrip), dirapikan dengan aturan di atas.
+1. **Saat menulis naskah (sebelum voiceover direkam):** kalimat pendek 6–12 kata, buang kata pengisi; anggaran kata = durasi target (detik) × 2,9 (45 dtk ≈ 130 kata). Sertakan catatan untuk pengisi suara: "Baca dengan tempo sedang-cepat dan bersemangat, jeda singkat antar kalimat, tanpa jeda panjang." Naskah dan arahan tetap cara pertama; olahan audio adalah penyempurna.
+2. **Setelah voiceover diterima, ukur temponya** dari transkrip: kata/detik = jumlah kata ÷ (waktu kata terakhir − waktu kata pertama), dan catat jeda > 0,6 dtk. Angka dihitung sesuai kata yang diucapkan ("1864" = 4 kata).
+3. **Jika tempo < 2,6 kata/detik atau banyak jeda panjang:** olah VO sesuai poin 2 di atas sampai mendekati target (pendekkan jeda dulu, baru naikkan tempo, maksimal 1,35×). Jika target tetap tidak tercapai tanpa merusak suara, berhenti di batas aman dan sarankan rekam ulang.
+4. Jeda yang sengaja dipertahankan (jeda komedi/dramatis) tetap dijaga hidup secara visual (micro-motion, kamera bergerak, elemen pop-in).
 
 ## Musik & Efek Suara (boleh ditambahkan, tidak boleh lebih keras dari VO)
 Skill boleh menambahkan musik latar dan efek suara (SFX) sesuai kebutuhan adegan, tanpa perlu ditanyakan dulu.
@@ -121,7 +146,7 @@ Skill boleh menambahkan musik latar dan efek suara (SFX) sesuai kebutuhan adegan
   - Musik di bawah VO dengan selisih ±18–22 LU, dan diturunkan lagi (ducking, mis. `sidechaincompress` dengan VO sebagai sidechain, atau volume rendah statis) selama ada ucapan.
   - Puncak SFX minimal 6 dB di bawah puncak VO di sekitarnya.
   - Fade-in/out musik 0,5–1 detik.
-  - Setelah mix, cek dengan `ebur128`/`astats` pada trek terpisah: loudness musik dan SFX harus jelas di bawah loudness VO. Kalau tidak, turunkan musik/SFX, bukan menaikkan atau mengubah VO.
+  - Setelah mix, cek dengan `ebur128`/`astats` pada trek terpisah: loudness musik dan SFX harus jelas di bawah loudness VO. Kalau tidak, turunkan musik/SFX, bukan menaikkan VO.
 - Rancangan suara lengkap (spotting → QC) mengikuti `references/sfx-spesialis.md`; alat ukur/mix: `reditor sfx`.
 - Laporkan singkat di akhir musik/SFX apa yang dipakai, dan tawarkan versi tanpa musik bila pengguna mau.
 
@@ -174,7 +199,7 @@ Sebelum menyusun naskah, storyboard, atau menulis satu baris pun kode, ajukan pe
 - Baca `references/story-beats.md` untuk pola babak narasi dan aturan *safe zone*.
 - **Larangan Matematika Token:** Jangan pernah menghitung nomor *frame* atau milidetik secara manual di dalam penalaran, dan **jangan menulis `durationInFrames`** di manifest. Tulis `captionText` (kalimat voiceover adegan itu), `anchor` opsional (2–4 kata pertama yang diucapkan di adegan itu; default = 3 kata pertama `captionText`), dan tingkat energi (`T1` tenang, `T2` transisi/penekanan, `T3` klimaks).
 - **Audio:** simpan voiceover di `public/audio/voiceover.mp3` dan isi `"audioPath": "audio/voiceover.mp3"` di manifest. Transkrip per kata dibuat dengan WhisperX (`segments[].words[]` atau `word_segments[]`). Jika WhisperX atau unduhan model diblokir jaringan, pakai `faster-whisper` (`word_timestamps=True`, `language="id"`) dengan output format `segments[].words[]` yang sama; decode audio lewat ffmpeg ke array 16 kHz jika `av.open` error. Jika unduhan model Whisper juga diblokir (HuggingFace/OpenAI tidak bisa diakses), buat transkrip dengan menyelaraskan teks `captionText` ke audio: deteksi jeda (`silencedetect`), pasangkan setiap batas kalimat ke jeda yang paling cocok durasinya (dynamic programming berdasarkan jumlah suku kata), lalu bagikan waktu kata per suku kata di dalam kalimat. Tulis hasilnya dalam format `segments[].words[]` dan beri tahu pengguna bahwa waktu per kata adalah perkiraan. Selaraskan dua tingkat: batas kalimat dicocokkan ke jeda ≥0,25 detik, lalu batas koma ke jeda ≥0,12 detik di dalam kalimat (jika jeda kurang, bagi waktu per suku kata). Hitung suku kata sesuai ucapan, bukan tulisan: angka digit ("2025" = dua-ri-bu-dua-pu-luh-li-ma = 8), singkatan ("AI" = 2), dan kata Inggris ("scroll" = 1) diberi override. Setelah selaras, cek laju suku kata per kalimat (biasanya 5–6 suku/detik). Kalimat yang lajunya menyimpang jauh dari kalimat lain berarti batasnya tergeser ke jeda yang salah; pindahkan batas ke jeda yang membuat laju kalimat-kalimat di sekitarnya konsisten. **Jika pengguna mengirim file SRT**, jangan menyelaraskan ulang per jeda frasa (cara itu bisa memampatkan kata sampai durasinya hampir nol): pakai waktu tiap baris SRT sebagai batas kalimat, rapikan tepinya dengan jeda ≥0,12 detik, lalu bagi waktu kata secara proporsional per suku kata (koma/titik dua diberi bobot jeda ±1,5 suku). Jika setelah tepi dirapikan laju baris itu melebihi ±6,3 suku/detik, berarti jeda yang terdeteksi keliru (biasanya awal kalimat yang diucapkan pelan), jadi pakai waktu asli SRT. Satu baris SRT cocok dijadikan satu adegan (±3–5 detik) agar ritme potongan mengikuti video referensi.
-- **Perbaikan transkrip:** Whisper sering memecah kata berulang ("Tiba" + "-tiba") sehingga anchor gagal ditemukan; gabungkan potongan berawalan `-` sebelum `sync_timeline.py`. Setelah sync, pakai ejaan `captionText` untuk teks takarir (waktu tetap dari transkrip) agar salah dengar (mis. "berfikir", "print kipia") tidak tampil di layar. Segera setelah transkrip ada, jalankan pemeriksaan **Tempo Voiceover** (hanya mengukur dan melaporkan; audio tidak diubah).
+- **Perbaikan transkrip:** Whisper sering memecah kata berulang ("Tiba" + "-tiba") sehingga anchor gagal ditemukan; gabungkan potongan berawalan `-` sebelum `sync_timeline.py`. Setelah sync, pakai ejaan `captionText` untuk teks takarir (waktu tetap dari transkrip) agar salah dengar (mis. "berfikir", "print kipia") tidak tampil di layar. Segera setelah transkrip ada, jalankan pemeriksaan **Tempo & Intonasi Voiceover** (ukur, olah bila perlu, lalu transkripsi ulang file olahan).
 - **Verifikasi sinkron takarir:** setelah sync, pilih 4–6 kata kunci yang tersebar (tahun, nama, angka) dan cocokkan ke audio dengan mentranskripsi potongan 2 detik di sekitar waktu kata itu (Whisper apa pun yang tersedia). Kata itu harus terdengar di potongan tersebut. Pemeriksaan ini pernah menemukan takarir video "stasiun-pertama" muncul 1–3,5 detik lebih awal dari suaranya, sementara penyelarasan jeda + suku kata justru tepat. Jika HuggingFace diblokir, model Whisper ONNX bisa diambil dari rilis GitHub `k2-fsa/sherpa-onnx` (tag `asr-models`, mis. `sherpa-onnx-whisper-small.tar.bz2`) lalu dijalankan dengan `pip install sherpa-onnx`. Model ini tidak memberi waktu per kata, jadi dipakai untuk verifikasi potongan pendek; waktu kata tetap dari penyelarasan jeda. Setelah penyelarasan kalimat, haluskan di dalam kalimat dengan jeda mikro (`silencedetect` d=0,05 dtk, −36 dB): tempelkan tiap jeda mikro ke batas kata terdekat (≤0,9 dtk) lalu bagi ulang per suku kata di antara titik tetap. Di proyek "Akar" langkah ini menurunkan selisih terbesar dari ±0,8 ke ±0,3 dtk.
 - **Naskah:** ikuti anggaran kata dan aturan kalimat pendek di bagian **Tempo Voiceover** agar voiceover tidak bertele-tele, dan tulis dengan **Gaya Naskah Retensi** di bawah.
 

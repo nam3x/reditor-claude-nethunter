@@ -1,0 +1,417 @@
+{
+ "projectTitle": "HP 128GB kok sisa segini",
+ "mode": "short",
+ "fps": 30,
+ "audioPath": "audio/voiceover_hp128gb.mp3",
+ "musicPath": "hp128/music.wav",
+ "musicVolume": 0.14,
+ "style": {
+  "preset": "stickfigure-kokbisa",
+  "brand": "Cetakinds",
+  "caption": "poppins",
+  "confirmed": true,
+  "look": "stick"
+ },
+ "disclaimer": null,
+ "sources": [
+  {
+   "short": "Apple Support",
+   "year": "",
+   "full": "How storage capacity is measured on Apple devices — Apple Support",
+   "url": "https://support.apple.com/102119",
+   "claim": "1 GB = 1 miliar byte; iOS 10 ke bawah memakai biner; kapasitas terformat lebih kecil karena format & sistem operasi",
+   "scenes": [
+    "h04-pabrik",
+    "h10-android",
+    "h14-format",
+    "h15-apple"
+   ]
+  },
+  {
+   "short": "Seagate",
+   "year": "",
+   "full": "Storage Capacity Measurement Standards — Seagate Support",
+   "url": "https://www.seagate.com/in/en/support/kb/storage-capacity-measurement-standards-194563en/",
+   "claim": "Produsen penyimpanan memakai nilai desimal",
+   "scenes": [
+    "h04-pabrik"
+   ]
+  },
+  {
+   "short": "Wikipedia",
+   "year": "",
+   "full": "Binary prefix — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Binary_prefix",
+   "claim": "1 GiB = 2^30 = 1.073.741.824 byte; Windows masih memakai GB untuk nilai biner",
+   "scenes": [
+    "h05-komputer",
+    "h06-119",
+    "h08-windows"
+   ]
+  },
+  {
+   "short": "Android Developers",
+   "year": "",
+   "full": "android.text.format.Formatter — Android Developers",
+   "url": "https://developer.android.com/reference/android/text/format/Formatter",
+   "claim": "Sejak Android O (8), kB = 1000 byte; N ke bawah memakai 1024",
+   "scenes": [
+    "h10-android"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "h01-hook",
+   "shot": "under",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "HP 128 giga, kok yang bisa dipakai cuma segini?",
+   "energy": "T3",
+   "ui": [
+    {
+     "type": "hookText",
+     "text": "128GB, KOK SISA SEGINI?"
+    },
+    {
+     "type": "storage",
+     "mode": "full",
+     "at": "segini"
+    }
+   ],
+   "expr": "worried",
+   "expr2": {
+    "expr": "shock",
+    "at": "segini"
+   }
+  },
+  {
+   "id": "h02-tipu",
+   "shot": "face",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Ketipu? Bukan. Dan jawaban yang paling sering kamu dengar, ternyata sudah basi.",
+   "anchor": "ketipu bukan dan",
+   "ui": [
+    {
+     "type": "stamp",
+     "text": "KETIPU?",
+     "at": "ketipu"
+    },
+    {
+     "type": "tag",
+     "text": "JAWABAN BASI?",
+     "color": "#DC2626",
+     "at": "basi"
+    }
+   ],
+   "expr": "angry",
+   "expr2": {
+    "expr": "smug",
+    "at": "bukan"
+   }
+  },
+  {
+   "id": "h03-populer",
+   "shot": "board",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Penjelasan populernya begini.",
+   "anchor": "penjelasan populernya begini",
+   "ui": [
+    {
+     "type": "tag",
+     "text": "PENJELASAN POPULER",
+     "color": "#1D3A5F",
+     "at": "penjelasan"
+    }
+   ],
+   "expr": "neutral",
+   "pose": "point"
+  },
+  {
+   "id": "h04-pabrik",
+   "shot": "board",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Pabrik menghitung 1 giga sama dengan 1 miliar byte.",
+   "anchor": "pabrik menghitung satu",
+   "ui": [
+    {
+     "type": "unit",
+     "icon": "🏭",
+     "label": "PABRIK",
+     "eq": "1 GB = 1.000.000.000 byte",
+     "at": "pabrik"
+    }
+   ],
+   "expr": "happy",
+   "pose": "point"
+  },
+  {
+   "id": "h05-komputer",
+   "shot": "board",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Komputer menghitung pakai kelipatan 1024.",
+   "anchor": "komputer menghitung pakai",
+   "ui": [
+    {
+     "type": "unit",
+     "icon": "💻",
+     "label": "KOMPUTER",
+     "eq": "1 GiB = 1.073.741.824 byte",
+     "at": "komputer"
+    }
+   ],
+   "expr": "squint",
+   "pose": "point"
+  },
+  {
+   "id": "h06-119",
+   "shot": "under",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Jadi 128 giga terbaca cuma sekitar 119. Masuk akal, kan?",
+   "anchor": "jadi 128gb terbaca",
+   "ui": [
+    {
+     "type": "counter",
+     "from": 128,
+     "to": 119,
+     "suffix": " GB",
+     "at": "terbaca"
+    }
+   ],
+   "expr": "neutral",
+   "expr2": {
+    "expr": "smug",
+    "at": "masuk"
+   }
+  },
+  {
+   "id": "h07-tunggu",
+   "shot": "face",
+   "mood": "dark",
+   "visualType": "stick",
+   "captionText": "Tunggu dulu.",
+   "anchor": "tunggu dulu",
+   "energy": "T2",
+   "transitionIn": "cut",
+   "ui": [
+    {
+     "type": "mark",
+     "text": "!",
+     "at": "tunggu"
+    }
+   ],
+   "expr": "shock",
+   "freeze": true
+  },
+  {
+   "id": "h08-windows",
+   "shot": "desk",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Itu memang terjadi di laptop Windows.",
+   "anchor": "itu memang terjadi",
+   "ui": [
+    {
+     "type": "tag",
+     "text": "LAPTOP WINDOWS",
+     "color": "#0EA5E9",
+     "at": "laptop"
+    }
+   ],
+   "expr": "neutral",
+   "pose": "point"
+  },
+  {
+   "id": "h09-berhenti",
+   "shot": "phone",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Tapi HP kamu sudah lama berhenti menghitung begitu.",
+   "anchor": "tapi hp kamu",
+   "ui": [
+    {
+     "type": "strike",
+     "text": "÷ 1024",
+     "at": "berhenti"
+    }
+   ],
+   "expr": "confused"
+  },
+  {
+   "id": "h10-android",
+   "shot": "under",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Android sejak versi 8, dan iPhone sekarang, sudah pakai hitungan yang sama dengan pabrik.",
+   "anchor": "android sejak versi",
+   "ui": [
+    {
+     "type": "chips",
+     "items": [
+      {
+       "t": "🤖 Android 8+",
+       "at": "android"
+      },
+      {
+       "t": "📱 iPhone sekarang",
+       "at": "iphone"
+      },
+      {
+       "t": "= hitungan pabrik ✓",
+       "at": "pabrik"
+      }
+     ]
+    }
+   ],
+   "expr": "happy",
+   "pose": "cheer"
+  },
+  {
+   "id": "h11-kemana",
+   "shot": "face",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Lalu, ke mana sisanya?",
+   "anchor": "lalu kemana sisanya",
+   "energy": "T2",
+   "ui": [
+    {
+     "type": "mark",
+     "text": "?",
+     "at": "sisanya"
+    }
+   ],
+   "expr": "confused"
+  },
+  {
+   "id": "h12-buka",
+   "shot": "under",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Buka Pengaturan, masuk ke Penyimpanan. Cari bagian bernama Sistem.",
+   "anchor": "buka pengaturan masuk",
+   "ui": [
+    {
+     "type": "storage",
+     "mode": "nav",
+     "at": "pengaturan",
+     "at2": "penyimpanan",
+     "at3": "sistem"
+    }
+   ],
+   "expr": "neutral",
+   "pose": "phone"
+  },
+  {
+   "id": "h13-nah",
+   "shot": "under",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Nah, di situlah ruangmu terpakai.",
+   "anchor": "nah disitulah ruang",
+   "ui": [
+    {
+     "type": "storage",
+     "mode": "ring",
+     "at": "ruangmu"
+    }
+   ],
+   "expr": "shock",
+   "pose": "point"
+  },
+  {
+   "id": "h14-format",
+   "shot": "under",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Sebagian dipakai untuk format memori, sisanya untuk sistem operasi yang menjalankan HP-mu.",
+   "anchor": "sebagian dipakai untuk",
+   "ui": [
+    {
+     "type": "split",
+     "at": "format",
+     "at2": "sistem"
+    }
+   ],
+   "expr": "neutral",
+   "pose": "point"
+  },
+  {
+   "id": "h15-apple",
+   "shot": "board",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Bahkan Apple menulisnya terang-terangan: kapasitas sebenarnya lebih kecil.",
+   "anchor": "bahkan apple menulisnya",
+   "transitionIn": "flash",
+   "energy": "T3",
+   "ui": [
+    {
+     "type": "quote",
+     "en": "“actual formatted capacity less”",
+     "id": "kapasitas sebenarnya lebih kecil",
+     "at": "apple",
+     "at2": "kapasitas"
+    }
+   ],
+   "expr": "shock",
+   "pose": "point"
+  },
+  {
+   "id": "h16-rumah",
+   "shot": "duo",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Jadi HP 128 giga kamu nggak ketipu. Kamu cuma berbagi rumah dengan sistemnya.",
+   "anchor": "jadi hp 128gb",
+   "ui": [
+    {
+     "type": "stamp2",
+     "text": "NGGAK KETIPU ✓",
+     "at": "ketipu"
+    },
+    {
+     "type": "tag",
+     "text": "BERBAGI RUMAH",
+     "color": "#F08A24",
+     "at": "rumah"
+    }
+   ],
+   "expr": "happy",
+   "energy": "T2",
+   "resolve": true
+  },
+  {
+   "id": "h17-komen",
+   "shot": "tip",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Sistem di HP kamu makan berapa giga? Tulis di komentar.",
+   "anchor": "sistem di hp",
+   "ui": [
+    {
+     "type": "comment",
+     "at": "sistem"
+    }
+   ],
+   "expr": "smug",
+   "pose": "wave"
+  },
+  {
+   "id": "h18-cta",
+   "shot": "tip",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Pencet tombol ikuti buat tambah wawasan bareng Cetakinds.",
+   "anchor": "pencet tombol ikuti",
+   "endcard": true,
+   "expr": "happy",
+   "pose": "wave"
+  }
+ ]
+}

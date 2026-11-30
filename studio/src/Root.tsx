@@ -5,6 +5,10 @@ import { StoryComposition } from './StoryComposition';
 import type { Timeline } from './types';
 import { loadFonts } from './fonts';
 import { ShortsBeat, shortsData } from './shorts/ShortsBeat';
+import { EraShort, SHORT_TOTAL } from './era/EraShort';
+import { WebLayers, WEB_TOTAL } from './stick/WebLayers';
+import { Hp128, HP128_TOTAL } from './stick/Hp128';
+import { FgRecap, FG_TOTAL } from './fg4/FgRecap';
 
 loadFonts();
 
@@ -43,6 +47,14 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ variant: 'highlight' as const }}
     />
+    {/* Shorts 9:16 "Evolusi HP": potongan adegan + ajakan ke video panjang */}
+    <Composition id="EraShort" component={EraShort} durationInFrames={Math.max(1, SHORT_TOTAL)} fps={fps} width={1080} height={1920} />
+    {/* Shorts stickman "Lapisan Web" (preset Stick-figure Cetakinds) */}
+    <Composition id="WebLayers" component={WebLayers} durationInFrames={Math.max(1, WEB_TOTAL)} fps={30} width={1080} height={1920} />
+    {/* Shorts stickman "HP 128GB kok sisa segini" (preset S1 Cetakinds) */}
+    <Composition id="Hp128" component={Hp128} durationInFrames={Math.max(1, HP128_TOTAL)} fps={30} width={1080} height={1920} />
+    {/* Recap Family Gathering 9:16 ±90 dtk (footage + MG M4/M8/M2/M5) */}
+    <Composition id="FgRecap" component={FgRecap} durationInFrames={Math.max(1, FG_TOTAL)} fps={30} width={1080} height={1920} />
     {/* Mode Shorts Beat (video-editor-shorts): footage + musik, kartu 3:4, sinkron ketukan */}
     <Composition
       id="ShortsBeat"

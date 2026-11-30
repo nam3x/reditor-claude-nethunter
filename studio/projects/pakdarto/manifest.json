@@ -1,0 +1,186 @@
+{
+  "projectTitle": "Ular Sebesar Sedotan",
+  "mode": "short",
+  "fps": 30,
+  "audioPath": "audio/voiceover.mp3",
+  "musicPath": null,
+  "musicVolume": 0.06,
+  "style": {
+    "name": "Blueprint teknis",
+    "preset": "blueprint",
+    "palette": [
+      "#0B3D91",
+      "#1E5BB8",
+      "#FFFFFF",
+      "#F2C14E"
+    ],
+    "font": "JetBrains Mono",
+    "graphic": "garis putih tipis tergambar sendiri, garis ukur, label mesin ketik, stempel kuning; adegan potong jari disensor kartun",
+    "motion": "garis menggambar diri, kamera dorong pelan, hentakan kecil di momen tebas/salah jari",
+    "confirmed": true
+  },
+  "disclaimer": "Tokoh & tempat ilustrasi",
+  "sources": [
+    {
+      "short": "MedlinePlus",
+      "year": "",
+      "full": "Snake bites — MedlinePlus Medical Encyclopedia, U.S. National Library of Medicine",
+      "url": "https://medlineplus.gov/ency/article/000031.htm",
+      "claim": "Sebagian besar spesies ular tidak berbahaya; jangan mengiris gigitan ular; segera hubungi layanan darurat",
+      "scenes": [
+        "s10-diagnosis",
+        "s15-berbisa"
+      ]
+    },
+    {
+      "short": "UMass Memorial",
+      "year": "",
+      "full": "Snakebites — UMass Memorial Health (konten WebMD Ignite)",
+      "url": "https://www.ummhealth.org/health-library/snakebites",
+      "claim": "Gigitan ular tak berbisa: cuci dengan sabun dan air, tutup longgar dengan kasa bersih",
+      "scenes": [
+        "s10-diagnosis"
+      ]
+    },
+    {
+      "short": "WHO",
+      "year": "",
+      "full": "Snakebite envenoming — Treatment, World Health Organization",
+      "url": "https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment",
+      "claim": "Insisi atau eksisi luka gigitan, mengisap, dan 'batu hitam' harus dihindari",
+      "scenes": [
+        "s14-aturan"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "energy": "T3",
+      "visualType": "blueprint",
+      "bp": "hook",
+      "transitionIn": "none",
+      "captionText": "Pak Darto memotong jarinya sendiri, gara-gara ular sebesar sedotan."
+    },
+    {
+      "id": "s02-kebun",
+      "energy": "T1",
+      "visualType": "blueprint",
+      "bp": "kebun",
+      "transitionIn": "none",
+      "captionText": "Sore itu, dia sedang mencabut rumput di belakang rumah."
+    },
+    {
+      "id": "s03-gigit",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "gigit",
+      "transitionIn": "none",
+      "captionText": "Seekor ular kecil menggigit jarinya, lalu kabur ke semak."
+    },
+    {
+      "id": "s04-panik",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "panik",
+      "transitionIn": "none",
+      "captionText": "Pak Darto panik. Dia ingat film koboi: racun harus dibuang sebelum sampai ke jantung."
+    },
+    {
+      "id": "s05-pisau",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "pisau",
+      "transitionIn": "none",
+      "captionText": "Tapi dia tidak punya pisau kecil."
+    },
+    {
+      "id": "s06-golok",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "golok",
+      "transitionIn": "none",
+      "captionText": "Yang ada cuma golok pembelah kelapa."
+    },
+    {
+      "id": "s07-tebas",
+      "energy": "T3",
+      "visualType": "blueprint",
+      "bp": "tebas",
+      "transitionIn": "none",
+      "captionText": "Satu tebasan. Satu teriakan. Satu jari melayang ke ember."
+    },
+    {
+      "id": "s08-tunggu",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "tunggu",
+      "transitionIn": "none",
+      "captionText": "Tunggu. Ceritanya belum selesai."
+    },
+    {
+      "id": "s09-puskesmas",
+      "energy": "T1",
+      "visualType": "blueprint",
+      "bp": "puskesmas",
+      "transitionIn": "none",
+      "captionText": "Di puskesmas, dokter memeriksa foto ular itu di HP tetangga."
+    },
+    {
+      "id": "s10-diagnosis",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "diagnosis",
+      "transitionIn": "none",
+      "captionText": "\"Ini ular tidak berbisa, Pak. Cukup dicuci pakai sabun dan air.\""
+    },
+    {
+      "id": "s11-lemas",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "lemas",
+      "transitionIn": "none",
+      "captionText": "Pak Darto lemas. Tapi masalahnya bukan di situ."
+    },
+    {
+      "id": "s12-tunjuk",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "tunjuk",
+      "transitionIn": "none",
+      "captionText": "Dokter menunjuk tangannya. Bekas gigitan masih ada, di jari telunjuk."
+    },
+    {
+      "id": "s13-salahjari",
+      "energy": "T3",
+      "visualType": "blueprint",
+      "bp": "salahjari",
+      "transitionIn": "none",
+      "captionText": "Yang dia potong… jari tengah."
+    },
+    {
+      "id": "s14-aturan",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "aturan",
+      "transitionIn": "none",
+      "captionText": "Kata dokter, luka gigitan ular tidak boleh diiris, apalagi dipotong."
+    },
+    {
+      "id": "s15-berbisa",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "berbisa",
+      "transitionIn": "none",
+      "captionText": "Bahkan kalau ularnya berbisa: tenang, diamkan tangannya, lalu segera ke rumah sakit."
+    },
+    {
+      "id": "s16-penutup",
+      "energy": "T1",
+      "visualType": "blueprint",
+      "bp": "penutup",
+      "transitionIn": "none",
+      "captionText": "Sekarang Pak Darto mencabut rumput pakai sarung tangan tebal. Dan tiap melihat sedotan, dia menyembunyikan tangannya."
+    }
+  ]
+}

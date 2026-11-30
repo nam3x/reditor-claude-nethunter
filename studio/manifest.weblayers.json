@@ -1,0 +1,416 @@
+{
+ "projectTitle": "Lapisan Web: Surface, Deep, Dark",
+ "mode": "short",
+ "fps": 30,
+ "audioPath": "audio/voiceover_weblayers.mp3",
+ "musicPath": "weblayers/music.wav",
+ "musicVolume": 0.1,
+ "style": {
+  "preset": "stickfigure-kokbisa",
+  "brand": "Cetakinds",
+  "caption": "poppins",
+  "confirmed": true,
+  "look": "stick"
+ },
+ "disclaimer": null,
+ "watermark": {
+  "file": "brand/watermark.png",
+  "pos": "bottom",
+  "width": 0.11,
+  "opacity": 0.9
+ },
+ "sources": [
+  {
+   "short": "Britannica",
+   "year": "",
+   "full": "deep Web — Encyclopaedia Britannica",
+   "url": "https://www.britannica.com/technology/deep-Web",
+   "claim": "Hanya sekitar 4 persen konten online yang bisa diakses bebas (surface web); sisanya deep web",
+   "scenes": [
+    "w01-hook",
+    "w02-gunung"
+   ]
+  },
+  {
+   "short": "Kaspersky",
+   "year": "",
+   "full": "Darknet, dark web, deep web, and surface web — what's the difference? — Kaspersky Daily (Leonid Grustniy, 1 Feb 2021)",
+   "url": "https://www.kaspersky.com/blog/deep-web-dark-web-darknet-surface-web-difference/38623",
+   "claim": "Surface web = bisa diindeks mesin pencari; deep web = halaman yang tidak bisa diindeks, mis. butuh kata sandi atau langganan",
+   "scenes": [
+    "w04-isi",
+    "w07-sandi"
+   ]
+  },
+  {
+   "short": "Tor Project",
+   "year": "",
+   "full": "What Tor is, how it works — Tor Project Support; Tor Browser Manual",
+   "url": "https://support.torproject.org/about-tor/how-tor-works/overview/",
+   "claim": "Tor melewatkan lalu lintas lewat tiga relay dengan enkripsi berlapis; onion services (.onion)",
+   "scenes": [
+    "w10-tor",
+    "w11-onion"
+   ]
+  },
+  {
+   "short": "Tor Project FAQ",
+   "year": "",
+   "full": "Tor Project FAQ (arsip) — Tor lahir dari proyek onion routing Naval Research Lab",
+   "url": "https://archive.torproject.org/websites/support.torproject.org/about/",
+   "claim": "Tor lahir dari proyek onion routing U.S. Naval Research Laboratory",
+   "scenes": [
+    "w13-navy"
+   ]
+  },
+  {
+   "short": "NPR",
+   "year": "",
+   "full": "BBC Launches Tor Mirror Site To Thwart Media Censorship — NPR (24 Okt 2019)",
+   "url": "https://www.npr.org/2019/10/24/773060596/bbc-launches-tor-mirror-site-to-thwart-media-censorship",
+   "claim": "BBC meluncurkan situs Tor (.onion) untuk pembaca di negara yang menyensor",
+   "scenes": [
+    "w14-bbc"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "w01-hook",
+   "shot": "phone",
+   "mood": "day",
+   "visualType": "stick",
+   "captionText": "Yang kamu lihat di Google, cuma sekitar empat persen dari internet.",
+   "energy": "T3",
+   "ui": [
+    {
+     "type": "search",
+     "at": "google"
+    },
+    {
+     "type": "counter",
+     "to": 4,
+     "suffix": "%",
+     "at": "empat"
+    }
+   ],
+   "expr": "smug"
+  },
+  {
+   "id": "w02-gunung",
+   "shot": "reveal",
+   "mood": "day",
+   "visualType": "stick",
+   "captionText": "Sisanya tersembunyi di bawah, berlapis seperti gunung es.",
+   "anchor": "sisanya tersembunyi di",
+   "ui": [
+    {
+     "type": "tag",
+     "text": "GUNUNG ES",
+     "at": "gunung"
+    }
+   ],
+   "expr": "shock"
+  },
+  {
+   "id": "w03-surface",
+   "shot": "tip",
+   "mood": "day",
+   "visualType": "stick",
+   "captionText": "Lapisan pertama, surface web.",
+   "anchor": "lapisan pertama surface",
+   "ui": [
+    {
+     "type": "tag",
+     "text": "SURFACE WEB",
+     "color": "#22C55E",
+     "at": "surface"
+    }
+   ],
+   "expr": "happy",
+   "pose": "wave"
+  },
+  {
+   "id": "w04-isi",
+   "shot": "tip",
+   "mood": "day",
+   "visualType": "stick",
+   "captionText": "Semua yang bisa dicari Google. Berita, video, toko online.",
+   "anchor": "semua yang bisa",
+   "ui": [
+    {
+     "type": "chips",
+     "items": [
+      {
+       "t": "📰 berita",
+       "at": "berita"
+      },
+      {
+       "t": "▶ video",
+       "at": "video"
+      },
+      {
+       "t": "🛒 toko online",
+       "at": "toko"
+      }
+     ]
+    }
+   ],
+   "expr": "happy",
+   "pose": "point"
+  },
+  {
+   "id": "w05-deep",
+   "shot": "dive",
+   "mood": "water",
+   "visualType": "stick",
+   "captionText": "Tapi turun sedikit, kamu masuk deep web.",
+   "anchor": "tapi turun sedikit",
+   "ui": [
+    {
+     "type": "tag",
+     "text": "DEEP WEB",
+     "color": "#38BDF8",
+     "at": "deep"
+    }
+   ],
+   "expr": "worried",
+   "pose": "swim"
+  },
+  {
+   "id": "w06-seram",
+   "shot": "face",
+   "mood": "water",
+   "visualType": "stick",
+   "captionText": "Kedengarannya seram? Padahal kamu ke sana setiap hari.",
+   "anchor": "kedengarannya seram padahal",
+   "ui": [
+    {
+     "type": "mark",
+     "text": "?",
+     "at": "seram"
+    }
+   ],
+   "expr": "scared",
+   "expr2": {
+    "expr": "smug",
+    "at": "padahal"
+   }
+  },
+  {
+   "id": "w07-sandi",
+   "shot": "board",
+   "mood": "water",
+   "visualType": "stick",
+   "captionText": "Kotak emailmu, akun bankmu, kelas onlinemu. Semua terkunci kata sandi, jadi Google tidak bisa melihatnya.",
+   "anchor": "kotak emailmu akun",
+   "ui": [
+    {
+     "type": "locks",
+     "items": [
+      {
+       "t": "Email",
+       "at": "emailmu"
+      },
+      {
+       "t": "Akun bank",
+       "at": "bankmu"
+      },
+      {
+       "t": "Kelas online",
+       "at": "kelas"
+      }
+     ],
+     "lockAt": "terkunci"
+    }
+   ],
+   "expr": "neutral"
+  },
+  {
+   "id": "w08-dark",
+   "shot": "abyss",
+   "mood": "dark",
+   "visualType": "stick",
+   "captionText": "Nah, di dasar paling gelap, ada dark web.",
+   "anchor": "nah di dasar",
+   "ui": [
+    {
+     "type": "tag",
+     "text": "DARK WEB",
+     "color": "#EF4444",
+     "at": "dark"
+    }
+   ],
+   "expr": "scared",
+   "pose": "swim"
+  },
+  {
+   "id": "w09-tolak",
+   "shot": "abyss",
+   "mood": "dark",
+   "visualType": "stick",
+   "captionText": "Di sini, peramban biasa tidak bisa masuk.",
+   "anchor": "disini peramban biasa",
+   "ui": [
+    {
+     "type": "browser",
+     "at": "peramban"
+    },
+    {
+     "type": "stamp",
+     "text": "DITOLAK",
+     "at": "tidak"
+    }
+   ],
+   "expr": "confused"
+  },
+  {
+   "id": "w10-tor",
+   "shot": "relay",
+   "mood": "dark",
+   "visualType": "stick",
+   "captionText": "Kamu butuh Tor, yang melempar koneksimu lewat tiga server, berlapis-lapis seperti bawang.",
+   "anchor": "kamu butuh tor",
+   "ui": [
+    {
+     "type": "relays",
+     "at": "tiga"
+    },
+    {
+     "type": "onion",
+     "at": "bawang"
+    },
+    {
+     "type": "tag",
+     "text": "TOR",
+     "color": "#A855F7",
+     "at": "tor"
+    }
+   ],
+   "expr": "neutral"
+  },
+  {
+   "id": "w11-onion",
+   "shot": "abyss",
+   "mood": "dark",
+   "visualType": "stick",
+   "captionText": "Alamatnya pun aneh, berakhiran titik onion.",
+   "anchor": "alamatnya pun aneh",
+   "ui": [
+    {
+     "type": "address",
+     "at": "alamatnya",
+     "hiAt": "onion"
+    }
+   ],
+   "expr": "squint"
+  },
+  {
+   "id": "w12-jahat",
+   "shot": "hoods",
+   "mood": "danger",
+   "visualType": "stick",
+   "captionText": "Memang, banyak kejahatan bersembunyi di sini.",
+   "anchor": "memang banyak kejahatan",
+   "ui": [
+    {
+     "type": "tag",
+     "text": "⚠ BERBAHAYA",
+     "color": "#EF4444",
+     "at": "kejahatan"
+    }
+   ],
+   "expr": "scared"
+  },
+  {
+   "id": "w13-navy",
+   "shot": "lab",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Tapi tunggu. Teknologi ini justru lahir dari laboratorium Angkatan Laut Amerika.",
+   "anchor": "tapi tunggu teknologi",
+   "transitionIn": "flash",
+   "energy": "T3",
+   "ui": [
+    {
+     "type": "tag",
+     "text": "U.S. NAVAL RESEARCH LAB",
+     "color": "#1D3A5F",
+     "at": "laboratorium"
+    }
+   ],
+   "expr": "shock"
+  },
+  {
+   "id": "w14-bbc",
+   "shot": "news",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Dan BBC punya situs dark web sendiri, supaya beritanya tetap bisa dibaca di negara yang menyensornya.",
+   "anchor": "dan bbc punya",
+   "ui": [
+    {
+     "type": "yearCard",
+     "year": "2019",
+     "chip": "BBC .onion",
+     "at": "bbc"
+    },
+    {
+     "type": "cross",
+     "at": "menyensornya"
+    }
+   ],
+   "expr": "happy",
+   "pose": "point"
+  },
+  {
+   "id": "w15-moral",
+   "shot": "split",
+   "mood": "dusk",
+   "visualType": "stick",
+   "captionText": "Jadi yang gelap belum tentu jahat. Yang terang juga belum tentu aman.",
+   "anchor": "jadi yang gelap",
+   "ui": [
+    {
+     "type": "stamp",
+     "text": "BELUM TENTU JAHAT",
+     "at": "jahat"
+    },
+    {
+     "type": "stamp2",
+     "text": "BELUM TENTU AMAN",
+     "at": "aman"
+    }
+   ],
+   "expr": "smug",
+   "energy": "T2"
+  },
+  {
+   "id": "w16-cta",
+   "shot": "tip",
+   "mood": "day",
+   "visualType": "stick",
+   "captionText": "Pencet tombol ikuti buat tambah wawasan bareng Cetakinds.",
+   "anchor": "pencet tombol ikuti",
+   "endcard": true,
+   "expr": "happy",
+   "pose": "wave"
+  },
+  {
+   "id": "w17-loop",
+   "shot": "phone",
+   "mood": "day",
+   "visualType": "stick",
+   "captionText": "Dan lain kali kamu buka Google, ingat.",
+   "anchor": "dan lain kali",
+   "ui": [
+    {
+     "type": "search",
+     "at": "google"
+    }
+   ],
+   "expr": "neutral",
+   "loop": true
+  }
+ ]
+}

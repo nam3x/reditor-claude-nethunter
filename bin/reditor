@@ -27,6 +27,8 @@ ALUR CEPAT (editor ffmpeg, tanpa browser — paling ringan di HP):
   reditor edit auto [9:16|16:9]  susun edit.json otomatis dari raw-footage/
   reditor edit preview           render cepat 540p  -> out/edit_final_preview.mp4
   reditor edit render            render final 1080p -> out/edit_final.mp4
+  reditor fx list                katalog efek ala CapCut (teks di belakang orang, glitch, shake, transisi preset, teks animasi)
+  reditor fx coba <klip> --fx '[{"type":"textBehind","text":"HALO"}]'   uji 1 efek -> out/fx_coba.mp4 + .jpg
 
 ALUR MOTION GRAPHIC (Remotion storyteller):
   reditor link                   salin raw-footage/ referensi/ VO/ Musik/ VFX/ ke studio/public/
@@ -40,6 +42,7 @@ ALUR SHORTS BEAT (video-editor-shorts: footage + musik, sinkron ketukan, kartu 3
   reditor shorts init [dtk]      draf plan.json (drop di detik ~15)  [--title --artist]
   reditor shorts sheet           cek crop tiap shot -> analisis/shots_sheet.jpg
   reditor shorts build           potong klip 3:4, lacak wajah/badan, outline, mastering musik
+  reditor shorts fx              terapkan ulang effect/face dari plan.json (tanpa potong/lacak ulang)
   reditor shorts render [vN]     render per potongan + mux audio -> studio/out/ShortsBeat_vN.mp4
   reditor beats <audio>          deteksi BPM/beat/downbeat/drop -> analisis/beats.json
   reditor track [video|--all]    lacak wajah/badan -> tracks/*.json (motion control, cx)
@@ -64,6 +67,9 @@ LAINNYA:
   reditor setup                  jalankan installer NetHunter (apt + npm + pip)
   reditor vfx [--with-music]     buat ulang paket VFX prosedural di VFX/
   reditor graph                  perbarui peta kode graphify (graphify-out/)
+  reditor stok cari "kata" [--foto] [--vertikal]   cari footage/foto Pixabay & Pexels
+  reditor stok ambil pixabay:<id> [--foto]         unduh ke raw-footage/ (+ kredit di .kredit.json)
+  reditor web [--host H --port P] antarmuka web lokal: unggah bahan, edit, pratinjau, chat Claude (port 8787)
   reditor export                 salin out/*.mp4 ke /sdcard/Movies/reditor (galeri HP)
   reditor clean                  hapus file antara .reditor-work/ (cache klip)
 EOF
@@ -188,7 +194,7 @@ case "${1:-help}" in
               case "$sub" in
                 init)    if [[ "${1:-}" =~ ^[0-9.]+$ ]]; then sec="$1"; shift; else sec=30; fi
                          python3 "$ROOT/editor/shorts_plan.py" init --seconds "$sec" "$@" ;;
-                analyze|sheet|build) python3 "$ROOT/editor/shorts_plan.py" "$sub" "$@" ;;
+                analyze|sheet|build|fx) python3 "$ROOT/editor/shorts_plan.py" "$sub" "$@" ;;
                 render)  cd "$STUDIO"; bash scripts/render_chunks.sh ShortsBeat "${REDITOR_CHUNK:-300}" "${1:-v1}" ;;
                 *) echo "reditor shorts analyze|init [dtk]|sheet|build|render [vN]" ;;
               esac ;;
@@ -196,9 +202,13 @@ case "${1:-help}" in
   track)      shift; if [ $# -eq 0 ]; then set -- --all; fi; python3 "$ROOT/editor/track.py" "$@" ;;
   models)     mkdir -p "$ROOT/editor/models"; cd "$ROOT/editor/models"
               [ -s u2net_human_seg.onnx ] || curl -fL --retry 3 -o u2net_human_seg.onnx https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net_human_seg.onnx
+              [ -s u2netp.onnx ] || curl -fL --retry 3 -o u2netp.onnx https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
               [ -s haarcascade_frontalface_alt2.xml ] || curl -fsSL -o haarcascade_frontalface_alt2.xml https://raw.githubusercontent.com/opencv/opencv/4.x/data/haarcascades/haarcascade_frontalface_alt2.xml
               ls -la "$ROOT/editor/models" ;;
   vfx)        shift; bash "$ROOT/editor/gen_vfx.sh" "$ROOT/VFX" 4 "${1:-}" ;;
+  stok)       shift; exec python3 "$ROOT/editor/stok.py" "$@" ;;
+  fx)         shift; exec python3 "$ROOT/editor/fx.py" "${@:-list}" ;;
+  web)        shift; exec python3 "$ROOT/web/server.py" "$@" ;;
   graph)      need graphify || { c_err "graphify belum ada: pip install --break-system-packages graphifyy"; exit 1; }
               graphify update "$ROOT" ;;
   kantor)     shift; need npm || { c_err "npm belum ada: reditor setup"; exit 1; }
