@@ -37,6 +37,14 @@ ALUR MOTION GRAPHIC (Remotion storyteller):
   reditor sheet [Komposisi]      contact sheet seluruh video
   reditor render [short|full|highlight]   render final Remotion
 
+STICK EXPLAINER (preset S1 Cetakinds, cukup isi manifest — tanpa kode baru):
+  reditor stick new <slug>                buat studio/projects/<slug>/ (kosakata: studio/projects/README.md)
+  reditor stick transcribe <slug> <vo>    VO -> transkrip per kata
+  reditor stick build <slug>              sync + ejaan takarir + musik/SFX prosedural
+  reditor stick still <slug> [frame..]    contact sheet inspeksi
+  reditor stick thumb <slug>              thumbnail 16:9 (varian) + cover Shorts
+  reditor stick render <slug> [vN]        final + loudness 2-pass -14 LUFS + .srt + caption.txt + galeri
+
 ALUR SHORTS BEAT (video-editor-shorts: footage + musik, sinkron ketukan, kartu 3:4):
   reditor shorts analyze         grid footage + beat/drop musik -> analisis/
   reditor shorts init [dtk]      draf plan.json (drop di detik ~15)  [--title --artist]
@@ -222,6 +230,7 @@ case "${1:-help}" in
                 *) c_err "reditor kantor [dev|build|test|rekam out.mp4]"; exit 1 ;;
               esac ;;
   lapor)      shift; python3 "$ROOT/editor/lapor.py" "$@" ;;
+  stick)      shift; exec python3 "$ROOT/editor/stick.py" "$@" ;;
   sfx)        shift; bash "$ROOT/editor/sfx_qc.sh" "$@" ;;
   export)     cmd_export ;;
   clean)      rm -rf -- "$ROOT/.reditor-work" && c_ok "cache klip dihapus" ;;

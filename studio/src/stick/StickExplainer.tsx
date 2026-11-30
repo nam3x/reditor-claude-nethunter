@@ -5,20 +5,21 @@ import { useThree } from '@react-three/fiber';
 import {
   AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing,
 } from 'remotion';
-import tl from '../timeline.hp128.json';
+import tl from '../timeline.stick.json';
 import { G, Inked } from './toon';
 import { Stickman, type Expr, type Pose } from './Stickman';
 
 /**
- * Shorts "HP 128GB kok sisa segini?" — preset Stick-figure Cetakinds (9:16), Sudut A.
- * Satu ThreeCanvas (kamar hangat), elemen layar 2D di atasnya. Tokoh oranye = penonton, tokoh navy bertopi = "Sistem".
- * UI HP sengaja generik (bukan tampilan merek mana pun).
+ * Stick Explainer — komposisi UMUM preset Stick-figure Cetakinds (9:16), dikendalikan sepenuhnya oleh manifest proyek.
+ * Proyek: studio/projects/<slug>/manifest.json  ->  `reditor stick <slug>` menulis src/timeline.stick.json + audio.
+ * Kosakata manifest (shot, ui, sfx, flag adegan): studio/projects/README.md. Proyek pertama: projects/hp128.
+ * Satu ThreeCanvas (kamar hangat), elemen layar 2D di atasnya. UI HP sengaja generik (bukan tampilan merek mana pun).
  */
 type Any = Record<string, any>;
 type W = { word: string; startFrame: number; endFrame: number };
 const T = tl as Any;
 const scenes: Any[] = T.fullScenes;
-export const HP128_TOTAL: number = T.fullDurationInFrames;
+export const STICK_TOTAL: number = T.fullDurationInFrames;
 
 const POP = '"Poppins", "Inter", sans-serif';
 const MONO = '"JetBrains Mono", monospace';
@@ -60,6 +61,7 @@ function rig(s: Any, lf: number): Rig {
     case 'board': return { cam: [0.55 + drift, 1.85, 6.2 * push], look: [0.55, 1.55, -0.6], who: { pos: [-0.5, 0, 0], rotY: 0.35, pose } };
     case 'under': return { cam: [drift, 2.9, 8.4 * push], look: [0, 2.5, 0], who: { pos: [0, 0, 0], pose } };
     case 'desk': return { cam: [-1.3 + drift, 1.9, 4.6 * push], look: [-1.9, 1.15, -1.1], who: { pos: [-0.9, 0, -0.3], rotY: -0.5, pose } };
+    case 'thumb': return { cam: [-0.95, 1.72, 3.0], look: [-0.75, 1.62, 0], who: { pos: [0, 0, 0], rotY: -0.25, pose } };
     case 'duo': return { cam: [drift, 1.75, 6.6 * push], look: [0, 1.6, 0], duo: true, bigPhone: true };
     case 'tip': default: return { cam: [0.9 + drift, 2.1, 5.2 * push], look: [0, 1.3, 0], who: { pos: [0, 0, 0], pose } };
   }
@@ -405,9 +407,8 @@ const Ui: React.FC<{ s: Any; u: Any }> = ({ s, u }) => {
 };
 
 /* ======================================================= takarir frasa-sorot */
-const KEY = new Set(['giga', 'gb', 'pabrik', 'komputer', 'miliar', 'byte', 'windows', 'android', 'iphone', 'sistem', 'format', 'apple', 'ketipu', 'basi',
-  'tunggu', 'pengaturan', 'penyimpanan', 'cetakinds', 'seratus', 'sembilan', 'belas', 'delapan', 'seribu', 'kecil', 'rumah', 'operasi']);
-const BIG = new Set(['ketipu', 'basi', 'tunggu', 'sistem', 'kecil']);
+const KEY = new Set<string>(['cetakinds', ...((T.keywords as string[]) ?? [])].map(norm));
+const BIG = new Set<string>(((T.bigWords as string[]) ?? []).map(norm));
 
 function groups(words: W[]) {
   const out: { words: W[]; start: number }[] = [];
@@ -501,19 +502,15 @@ const EndCard: React.FC<{ s: Any }> = ({ s }) => {
 
 /* ======================================================= SFX: suara yang bikin penasaran */
 type Cue = { at: number; file: string; vol: number };
-const F = (n: string) => `hp128/${n}.wav`;
+const F = (n: string) => (n.includes('/') ? n : `stick/kit/${n}.wav`);
 function cues(): Cue[] {
   const out: Cue[] = [];
   const add = (at: number, n: string, vol = 0.45) => out.push({ at, file: F(n), vol: vol * 0.6 }); // puncak SFX ≥ 6 dB di bawah VO
   scenes.forEach((s, i) => {
     const at = atOf(s);
     const S0 = s.startFrame;
-    if (s.id === 'h01-hook') { add(0, 'sfx_hum', 0.5); add(S0 + at('segini', 0.6), 'sfx_notif', 0.5); }
-    if (s.id === 'h02-tipu') add(S0 + at('basi', 0.8), 'motif_q', 0.55); // motif 3 nada menggantung: loop dibuka
-    if (s.id === 'h07-tunggu') add(S0, 'sfx_tapestop', 0.6); // lalu hening total
-    if (s.id === 'h11-kemana') { add(S0 + at('sisanya', 0.4), 'motif_q', 0.55); add(S0 + at('sisanya', 0.4) + 6, 'sfx_riser', 0.4); }
-    if (s.id === 'h15-apple') add(S0, 'sfx_impact', 0.6); // puncak (nilai 10)
-    if (s.id === 'h16-rumah') add(S0 + at('ketipu', 0.3), 'motif_res', 0.55); // motif selesai di D mayor
+    // SFX khusus adegan dari manifest: {"file": "motif_q", "at": "kata" | (kosong = awal adegan), "frac": 0.5, "offset": 6, "vol": 0.55}
+    (s.sfx ?? []).forEach((x: Any) => add(S0 + (x.at || x.frac != null ? at(x.at, x.frac ?? 0) : 0) + (x.offset ?? 0), x.file, x.vol ?? 0.45));
     if (i > 0 && s.transitionIn !== 'flash' && s.transitionIn !== 'cut' && s.shot !== scenes[i - 1].shot) add(S0, 'sfx_whoosh', 0.32);
     (s.ui ?? []).forEach((u: Any) => {
       const f = S0 + at(u.at, 0.2);
@@ -542,7 +539,7 @@ function cues(): Cue[] {
 const CUES = cues();
 
 /* ======================================================= komposisi */
-export const Hp128: React.FC = () => {
+export const StickExplainer: React.FC = () => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const si = Math.max(0, scenes.findIndex((s) => frame >= s.startFrame && frame < s.startFrame + s.durationInFrames));
@@ -583,6 +580,41 @@ export const Hp128: React.FC = () => {
           <Audio src={staticFile(c.file)} volume={c.vol} />
         </Sequence>
       ))}
+    </AbsoluteFill>
+  );
+};
+
+/* ======================================================= thumbnail 16:9 (reditor stick thumb) */
+const THUMB_EXPR: Expr[] = ['shock', 'smug', 'worried', 'confused'];
+const THUMB_BG = ['#FFCF49', '#8ED1FC', '#F7EBD5', '#FDA4AF'];
+/** Thumbnail 1280x720: tokoh close-up kanan + teks besar kiri (≤ 4 kata/baris). props: text, variant (0..3). */
+export const StickThumb: React.FC<{ text: string; variant?: number }> = ({ text, variant = 0 }) => {
+  const { width, height } = useVideoConfig();
+  const v = variant % 4;
+  const s = { id: 'thumb', shot: 'thumb', mood: 'indoor', startFrame: 0, durationInFrames: 1, pose: v === 1 ? 'point' : 'idle' };
+  const words = (text || '').split(/\s+/);
+  const lines: string[] = [];
+  words.forEach((w) => {
+    const last = lines[lines.length - 1];
+    if (last && (last + ' ' + w).length <= 11) lines[lines.length - 1] = `${last} ${w}`;
+    else lines.push(w);
+  });
+  const size = lines.length > 3 ? 96 : 120;
+  return (
+    <AbsoluteFill style={{ background: THUMB_BG[v] }}>
+      <ThreeCanvas width={width} height={height} camera={{ fov: 50, near: 0.1, far: 200, position: [0, 2, 5] }} gl={{ antialias: true }} dpr={1} linear={false}>
+        <World s={s} lf={0} frame={0} expr={THUMB_EXPR[v]!} talk={false} />
+      </ThreeCanvas>
+      <AbsoluteFill style={{ background: 'linear-gradient(90deg, rgba(20,16,30,0.55) 0%, rgba(20,16,30,0.25) 48%, rgba(0,0,0,0) 62%)' }} />
+      <div style={{ position: 'absolute', left: 56, top: 0, bottom: 0, width: 760, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4 }}>
+        {lines.map((l, i) => (
+          <div key={i} style={{ fontFamily: POP, fontWeight: 900, fontSize: size, lineHeight: 1.02, color: i === lines.length - 1 ? YELLOW : '#fff',
+            WebkitTextStroke: `16px ${INK}`, paintOrder: 'stroke fill', textShadow: '0 10px 0 rgba(0,0,0,0.35)', transform: `rotate(${-2 + (i % 2) * 1.5}deg)` }}>{l}</div>
+        ))}
+      </div>
+      <div style={{ position: 'absolute', right: 28, bottom: 22, fontFamily: POP, fontWeight: 800, fontSize: 30, color: '#fff', background: NAVY, borderRadius: 999, padding: '6px 20px', border: `4px solid ${INK}` }}>
+        cetak<span style={{ color: ORANGE }}>inds</span>
+      </div>
     </AbsoluteFill>
   );
 };

@@ -3,7 +3,7 @@
  "mode": "short",
  "fps": 30,
  "audioPath": "audio/voiceover_hp128gb.mp3",
- "musicPath": "hp128/music.wav",
+ "musicPath": "stick/hp128/music.wav",
  "musicVolume": 0.14,
  "style": {
   "preset": "stickfigure-kokbisa",
@@ -13,6 +13,63 @@
   "look": "stick"
  },
  "disclaimer": null,
+ "keywords": [
+  "giga",
+  "gb",
+  "pabrik",
+  "komputer",
+  "miliar",
+  "byte",
+  "windows",
+  "android",
+  "iphone",
+  "sistem",
+  "format",
+  "apple",
+  "ketipu",
+  "basi",
+  "tunggu",
+  "pengaturan",
+  "penyimpanan",
+  "seratus",
+  "sembilan",
+  "belas",
+  "delapan",
+  "seribu",
+  "kecil",
+  "rumah",
+  "operasi"
+ ],
+ "bigWords": [
+  "ketipu",
+  "basi",
+  "tunggu",
+  "sistem",
+  "kecil"
+ ],
+ "thumbnail": {
+  "text": [
+   "128GB KOK SISA SEGINI?",
+   "BUKAN KETIPU!",
+   "GB vs GiB SUDAH BASI"
+  ],
+  "coverFrame": 20
+ },
+ "upload": {
+  "title": "Kok Bisa HP 128GB Cuma Sisa Segini? Ternyata Bukan Ketipu",
+  "description": "Beli HP 128GB, tapi memori yang bisa dipakai jauh lebih sedikit? Penjelasan \"GB vs GiB\" yang sering kamu dengar ternyata sudah basi untuk HP zaman sekarang. Android sejak versi 8 dan iPhone sekarang sudah menghitung penyimpanan dengan cara yang sama seperti pabrik. Lalu ke mana sisanya? Cek bagian \"Sistem\" di menu Penyimpanan HP kamu.\n\nSistem di HP kamu makan berapa giga? Tulis di komentar!\n\nCatatan: tampilan menu HP di video adalah ilustrasi generik; nama menu bisa sedikit berbeda di tiap merek.",
+  "hashtags": [
+   "#memorihppenuh",
+   "#tipshp",
+   "#kokbisa",
+   "#android",
+   "#iphone",
+   "#penyimpananhp",
+   "#faktaunik",
+   "#cetakinds",
+   "#shorts"
+  ]
+ },
  "sources": [
   {
    "short": "Apple Support",
@@ -83,7 +140,19 @@
    "expr2": {
     "expr": "shock",
     "at": "segini"
-   }
+   },
+   "sfx": [
+    {
+     "file": "sfx_hum",
+     "vol": 0.5
+    },
+    {
+     "file": "sfx_notif",
+     "at": "segini",
+     "frac": 0.6,
+     "vol": 0.5
+    }
+   ]
   },
   {
    "id": "h02-tipu",
@@ -109,7 +178,15 @@
    "expr2": {
     "expr": "smug",
     "at": "bukan"
-   }
+   },
+   "sfx": [
+    {
+     "file": "motif_q",
+     "at": "basi",
+     "frac": 0.8,
+     "vol": 0.55
+    }
+   ]
   },
   {
    "id": "h03-populer",
@@ -206,7 +283,14 @@
     }
    ],
    "expr": "shock",
-   "freeze": true
+   "freeze": true,
+   "musicMute": true,
+   "sfx": [
+    {
+     "file": "sfx_tapestop",
+     "vol": 0.6
+    }
+   ]
   },
   {
    "id": "h08-windows",
@@ -286,7 +370,22 @@
      "at": "sisanya"
     }
    ],
-   "expr": "confused"
+   "expr": "confused",
+   "sfx": [
+    {
+     "file": "motif_q",
+     "at": "sisanya",
+     "frac": 0.4,
+     "vol": 0.55
+    },
+    {
+     "file": "sfx_riser",
+     "at": "sisanya",
+     "frac": 0.4,
+     "offset": 6,
+     "vol": 0.4
+    }
+   ]
   },
   {
    "id": "h12-buka",
@@ -360,7 +459,13 @@
     }
    ],
    "expr": "shock",
-   "pose": "point"
+   "pose": "point",
+   "sfx": [
+    {
+     "file": "sfx_impact",
+     "vol": 0.6
+    }
+   ]
   },
   {
    "id": "h16-rumah",
@@ -384,7 +489,15 @@
    ],
    "expr": "happy",
    "energy": "T2",
-   "resolve": true
+   "major": true,
+   "sfx": [
+    {
+     "file": "motif_res",
+     "at": "ketipu",
+     "frac": 0.3,
+     "vol": 0.55
+    }
+   ]
   },
   {
    "id": "h17-komen",

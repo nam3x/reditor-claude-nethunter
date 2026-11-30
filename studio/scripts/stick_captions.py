@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Pakai ejaan captionText untuk takarir (waktu tetap dari transkrip Whisper).
-Whisper salah dengar ("1mb", "pembul", "cetakin", "basih") dan menggabung "128GB"; token captionText diselaraskan ke
+Whisper sering salah dengar (mis. "1mb", "cetakin") dan menggabung angka+satuan ("128GB"); token captionText diselaraskan ke
 kata Whisper dengan difflib. Blok yang tidak cocok dibagi rata di rentang waktu blok Whisper yang sejajar.
 """
 import difflib, json, re, sys
 
-path = sys.argv[1] if len(sys.argv) > 1 else "src/timeline.hp128.json"
+path = sys.argv[1] if len(sys.argv) > 1 else "src/timeline.stick.json"
 T = json.load(open(path, encoding="utf-8"))
 EQ = {"gb": "giga", "giga": "giga", "disitulah": "di situlah", "kemana": "ke mana"}
 

@@ -7,7 +7,7 @@ import { loadFonts } from './fonts';
 import { ShortsBeat, shortsData } from './shorts/ShortsBeat';
 import { EraShort, SHORT_TOTAL } from './era/EraShort';
 import { WebLayers, WEB_TOTAL } from './stick/WebLayers';
-import { Hp128, HP128_TOTAL } from './stick/Hp128';
+import { StickExplainer, StickThumb, STICK_TOTAL } from './stick/StickExplainer';
 import { FgRecap, FG_TOTAL } from './fg4/FgRecap';
 
 loadFonts();
@@ -51,8 +51,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="EraShort" component={EraShort} durationInFrames={Math.max(1, SHORT_TOTAL)} fps={fps} width={1080} height={1920} />
     {/* Shorts stickman "Lapisan Web" (preset Stick-figure Cetakinds) */}
     <Composition id="WebLayers" component={WebLayers} durationInFrames={Math.max(1, WEB_TOTAL)} fps={30} width={1080} height={1920} />
-    {/* Shorts stickman "HP 128GB kok sisa segini" (preset S1 Cetakinds) */}
-    <Composition id="Hp128" component={Hp128} durationInFrames={Math.max(1, HP128_TOTAL)} fps={30} width={1080} height={1920} />
+    {/* Stick Explainer umum (preset S1 Cetakinds): proyek aktif = src/timeline.stick.json (`reditor stick <slug>`) */}
+    <Composition id="StickExplainer" component={StickExplainer} durationInFrames={Math.max(1, STICK_TOTAL)} fps={30} width={1080} height={1920} />
+    {/* Thumbnail 16:9 Stick Explainer (`reditor stick thumb`) */}
+    <Composition id="StickThumb" component={StickThumb} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{ text: 'KOK BISA?', variant: 0 }} />
     {/* Recap Family Gathering 9:16 ±90 dtk (footage + MG M4/M8/M2/M5) */}
     <Composition id="FgRecap" component={FgRecap} durationInFrames={Math.max(1, FG_TOTAL)} fps={30} width={1080} height={1920} />
     {/* Mode Shorts Beat (video-editor-shorts): footage + musik, kartu 3:4, sinkron ketukan */}
