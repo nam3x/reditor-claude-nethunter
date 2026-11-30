@@ -11,6 +11,12 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
 - Tiga alur: `reditor edit` (ffmpeg, footage + VO), `reditor shorts` (Shorts sinkron beat dari footage + musik,
   aturan dari skill video-editor-shorts di `references/shorts-beat.md`), dan `studio/` Remotion (motion graphic).
 
+## Tim agen & kantor
+- Permintaan channel (ide, niche, naskah, editing, VFX, SFX) → `references/tim-agen.md`; musik/SFX/mix → `references/sfx-spesialis.md`.
+- Setelah naskah voiceover selesai: berhenti, tunggu VO pengguna.
+- Selesai tiap agen: `reditor lapor <ide|niche|naskah|editor|vfx|sfx> "ringkasan" ...` (dashboard `kantor/`, jangan ubah kode kantor kecuali diminta).
+- `kantor/` adalah proyek Vite terpisah (aturan di `kantor/AGENTS.md`); kredit & lisensi Maliki Saputra wajib dipertahankan.
+
 ## Peta kode (graphify)
 - Sebelum membaca banyak file, baca `graphify-out/GRAPH_REPORT.md` atau jalankan `graphify explain "NamaKomponen"` /
   `graphify path "A" "B"`. Perbarui setelah menambah/menghapus/mengganti nama komponen: `reditor graph`

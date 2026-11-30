@@ -45,6 +45,19 @@ ALUR SHORTS BEAT (video-editor-shorts: footage + musik, sinkron ketukan, kartu 3
   reditor track [video|--all]    lacak wajah/badan -> tracks/*.json (motion control, cx)
   reditor models                 unduh model u2net_human_seg (±176 MB) + Haar ke editor/models/
 
+TIM AGEN & KANTOR 3D (Studio Cetakinds):
+  reditor kantor [dev|build|test|rekam out.mp4]   dashboard 6 agen di http://localhost:5173 (buka di browser HP)
+  reditor lapor <agen> "ringkasan" [--menunggu X] [--mendesak X] [--angka "Label=nilai"]   agen: ide niche naskah editor vfx sfx
+  reditor lapor --lihat          tampilkan laporan semua agen
+
+SFX SPESIALIS (sound design 10 langkah, langkah 08–10):
+  reditor sfx eq <musik> <out> [dB]          potong pita bicara 1–4 kHz di musik
+  reditor sfx jarak <vo> <musik> [amb]       cek selisih LU (musik >=18, ambience >=15 di bawah VO)
+  reditor sfx mix <vo> <musik> [amb] [sfx] <out>   ducking + loudness -14 LUFS / TP -1.5
+  reditor sfx ukur <file...>                 I / LRA / true peak
+  reditor sfx hp <mix>                       simulasi speaker HP (dengar sebelum kirim)
+  reditor sfx fase <mix>                     cek aman saat HP mono
+
 LAINNYA:
   reditor setup                  jalankan installer NetHunter (apt + npm + pip)
   reditor vfx [--with-music]     buat ulang paket VFX prosedural di VFX/
@@ -185,6 +198,18 @@ case "${1:-help}" in
   vfx)        shift; bash "$ROOT/editor/gen_vfx.sh" "$ROOT/VFX" 4 "${1:-}" ;;
   graph)      need graphify || { c_err "graphify belum ada: pip install --break-system-packages graphifyy"; exit 1; }
               graphify update "$ROOT" ;;
+  kantor)     shift; need npm || { c_err "npm belum ada: reditor setup"; exit 1; }
+              cd "$ROOT/kantor"; [ -d node_modules ] || npm install --no-audit --no-fund
+              case "${1:-dev}" in
+                dev)   c_ok "Kantor 3D: buka http://localhost:5173 di browser HP (?timelapse=1 untuk satu hari dipercepat)"; npm run dev -- --host 127.0.0.1 ;;
+                build) npm run build ;;
+                test)  npm test ;;
+                rekam) shift; CHROME="${CHROME:-${REDITOR_BROWSER:-}}"; export CHROME; [ -n "$CHROME" ] || unset CHROME
+                       c_warn "jalankan 'reditor kantor dev' di terminal lain dulu"; npm run rekam -- "${1:-$ROOT/out/kantor.mp4}" "${@:2}" ;;
+                *) c_err "reditor kantor [dev|build|test|rekam out.mp4]"; exit 1 ;;
+              esac ;;
+  lapor)      shift; python3 "$ROOT/editor/lapor.py" "$@" ;;
+  sfx)        shift; bash "$ROOT/editor/sfx_qc.sh" "$@" ;;
   export)     cmd_export ;;
   clean)      rm -rf -- "$ROOT/.reditor-work" && c_ok "cache klip dihapus" ;;
   help|-h|--help) usage ;;

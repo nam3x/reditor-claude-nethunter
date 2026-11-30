@@ -9,6 +9,7 @@
 #   REDITOR_SKIP_CLAUDE=1    lewati pemasangan Claude Code
 #   REDITOR_SKIP_CHROMIUM=1  lewati chromium apt (fallback browser Remotion)
 #   REDITOR_SKIP_MODELS=1    lewati unduhan model u2net (±176 MB)
+#   REDITOR_SKIP_KANTOR=1    lewati npm install dashboard kantor/
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 say()  { printf '\n\033[1;36m== %s\033[0m\n' "$*"; }
@@ -39,13 +40,13 @@ $SUDO apt-get install -y --no-install-recommends "${avail[@]}"
 
 say "2. Node.js >= 18"
 NODE_MAJOR=0; command -v node >/dev/null && NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]')
-if [ "$NODE_MAJOR" -lt 18 ]; then
+if [ "$NODE_MAJOR" -lt 20 ]; then
   $SUDO apt-get install -y nodejs npm || true
   NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)
 fi
 if [ "$NODE_MAJOR" -lt 18 ]; then
   warn "Node repo terlalu lama -> pasang Node 22 LTS dari nodejs.org (arm64)"
-  NV=v22.11.0; NA=$([ "$ARCH" = "x86_64" ] && echo x64 || echo arm64)
+  NV=v22.12.0; NA=$([ "$ARCH" = "x86_64" ] && echo x64 || echo arm64)
   curl -fsSL "https://nodejs.org/dist/$NV/node-$NV-linux-$NA.tar.xz" -o /tmp/node.tar.xz
   $SUDO tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 && rm -f /tmp/node.tar.xz
 fi
@@ -90,6 +91,15 @@ for f in inter poppins; do
   cp package/files/*-latin-{400,500,700,800}-normal.woff2 public/fonts/ 2>/dev/null; rm -rf package "fontsource-$f-5.1.0.tgz"
 done
 cd "$ROOT"
+
+say "5b. Kantor 3D Studio Cetakinds (opsional, butuh Node 20.19+ atau 22.12+)"
+if [ "${REDITOR_SKIP_KANTOR:-0}" != "1" ]; then
+  if node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||(a===22&&b>=12)||(a===20&&b>=19)?0:1)'; then
+    (cd "$ROOT/kantor" && npm install --no-audit --no-fund) || warn "npm install kantor gagal (opsional)"
+  else
+    warn "Node $(node -v) terlalu lama untuk kantor/ (Vite 8). Lewati; pasang Node 22 bila ingin dashboard."
+  fi
+fi
 
 say "6. VFX prosedural (bila belum ada)"
 [ -f VFX/light-leaks/leak_warm_01.mp4 ] || bash editor/gen_vfx.sh VFX 4

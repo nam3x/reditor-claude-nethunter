@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Tulis laporan satu agen ke kantor/src/laporan.json (dashboard Kantor 3D Studio Cetakinds).
+
+Contoh:
+  reditor lapor naskah "Naskah 'Kok bisa es puter pakai garam' selesai, 2 sumber/angka." \
+      --menunggu "Rekam voiceover" --angka "Naskah siap=1 naskah"
+  reditor lapor sfx --kosongkan          # hapus semua butir agen sfx
+  reditor lapor --lihat                  # tampilkan laporan semua agen
+
+Kunci agen: ide, niche, naskah, editor, vfx, sfx.
+"menunggu" = butuh keputusan pengguna (tanda "!" + Mission Board); "mendesak" = meja berkedip.
+Jangan tulis nominal uang, nomor rekening, atau data pribadi (video kantor bisa dibagikan).
+"""
+import argparse
+import json
+import os
+import sys
+
+AGEN = ["ide", "niche", "naskah", "editor", "vfx", "sfx"]
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FILE = os.path.join(ROOT, "kantor", "src", "laporan.json")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("agen", nargs="?", choices=AGEN)
+    ap.add_argument("ringkasan", nargs="?", help="satu kalimat ringkasan hari ini")
+    ap.add_argument("--menunggu", action="append", default=None, help="butir yang menunggu keputusan (boleh berulang)")
+    ap.add_argument("--mendesak", action="append", default=None, help="butir mendesak (boleh berulang)")
+    ap.add_argument("--angka", action="append", default=None, help='"Label=nilai", mis. "Ide baru=5 ide"')
+    ap.add_argument("--kosongkan", action="store_true", help="hapus laporan agen ini")
+    ap.add_argument("--lihat", action="store_true", help="tampilkan laporan semua agen")
+    a = ap.parse_args()
+
+    data = {}
+    if os.path.exists(FILE):
+        with open(FILE, encoding="utf-8") as f:
+            data = json.load(f)
+
+    if a.lihat or not a.agen:
+        for k in AGEN:
+            r = data.get(k, {})
+            print(f"[{k}] {r.get('ringkasan', '-')}")
+            for m in r.get("menunggu", []):
+                print(f"   ! {m}")
+            for m in r.get("mendesak", []):
+                print(f"   !! {m}")
+        return 0
+
+    if a.kosongkan:
+        data[a.agen] = {}
+    else:
+        r = data.get(a.agen, {})
+        if a.ringkasan is not None:
+            r["ringkasan"] = a.ringkasan.strip()
+        if a.menunggu is not None:
+            r["menunggu"] = [m for m in a.menunggu if m.strip()]
+        if a.mendesak is not None:
+            r["mendesak"] = [m for m in a.mendesak if m.strip()]
+        if a.angka is not None:
+            ang = []
+            for item in a.angka:
+                if "=" not in item:
+                    print(f"format --angka salah: {item!r} (pakai Label=nilai)", file=sys.stderr)
+                    return 2
+                lab, nil = item.split("=", 1)
+                ang.append({"label": lab.strip(), "nilai": nil.strip()})
+            r["angka"] = ang
+        data[a.agen] = r
+
+    tmp = FILE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp, FILE)
+    print(f"laporan {a.agen} diperbarui -> kantor/src/laporan.json")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

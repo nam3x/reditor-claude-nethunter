@@ -1,6 +1,6 @@
 ---
 name: "reditor-nethunter"
-description: "Editor video + motion graphic storytelling di terminal Kali NetHunter (Android arm64): Shorts/Reels sinkron beat dari raw footage + musik (video-editor-shorts: goyang kamera seperlunya, motion control, efek menempel di wajah/badan, kartu 3:4 modern clean), Remotion storyteller (Shorts 9:16, YouTube 16:9, hybrid highlight, takarir karaoke per kata, preset stickman/Cetakinds, sumber fakta di video) DIGABUNG editor ffmpeg ringan untuk raw footage (cut, transisi, LUT, VFX light leak/grain/dust, ducking musik, loudnorm). Pakai saat pengguna minta edit video, olah raw footage, motion graphic, takarir karaoke, VFX, atau menyebut reditor/NetHunter/HP."
+description: "Editor video + motion graphic storytelling di terminal Kali NetHunter (Android arm64): Shorts/Reels sinkron beat dari raw footage + musik (video-editor-shorts: goyang kamera seperlunya, motion control, efek menempel di wajah/badan, kartu 3:4 modern clean), Remotion storyteller (Shorts 9:16, YouTube 16:9, hybrid highlight, takarir karaoke per kata, preset stickman/Cetakinds, sumber fakta di video) DIGABUNG editor ffmpeg ringan untuk raw footage (cut, transisi, LUT, VFX light leak/grain/dust, ducking musik, loudnorm). Juga tim 6 agen Studio Cetakinds (Ide, Niche, Naskah, Editor, VFX, SFX spesialis sound design 10 langkah) dengan dashboard Kantor 3D. Pakai saat pengguna minta edit video, olah raw footage, motion graphic, takarir karaoke, VFX, sound design/SFX, cari ide/niche/naskah YouTube, mengurus channel Cetakinds, atau menyebut reditor/NetHunter/HP."
 ---
 
 # reditor-nethunter — Director, Editor & Production Skill (Kali NetHunter)
@@ -20,9 +20,17 @@ analisis/      grid footage, beats.json, contact sheet shot (dibuat otomatis)
 plan.json      rencana shot Mode Shorts Beat (simpan untuk revisi)
 studio/        proyek Remotion (manifest.json, src/, scripts/sync_timeline.py, make_contact_sheet.sh, asset_cache.py)
 bin/reditor    CLI satu pintu (reditor help)
+kantor/        Kantor 3D Studio Cetakinds (React + Three.js): 6 agen, laporan di kantor/src/laporan.json
+editor/lapor.py  tulis laporan agen ke kantor    editor/sfx_qc.sh  alat SFX (eq, jarak LU, mix+ducking, ukur, cek HP, fase)
 ```
 - File pendukung skill ada di `references/` (folder skill ini). Skrip & `theme.ts` SUDAH ada di proyek (`studio/scripts/`, `studio/src/theme.ts`) — jangan tulis ulang dari nol; edit seperlunya.
 - Saat melanjutkan proyek, cek `graphify-out/GRAPH_REPORT.md` / `graphify explain "Komponen"` sebelum membuka banyak file.
+
+## Tim Agen Studio Cetakinds (mengurus channel YouTube)
+Untuk permintaan seputar channel (cari ide, niche, naskah, editing, VFX, sound design), Claude bekerja sebagai tim 6 agen berurutan: **Ide → Niche → Naskah → Editor → VFX → SFX**. WAJIB baca `references/tim-agen.md` saat permintaan menyentuh lebih dari satu agen atau menyebut ide/niche/channel, dan `references/sfx-spesialis.md` sebelum mengerjakan musik/SFX/mix (agen SFX, 10 langkah: spotting, nada, lapisan, frekuensi, dinamika, SFX/Foley, ambience, kejelasan VO, cek HP, loudness+QC).
+- Setelah naskah voiceover selesai, BERHENTI dan tunggu VO pengguna (tanpa storyboard, kode, SFX, render).
+- Setelah tiap agen selesai: `reditor lapor <ide|niche|naskah|editor|vfx|sfx> "<ringkasan>" [--menunggu ...] [--mendesak ...] [--angka "Label=nilai"]` supaya Kantor 3D (`reditor kantor`) ikut berubah. Tanpa nominal uang/data pribadi.
+- Permintaan satu mesin saja (mis. "edit footage ini") tetap langsung ke mesinnya; agen lain tidak perlu dijalankan.
 
 ## Memilih Mesin: Mode Editor vs Mode Remotion (putuskan sendiri, sebut ke pengguna)
 | Kondisi | Mesin |
@@ -114,6 +122,7 @@ Skill boleh menambahkan musik latar dan efek suara (SFX) sesuai kebutuhan adegan
   - Puncak SFX minimal 6 dB di bawah puncak VO di sekitarnya.
   - Fade-in/out musik 0,5–1 detik.
   - Setelah mix, cek dengan `ebur128`/`astats` pada trek terpisah: loudness musik dan SFX harus jelas di bawah loudness VO. Kalau tidak, turunkan musik/SFX, bukan menaikkan atau mengubah VO.
+- Rancangan suara lengkap (spotting → QC) mengikuti `references/sfx-spesialis.md`; alat ukur/mix: `reditor sfx`.
 - Laporkan singkat di akhir musik/SFX apa yang dipakai, dan tawarkan versi tanpa musik bila pengguna mau.
 
 ## Cache Aset PNG di GitHub (pakai ulang, jangan render ulang)
