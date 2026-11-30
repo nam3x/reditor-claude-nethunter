@@ -78,8 +78,9 @@ cmd_doctor() {
     local major; major=$(node -p 'process.versions.node.split(".")[0]')
     [ "$major" -ge 18 ] && c_ok "  [ok] Node >= 18" || { c_err "  [!!] Node $major terlalu lama (butuh >= 18)"; bad=1; }
   fi
-  ffmpeg -hide_banner -filters 2>/dev/null | grep -q ' subtitles ' && c_ok "  [ok] ffmpeg libass (takarir)" || c_warn "  [..] ffmpeg tanpa libass: takarir burn-in tidak tersedia"
-  ffmpeg -hide_banner -filters 2>/dev/null | grep -q ' lut3d ' && c_ok "  [ok] ffmpeg lut3d" || c_warn "  [..] ffmpeg tanpa lut3d"
+  local flt; flt=$(ffmpeg -hide_banner -filters 2>/dev/null || true)
+  grep -q ' subtitles ' <<<"$flt" && c_ok "  [ok] ffmpeg libass (takarir)" || c_warn "  [..] ffmpeg tanpa libass: takarir burn-in tidak tersedia"
+  grep -q ' lut3d ' <<<"$flt" && c_ok "  [ok] ffmpeg lut3d" || c_warn "  [..] ffmpeg tanpa lut3d"
   need graphify && c_ok "  [ok] graphify" || c_warn "  [..] graphify belum terpasang (pip install --break-system-packages graphifyy)"
   python3 -c 'import faster_whisper' 2>/dev/null && c_ok "  [ok] faster-whisper" || c_warn "  [..] faster-whisper belum ada (reditor transcribe akan gagal)"
   [ -d "$STUDIO/node_modules/remotion" ] && c_ok "  [ok] studio/node_modules" || c_warn "  [..] studio belum di-npm install (cd studio && npm install)"
