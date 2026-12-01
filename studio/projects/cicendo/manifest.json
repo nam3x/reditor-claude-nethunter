@@ -1,0 +1,44 @@
+{
+ "slug": "cicendo",
+ "judulKerja": "Gara-gara Utang Patungan, Remaja Bandung Tewas Dikeroyok",
+ "composition": "CicendoBerita",
+ "vo": "VO/cicendo.mp3",
+ "naskah": "naskah/cicendo.txt",
+ "words": "studio/src/berita/cicendo_words.json",
+ "aset": ["studio/public/cicendo", "studio/public/brand"],
+ "musik": "Musik/bed_procedural_clean.mp3",
+ "voProcessing": {"auto": true, "tempoMin": 2.6, "tempoMaks": 1.35},
+ "style": {
+  "name": "Grid kisah nyata + screenshot berita asli (BeritaGrid)",
+  "confirmed": true,
+  "palette": ["#000000", "#D9D9D9", "#FFFFFF", "#E5383B", "#FFD23F"],
+  "graphics": "fakta = screenshot berita asli distabilo (label BERITA ASLI + media + tanggal); cerita = ilustrasi simbolik berlabel ILUSTRASI, tanpa kekerasan eksplisit, tanpa identitas korban/pelaku",
+  "motion": "kartu masuk dari bawah + push-in pelan, flash tipis antar adegan"
+ },
+ "sources": [
+  {"short": "Inilahkoran", "year": "2026", "full": "Polisi Tangkap 3 Remaja Pelaku Pengeroyokan di Cicendo, Tegaskan Bukan Kasus Bullying — Inilahkoran.id, 1 Des 2026", "url": "https://www.inilahkoran.id/polisi-tangkap-3-remaja-pelaku-pengeroyokan-di-cicendo-tegaskan-bukan-kasus-bullying", "claim": "23 Nov 2026 Jl. Komud Supadio Cicendo; utang tembakau sintetis + miras; 8 terduga pelaku, 3 ditangkap, 5 buron; bukan bullying, murni kenakalan remaja; ibu melapor Jumat 27/11; Pasal 80(3) jo 76C UU 35/2014, maks 7 tahun"},
+  {"short": "Merdeka.com", "year": "2026", "full": "3 Pengeroyok Remaja di Bandung Ditangkap, 5 Masih Buron — merdeka.com, 1 Des 2026", "url": "https://www.merdeka.com/peristiwa/read/8345818/3-pengeroyok-remaja-di-bandung-ditangkap-5-masih-buron", "claim": "korban 17 tahun; uang urunan tembakau sintetis; dibawa ke indekos pelaku saat tak sadar dan meninggal di sana; 3 dari 8 pelaku ditangkap; ancaman 7 tahun"}
+ ],
+ "seo": {
+  "judul": [
+   "Gara-gara Utang Patungan, Remaja Bandung Tewas Dikeroyok",
+   "Pingsan, Lalu Dibawa ke Tempat Pelaku: Kasus Cicendo",
+   "8 Orang, 1 Utang Kecil, 1 Nyawa Hilang",
+   "Polisi: Ini Bukan Bullying. Lalu Apa?",
+   "Kasus Cicendo Bandung dalam 60 Detik"
+  ],
+  "thumbnail": {
+   "konsep": "Latar gelap, siluet satu remaja di bawah lampu jalan, angka 8 besar merah di samping; tanpa wajah/foto korban.",
+   "teks": ["CUMA UTANG PATUNGAN", "8 ORANG", "BUKAN BULLYING?"],
+   "catatan": "Jangan pakai foto korban/pelaku atau rekaman kejadian."
+  },
+  "hook3dtk": {
+   "kalimat": "Gara-gara utang patungan, seorang remaja diduga dikeroyok sampai tewas.",
+   "evaluasi": "Kuat: kontras sebab sepele vs akibat fatal dalam 9 kata, langsung disusul loop 'bagian paling janggal'. Visual frame 0: judul berita asli + label KISAH NYATA."
+  },
+  "deskripsi": "Seorang remaja 17 tahun di Cicendo, Bandung, diduga dikeroyok hingga meninggal setelah cekcok soal utang patungan tembakau sintetis (23/11/2026). Polisi menangkap 3 dari 8 terduga pelaku; 5 lainnya masih diburu. Polisi menegaskan ini bukan kasus perundungan.\n\nIdentitas korban dan pelaku anak tidak kami tampilkan. Semua fakta dari pemberitaan; proses hukum masih berjalan.\n\nPencet tombol ikuti buat tambah wawasan bareng Cetakinds.",
+  "tags": ["pengeroyokan cicendo", "remaja tewas dikeroyok bandung", "kasus bandung", "tembakau sintetis", "kenakalan remaja", "berita bandung", "cetakinds"],
+  "hashtags": ["#Shorts", "#bandung", "#beritaterkini", "#cetakinds"]
+ },
+ "qcRoi": [420, 1080]
+}

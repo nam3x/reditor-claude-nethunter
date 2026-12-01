@@ -109,6 +109,8 @@ def pipeline():
 def produksi():
     out = []
     for f in sorted(glob.glob(os.path.join(WORK, "status", "*.json"))):
+        if os.path.basename(f) == "belajar.json":   # status belajar referensi tampil di kartu Referensi, bukan produksi
+            continue
         d = jload(f, {}) or {}
         d["nama"] = os.path.basename(f)[:-5]
         pid = d.get("pid")
@@ -320,7 +322,10 @@ class H(ST.H):
         self.send_header("Content-Length", str(len(b)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        self.wfile.write(b)
+        try:
+            self.wfile.write(b)
+        except (BrokenPipeError, ConnectionResetError):
+            pass   # browser menutup koneksi duluan (pindah tab/reload); bukan error
 
     def do_GET(self):
         u = urlparse(self.path)
@@ -426,67 +431,142 @@ def main():
     srv.serve_forever()
 
 
-PAGE = r"""<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kantor reditor</title><style>
-:root{--bg:#0d1117;--p:#161b22;--b:#30363d;--t:#e6edf3;--m:#8b949e;--ok:#3fb950;--w:#d29922;--e:#f85149;--a:#58a6ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:13px/1.45 ui-monospace,"DejaVu Sans Mono",monospace}
-header{padding:10px 14px;border-bottom:1px solid var(--b);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-h1{font-size:15px;margin:0}h2{font-size:13px;margin:0 0 8px;color:var(--a)}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;padding:10px}
-section{background:var(--p);border:1px solid var(--b);border-radius:6px;padding:10px;min-width:0}table{width:100%;border-collapse:collapse}
-td,th{padding:3px 5px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top;overflow-wrap:anywhere}th{color:var(--m);font-weight:400}
-.ok{color:var(--ok)}.w{color:var(--w)}.e{color:var(--e)}.m{color:var(--m)}button,select,input{background:#21262d;color:var(--t);border:1px solid var(--b);border-radius:4px;padding:5px 8px;font:inherit}
-button{cursor:pointer}button:hover{border-color:var(--a)}.bar{height:8px;background:#21262d;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--a)}
-#log{height:300px;overflow:auto;background:#010409;border:1px solid var(--b);padding:6px;white-space:pre-wrap;font-size:12px}.wide{grid-column:1/-1}
-video{width:100%;max-height:420px;background:#000}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}input[type=text]{flex:1;min-width:180px}
-#msg{color:var(--w)}</style></head><body>
-<header><h1>Kantor reditor</h1><b>Pantau</b> · <a href="/studio" style="color:var(--a)">Studio (unggah · chat Claude · file)</a><span id="sys" class="m"></span><span id="conn" class="m">menghubungkan…</span><span id="msg"></span></header>
+PAGE = r"""<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>reditor · Pantau</title><style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1f2630;--line:#2d3642;--text:#e6edf3;--muted:#8b97a5;--acc:#E8C27A;--acc2:#4c8dff;--bad:#ff6b6b;--warn:#e3b341;--ok:#3fb950;--logbg:#05080c;--logtx:#cfd8e3;--r:12px}
+@media (prefers-color-scheme:light){:root{--bg:#f4f5f7;--panel:#fff;--panel2:#eef0f3;--line:#d8dde3;--text:#1b1f24;--muted:#5f6b78;--acc:#a8761c;--acc2:#2f6fe0;--bad:#d1242f;--warn:#9a6700;--ok:#1a7f37}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--acc)}button:active{transform:scale(.98)}
+button.pri{background:var(--acc);color:#1b1405;border-color:transparent;font-weight:600}
+button.danger{color:var(--bad)}button.sm{padding:3px 9px;font-size:12px;border-radius:7px}
+select,input[type=text]{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 10px;max-width:100%}
+label.ck{display:inline-flex;gap:5px;align-items:center;font-size:13px;color:var(--muted)}
+.mono,code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;letter-spacing:.3px}header h1 b{color:var(--acc)}
+.seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg a{padding:5px 14px;border-radius:7px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+.seg a.on{background:var(--acc);color:#1b1405}
+#conn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none;display:inline-block}
+.dot.run{background:var(--acc);animation:pulse 1s infinite}.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}.dot.warn{background:var(--warn)}
+@keyframes pulse{50%{opacity:.3}}
+#sys{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13px;flex:1;min-width:130px}
+.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.stat b{font-size:15px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0}
+.card h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}.card h2 small{color:var(--muted);font-weight:400;font-size:12px}
+.wide{grid-column:1/-1}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.grow{flex:1;min-width:160px}
+.muted{color:var(--muted);font-size:13px}.ok{color:var(--ok)}.w{color:var(--warn)}.e{color:var(--bad)}
+.empty{color:var(--muted);font-size:13px;padding:8px 0}
+.badge{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12px;font-weight:600;background:var(--panel2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.badge.w{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.badge.e{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.item{padding:10px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0;padding-top:0}
+.item .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.item .hd b{font-size:14px}.item .hd .t{margin-left:auto;font-size:12px;color:var(--muted)}
+.bar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.bar.ok i{background:var(--ok)}.bar.e i{background:var(--bad)}
+.err{margin-top:6px;font-size:12px;color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:8px;padding:6px 8px;white-space:pre-wrap;word-break:break-word;max-height:110px;overflow:auto}
+.agent{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:8px 0;border-top:1px solid var(--line);align-items:start}.agent:first-child{border-top:0;padding-top:0}
+.agent .dot{margin-top:6px}.agent .nm{font-weight:600;text-transform:capitalize}.agent .sum{font-size:13px;grid-column:2;word-break:break-word}
+.note{font-size:12px;color:var(--warn);grid-column:2}.note.dir{color:var(--acc2)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{color:var(--muted);font-weight:500;font-size:12px}
+td.cmd{max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}td.num{text-align:right;font-variant-numeric:tabular-nums}
+.grp{margin-bottom:12px}.grp:last-child{margin-bottom:0}.grp h3{font-size:13px;margin:0 0 6px;display:flex;gap:6px;align-items:center}
+.fl{display:flex;gap:8px;align-items:center;font-size:13px;padding:4px 0;border-top:1px dashed var(--line)}.fl:first-of-type{border-top:0}
+.fl .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl .s{color:var(--muted);font-size:12px;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+.metric{background:var(--panel2);border-radius:9px;padding:6px 10px}.metric small{display:block;color:var(--muted);font-size:11px}.metric b{font-size:14px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.prev{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:16px;margin-top:10px}
+@media (max-width:760px){.prev{grid-template-columns:1fr}}
+.prev video{width:100%;max-height:70vh;background:#000;border-radius:10px;display:block}
+.seo h3{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:12px 0 6px}.seo h3:first-child{margin-top:0}
+.seo .ln{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-top:1px dashed var(--line);font-size:14px}.seo .ln:first-of-type{border-top:0}.seo .ln span{flex:1}
+#log{height:340px;overflow:auto;background:var(--logbg);color:var(--logtx);border-radius:10px;padding:10px;margin-top:10px;white-space:pre-wrap;word-break:break-word;font-size:12px}
+#log .e{color:#ff8b8b}#log .w{color:#f0c76a}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.35);padding:10px 16px;border-radius:10px;z-index:40;display:none;max-width:90vw;font-size:14px;white-space:pre-wrap}
+</style></head><body>
+<header><h1><b>r</b>editor · Kantor</h1><nav class="seg"><a href="/" class="on">Pantau</a><a href="/studio">Studio</a></nav>
+<span id="conn"><i class="dot run" id="cdot"></i><span id="ctx">menghubungkan…</span></span></header>
+<div id="sys"></div>
 <main>
-<section><h2>Produksi</h2><div id="prod"></div><div class="row"><select id="slug"></select><label><input type="checkbox" id="paksa"> paksa</label>
-<label><input type="checkbox" id="galeri"> salin ke galeri</label><button onclick="act({aksi:'render',slug:val('slug'),paksa:chk('paksa'),galeri:chk('galeri')})">Render</button></div></section>
-<section><h2>Pipeline agen</h2><table id="pipe"></table></section>
-<section class="wide"><h2>Proses aktif</h2><table id="proc"></table></section>
-<section><h2>Referensi YouTube</h2><div class="row"><input type="text" id="src" placeholder="link video / shorts / playlist / channel, atau kata kunci"></div>
-<div class="row"><input type="text" id="nm" placeholder="nama profil (opsional)" style="max-width:180px"><select id="mx"><option>1</option><option>2</option><option selected>3</option><option>5</option></select>
-<label><input type="checkbox" id="akt" checked> aktifkan</label><button onclick="act({aksi:'belajar',sumber:val('src'),nama:val('nm'),maks:val('mx'),aktifkan:chk('akt')})">Pelajari Referensi</button></div>
-<div id="gaya"></div><div class="row"><select id="prof"></select><button onclick="act({aksi:'aktifkan',slug:val('prof')})">Jadikan aktif</button></div></section>
-<section><h2>Channel</h2><div id="ch"></div><div class="row"><button onclick="act({aksi:'sync'})">Sinkron channel YouTube</button></div></section>
-<section><h2>Kesiapan aset</h2><div id="aset"></div></section>
-<section><h2>QC audio-video</h2><div id="qc"></div></section>
-<section class="wide"><h2>Pratinjau & SEO</h2><div class="row"><select id="hasil" onchange="draw()"></select></div><div id="prev"></div></section>
-<section class="wide"><h2>Log</h2><div class="row"><select id="lf" onchange="loadLog()"></select><select id="lv" onchange="renderLog()"><option>ALL</option><option>INFO</option><option>WARN</option><option>ERROR</option></select>
-<input type="text" id="lq" placeholder="cari…" oninput="renderLog()"><label><input type="checkbox" id="as" checked> auto-scroll</label><button onclick="copyErr()">Salin error</button>
-<button onclick="act({aksi:'bersih',mode:'sementara'})">Bersihkan file sementara</button><button onclick="if(confirm('Hapus juga cache render & transkrip?'))act({aksi:'bersih',mode:'semua'})">Bersihkan semua cache</button></div><div id="log"></div></section>
-</main><script>
-let S=null,LOG=[];const $=i=>document.getElementById(i),val=i=>$(i).value,chk=i=>$(i).checked;
+<section class="card"><h2>Produksi</h2><div id="prod"></div>
+<div class="row"><select id="slug" class="grow"></select><label class="ck"><input type="checkbox" id="paksa"> paksa</label><label class="ck"><input type="checkbox" id="galeri"> salin ke galeri</label>
+<button class="pri" onclick="act({aksi:'render',slug:val('slug'),paksa:chk('paksa'),galeri:chk('galeri')})">▶ Render</button></div></section>
+<section class="card"><h2>Pipeline agen</h2><div id="pipe"></div></section>
+<section class="card wide"><h2>Proses aktif <small id="pcount"></small></h2><div class="tw"><table id="proc"></table></div></section>
+<section class="card"><h2>Referensi YouTube</h2><div id="gaya"></div>
+<div class="row"><input type="text" id="src" class="grow" placeholder="link video / shorts / playlist / channel, atau kata kunci"></div>
+<div class="row"><input type="text" id="nm" class="grow" placeholder="nama profil (opsional)"><label class="ck">maks <select id="mx"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></label>
+<label class="ck"><input type="checkbox" id="akt" checked> aktifkan</label><button class="pri" onclick="act({aksi:'belajar',sumber:val('src'),nama:val('nm'),maks:val('mx'),aktifkan:chk('akt')})">Pelajari</button></div>
+<div class="row"><select id="prof" class="grow"></select><button onclick="act({aksi:'aktifkan',slug:val('prof')})">Jadikan aktif</button></div></section>
+<section class="card"><h2>Channel</h2><div id="ch"></div><div class="row"><button onclick="act({aksi:'sync'})">⟳ Sinkron channel YouTube</button></div></section>
+<section class="card"><h2>Kesiapan aset</h2><div id="aset"></div></section>
+<section class="card"><h2>QC audio-video</h2><div id="qc"></div></section>
+<section class="card wide"><h2>Pratinjau &amp; SEO</h2><div class="row" style="margin-top:0"><select id="hasil" class="grow" onchange="draw()"></select></div><div id="prev"></div></section>
+<section class="card wide"><h2>Log</h2><div class="row" style="margin-top:0"><select id="lf" onchange="loadLog()"></select><select id="lv" onchange="renderLog()"><option>ALL</option><option>INFO</option><option>WARN</option><option>ERROR</option></select>
+<input type="text" id="lq" class="grow" placeholder="cari…" oninput="renderLog()"><label class="ck"><input type="checkbox" id="as" checked> auto-scroll</label><button onclick="copyErr()">Salin error</button></div>
+<div id="log" class="mono"></div>
+<div class="row"><button onclick="act({aksi:'bersih',mode:'sementara'})">Bersihkan file sementara</button><button class="danger" onclick="if(confirm('Hapus juga cache render & transkrip?'))act({aksi:'bersih',mode:'semua'})">Bersihkan semua cache</button></div></section>
+</main><div id="toast"></div><script>
+let S=null,LOG=[],TT;const $=i=>document.getElementById(i),val=i=>$(i).value,chk=i=>$(i).checked;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const dur=s=>s==null?'-':s<60?Math.round(s)+'d':s<3600?Math.floor(s/60)+'m'+Math.round(s%60)+'d':Math.floor(s/3600)+'j'+Math.floor(s%3600/60)+'m';
+const f=(v,u='')=>v==null||v===''||Number.isNaN(v)?'–':esc(v)+u;
+const dur=s=>s==null?'-':s<60?Math.round(s)+'d':s<3600?Math.floor(s/60)+'m '+Math.round(s%60)+'d':Math.floor(s/3600)+'j '+Math.floor(s%3600/60)+'m';
 const ago=t=>t?dur(Date.now()/1000-t)+' lalu':'-';
-function opts(el,arr,keep){const v=$(el).value;$(el).innerHTML=arr.map(x=>`<option>${esc(x)}</option>`).join('');if(keep&&arr.includes(v))$(el).value=v}
-async function act(d){$('msg').textContent='…';try{const r=await fetch('/api/aksi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();$('msg').textContent=j.pesan||JSON.stringify(j)}catch(e){$('msg').textContent='gagal: '+e}}
-function draw(){if(!S)return;const s=S.sistem;$('sys').textContent=`load ${s.load.join(' ')} · ${s.cpu} CPU · RAM bebas ${s.ram_avail_mb}/${s.ram_total_mb} MB · disk ${s.disk_free_gb} GB`;
-$('prod').innerHTML=S.produksi.map(p=>{const pr=p.progress||0;const st=p.stage||'-';const c=/gagal|terhenti|batal/.test(st)?'e':/selesai/.test(st)?'ok':'w';
-return `<div><b>${esc(p.nama)}</b> <span class="${c}">${esc(st)}</span> ${p.frame?`frame ${p.frame}/${p.frames}`:''} ${p.eta!=null&&st=='render'?'ETA '+dur(p.eta):''} <span class="m">${ago(p.updated)}</span>
-<div class="bar"><i style="width:${pr}%"></i></div>${p.error?`<div class="e">${esc(p.error).slice(0,400)}</div>`:''}${(p.gagal||[]).length?`<div class="w">QC: ${esc(p.gagal.join(', '))}</div>`:''}</div>`}).join('')||'<span class="m">belum ada produksi</span>';
+const stCls=s=>/gagal|terhenti|batal/.test(s||'')?'e':/selesai/.test(s||'')?'ok':s?'w':'';
+function opts(el,arr,keep){const v=$(el).value,h=arr.map(x=>`<option>${esc(x)}</option>`).join('');if($(el).dataset.h===h)return;$(el).dataset.h=h;$(el).innerHTML=h;if(keep&&arr.includes(v))$(el).value=v}
+function toast(t,ms=3500){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(TT);TT=setTimeout(()=>e.style.display='none',ms)}
+async function act(d){toast('…');try{const r=await fetch('/api/aksi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();toast((j.ok===false?'✗ ':'✓ ')+(j.pesan||JSON.stringify(j)),6000)}catch(e){toast('gagal: '+e,6000)}}
+function draw(){if(!S)return;const s=S.sistem,ramUsed=s.ram_total_mb?Math.round(100-100*s.ram_avail_mb/s.ram_total_mb):0;
+$('sys').innerHTML=`<div class="stat"><small>Beban CPU</small><b>${s.load[0]}</b> <span class="muted">/ ${s.cpu} inti · ${s.load.slice(1).join(' ')}</span></div>
+<div class="stat"><small>RAM terpakai</small><b>${ramUsed}%</b> <span class="muted">bebas ${s.ram_avail_mb} MB</span><div class="bar ${ramUsed>85?'e':''}"><i style="width:${ramUsed}%"></i></div></div>
+<div class="stat"><small>Disk bebas</small><b>${s.disk_free_gb} GB</b></div><div class="stat"><small>Proses dipantau</small><b>${S.proses.length}</b></div>`;
+$('prod').innerHTML=S.produksi.map(p=>{const pr=Math.max(0,Math.min(100,p.progress||0)),st=p.stage||'-',c=stCls(st);
+return `<div class="item"><div class="hd"><b>${esc(p.nama)}</b><span class="badge ${c}">${esc(st)}</span>${p.frame?`<span class="muted">frame ${p.frame}/${p.frames}</span>`:''}${p.eta!=null&&st=='render'?`<span class="muted">ETA ${dur(p.eta)}</span>`:''}<span class="t">${ago(p.updated)}</span></div>
+<div class="bar ${c}"><i style="width:${pr}%"></i></div>${p.error?`<div class="err mono">${esc(String(p.error).slice(0,600))}</div>`:''}${(p.gagal||[]).length?`<div class="w" style="font-size:13px;margin-top:4px">QC gagal: ${esc(p.gagal.join(', '))}</div>`:''}</div>`}).join('')||'<div class="empty">Belum ada produksi.</div>';
 opts('slug',S.aset.proyek.map(p=>p.slug),true);
-$('pipe').innerHTML='<tr><th>tahap</th><th>status</th><th>ringkasan</th><th>waktu</th></tr>'+S.pipeline.map(p=>`<tr><td>${p.agen}</td><td class="${p.status=='gagal'?'e':p.status=='jalan'?'w':p.status?'ok':'m'}">${p.status||'-'}</td><td>${esc(p.ringkasan||'')}${(p.menunggu||[]).map(m=>`<div class="w">! ${esc(m)}</div>`).join('')}</td><td class="m">${ago(p.waktu)}${p.durasi_dtk!=null?'<br>'+dur(p.durasi_dtk):''}</td></tr>`).join('');
-$('proc').innerHTML='<tr><th>PID</th><th>nama</th><th>CPU%</th><th>RAM MB</th><th>uptime</th><th>perintah</th><th></th></tr>'+S.proses.map(p=>`<tr><td>${p.pid}</td><td>${p.nama}</td><td>${p.cpu}</td><td>${p.ram_mb}</td><td>${dur(p.uptime)}</td><td class="m">${esc(p.cmd)}</td><td><button onclick="if(confirm('Matikan PID ${p.pid}?'))act({aksi:'kill',pid:${p.pid}})">stop</button></td></tr>`).join('');
-const g=S.gaya;$('gaya').innerHTML=`aktif: <b>${esc(g.aktif||'-')}</b>${g.pacing?` · shot target ${g.pacing.targetCutSec}s, diam maks ${g.pacing.maxStaticSec}s`:''}${g.belajar?`<div class="m">${esc(g.belajar.pesan)} (${ago(g.belajar.waktu)})</div>`:''}`;opts('prof',g.profil,true);
-const c=S.channel;$('ch').innerHTML=c?`${esc(c.nama)} · ${c.subscriber} subscriber · ${c.video} video · median Shorts ${c.short.median_views} views · unggah terakhir ${esc(c.jadwal)} <span class="m">(data ${esc(c.diambil)})</span>`:'<span class="m">belum disinkron</span>';
-const A=S.aset;$('aset').innerHTML=['VO','VO/olahan','raw-footage','Musik'].map(k=>`<div><b>${k}</b> ${A[k].length?A[k].map(f=>`<div class="${f.ok?'':'e'}">${esc(f.file)} · ${f.durasi??'?'}s · ${f.video||''} ${f.audio||''} · ${f.mb} MB</div>`).join(''):'<span class="m">kosong</span>'}</div>`).join('')+
-'<div><b>Proyek</b>'+A.proyek.map(p=>`<div>${esc(p.slug)} · ${esc(p.komposisi)} · VO <span class="${p.vo_ada?'ok':'e'}">${p.vo_ada?'ada':'TIDAK ADA'}</span> · naskah <span class="${p.naskah_ada?'ok':'e'}">${p.naskah_ada?'ada':'TIDAK ADA'}</span></div>`).join('')+'</div>';
-$('qc').innerHTML=S.hasil.map(h=>{const q=h.qc||{},a=(q.audioQC||{}),m=a.master||{},mu=a.music||{};return `<div><b>${esc(h.slug)}</b> ${q.resolusi} · ${q.durasi}s · ${q.ukuranMB} MB · ${m.I} LUFS / ${m.TP} dBTP<br>VO−musik saat bicara ${mu.vo_minus_music_saat_bicara_db} dB · pita 1–4 kHz ${mu.vo_minus_music_pita_1_4kHz_saat_bicara_db} dB · musik di jeda −${mu.musik_saat_jeda_di_bawah_level_bicara_db} dB · ducking ${mu.kedalaman_ducking_db} dB<br>ritme: ${q.ritme?.perubahanVisual} perubahan, diam terlama ${q.ritme?.jedaTerlamaDtk}s · drift ${q.driftAV_dtk}s
-<div>${Object.entries(q.lulus||{}).map(([k,v])=>`<span class="${v?'ok':'e'}">${v?'✓':'✗'} ${esc(k)}</span>`).join(' · ')}</div></div>`}).join('<hr>')||'<span class="m">belum ada hasil</span>';
-opts('hasil',S.hasil.map(h=>h.slug),true);const h=S.hasil.find(x=>x.slug==val('hasil'));if(h){const cur=$('prev').dataset.k,k=h.slug+(h.qc?.durasi||'');if(cur!==k){$('prev').dataset.k=k;const s=h.seo||{};
-$('prev').innerHTML=(h.video?`<video controls preload="metadata" src="${h.video}?t=${Date.now()}"></video>`:'')+`<div><b>Judul</b>${(s.judul||[]).map(t=>`<div class="row">${esc(t)} <button onclick="cp(this.dataset.t)" data-t="${esc(t)}">salin</button></div>`).join('')}</div>
-<div><b>Thumbnail</b> ${esc(s.thumbnail?.konsep||'')} <span class="m">${esc((s.thumbnail?.teks||[]).join(' / '))}</span></div><div><b>Hook</b> ${esc(s.hook3dtk?.evaluasi||'')}</div>
-<div class="row"><b>Deskripsi</b><button onclick="cp(this.dataset.t)" data-t="${esc((s.deskripsi||'')+'\n\n'+(s.hashtags||[]).join(' '))}">salin</button></div><div class="row"><b>Tag</b> ${esc((s.tags||[]).join(', '))}<button onclick="cp(this.dataset.t)" data-t="${esc((s.tags||[]).join(', '))}">salin</button></div>`}}
-opts('lf',S.logs,true);}
-function cp(t){navigator.clipboard?.writeText(t).then(()=>$('msg').textContent='disalin',()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();$('msg').textContent='disalin'})}
-async function loadLog(){if(!val('lf'))return;LOG=await (await fetch('/api/log?f='+encodeURIComponent(val('lf')))).json();renderLog()}
-function renderLog(){const lv=val('lv'),q=val('lq').toLowerCase();$('log').innerHTML=LOG.filter(l=>(lv=='ALL'||l.lvl==lv)&&(!q||l.t.toLowerCase().includes(q))).map(l=>`<div class="${l.lvl=='ERROR'?'e':l.lvl=='WARN'?'w':''}">${esc(l.t)}</div>`).join('');if(chk('as'))$('log').scrollTop=1e9}
+$('pipe').innerHTML=S.pipeline.map(p=>{const d=p.status=='gagal'?'bad':p.status=='jalan'?'run':p.status?'ok':'';
+return `<div class="agent"><i class="dot ${d}"></i><div><span class="nm">${esc(p.agen)}</span> <span class="muted">· ${p.status?esc(p.status)+' · '+ago(p.waktu)+(p.durasi_dtk?' · '+dur(p.durasi_dtk):''):'belum mulai'}</span></div>
+${p.ringkasan?`<div class="sum">${esc(p.ringkasan)}</div>`:''}${(p.arahan||[]).map(m=>`<div class="note dir">➜ ${esc(m)}</div>`).join('')}${(p.menunggu||[]).map(m=>`<div class="note">⏳ ${esc(m)}</div>`).join('')}</div>`}).join('');
+$('pcount').textContent=S.proses.length?`${S.proses.length} proses`:'';
+$('proc').innerHTML=S.proses.length?'<tr><th>PID</th><th>nama</th><th class="num">CPU%</th><th class="num">RAM MB</th><th>uptime</th><th>perintah</th><th></th></tr>'+S.proses.map(p=>`<tr><td class="mono">${p.pid}</td><td><span class="badge">${esc(p.nama)}</span></td><td class="num">${p.cpu}</td><td class="num">${p.ram_mb}</td><td>${dur(p.uptime)}</td><td class="cmd mono" title="${esc(p.cmd)}">${esc(p.cmd)}</td><td><button class="sm danger" onclick="if(confirm('Matikan PID ${p.pid}?'))act({aksi:'kill',pid:${p.pid}})">stop</button></td></tr>`).join(''):'<tr><td class="empty">Tidak ada proses produksi berjalan.</td></tr>';
+const g=S.gaya;$('gaya').innerHTML=`<div>Gaya aktif: <span class="badge ok">${esc(g.aktif||'bawaan')}</span></div>${g.pacing?`<div class="muted" style="margin-top:4px">shot target ${g.pacing.targetCutSec} dtk · diam maks ${g.pacing.maxStaticSec} dtk</div>`:''}${g.belajar?`<div class="muted" style="margin-top:4px">${esc(g.belajar.pesan)} (${ago(g.belajar.waktu)})</div>`:''}`;opts('prof',g.profil,true);
+const c=S.channel;$('ch').innerHTML=c?`<div><b>${esc(c.nama)}</b> <span class="muted">· data ${esc(c.diambil)}</span></div><div class="metrics"><div class="metric"><small>Subscriber</small><b>${f(c.subscriber)}</b></div><div class="metric"><small>Video</small><b>${f(c.video)}</b></div><div class="metric"><small>Median views Shorts</small><b>${f(c.short.median_views)}</b></div><div class="metric"><small>Unggah terakhir</small><b>${f(c.jadwal)}</b></div></div>`:'<div class="empty">Belum disinkron.</div>';
+const A=S.aset;$('aset').innerHTML=['VO','VO/olahan','raw-footage','Musik'].map(k=>`<div class="grp"><h3>${k} <span class="badge">${A[k].length}</span></h3>${A[k].length?A[k].map(x=>`<div class="fl"><i class="dot ${x.ok?'ok':'bad'}"></i><span class="n" title="${esc(x.file)}">${esc(x.file)}</span><span class="s">${f(x.durasi,' dtk')}${x.video?' · '+esc(x.video):''}${x.audio?' · '+esc(x.audio):''} · ${x.mb} MB</span></div>`).join(''):'<div class="empty" style="padding:0">kosong</div>'}</div>`).join('')+
+`<div class="grp"><h3>Proyek <span class="badge">${A.proyek.length}</span></h3>${A.proyek.map(p=>`<div class="fl"><span class="n"><b>${esc(p.slug)}</b> <span class="muted">${esc(p.komposisi)}</span></span><span class="badge ${p.vo_ada?'ok':'e'}">VO ${p.vo_ada?'✓':'✗'}</span><span class="badge ${p.naskah_ada?'ok':'e'}">naskah ${p.naskah_ada?'✓':'✗'}</span></div>`).join('')||'<div class="empty" style="padding:0">belum ada</div>'}</div>`;
+$('qc').innerHTML=S.hasil.map(h=>{const q=h.qc||{},a=q.audioQC||{},m=a.master||{},mu=a.music||{},L=Object.entries(q.lulus||{}),ok=L.length&&L.every(([,v])=>v);
+return `<div class="item"><div class="hd"><b>${esc(h.slug)}</b><span class="badge ${ok?'ok':'e'}">${ok?'LULUS':'BELUM LULUS'}</span><span class="t">${f(q.resolusi)} · ${f(q.durasi,' dtk')} · ${f(q.ukuranMB,' MB')}</span></div>
+<div class="metrics"><div class="metric"><small>Loudness</small><b>${f(m.I,' LUFS')}</b></div><div class="metric"><small>True peak</small><b>${f(m.TP,' dBTP')}</b></div><div class="metric"><small>VO − musik (bicara)</small><b>${f(mu.vo_minus_music_saat_bicara_db,' dB')}</b></div><div class="metric"><small>Pita 1–4 kHz</small><b>${f(mu.vo_minus_music_pita_1_4kHz_saat_bicara_db,' dB')}</b></div>
+<div class="metric"><small>Musik saat jeda</small><b>${mu.musik_saat_jeda_di_bawah_level_bicara_db!=null?'−'+f(mu.musik_saat_jeda_di_bawah_level_bicara_db,' dB'):'–'}</b></div><div class="metric"><small>Ducking</small><b>${f(mu.kedalaman_ducking_db,' dB')}</b></div><div class="metric"><small>Perubahan visual</small><b>${f(q.ritme?.perubahanVisual)}</b></div><div class="metric"><small>Diam terlama</small><b>${f(q.ritme?.jedaTerlamaDtk,' dtk')}</b></div><div class="metric"><small>Drift A/V</small><b>${f(q.driftAV_dtk,' dtk')}</b></div></div>
+<div class="chips">${L.map(([k,v])=>`<span class="badge ${v?'ok':'e'}">${v?'✓':'✗'} ${esc(k)}</span>`).join('')}</div></div>`}).join('')||'<div class="empty">Belum ada hasil.</div>';
+opts('hasil',S.hasil.map(h=>h.slug),true);const h=S.hasil.find(x=>x.slug==val('hasil'));
+if(!h){$('prev').innerHTML='<div class="empty">Belum ada video jadi.</div>';$('prev').dataset.k=''}
+else{const k=h.slug+(h.qc?.durasi||'')+(h.qc?.ukuranMB||'');if($('prev').dataset.k!==k){$('prev').dataset.k=k;const s=h.seo||{},cb=t=>`<button class="sm" onclick="cp(this.dataset.t)" data-t="${esc(t)}">salin</button>`;
+$('prev').innerHTML=`<div class="prev"><div>${h.video?`<video controls playsinline preload="metadata" src="${h.video}?t=${Date.now()}"></video><div class="row"><a href="${h.video}" download><button class="sm">⬇ Unduh MP4</button></a>${Object.values(h.qc?.lulus||{x:false}).every(v=>v)?'':'<span class="badge e">QC belum lulus</span>'}</div>`:'<div class="empty">File video tidak ada.</div>'}</div><div class="seo">
+<h3>Judul</h3>${(s.judul||[]).map(t=>`<div class="ln"><span>${esc(t)}</span>${cb(t)}</div>`).join('')||'<div class="empty">–</div>'}
+<h3>Thumbnail</h3><div>${esc(s.thumbnail?.konsep||'–')}</div>${(s.thumbnail?.teks||[]).length?`<div class="muted">teks: ${esc(s.thumbnail.teks.join(' / '))}</div>`:''}
+<h3>Hook 3 detik</h3><div>${esc(s.hook3dtk?.evaluasi||'–')}</div>
+<h3>Deskripsi ${cb((s.deskripsi||'')+'\n\n'+(s.hashtags||[]).join(' '))}</h3><div class="muted" style="white-space:pre-wrap;max-height:160px;overflow:auto">${esc(s.deskripsi||'–')}</div>
+<h3>Tag ${cb((s.tags||[]).join(', '))}</h3><div class="chips" style="margin-top:0">${(s.tags||[]).map(t=>`<span class="badge">${esc(t)}</span>`).join('')}</div></div></div>`}}
+const first=!val('lf');opts('lf',S.logs,true);if(first&&val('lf'))loadLog()}
+function cp(t){const ok=()=>toast('✓ disalin');navigator.clipboard?.writeText(t).then(ok,fb)||fb();function fb(){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok()}}
+async function loadLog(){if(!val('lf'))return;try{LOG=await (await fetch('/api/log?f='+encodeURIComponent(val('lf')))).json();renderLog()}catch(e){}}
+function renderLog(){const lv=val('lv'),q=val('lq').toLowerCase(),L=LOG.filter(l=>(lv=='ALL'||l.lvl==lv)&&(!q||l.t.toLowerCase().includes(q)));$('log').innerHTML=L.length?L.map(l=>`<div class="${l.lvl=='ERROR'?'e':l.lvl=='WARN'?'w':''}">${esc(l.t)}</div>`).join(''):'<span style="opacity:.6">(log kosong)</span>';if(chk('as'))$('log').scrollTop=1e9}
 function copyErr(){cp(LOG.filter(l=>l.lvl=='ERROR').map(l=>l.t).join('\n')||'(tidak ada error)')}
-function connect(){const es=new EventSource('/api/stream');es.onmessage=e=>{S=JSON.parse(e.data);$('conn').textContent='live';draw()};es.onerror=()=>{$('conn').textContent='terputus, mencoba lagi…';es.close();setTimeout(connect,3000)}}
-connect();setInterval(loadLog,4000);</script></body></html>"""
+function conn(t,c){$('ctx').textContent=t;$('cdot').className='dot '+c}
+function connect(){const es=new EventSource('/api/stream');es.onmessage=e=>{S=JSON.parse(e.data);conn('live','ok');draw()};es.onerror=()=>{conn('terputus, mencoba lagi…','bad');es.close();setTimeout(connect,3000)}}
+fetch('/api/status').then(r=>r.json()).then(j=>{if(!S){S=j;draw()}}).catch(()=>{});connect();setInterval(loadLog,4000);</script></body></html>"""
 
 if __name__ == "__main__":
     main()
