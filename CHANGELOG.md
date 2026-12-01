@@ -9,6 +9,11 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 - `requirements.txt`, `requirements-dev.txt`, `pyproject.toml` (konfigurasi ruff/pytest), Dependabot.
 - `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `.editorconfig`.
 
+### Ditambahkan (tes)
+- Tes `produksi.py` (kunci cache, tempo VO, concurrency, status WebUI, ritme visual QC) dan
+  `mix_audio.py` (analisis level, mask bicara, bus SFX, mix ujung-ke-ujung -14 LUFS / -1 dBTP).
+- CI memasang ffmpeg agar tes audio/video ikut berjalan.
+
 ### Diubah
 - Lisensi Nonkomersial Cetakinds 1.0 di akar repositori; `kantor/LICENSE` (template lama) dihapus.
 
