@@ -1,6 +1,6 @@
 # Dependensi Python reditor (dipasang oleh install/nethunter-setup.sh).
 # Yang wajib untuk editor inti:
-numpy>=1.24
+numpy>=2.2.6
 Pillow>=10.0
 # Opsional — transkripsi VO per kata:
 faster-whisper>=1.0
