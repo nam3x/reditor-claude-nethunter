@@ -10,7 +10,7 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
 - **Alur baku Shorts: `docs/alur-produksi.md`.** Satu video = `studio/projects/<slug>/manifest.json` → `reditor produksi <slug>`
   → tepat satu file `out/<slug>.mp4` (+ `-seo.json/.md`, `-qc.json`). Jangan membuat skrip mix/render per proyek; perbaiki
   `editor/produksi.py` / `editor/mix_audio.py` / `studio/src/kit` bila perlu. QC harus lulus sebelum diserahkan.
-- Audio: standar `references/audio-mix.md` (VO jernih, musik carving 1,5–4 kHz + ducking halus, −14 LUFS / −1 dBTP).
+- Audio: standar `references/audio-mix.md` (VO jernih, musik carving 1,5–4 kHz + ducking halus, musik jelas terdengar 4–8 dB di bawah VO saat jeda, −14 LUFS / −1 dBTP).
 - **Tanpa watermark** di video. Logo hanya di kartu CTA/end card.
 - Gaya referensi aktif: `referensi/active-style.json` (dibuat `reditor belajar "<link|playlist|channel|topik>" --aktifkan`;
   bawaan `referensi/cetakinds-base-style.md`). Naskah & animasi meniru POLA-nya (ritme, struktur hook), bukan isinya.

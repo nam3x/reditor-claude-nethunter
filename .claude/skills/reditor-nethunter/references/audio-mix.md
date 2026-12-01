@@ -11,20 +11,20 @@ Jangan menulis rantai ffmpeg mix sendiri per proyek.
 | SFX | bus di atas trek hening sepanjang durasi (`anullsrc` + `adelay` + `amix duration=first`), highpass 90 Hz | tidak pernah macet (bug lama `apad` + `atrim`) |
 | Master | `loudnorm` 2-pass I −14 LUFS, TP −1,0 dBTP, LRA 11, linear → `alimiter` 0,891 | target platform; true peak aman |
 
-Gain dasar musik dicari otomatis (maks 3 putaran): mulai VO − 10 LU, lalu disetel sampai QC lolos.
+Gain dasar musik dicari otomatis (maks 5 putaran): mulai VO − 6 LU, lalu disetel sampai QC lolos. Batas atas musik ditentukan VO (total & pita bicara), batas bawahnya keterdengaran di jeda.
 
 ## QC (tercatat di `out/<slug>-qc.json` → `audioQC`)
 | Ukuran | Target | Arti |
 |---|---|---|
-| `vo_minus_music_saat_bicara_db` | ≥ 15 dB | VO selalu di depan saat bicara |
-| `vo_minus_music_pita_1_4kHz_saat_bicara_db` | ≥ 20 dB (hasil wajar 25–30) | carving bekerja: konsonan tidak tertutup |
-| `musik_saat_jeda_di_bawah_level_bicara_db` | 8–16 dB | musik tetap terdengar jelas saat jeda |
+| `vo_minus_music_saat_bicara_db` | ≥ 11 dB | VO selalu di depan saat bicara (riset: narasi ≥ 10 LU di atas musik) |
+| `vo_minus_music_pita_1_4kHz_saat_bicara_db` | ≥ 20 dB | carving bekerja: konsonan tidak tertutup (pelindung utama kejelasan) |
+| `musik_saat_jeda_di_bawah_level_bicara_db` | 4–8 dB | musik terdengar jelas & hidup saat jeda (keputusan pengguna 1 Des 2026: musik lama kurang terdengar) |
 | `kedalaman_ducking_db` | 3–9 dB | ducking halus, bukan pumping |
 | master I / TP | −14 ±0,6 LUFS / ≤ −1,0 dBTP | |
 | SFX TP | ≥ 6 dB di bawah TP VO | |
 
 Ini menggantikan aturan lama "musik 18–22 LU di bawah VO (integrated)": angka integrated saja tidak menjamin musik terdengar di jeda
-maupun tidak bertabrakan saat bicara. Selisih integrated hasil standar ini biasanya 13–16 LU.
+maupun tidak bertabrakan saat bicara. Selisih integrated hasil standar ini biasanya 7–10 LU.
 
 ## Musik
 - File pengguna di `Musik/` (punya hak pakai) atau `Musik/bed_procedural_clean.mp3` (prosedural, bebas lisensi). Musik di-loop bila lebih pendek dari video.

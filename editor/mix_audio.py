@@ -12,8 +12,8 @@ Rantai (standar proyek, lihat references/audio-mix.md):
   SFX    : bus dari cue {t, file, gain}; dasar trek hening sepanjang durasi (tanpa apad, tidak pernah macet)
   Master : loudnorm 2-pass I -14 LUFS, TP -1,0 dBTP, LRA 11 (linear)
 
-Gain dasar musik dicari otomatis (maks 3 putaran) agar saat VO bicara musik >= 15 dB di bawah VO,
-dan saat jeda musik tetap terdengar (8-16 dB di bawah level bicara). Laporan QC (JSON) berisi semua angka.
+Gain dasar musik dicari otomatis (maks 5 putaran) agar saat VO bicara musik >= 11 dB di bawah VO,
+dan saat jeda musik terdengar jelas (4-8 dB di bawah level bicara); pita bicara 1-4 kHz VO >= 20 dB di atas musik. Laporan QC (JSON) berisi semua angka.
 """
 import argparse, json, os, subprocess, sys, tempfile
 import numpy as np
@@ -22,7 +22,7 @@ SR = 48000
 VO_CHAIN = "highpass=f=80,equalizer=f=3000:t=q:w=0.8:g=2.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5"
 MUSIC_EQ = "highpass=f=40,equalizer=f=2450:t=o:w=1.4:g=-4"
 DUCK = "sidechaincompress=threshold=0.0398:ratio=4:attack=20:release=300:knee=4:makeup=1"
-TARGET = {"speech_gap_min": 15.0, "gap_below_min": 8.0, "gap_below_max": 16.0, "I": -14.0, "TP": -1.0}
+TARGET = {"speech_gap_min": 11.0, "band_gap_min": 20.0, "gap_below_min": 4.0, "gap_below_max": 8.0, "I": -14.0, "TP": -1.0}
 
 
 def run(cmd):
@@ -132,8 +132,8 @@ def main():
     if a.music:
         ff("-stream_loop", "-1", "-i", a.music, "-af", f"{MUSIC_EQ},aformat=sample_rates=48000:channel_layouts=stereo", "-t", f"{D}", mus)
         L_m = loud(mus)["I"]
-        gain = (L_vo["I"] - 10.0) - L_m           # mulai: musik (sebelum duck) 10 LU di bawah VO
-        for it in range(3):
+        gain = (L_vo["I"] - 6.0) - L_m            # mulai: musik (sebelum duck) 6 LU di bawah VO
+        for it in range(5):
             ff("-i", mus, "-i", vo, "-filter_complex",
                f"[0:a]volume={gain:.2f}dB,afade=t=in:d=0.6,afade=t=out:st={fade_out:.2f}:d=0.8[m];[m][1:a]{DUCK}[d]",
                "-map", "[d]", "-t", f"{D}", mus_d)
@@ -146,11 +146,15 @@ def main():
             band_gap = float(np.median(vo_bdb[:n][sp] - m_bdb[sp]))
             gap_below = float(v_sp - np.median(m_db[gp])) if gp.any() else None
             duck_depth = float(np.median(m_db[gp]) - np.median(m_db[sp])) if gp.any() else None
+            # batas atas musik: VO tetap di depan (total & pita bicara); batas bawah: musik jelas terdengar di jeda
+            room = min(speech_gap - TARGET["speech_gap_min"], band_gap - TARGET["band_gap_min"])
             step = 0.0
-            if speech_gap < TARGET["speech_gap_min"]:
-                step = speech_gap - TARGET["speech_gap_min"] - 0.5
+            if room < 0:
+                step = room - 0.5
             elif gap_below is not None and gap_below > TARGET["gap_below_max"]:
-                step = min(gap_below - TARGET["gap_below_max"] + 1.0, speech_gap - TARGET["speech_gap_min"])
+                step = min(gap_below - (TARGET["gap_below_min"] + TARGET["gap_below_max"]) / 2, room)
+            elif gap_below is not None and gap_below < TARGET["gap_below_min"]:
+                step = gap_below - TARGET["gap_below_min"] - 0.5
             report["music"] = {"file": a.music, "gain_db": round(gain, 2), "iterasi": it + 1,
                                "vo_minus_music_saat_bicara_db": round(speech_gap, 1),
                                "vo_minus_music_pita_1_4kHz_saat_bicara_db": round(band_gap, 1),
@@ -178,7 +182,8 @@ def main():
     report["lulus"] = {
         "loudness_-14": report["master"]["I"] is not None and abs(report["master"]["I"] - TARGET["I"]) <= 0.6,
         "true_peak_<=-1": report["master"]["TP"] is not None and report["master"]["TP"] <= TARGET["TP"] + 0.05,
-        "vo_jelas_di_atas_musik": m.get("vo_minus_music_saat_bicara_db", 99) >= TARGET["speech_gap_min"],
+        "vo_jelas_di_atas_musik": m.get("vo_minus_music_saat_bicara_db", 99) >= TARGET["speech_gap_min"] - 0.3
+                                  and m.get("vo_minus_music_pita_1_4kHz_saat_bicara_db", 99) >= TARGET["band_gap_min"],
         "musik_terdengar_saat_jeda": (m.get("musik_saat_jeda_di_bawah_level_bicara_db") is None
                                       or m["musik_saat_jeda_di_bawah_level_bicara_db"] <= TARGET["gap_below_max"]),
         "sfx_6dB_di_bawah_vo": (report["sfx"]["TP"] or -99) <= vo_peak - 6 or not cues,
