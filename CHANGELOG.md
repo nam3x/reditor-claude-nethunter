@@ -7,7 +7,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 - CI GitHub Actions: ruff, pytest, typecheck studio, ShellCheck.
 - Tes unit (`tests/`): penyelarasan naskah, deteksi beat, validasi URL, uji asap sintaks & JSON.
 - `requirements.txt`, `requirements-dev.txt`, `pyproject.toml` (konfigurasi ruff/pytest), Dependabot.
-- `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `.editorconfig`.
+- `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `.editorconfig`.
+
+### Diubah
+- Lisensi Nonkomersial Cetakinds 1.0 di akar repositori; `kantor/LICENSE` (template lama) dihapus.
 
 ### Diperbaiki
 - Unduhan stok & API YouTube kini menolak skema selain `https://`.

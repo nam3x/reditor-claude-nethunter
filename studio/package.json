@@ -2,6 +2,7 @@
   "name": "reditor-studio",
   "version": "1.0.0",
   "private": true,
+  "license": "SEE LICENSE IN ../LICENSE",
   "description": "Remotion studio untuk reditor (NetHunter / arm64 friendly)",
   "scripts": {
     "studio": "remotion studio src/index.ts",

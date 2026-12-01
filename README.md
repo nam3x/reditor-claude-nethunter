@@ -107,8 +107,7 @@ reditor sfx jarak VO/vo.mp3 out/musik_eq.wav          # musik >=18 LU di bawah V
 reditor sfx mix VO/vo.mp3 out/musik_eq.wav out/mix.wav
 reditor sfx hp out/mix.wav && reditor sfx fase out/mix.wav
 ```
-Kredit: folder `kantor/` berawal dari template Kantor AI karya Maliki Saputra (@malikisaputra, lisensi nonkomersial —
-gratis untuk usaha sendiri, dilarang dijual; lihat `kantor/LICENSE`). Metode sound design dari panduan
+Kredit: metode sound design dari panduan
 "Sepuluh Langkah Sound Design pake Claude" oleh Nadiv (@davenadiv_).
 
 ## Pengembangan
@@ -118,6 +117,10 @@ ruff check . && pytest -q && (cd studio && npm run typecheck)
 ```
 Panduan lengkap di [`CONTRIBUTING.md`](CONTRIBUTING.md), perubahan di [`CHANGELOG.md`](CHANGELOG.md),
 pelaporan celah keamanan di [`SECURITY.md`](SECURITY.md).
+
+## Lisensi
+[Lisensi Nonkomersial Cetakinds 1.0](LICENSE): gratis untuk belajar, pribadi, dan konten channel/usaha sendiri;
+dilarang dijual, disewakan, atau dipakai untuk jasa berbayar ke pihak lain tanpa izin tertulis.
 
 ## Tips HP
 - Isi daya + matikan optimasi baterai untuk NetHunter Terminal saat render panjang.

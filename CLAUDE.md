@@ -29,7 +29,7 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
 - **Claude Code mengerjakan semua agen** (riset, naskah, produksi). Tidak ada integrasi model lain.
 - `naskah/brief-produksi.md` adalah bahan: fakta di dalamnya dicek ulang ke sumber sebelum tampil di video.
 - `kantor/` = Python stdlib: `multi_tui.py` (terminal `reditor multi`), `webui.py` (pantau & kendali `reditor kantor`, port 5173,
-  token di `.reditor-work/webui.token`), `yt_reference_learner.py`, `youtube_channel.py`. `kantor/LICENSE` (kredit Maliki Saputra) wajib dipertahankan.
+  token di `.reditor-work/webui.token`), `yt_reference_learner.py`, `youtube_channel.py`.
 
 - **Satu WebUI**: `reditor kantor` (= `reditor web`) di port 5173, token `.reditor-work/webui.token`. Tab **Pantau** (`kantor/webui.py`:
   proses, progres produksi, QC, pratinjau, SEO, log, aksi) dan tab **Studio** (`/studio`, `kantor/studio_api.py` + `kantor/studio.html`:

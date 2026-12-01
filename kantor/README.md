@@ -12,5 +12,5 @@ Aplikasi Python stdlib (tanpa dependensi, ringan untuk NetHunter arm64):
 | `laporan.json` | `reditor lapor ...` | Laporan Kepala Divisi + 6 agen (dibuat otomatis, tidak di-commit). |
 
 
-Riwayat: folder ini dulu berisi dashboard Kantor 3D (React/Three.js) turunan template Kantor AI karya
-Maliki Saputra. Frontend 3D sudah dihapus; WebUI ditulis ulang 1 Des 2026; `LICENSE` asli tetap disimpan sebagai kredit.
+Riwayat: dashboard Kantor 3D lama (React/Three.js) sudah dihapus; WebUI ditulis ulang 1 Des 2026.
+Seluruh isi folder ini mengikuti [`LICENSE`](../LICENSE) di akar repositori.

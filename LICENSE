@@ -1,0 +1,50 @@
+LISENSI NONKOMERSIAL CETAKINDS 1.0
+Hak cipta (c) 2026 Cetakinds (@nam3x) — https://github.com/nam3x/reditor-claude-nethunter
+
+Source code, skrip, dokumentasi, dan aset (VFX, SFX, LUT, musik prosedural, logo) di
+repositori ini ("Karya") dibagikan GRATIS oleh Cetakinds ("Pemilik"). Dengan mengunduh,
+menyalin, atau memakai Karya, kamu setuju dengan syarat berikut.
+
+1. BOLEH (gratis)
+   a. Memakai Karya untuk belajar, keperluan pribadi, atau membuat konten untuk
+      channel/usaha/organisasimu SENDIRI — termasuk video yang dimonetisasi di
+      channel milikmu sendiri.
+   b. Mengubah, menerjemahkan, dan menyesuaikan Karya untuk keperluan di atas.
+   c. Membagikan Karya (asli atau yang sudah diubah) secara GRATIS, asal berkas
+      LICENSE ini ikut utuh dan tautan ke repositori asli disertakan.
+
+2. TIDAK BOLEH (tanpa izin tertulis Pemilik)
+   a. Menjual, menjual ulang, menyewakan, atau membagikan Karya secara berbayar,
+      baik asli maupun yang sudah diubah — termasuk sebagai template, paket source
+      code, aset digital, plugin/skill, atau bahan kelas/kursus berbayar.
+   b. Memakai Karya untuk jasa berbayar kepada pihak lain (misalnya jasa edit
+      video untuk klien) atau sebagai bagian dari layanan/SaaS komersial.
+   c. Mengunggah Karya ke marketplace, toko digital, atau platform berbayar.
+   d. Menghapus atau mengganti pemberitahuan hak cipta dan lisensi ini.
+   e. Mengaku Karya sebagai buatan sendiri.
+
+3. MAU MEMAKAI SECARA KOMERSIAL?
+   Hubungi Pemilik lewat GitHub @nam3x untuk izin atau kerja sama.
+
+4. PIHAK KETIGA
+   Pustaka dan alat pihak ketiga (Remotion, ffmpeg, faster-whisper, dll.) serta
+   footage stok yang diunduh tetap mengikuti lisensinya masing-masing. Lisensi
+   Remotion mewajibkan lisensi perusahaan untuk organisasi tertentu — cek
+   https://www.remotion.dev/license.
+
+5. TANPA JAMINAN
+   Karya diberikan "SEBAGAIMANA ADANYA", tanpa jaminan apa pun. Pemilik tidak
+   bertanggung jawab atas kerugian yang timbul dari pemakaian Karya.
+
+Pelanggaran syarat di atas mengakhiri izinmu memakai Karya.
+
+---------------------------------------------------------------------------
+CETAKINDS NONCOMMERCIAL LICENSE 1.0 (English summary)
+Copyright (c) 2026 Cetakinds (@nam3x). Free for learning, personal use, and producing
+content for your own channel, business, or organisation (including monetised videos on
+your own channel). You may modify it and share it free of charge with this license and
+a link to the original repository intact. You may NOT sell, resell, rent, or distribute
+it for a fee (original or modified), use it to deliver paid services to third parties or
+in a commercial SaaS, list it on any marketplace, remove this notice, or claim it as your
+own without the owner's written permission. Third-party components keep their own
+licenses. Provided "AS IS", without warranty.
