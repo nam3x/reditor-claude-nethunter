@@ -1,0 +1,7744 @@
+{
+  "language": "id",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.78,
+      "text": "HP Genggam pertama yang dijual harganya hampil empat ribu dolar.",
+      "words": [
+        {
+          "word": "HP",
+          "start": 0.0,
+          "end": 0.32,
+          "score": 0.602
+        },
+        {
+          "word": "Genggam",
+          "start": 0.32,
+          "end": 0.7,
+          "score": 0.842
+        },
+        {
+          "word": "pertama",
+          "start": 0.7,
+          "end": 1.06,
+          "score": 0.627
+        },
+        {
+          "word": "yang",
+          "start": 1.06,
+          "end": 1.32,
+          "score": 0.998
+        },
+        {
+          "word": "dijual",
+          "start": 1.32,
+          "end": 1.68,
+          "score": 0.962
+        },
+        {
+          "word": "harganya",
+          "start": 1.68,
+          "end": 2.46,
+          "score": 0.962
+        },
+        {
+          "word": "hampil",
+          "start": 2.46,
+          "end": 2.86,
+          "score": 0.737
+        },
+        {
+          "word": "empat",
+          "start": 2.86,
+          "end": 3.16,
+          "score": 0.642
+        },
+        {
+          "word": "ribu",
+          "start": 3.16,
+          "end": 3.42,
+          "score": 0.991
+        },
+        {
+          "word": "dolar.",
+          "start": 3.42,
+          "end": 3.78,
+          "score": 0.949
+        }
+      ]
+    },
+    {
+      "start": 4.08,
+      "end": 6.68,
+      "text": "Batranya cuma kuat buat ngobrol setengah jam.",
+      "words": [
+        {
+          "word": "Batranya",
+          "start": 4.08,
+          "end": 4.68,
+          "score": 0.731
+        },
+        {
+          "word": "cuma",
+          "start": 4.68,
+          "end": 5.26,
+          "score": 0.626
+        },
+        {
+          "word": "kuat",
+          "start": 5.26,
+          "end": 5.58,
+          "score": 0.995
+        },
+        {
+          "word": "buat",
+          "start": 5.58,
+          "end": 5.74,
+          "score": 0.995
+        },
+        {
+          "word": "ngobrol",
+          "start": 5.74,
+          "end": 6.1,
+          "score": 0.992
+        },
+        {
+          "word": "setengah",
+          "start": 6.1,
+          "end": 6.46,
+          "score": 0.992
+        },
+        {
+          "word": "jam.",
+          "start": 6.46,
+          "end": 6.68,
+          "score": 0.981
+        }
+      ]
+    },
+    {
+      "start": 7.12,
+      "end": 10.52,
+      "text": "Sekarang, benda yang sama tidur di samping bantalmu setiap malam.",
+      "words": [
+        {
+          "word": "Sekarang,",
+          "start": 7.12,
+          "end": 7.64,
+          "score": 0.998
+        },
+        {
+          "word": "benda",
+          "start": 7.98,
+          "end": 8.16,
+          "score": 0.977
+        },
+        {
+          "word": "yang",
+          "start": 8.16,
+          "end": 8.34,
+          "score": 0.996
+        },
+        {
+          "word": "sama",
+          "start": 8.34,
+          "end": 8.54,
+          "score": 0.999
+        },
+        {
+          "word": "tidur",
+          "start": 8.54,
+          "end": 8.9,
+          "score": 0.994
+        },
+        {
+          "word": "di",
+          "start": 8.9,
+          "end": 9.04,
+          "score": 0.939
+        },
+        {
+          "word": "samping",
+          "start": 9.04,
+          "end": 9.32,
+          "score": 0.984
+        },
+        {
+          "word": "bantalmu",
+          "start": 9.32,
+          "end": 9.78,
+          "score": 0.643
+        },
+        {
+          "word": "setiap",
+          "start": 9.78,
+          "end": 10.16,
+          "score": 0.998
+        },
+        {
+          "word": "malam.",
+          "start": 10.16,
+          "end": 10.52,
+          "score": 0.995
+        }
+      ]
+    },
+    {
+      "start": 11.22,
+      "end": 18.16,
+      "text": "Dalam waktu kurang dari 80 tahun, HP berubah dari barang aneh seberat copper jadi benda yang hampir tidak pernah lepas dari tangan kita.",
+      "words": [
+        {
+          "word": "Dalam",
+          "start": 11.22,
+          "end": 11.64,
+          "score": 0.986
+        },
+        {
+          "word": "waktu",
+          "start": 11.64,
+          "end": 11.82,
+          "score": 0.988
+        },
+        {
+          "word": "kurang",
+          "start": 11.82,
+          "end": 12.14,
+          "score": 1.0
+        },
+        {
+          "word": "dari",
+          "start": 12.14,
+          "end": 12.32,
+          "score": 0.99
+        },
+        {
+          "word": "80",
+          "start": 12.32,
+          "end": 12.62,
+          "score": 0.791
+        },
+        {
+          "word": "tahun,",
+          "start": 12.62,
+          "end": 13.08,
+          "score": 0.991
+        },
+        {
+          "word": "HP",
+          "start": 13.52,
+          "end": 13.7,
+          "score": 0.959
+        },
+        {
+          "word": "berubah",
+          "start": 13.7,
+          "end": 14.08,
+          "score": 0.997
+        },
+        {
+          "word": "dari",
+          "start": 14.08,
+          "end": 14.24,
+          "score": 0.996
+        },
+        {
+          "word": "barang",
+          "start": 14.24,
+          "end": 14.52,
+          "score": 0.995
+        },
+        {
+          "word": "aneh",
+          "start": 14.52,
+          "end": 14.78,
+          "score": 0.957
+        },
+        {
+          "word": "seberat",
+          "start": 14.78,
+          "end": 15.1,
+          "score": 0.95
+        },
+        {
+          "word": "copper",
+          "start": 15.1,
+          "end": 15.38,
+          "score": 0.176
+        },
+        {
+          "word": "jadi",
+          "start": 15.38,
+          "end": 15.86,
+          "score": 0.794
+        },
+        {
+          "word": "benda",
+          "start": 15.86,
+          "end": 16.18,
+          "score": 0.997
+        },
+        {
+          "word": "yang",
+          "start": 16.18,
+          "end": 16.36,
+          "score": 0.996
+        },
+        {
+          "word": "hampir",
+          "start": 16.36,
+          "end": 16.66,
+          "score": 0.998
+        },
+        {
+          "word": "tidak",
+          "start": 16.66,
+          "end": 16.86,
+          "score": 0.996
+        },
+        {
+          "word": "pernah",
+          "start": 16.86,
+          "end": 17.1,
+          "score": 0.999
+        },
+        {
+          "word": "lepas",
+          "start": 17.1,
+          "end": 17.44,
+          "score": 0.979
+        },
+        {
+          "word": "dari",
+          "start": 17.44,
+          "end": 17.66,
+          "score": 0.997
+        },
+        {
+          "word": "tangan",
+          "start": 17.66,
+          "end": 17.94,
+          "score": 0.996
+        },
+        {
+          "word": "kita.",
+          "start": 17.94,
+          "end": 18.16,
+          "score": 0.999
+        }
+      ]
+    },
+    {
+      "start": 18.8,
+      "end": 20.02,
+      "text": "Perjalanannya penuh kejutan.",
+      "words": [
+        {
+          "word": "Perjalanannya",
+          "start": 18.8,
+          "end": 19.4,
+          "score": 0.976
+        },
+        {
+          "word": "penuh",
+          "start": 19.4,
+          "end": 19.68,
+          "score": 0.97
+        },
+        {
+          "word": "kejutan.",
+          "start": 19.68,
+          "end": 20.02,
+          "score": 0.987
+        }
+      ]
+    },
+    {
+      "start": 20.42,
+      "end": 24.8,
+      "text": "Ada telefon yang harus dipasang di bagasi mobil, ada pesan pertama yang isinya ucapan natal,",
+      "words": [
+        {
+          "word": "Ada",
+          "start": 20.42,
+          "end": 20.66,
+          "score": 0.995
+        },
+        {
+          "word": "telefon",
+          "start": 20.66,
+          "end": 20.9,
+          "score": 0.528
+        },
+        {
+          "word": "yang",
+          "start": 20.9,
+          "end": 21.12,
+          "score": 0.998
+        },
+        {
+          "word": "harus",
+          "start": 21.12,
+          "end": 21.28,
+          "score": 0.999
+        },
+        {
+          "word": "dipasang",
+          "start": 21.28,
+          "end": 21.7,
+          "score": 0.968
+        },
+        {
+          "word": "di",
+          "start": 21.7,
+          "end": 21.84,
+          "score": 0.89
+        },
+        {
+          "word": "bagasi",
+          "start": 21.84,
+          "end": 22.12,
+          "score": 0.92
+        },
+        {
+          "word": "mobil,",
+          "start": 22.12,
+          "end": 22.4,
+          "score": 0.992
+        },
+        {
+          "word": "ada",
+          "start": 22.82,
+          "end": 23.04,
+          "score": 0.982
+        },
+        {
+          "word": "pesan",
+          "start": 23.04,
+          "end": 23.28,
+          "score": 0.99
+        },
+        {
+          "word": "pertama",
+          "start": 23.28,
+          "end": 23.54,
+          "score": 0.997
+        },
+        {
+          "word": "yang",
+          "start": 23.54,
+          "end": 23.76,
+          "score": 0.991
+        },
+        {
+          "word": "isinya",
+          "start": 23.76,
+          "end": 24.06,
+          "score": 0.973
+        },
+        {
+          "word": "ucapan",
+          "start": 24.06,
+          "end": 24.46,
+          "score": 0.753
+        },
+        {
+          "word": "natal,",
+          "start": 24.46,
+          "end": 24.8,
+          "score": 0.96
+        }
+      ]
+    },
+    {
+      "start": 25.02,
+      "end": 28.12,
+      "text": "dan ada satu HP yang terjual lebih dari 250 juta unit.",
+      "words": [
+        {
+          "word": "dan",
+          "start": 25.02,
+          "end": 25.24,
+          "score": 0.994
+        },
+        {
+          "word": "ada",
+          "start": 25.24,
+          "end": 25.44,
+          "score": 0.996
+        },
+        {
+          "word": "satu",
+          "start": 25.44,
+          "end": 25.64,
+          "score": 0.96
+        },
+        {
+          "word": "HP",
+          "start": 25.64,
+          "end": 25.88,
+          "score": 0.958
+        },
+        {
+          "word": "yang",
+          "start": 25.88,
+          "end": 26.04,
+          "score": 0.998
+        },
+        {
+          "word": "terjual",
+          "start": 26.04,
+          "end": 26.38,
+          "score": 0.979
+        },
+        {
+          "word": "lebih",
+          "start": 26.38,
+          "end": 26.58,
+          "score": 0.993
+        },
+        {
+          "word": "dari",
+          "start": 26.58,
+          "end": 26.78,
+          "score": 0.988
+        },
+        {
+          "word": "250",
+          "start": 26.78,
+          "end": 27.24,
+          "score": 0.982
+        },
+        {
+          "word": "juta",
+          "start": 27.24,
+          "end": 27.88,
+          "score": 0.971
+        },
+        {
+          "word": "unit.",
+          "start": 27.88,
+          "end": 28.12,
+          "score": 0.994
+        }
+      ]
+    },
+    {
+      "start": 28.12,
+      "end": 34.32,
+      "text": "Dan di akhir video, ada satu perbandingan yang bakal bikin kamu melihat HP di tanganmu dengan cara yang benar-benar berbeda.",
+      "words": [
+        {
+          "word": "Dan",
+          "start": 28.12,
+          "end": 29.02,
+          "score": 0.844
+        },
+        {
+          "word": "di",
+          "start": 29.02,
+          "end": 29.16,
+          "score": 0.986
+        },
+        {
+          "word": "akhir",
+          "start": 29.16,
+          "end": 29.34,
+          "score": 0.978
+        },
+        {
+          "word": "video,",
+          "start": 29.34,
+          "end": 29.68,
+          "score": 0.993
+        },
+        {
+          "word": "ada",
+          "start": 29.96,
+          "end": 30.16,
+          "score": 0.987
+        },
+        {
+          "word": "satu",
+          "start": 30.16,
+          "end": 30.36,
+          "score": 0.987
+        },
+        {
+          "word": "perbandingan",
+          "start": 30.36,
+          "end": 30.86,
+          "score": 0.985
+        },
+        {
+          "word": "yang",
+          "start": 30.86,
+          "end": 30.98,
+          "score": 0.995
+        },
+        {
+          "word": "bakal",
+          "start": 30.98,
+          "end": 31.22,
+          "score": 0.983
+        },
+        {
+          "word": "bikin",
+          "start": 31.22,
+          "end": 31.48,
+          "score": 0.987
+        },
+        {
+          "word": "kamu",
+          "start": 31.48,
+          "end": 31.66,
+          "score": 0.981
+        },
+        {
+          "word": "melihat",
+          "start": 31.66,
+          "end": 31.98,
+          "score": 0.997
+        },
+        {
+          "word": "HP",
+          "start": 31.98,
+          "end": 32.24,
+          "score": 0.455
+        },
+        {
+          "word": "di",
+          "start": 32.24,
+          "end": 32.42,
+          "score": 0.806
+        },
+        {
+          "word": "tanganmu",
+          "start": 32.42,
+          "end": 32.74,
+          "score": 0.971
+        },
+        {
+          "word": "dengan",
+          "start": 32.74,
+          "end": 32.92,
+          "score": 0.994
+        },
+        {
+          "word": "cara",
+          "start": 32.92,
+          "end": 33.18,
+          "score": 0.991
+        },
+        {
+          "word": "yang",
+          "start": 33.18,
+          "end": 33.38,
+          "score": 0.992
+        },
+        {
+          "word": "benar",
+          "start": 33.38,
+          "end": 33.66,
+          "score": 0.852
+        },
+        {
+          "word": "-benar",
+          "start": 33.66,
+          "end": 33.86,
+          "score": 0.994
+        },
+        {
+          "word": "berbeda.",
+          "start": 33.86,
+          "end": 34.32,
+          "score": 0.998
+        }
+      ]
+    },
+    {
+      "start": 34.78,
+      "end": 36.58,
+      "text": "Jadi, ayo kita mundur ke awal.",
+      "words": [
+        {
+          "word": "Jadi,",
+          "start": 34.78,
+          "end": 35.06,
+          "score": 0.963
+        },
+        {
+          "word": "ayo",
+          "start": 35.42,
+          "end": 35.7,
+          "score": 0.977
+        },
+        {
+          "word": "kita",
+          "start": 35.7,
+          "end": 35.86,
+          "score": 0.995
+        },
+        {
+          "word": "mundur",
+          "start": 35.86,
+          "end": 36.12,
+          "score": 0.993
+        },
+        {
+          "word": "ke",
+          "start": 36.12,
+          "end": 36.24,
+          "score": 0.995
+        },
+        {
+          "word": "awal.",
+          "start": 36.24,
+          "end": 36.58,
+          "score": 0.856
+        }
+      ]
+    },
+    {
+      "start": 37.22,
+      "end": 41.78,
+      "text": "Tahun 1876, Alexander Graham Bell mendapat patent telefon listrik di Amerika.",
+      "words": [
+        {
+          "word": "Tahun",
+          "start": 37.22,
+          "end": 37.52,
+          "score": 0.98
+        },
+        {
+          "word": "1876,",
+          "start": 37.52,
+          "end": 38.62,
+          "score": 0.955
+        },
+        {
+          "word": "Alexander",
+          "start": 39.2,
+          "end": 39.5,
+          "score": 0.949
+        },
+        {
+          "word": "Graham",
+          "start": 39.5,
+          "end": 39.88,
+          "score": 0.763
+        },
+        {
+          "word": "Bell",
+          "start": 39.88,
+          "end": 40.08,
+          "score": 0.884
+        },
+        {
+          "word": "mendapat",
+          "start": 40.08,
+          "end": 40.38,
+          "score": 0.997
+        },
+        {
+          "word": "patent",
+          "start": 40.38,
+          "end": 40.68,
+          "score": 0.816
+        },
+        {
+          "word": "telefon",
+          "start": 40.68,
+          "end": 41.04,
+          "score": 0.367
+        },
+        {
+          "word": "listrik",
+          "start": 41.04,
+          "end": 41.42,
+          "score": 0.971
+        },
+        {
+          "word": "di",
+          "start": 41.42,
+          "end": 41.56,
+          "score": 0.995
+        },
+        {
+          "word": "Amerika.",
+          "start": 41.56,
+          "end": 41.78,
+          "score": 0.996
+        }
+      ]
+    },
+    {
+      "start": 42.46,
+      "end": 45.8,
+      "text": "Selama hampir 100 tahun setelahnya, telefon selalu terikat kabel di dinding.",
+      "words": [
+        {
+          "word": "Selama",
+          "start": 42.46,
+          "end": 42.76,
+          "score": 0.979
+        },
+        {
+          "word": "hampir",
+          "start": 42.76,
+          "end": 43.0,
+          "score": 0.784
+        },
+        {
+          "word": "100",
+          "start": 43.0,
+          "end": 43.24,
+          "score": 0.92
+        },
+        {
+          "word": "tahun",
+          "start": 43.24,
+          "end": 43.48,
+          "score": 0.997
+        },
+        {
+          "word": "setelahnya,",
+          "start": 43.48,
+          "end": 43.98,
+          "score": 0.997
+        },
+        {
+          "word": "telefon",
+          "start": 44.26,
+          "end": 44.56,
+          "score": 0.584
+        },
+        {
+          "word": "selalu",
+          "start": 44.56,
+          "end": 44.88,
+          "score": 0.998
+        },
+        {
+          "word": "terikat",
+          "start": 44.88,
+          "end": 45.14,
+          "score": 0.975
+        },
+        {
+          "word": "kabel",
+          "start": 45.14,
+          "end": 45.44,
+          "score": 0.984
+        },
+        {
+          "word": "di",
+          "start": 45.44,
+          "end": 45.58,
+          "score": 0.671
+        },
+        {
+          "word": "dinding.",
+          "start": 45.58,
+          "end": 45.8,
+          "score": 0.974
+        }
+      ]
+    },
+    {
+      "start": 46.12,
+      "end": 49.26,
+      "text": "Mau menelefon, kamu yang harus datang ke telefonnya, bukan sebaliknya.",
+      "words": [
+        {
+          "word": "Mau",
+          "start": 46.12,
+          "end": 46.36,
+          "score": 0.958
+        },
+        {
+          "word": "menelefon,",
+          "start": 46.36,
+          "end": 46.76,
+          "score": 0.829
+        },
+        {
+          "word": "kamu",
+          "start": 47.04,
+          "end": 47.22,
+          "score": 0.994
+        },
+        {
+          "word": "yang",
+          "start": 47.22,
+          "end": 47.36,
+          "score": 0.99
+        },
+        {
+          "word": "harus",
+          "start": 47.36,
+          "end": 47.52,
+          "score": 0.999
+        },
+        {
+          "word": "datang",
+          "start": 47.52,
+          "end": 47.8,
+          "score": 0.998
+        },
+        {
+          "word": "ke",
+          "start": 47.8,
+          "end": 47.88,
+          "score": 0.995
+        },
+        {
+          "word": "telefonnya,",
+          "start": 47.88,
+          "end": 48.32,
+          "score": 0.743
+        },
+        {
+          "word": "bukan",
+          "start": 48.52,
+          "end": 48.7,
+          "score": 0.97
+        },
+        {
+          "word": "sebaliknya.",
+          "start": 48.7,
+          "end": 49.26,
+          "score": 0.966
+        }
+      ]
+    },
+    {
+      "start": 49.62,
+      "end": 54.12,
+      "text": "Lalu orang mulai bertanya, bagaimana kalau telefon bisa ikut kemanapun kita pergi?",
+      "words": [
+        {
+          "word": "Lalu",
+          "start": 49.62,
+          "end": 50.04,
+          "score": 0.972
+        },
+        {
+          "word": "orang",
+          "start": 50.04,
+          "end": 50.3,
+          "score": 0.905
+        },
+        {
+          "word": "mulai",
+          "start": 50.3,
+          "end": 50.54,
+          "score": 0.962
+        },
+        {
+          "word": "bertanya,",
+          "start": 50.54,
+          "end": 50.92,
+          "score": 0.995
+        },
+        {
+          "word": "bagaimana",
+          "start": 51.44,
+          "end": 51.88,
+          "score": 0.728
+        },
+        {
+          "word": "kalau",
+          "start": 51.88,
+          "end": 52.16,
+          "score": 0.956
+        },
+        {
+          "word": "telefon",
+          "start": 52.16,
+          "end": 52.5,
+          "score": 0.776
+        },
+        {
+          "word": "bisa",
+          "start": 52.5,
+          "end": 52.76,
+          "score": 0.998
+        },
+        {
+          "word": "ikut",
+          "start": 52.76,
+          "end": 53.12,
+          "score": 0.992
+        },
+        {
+          "word": "kemanapun",
+          "start": 53.12,
+          "end": 53.62,
+          "score": 0.873
+        },
+        {
+          "word": "kita",
+          "start": 53.62,
+          "end": 53.82,
+          "score": 0.996
+        },
+        {
+          "word": "pergi?",
+          "start": 53.82,
+          "end": 54.12,
+          "score": 0.982
+        }
+      ]
+    },
+    {
+      "start": 54.12,
+      "end": 59.7,
+      "text": "Jawaban pertamanya muncul di San Luis, Amerika Serikat pada 17 Juni 1946.",
+      "words": [
+        {
+          "word": "Jawaban",
+          "start": 54.12,
+          "end": 55.2,
+          "score": 0.641
+        },
+        {
+          "word": "pertamanya",
+          "start": 55.2,
+          "end": 55.7,
+          "score": 0.955
+        },
+        {
+          "word": "muncul",
+          "start": 55.7,
+          "end": 56.08,
+          "score": 0.99
+        },
+        {
+          "word": "di",
+          "start": 56.08,
+          "end": 56.26,
+          "score": 0.987
+        },
+        {
+          "word": "San",
+          "start": 56.26,
+          "end": 56.46,
+          "score": 0.558
+        },
+        {
+          "word": "Luis,",
+          "start": 56.46,
+          "end": 56.66,
+          "score": 0.927
+        },
+        {
+          "word": "Amerika",
+          "start": 56.8,
+          "end": 56.98,
+          "score": 0.736
+        },
+        {
+          "word": "Serikat",
+          "start": 56.98,
+          "end": 57.48,
+          "score": 0.865
+        },
+        {
+          "word": "pada",
+          "start": 57.48,
+          "end": 57.78,
+          "score": 0.962
+        },
+        {
+          "word": "17",
+          "start": 57.78,
+          "end": 58.06,
+          "score": 0.969
+        },
+        {
+          "word": "Juni",
+          "start": 58.06,
+          "end": 58.6,
+          "score": 0.931
+        },
+        {
+          "word": "1946.",
+          "start": 58.6,
+          "end": 59.7,
+          "score": 0.994
+        }
+      ]
+    },
+    {
+      "start": 60.82,
+      "end": 64.3,
+      "text": "Namanya Mobile Telephone Service, layanan telefon untuk mobil.",
+      "words": [
+        {
+          "word": "Namanya",
+          "start": 60.82,
+          "end": 61.38,
+          "score": 0.975
+        },
+        {
+          "word": "Mobile",
+          "start": 61.38,
+          "end": 61.74,
+          "score": 0.865
+        },
+        {
+          "word": "Telephone",
+          "start": 61.74,
+          "end": 62.22,
+          "score": 0.886
+        },
+        {
+          "word": "Service,",
+          "start": 62.22,
+          "end": 62.6,
+          "score": 0.978
+        },
+        {
+          "word": "layanan",
+          "start": 63.04,
+          "end": 63.32,
+          "score": 0.841
+        },
+        {
+          "word": "telefon",
+          "start": 63.32,
+          "end": 63.64,
+          "score": 0.653
+        },
+        {
+          "word": "untuk",
+          "start": 63.64,
+          "end": 63.98,
+          "score": 0.991
+        },
+        {
+          "word": "mobil.",
+          "start": 63.98,
+          "end": 64.3,
+          "score": 0.98
+        }
+      ]
+    },
+    {
+      "start": 64.9,
+      "end": 71.82,
+      "text": "Masalahnya, peralatannya seberat 36 kilogram, 36 kilo, hampir sama dengan dua galon air isi penuh.",
+      "words": [
+        {
+          "word": "Masalahnya,",
+          "start": 64.9,
+          "end": 65.54,
+          "score": 0.991
+        },
+        {
+          "word": "peralatannya",
+          "start": 65.84,
+          "end": 66.32,
+          "score": 0.939
+        },
+        {
+          "word": "seberat",
+          "start": 66.32,
+          "end": 66.66,
+          "score": 0.855
+        },
+        {
+          "word": "36",
+          "start": 66.66,
+          "end": 67.12,
+          "score": 0.993
+        },
+        {
+          "word": "kilogram,",
+          "start": 67.12,
+          "end": 67.66,
+          "score": 0.325
+        },
+        {
+          "word": "36",
+          "start": 68.06,
+          "end": 68.7,
+          "score": 0.954
+        },
+        {
+          "word": "kilo,",
+          "start": 68.7,
+          "end": 69.22,
+          "score": 0.872
+        },
+        {
+          "word": "hampir",
+          "start": 69.7,
+          "end": 69.98,
+          "score": 0.778
+        },
+        {
+          "word": "sama",
+          "start": 69.98,
+          "end": 70.24,
+          "score": 0.998
+        },
+        {
+          "word": "dengan",
+          "start": 70.24,
+          "end": 70.48,
+          "score": 0.998
+        },
+        {
+          "word": "dua",
+          "start": 70.48,
+          "end": 70.78,
+          "score": 0.687
+        },
+        {
+          "word": "galon",
+          "start": 70.78,
+          "end": 71.06,
+          "score": 0.937
+        },
+        {
+          "word": "air",
+          "start": 71.06,
+          "end": 71.24,
+          "score": 0.996
+        },
+        {
+          "word": "isi",
+          "start": 71.24,
+          "end": 71.56,
+          "score": 0.962
+        },
+        {
+          "word": "penuh.",
+          "start": 71.56,
+          "end": 71.82,
+          "score": 0.984
+        }
+      ]
+    },
+    {
+      "start": 72.36,
+      "end": 75.24,
+      "text": "Telefon itu tidak digenggam, ia dipasang di bagasi mobil.",
+      "words": [
+        {
+          "word": "Telefon",
+          "start": 72.36,
+          "end": 72.78,
+          "score": 0.939
+        },
+        {
+          "word": "itu",
+          "start": 72.78,
+          "end": 72.98,
+          "score": 0.994
+        },
+        {
+          "word": "tidak",
+          "start": 72.98,
+          "end": 73.14,
+          "score": 0.997
+        },
+        {
+          "word": "digenggam,",
+          "start": 73.14,
+          "end": 73.64,
+          "score": 0.862
+        },
+        {
+          "word": "ia",
+          "start": 74.0,
+          "end": 74.12,
+          "score": 0.698
+        },
+        {
+          "word": "dipasang",
+          "start": 74.12,
+          "end": 74.56,
+          "score": 0.982
+        },
+        {
+          "word": "di",
+          "start": 74.56,
+          "end": 74.68,
+          "score": 0.927
+        },
+        {
+          "word": "bagasi",
+          "start": 74.68,
+          "end": 74.96,
+          "score": 0.944
+        },
+        {
+          "word": "mobil.",
+          "start": 74.96,
+          "end": 75.24,
+          "score": 0.989
+        }
+      ]
+    },
+    {
+      "start": 75.86,
+      "end": 80.14,
+      "text": "Jadi, telefon bergerak saat itu artinya, mobilnya yang bergerak bukan telefonnya.",
+      "words": [
+        {
+          "word": "Jadi,",
+          "start": 75.86,
+          "end": 76.26,
+          "score": 0.983
+        },
+        {
+          "word": "telefon",
+          "start": 76.44,
+          "end": 76.52,
+          "score": 0.546
+        },
+        {
+          "word": "bergerak",
+          "start": 76.52,
+          "end": 76.92,
+          "score": 0.998
+        },
+        {
+          "word": "saat",
+          "start": 76.92,
+          "end": 77.1,
+          "score": 0.995
+        },
+        {
+          "word": "itu",
+          "start": 77.1,
+          "end": 77.38,
+          "score": 0.985
+        },
+        {
+          "word": "artinya,",
+          "start": 77.38,
+          "end": 77.76,
+          "score": 0.991
+        },
+        {
+          "word": "mobilnya",
+          "start": 78.22,
+          "end": 78.7,
+          "score": 0.985
+        },
+        {
+          "word": "yang",
+          "start": 78.7,
+          "end": 78.84,
+          "score": 0.995
+        },
+        {
+          "word": "bergerak",
+          "start": 78.84,
+          "end": 79.24,
+          "score": 0.999
+        },
+        {
+          "word": "bukan",
+          "start": 79.24,
+          "end": 79.58,
+          "score": 0.683
+        },
+        {
+          "word": "telefonnya.",
+          "start": 79.58,
+          "end": 80.14,
+          "score": 0.611
+        }
+      ]
+    },
+    {
+      "start": 80.14,
+      "end": 84.16,
+      "text": "Tapi, semuanya berubah karena satu panggilan dekat di Trotor, New York.",
+      "words": [
+        {
+          "word": "Tapi,",
+          "start": 80.14,
+          "end": 81.16,
+          "score": 0.807
+        },
+        {
+          "word": "semuanya",
+          "start": 81.28,
+          "end": 81.56,
+          "score": 0.997
+        },
+        {
+          "word": "berubah",
+          "start": 81.56,
+          "end": 81.98,
+          "score": 0.997
+        },
+        {
+          "word": "karena",
+          "start": 81.98,
+          "end": 82.26,
+          "score": 0.932
+        },
+        {
+          "word": "satu",
+          "start": 82.26,
+          "end": 82.58,
+          "score": 0.917
+        },
+        {
+          "word": "panggilan",
+          "start": 82.58,
+          "end": 82.92,
+          "score": 0.99
+        },
+        {
+          "word": "dekat",
+          "start": 82.92,
+          "end": 83.2,
+          "score": 0.871
+        },
+        {
+          "word": "di",
+          "start": 83.2,
+          "end": 83.42,
+          "score": 0.799
+        },
+        {
+          "word": "Trotor,",
+          "start": 83.42,
+          "end": 83.74,
+          "score": 0.709
+        },
+        {
+          "word": "New",
+          "start": 83.82,
+          "end": 83.9,
+          "score": 0.617
+        },
+        {
+          "word": "York.",
+          "start": 83.9,
+          "end": 84.16,
+          "score": 0.985
+        }
+      ]
+    },
+    {
+      "start": 84.92,
+      "end": 86.46,
+      "text": "3 April 1973.",
+      "words": [
+        {
+          "word": "3",
+          "start": 84.92,
+          "end": 85.12,
+          "score": 0.598
+        },
+        {
+          "word": "April",
+          "start": 85.12,
+          "end": 85.5,
+          "score": 0.834
+        },
+        {
+          "word": "1973.",
+          "start": 85.5,
+          "end": 86.46,
+          "score": 0.974
+        }
+      ]
+    },
+    {
+      "start": 87.56,
+      "end": 92.42,
+      "text": "Martin Cooper, insinyur Motorola berdiri di Trotor, New York sambil memegang benda sebesar batu bata.",
+      "words": [
+        {
+          "word": "Martin",
+          "start": 87.56,
+          "end": 87.88,
+          "score": 0.92
+        },
+        {
+          "word": "Cooper,",
+          "start": 87.88,
+          "end": 88.18,
+          "score": 0.978
+        },
+        {
+          "word": "insinyur",
+          "start": 88.68,
+          "end": 89.06,
+          "score": 0.898
+        },
+        {
+          "word": "Motorola",
+          "start": 89.06,
+          "end": 89.44,
+          "score": 0.72
+        },
+        {
+          "word": "berdiri",
+          "start": 89.44,
+          "end": 89.88,
+          "score": 0.97
+        },
+        {
+          "word": "di",
+          "start": 89.88,
+          "end": 90.02,
+          "score": 0.996
+        },
+        {
+          "word": "Trotor,",
+          "start": 90.02,
+          "end": 90.36,
+          "score": 0.988
+        },
+        {
+          "word": "New",
+          "start": 90.44,
+          "end": 90.5,
+          "score": 0.964
+        },
+        {
+          "word": "York",
+          "start": 90.5,
+          "end": 90.72,
+          "score": 0.998
+        },
+        {
+          "word": "sambil",
+          "start": 90.72,
+          "end": 91.04,
+          "score": 0.8
+        },
+        {
+          "word": "memegang",
+          "start": 91.04,
+          "end": 91.36,
+          "score": 0.983
+        },
+        {
+          "word": "benda",
+          "start": 91.36,
+          "end": 91.62,
+          "score": 0.988
+        },
+        {
+          "word": "sebesar",
+          "start": 91.62,
+          "end": 91.96,
+          "score": 0.931
+        },
+        {
+          "word": "batu",
+          "start": 91.96,
+          "end": 92.18,
+          "score": 0.933
+        },
+        {
+          "word": "bata.",
+          "start": 92.18,
+          "end": 92.42,
+          "score": 0.634
+        }
+      ]
+    },
+    {
+      "start": 93.06,
+      "end": 95.7,
+      "text": "Ia menekan nomor, lalu menelefon saingannya sendiri.",
+      "words": [
+        {
+          "word": "Ia",
+          "start": 93.06,
+          "end": 93.4,
+          "score": 0.89
+        },
+        {
+          "word": "menekan",
+          "start": 93.4,
+          "end": 93.7,
+          "score": 0.971
+        },
+        {
+          "word": "nomor,",
+          "start": 93.7,
+          "end": 94.04,
+          "score": 0.981
+        },
+        {
+          "word": "lalu",
+          "start": 94.32,
+          "end": 94.56,
+          "score": 0.997
+        },
+        {
+          "word": "menelefon",
+          "start": 94.56,
+          "end": 94.88,
+          "score": 0.805
+        },
+        {
+          "word": "saingannya",
+          "start": 94.88,
+          "end": 95.36,
+          "score": 0.762
+        },
+        {
+          "word": "sendiri.",
+          "start": 95.36,
+          "end": 95.7,
+          "score": 0.983
+        }
+      ]
+    },
+    {
+      "start": 96.18,
+      "end": 97.62,
+      "text": "Joel Engle, kepala Bell Labs.",
+      "words": [
+        {
+          "word": "Joel",
+          "start": 96.18,
+          "end": 96.34,
+          "score": 0.847
+        },
+        {
+          "word": "Engle,",
+          "start": 96.34,
+          "end": 96.72,
+          "score": 0.746
+        },
+        {
+          "word": "kepala",
+          "start": 96.96,
+          "end": 97.16,
+          "score": 0.894
+        },
+        {
+          "word": "Bell",
+          "start": 97.16,
+          "end": 97.34,
+          "score": 0.77
+        },
+        {
+          "word": "Labs.",
+          "start": 97.34,
+          "end": 97.62,
+          "score": 0.97
+        }
+      ]
+    },
+    {
+      "start": 98.22,
+      "end": 99.42,
+      "text": "Kalimatnya kira-kira begini.",
+      "words": [
+        {
+          "word": "Kalimatnya",
+          "start": 98.22,
+          "end": 98.74,
+          "score": 0.935
+        },
+        {
+          "word": "kira",
+          "start": 98.74,
+          "end": 98.88,
+          "score": 0.994
+        },
+        {
+          "word": "-kira",
+          "start": 98.88,
+          "end": 99.04,
+          "score": 0.975
+        },
+        {
+          "word": "begini.",
+          "start": 99.04,
+          "end": 99.42,
+          "score": 0.958
+        }
+      ]
+    },
+    {
+      "start": 99.9,
+      "end": 100.96,
+      "text": "Joel, ini Marty.",
+      "words": [
+        {
+          "word": "Joel,",
+          "start": 99.9,
+          "end": 100.26,
+          "score": 0.775
+        },
+        {
+          "word": "ini",
+          "start": 100.54,
+          "end": 100.68,
+          "score": 0.895
+        },
+        {
+          "word": "Marty.",
+          "start": 100.68,
+          "end": 100.96,
+          "score": 0.95
+        }
+      ]
+    },
+    {
+      "start": 101.54,
+      "end": 105.08,
+      "text": "Aku menelefonmu dari ponsel, ponsel sungguhan yang bisa digenggam.",
+      "words": [
+        {
+          "word": "Aku",
+          "start": 101.54,
+          "end": 101.76,
+          "score": 0.956
+        },
+        {
+          "word": "menelefonmu",
+          "start": 101.76,
+          "end": 102.28,
+          "score": 0.984
+        },
+        {
+          "word": "dari",
+          "start": 102.28,
+          "end": 102.46,
+          "score": 0.997
+        },
+        {
+          "word": "ponsel,",
+          "start": 102.46,
+          "end": 102.84,
+          "score": 0.578
+        },
+        {
+          "word": "ponsel",
+          "start": 103.06,
+          "end": 103.58,
+          "score": 0.968
+        },
+        {
+          "word": "sungguhan",
+          "start": 103.58,
+          "end": 104.0,
+          "score": 0.856
+        },
+        {
+          "word": "yang",
+          "start": 104.0,
+          "end": 104.42,
+          "score": 0.589
+        },
+        {
+          "word": "bisa",
+          "start": 104.42,
+          "end": 104.64,
+          "score": 0.999
+        },
+        {
+          "word": "digenggam.",
+          "start": 104.64,
+          "end": 105.08,
+          "score": 0.905
+        }
+      ]
+    },
+    {
+      "start": 105.46,
+      "end": 106.68,
+      "text": "Bayangkan jadi Joel.",
+      "words": [
+        {
+          "word": "Bayangkan",
+          "start": 105.46,
+          "end": 106.1,
+          "score": 0.893
+        },
+        {
+          "word": "jadi",
+          "start": 106.1,
+          "end": 106.36,
+          "score": 0.982
+        },
+        {
+          "word": "Joel.",
+          "start": 106.36,
+          "end": 106.68,
+          "score": 0.96
+        }
+      ]
+    },
+    {
+      "start": 107.3,
+      "end": 109.14,
+      "text": "Kamu sedang berlomba membuat ponsel.",
+      "words": [
+        {
+          "word": "Kamu",
+          "start": 107.3,
+          "end": 107.64,
+          "score": 0.916
+        },
+        {
+          "word": "sedang",
+          "start": 107.64,
+          "end": 107.9,
+          "score": 0.999
+        },
+        {
+          "word": "berlomba",
+          "start": 107.9,
+          "end": 108.38,
+          "score": 0.97
+        },
+        {
+          "word": "membuat",
+          "start": 108.38,
+          "end": 108.66,
+          "score": 0.991
+        },
+        {
+          "word": "ponsel.",
+          "start": 108.66,
+          "end": 109.14,
+          "score": 0.994
+        }
+      ]
+    },
+    {
+      "start": 109.14,
+      "end": 112.9,
+      "text": "Lalu, sainganmu menelefon cuma untuk bilang dia sudah duluan.",
+      "words": [
+        {
+          "word": "Lalu,",
+          "start": 109.14,
+          "end": 109.9,
+          "score": 0.651
+        },
+        {
+          "word": "sainganmu",
+          "start": 109.94,
+          "end": 110.42,
+          "score": 0.78
+        },
+        {
+          "word": "menelefon",
+          "start": 110.42,
+          "end": 110.94,
+          "score": 0.852
+        },
+        {
+          "word": "cuma",
+          "start": 110.94,
+          "end": 111.36,
+          "score": 0.76
+        },
+        {
+          "word": "untuk",
+          "start": 111.36,
+          "end": 111.62,
+          "score": 0.996
+        },
+        {
+          "word": "bilang",
+          "start": 111.62,
+          "end": 111.96,
+          "score": 0.993
+        },
+        {
+          "word": "dia",
+          "start": 111.96,
+          "end": 112.26,
+          "score": 0.904
+        },
+        {
+          "word": "sudah",
+          "start": 112.26,
+          "end": 112.5,
+          "score": 0.977
+        },
+        {
+          "word": "duluan.",
+          "start": 112.5,
+          "end": 112.9,
+          "score": 0.992
+        }
+      ]
+    },
+    {
+      "start": 113.62,
+      "end": 118.68,
+      "text": "Ponsel itu beratnya sekitar 1,1 kilogram dan tingginya hampir 30 cm.",
+      "words": [
+        {
+          "word": "Ponsel",
+          "start": 113.62,
+          "end": 114.04,
+          "score": 0.744
+        },
+        {
+          "word": "itu",
+          "start": 114.04,
+          "end": 114.32,
+          "score": 0.987
+        },
+        {
+          "word": "beratnya",
+          "start": 114.32,
+          "end": 114.82,
+          "score": 0.992
+        },
+        {
+          "word": "sekitar",
+          "start": 114.82,
+          "end": 115.18,
+          "score": 0.985
+        },
+        {
+          "word": "1",
+          "start": 115.18,
+          "end": 115.6,
+          "score": 0.988
+        },
+        {
+          "word": ",1",
+          "start": 115.6,
+          "end": 116.06,
+          "score": 0.931
+        },
+        {
+          "word": "kilogram",
+          "start": 116.06,
+          "end": 116.44,
+          "score": 0.507
+        },
+        {
+          "word": "dan",
+          "start": 116.44,
+          "end": 117.08,
+          "score": 0.862
+        },
+        {
+          "word": "tingginya",
+          "start": 117.08,
+          "end": 117.56,
+          "score": 0.979
+        },
+        {
+          "word": "hampir",
+          "start": 117.56,
+          "end": 117.88,
+          "score": 0.992
+        },
+        {
+          "word": "30",
+          "start": 117.88,
+          "end": 118.24,
+          "score": 0.979
+        },
+        {
+          "word": "cm.",
+          "start": 118.24,
+          "end": 118.68,
+          "score": 0.786
+        }
+      ]
+    },
+    {
+      "start": 119.68,
+      "end": 122.4,
+      "text": "6 tahun kemudian, tahun 1979,",
+      "words": [
+        {
+          "word": "6",
+          "start": 119.68,
+          "end": 119.96,
+          "score": 0.484
+        },
+        {
+          "word": "tahun",
+          "start": 119.96,
+          "end": 120.2,
+          "score": 0.911
+        },
+        {
+          "word": "kemudian,",
+          "start": 120.2,
+          "end": 120.72,
+          "score": 0.997
+        },
+        {
+          "word": "tahun",
+          "start": 121.02,
+          "end": 121.28,
+          "score": 0.962
+        },
+        {
+          "word": "1979,",
+          "start": 121.28,
+          "end": 122.4,
+          "score": 0.99
+        }
+      ]
+    },
+    {
+      "start": 123.48,
+      "end": 129.46,
+      "text": "perusahaan Jepang NTT meluncurkan jaringan seluler komersial pertama di dunia, dimulai dari Tokyo.",
+      "words": [
+        {
+          "word": "perusahaan",
+          "start": 123.48,
+          "end": 124.12,
+          "score": 0.919
+        },
+        {
+          "word": "Jepang",
+          "start": 124.12,
+          "end": 124.44,
+          "score": 0.911
+        },
+        {
+          "word": "NTT",
+          "start": 124.44,
+          "end": 124.94,
+          "score": 0.817
+        },
+        {
+          "word": "meluncurkan",
+          "start": 124.94,
+          "end": 125.9,
+          "score": 0.946
+        },
+        {
+          "word": "jaringan",
+          "start": 125.9,
+          "end": 126.32,
+          "score": 0.976
+        },
+        {
+          "word": "seluler",
+          "start": 126.32,
+          "end": 126.64,
+          "score": 0.828
+        },
+        {
+          "word": "komersial",
+          "start": 126.64,
+          "end": 127.18,
+          "score": 0.967
+        },
+        {
+          "word": "pertama",
+          "start": 127.18,
+          "end": 127.52,
+          "score": 0.99
+        },
+        {
+          "word": "di",
+          "start": 127.52,
+          "end": 127.78,
+          "score": 0.988
+        },
+        {
+          "word": "dunia,",
+          "start": 127.78,
+          "end": 128.16,
+          "score": 0.953
+        },
+        {
+          "word": "dimulai",
+          "start": 128.46,
+          "end": 129.0,
+          "score": 0.997
+        },
+        {
+          "word": "dari",
+          "start": 129.0,
+          "end": 129.2,
+          "score": 0.995
+        },
+        {
+          "word": "Tokyo.",
+          "start": 129.2,
+          "end": 129.46,
+          "score": 0.541
+        }
+      ]
+    },
+    {
+      "start": 130.22,
+      "end": 134.72,
+      "text": "Lalu, tahun 1984, versi jualannya akhirnya hadir.",
+      "words": [
+        {
+          "word": "Lalu,",
+          "start": 130.22,
+          "end": 130.68,
+          "score": 0.995
+        },
+        {
+          "word": "tahun",
+          "start": 130.8,
+          "end": 131.06,
+          "score": 0.996
+        },
+        {
+          "word": "1984,",
+          "start": 131.06,
+          "end": 132.14,
+          "score": 0.997
+        },
+        {
+          "word": "versi",
+          "start": 133.12,
+          "end": 133.5,
+          "score": 0.996
+        },
+        {
+          "word": "jualannya",
+          "start": 133.5,
+          "end": 133.92,
+          "score": 0.838
+        },
+        {
+          "word": "akhirnya",
+          "start": 133.92,
+          "end": 134.38,
+          "score": 0.998
+        },
+        {
+          "word": "hadir.",
+          "start": 134.38,
+          "end": 134.72,
+          "score": 0.989
+        }
+      ]
+    },
+    {
+      "start": 135.2,
+      "end": 137.4,
+      "text": "Motorola Dynatec 8000X.",
+      "words": [
+        {
+          "word": "Motorola",
+          "start": 135.2,
+          "end": 135.6,
+          "score": 0.793
+        },
+        {
+          "word": "Dynatec",
+          "start": 135.6,
+          "end": 136.44,
+          "score": 0.769
+        },
+        {
+          "word": "8000X.",
+          "start": 136.44,
+          "end": 137.4,
+          "score": 0.909
+        }
+      ]
+    },
+    {
+      "start": 137.4,
+      "end": 143.22,
+      "text": "Harganya 3995 dolar, mengisi dayanya sekitar 10 jam.",
+      "words": [
+        {
+          "word": "Harganya",
+          "start": 137.4,
+          "end": 138.52,
+          "score": 0.841
+        },
+        {
+          "word": "3995",
+          "start": 138.52,
+          "end": 140.58,
+          "score": 0.559
+        },
+        {
+          "word": "dolar,",
+          "start": 140.58,
+          "end": 140.94,
+          "score": 0.819
+        },
+        {
+          "word": "mengisi",
+          "start": 141.16,
+          "end": 141.76,
+          "score": 0.923
+        },
+        {
+          "word": "dayanya",
+          "start": 141.76,
+          "end": 142.16,
+          "score": 0.93
+        },
+        {
+          "word": "sekitar",
+          "start": 142.16,
+          "end": 142.62,
+          "score": 0.995
+        },
+        {
+          "word": "10",
+          "start": 142.62,
+          "end": 142.88,
+          "score": 0.943
+        },
+        {
+          "word": "jam.",
+          "start": 142.88,
+          "end": 143.22,
+          "score": 0.995
+        }
+      ]
+    },
+    {
+      "start": 143.62,
+      "end": 145.82,
+      "text": "Waktu bicaranya, cuma 30 menit.",
+      "words": [
+        {
+          "word": "Waktu",
+          "start": 143.62,
+          "end": 143.86,
+          "score": 0.975
+        },
+        {
+          "word": "bicaranya,",
+          "start": 143.86,
+          "end": 144.38,
+          "score": 0.735
+        },
+        {
+          "word": "cuma",
+          "start": 144.78,
+          "end": 145.0,
+          "score": 0.976
+        },
+        {
+          "word": "30",
+          "start": 145.0,
+          "end": 145.38,
+          "score": 0.988
+        },
+        {
+          "word": "menit.",
+          "start": 145.38,
+          "end": 145.82,
+          "score": 0.988
+        }
+      ]
+    },
+    {
+      "start": 146.28,
+      "end": 148.98,
+      "text": "10 jam mengecas untuk setengah jam ngobrol.",
+      "words": [
+        {
+          "word": "10",
+          "start": 146.28,
+          "end": 146.68,
+          "score": 0.907
+        },
+        {
+          "word": "jam",
+          "start": 146.68,
+          "end": 147.04,
+          "score": 0.995
+        },
+        {
+          "word": "mengecas",
+          "start": 147.04,
+          "end": 147.52,
+          "score": 0.905
+        },
+        {
+          "word": "untuk",
+          "start": 147.52,
+          "end": 148.04,
+          "score": 0.864
+        },
+        {
+          "word": "setengah",
+          "start": 148.04,
+          "end": 148.44,
+          "score": 0.994
+        },
+        {
+          "word": "jam",
+          "start": 148.44,
+          "end": 148.62,
+          "score": 0.998
+        },
+        {
+          "word": "ngobrol.",
+          "start": 148.62,
+          "end": 148.98,
+          "score": 0.98
+        }
+      ]
+    },
+    {
+      "start": 149.58,
+      "end": 153.56,
+      "text": "Karena bentuknya, orang menjulukinya brick phone, hape batu bata.",
+      "words": [
+        {
+          "word": "Karena",
+          "start": 149.58,
+          "end": 149.92,
+          "score": 0.966
+        },
+        {
+          "word": "bentuknya,",
+          "start": 149.92,
+          "end": 150.48,
+          "score": 0.994
+        },
+        {
+          "word": "orang",
+          "start": 150.82,
+          "end": 151.1,
+          "score": 0.998
+        },
+        {
+          "word": "menjulukinya",
+          "start": 151.1,
+          "end": 151.8,
+          "score": 0.827
+        },
+        {
+          "word": "brick",
+          "start": 151.8,
+          "end": 152.2,
+          "score": 0.44
+        },
+        {
+          "word": "phone,",
+          "start": 152.2,
+          "end": 152.52,
+          "score": 0.808
+        },
+        {
+          "word": "hape",
+          "start": 152.92,
+          "end": 153.08,
+          "score": 0.422
+        },
+        {
+          "word": "batu",
+          "start": 153.08,
+          "end": 153.34,
+          "score": 0.97
+        },
+        {
+          "word": "bata.",
+          "start": 153.34,
+          "end": 153.56,
+          "score": 0.716
+        }
+      ]
+    },
+    {
+      "start": 154.36,
+      "end": 155.7,
+      "text": "Nah, di sini lah anehnya.",
+      "words": [
+        {
+          "word": "Nah,",
+          "start": 154.36,
+          "end": 154.6,
+          "score": 0.953
+        },
+        {
+          "word": "di",
+          "start": 154.84,
+          "end": 154.9,
+          "score": 0.614
+        },
+        {
+          "word": "sini",
+          "start": 154.9,
+          "end": 155.04,
+          "score": 0.871
+        },
+        {
+          "word": "lah",
+          "start": 155.04,
+          "end": 155.2,
+          "score": 0.948
+        },
+        {
+          "word": "anehnya.",
+          "start": 155.2,
+          "end": 155.7,
+          "score": 0.981
+        }
+      ]
+    },
+    {
+      "start": 156.2,
+      "end": 159.86,
+      "text": "Hape pertama, bukan alat untuk semua orang. Ia simbol status.",
+      "words": [
+        {
+          "word": "Hape",
+          "start": 156.2,
+          "end": 156.44,
+          "score": 0.752
+        },
+        {
+          "word": "pertama,",
+          "start": 156.44,
+          "end": 156.86,
+          "score": 0.995
+        },
+        {
+          "word": "bukan",
+          "start": 157.18,
+          "end": 157.34,
+          "score": 0.979
+        },
+        {
+          "word": "alat",
+          "start": 157.34,
+          "end": 157.7,
+          "score": 0.996
+        },
+        {
+          "word": "untuk",
+          "start": 157.7,
+          "end": 157.9,
+          "score": 0.988
+        },
+        {
+          "word": "semua",
+          "start": 157.9,
+          "end": 158.12,
+          "score": 0.999
+        },
+        {
+          "word": "orang.",
+          "start": 158.12,
+          "end": 158.44,
+          "score": 1.0
+        },
+        {
+          "word": "Ia",
+          "start": 158.92,
+          "end": 159.26,
+          "score": 0.77
+        },
+        {
+          "word": "simbol",
+          "start": 159.26,
+          "end": 159.58,
+          "score": 0.886
+        },
+        {
+          "word": "status.",
+          "start": 159.58,
+          "end": 159.86,
+          "score": 0.985
+        }
+      ]
+    },
+    {
+      "start": 160.66,
+      "end": 163.16,
+      "text": "Di Indonesia, kisahnya punya babak sendiri.",
+      "words": [
+        {
+          "word": "Di",
+          "start": 160.66,
+          "end": 160.9,
+          "score": 0.987
+        },
+        {
+          "word": "Indonesia,",
+          "start": 160.9,
+          "end": 161.3,
+          "score": 0.991
+        },
+        {
+          "word": "kisahnya",
+          "start": 161.86,
+          "end": 162.3,
+          "score": 0.944
+        },
+        {
+          "word": "punya",
+          "start": 162.3,
+          "end": 162.6,
+          "score": 0.976
+        },
+        {
+          "word": "babak",
+          "start": 162.6,
+          "end": 162.88,
+          "score": 0.964
+        },
+        {
+          "word": "sendiri.",
+          "start": 162.88,
+          "end": 163.16,
+          "score": 0.995
+        }
+      ]
+    },
+    {
+      "start": 163.16,
+      "end": 169.32,
+      "text": "Pada malam tahun baru 1994, BTS pertama jaringan GSM Telkomsel di pasang di batam.",
+      "words": [
+        {
+          "word": "Pada",
+          "start": 163.16,
+          "end": 163.86,
+          "score": 0.726
+        },
+        {
+          "word": "malam",
+          "start": 163.86,
+          "end": 164.14,
+          "score": 0.976
+        },
+        {
+          "word": "tahun",
+          "start": 164.14,
+          "end": 164.3,
+          "score": 0.977
+        },
+        {
+          "word": "baru",
+          "start": 164.3,
+          "end": 164.56,
+          "score": 0.975
+        },
+        {
+          "word": "1994,",
+          "start": 164.56,
+          "end": 165.52,
+          "score": 0.958
+        },
+        {
+          "word": "BTS",
+          "start": 166.54,
+          "end": 166.82,
+          "score": 0.508
+        },
+        {
+          "word": "pertama",
+          "start": 166.82,
+          "end": 167.16,
+          "score": 0.858
+        },
+        {
+          "word": "jaringan",
+          "start": 167.16,
+          "end": 167.6,
+          "score": 0.988
+        },
+        {
+          "word": "GSM",
+          "start": 167.6,
+          "end": 167.86,
+          "score": 0.932
+        },
+        {
+          "word": "Telkomsel",
+          "start": 167.86,
+          "end": 168.44,
+          "score": 0.635
+        },
+        {
+          "word": "di",
+          "start": 168.44,
+          "end": 168.58,
+          "score": 0.42
+        },
+        {
+          "word": "pasang",
+          "start": 168.58,
+          "end": 168.84,
+          "score": 0.91
+        },
+        {
+          "word": "di",
+          "start": 168.84,
+          "end": 168.96,
+          "score": 0.854
+        },
+        {
+          "word": "batam.",
+          "start": 168.96,
+          "end": 169.32,
+          "score": 0.737
+        }
+      ]
+    },
+    {
+      "start": 169.76,
+      "end": 171.26,
+      "text": "Layanannya di uji coba di batam.",
+      "words": [
+        {
+          "word": "Layanannya",
+          "start": 169.76,
+          "end": 170.3,
+          "score": 0.788
+        },
+        {
+          "word": "di",
+          "start": 170.3,
+          "end": 170.44,
+          "score": 0.972
+        },
+        {
+          "word": "uji",
+          "start": 170.44,
+          "end": 170.54,
+          "score": 0.894
+        },
+        {
+          "word": "coba",
+          "start": 170.54,
+          "end": 170.78,
+          "score": 0.955
+        },
+        {
+          "word": "di",
+          "start": 170.78,
+          "end": 170.88,
+          "score": 0.981
+        },
+        {
+          "word": "batam.",
+          "start": 170.88,
+          "end": 171.26,
+          "score": 0.988
+        }
+      ]
+    },
+    {
+      "start": 171.68,
+      "end": 175.92,
+      "text": "Lalu, perusahaannya, Telkomsel, resmi lahir pada 26 Mei 1995.",
+      "words": [
+        {
+          "word": "Lalu,",
+          "start": 171.68,
+          "end": 172.02,
+          "score": 0.991
+        },
+        {
+          "word": "perusahaannya,",
+          "start": 172.1,
+          "end": 172.68,
+          "score": 0.96
+        },
+        {
+          "word": "Telkomsel,",
+          "start": 172.98,
+          "end": 173.56,
+          "score": 0.979
+        },
+        {
+          "word": "resmi",
+          "start": 173.96,
+          "end": 174.22,
+          "score": 0.952
+        },
+        {
+          "word": "lahir",
+          "start": 174.22,
+          "end": 174.46,
+          "score": 0.992
+        },
+        {
+          "word": "pada",
+          "start": 174.46,
+          "end": 174.62,
+          "score": 0.999
+        },
+        {
+          "word": "26",
+          "start": 174.62,
+          "end": 174.92,
+          "score": 0.989
+        },
+        {
+          "word": "Mei",
+          "start": 174.92,
+          "end": 175.24,
+          "score": 0.802
+        },
+        {
+          "word": "1995.",
+          "start": 175.24,
+          "end": 175.92,
+          "score": 0.975
+        }
+      ]
+    },
+    {
+      "start": 177.04,
+      "end": 179.76,
+      "text": "Produk pertamanya adalah kartu halo, layanan pas cabaiar.",
+      "words": [
+        {
+          "word": "Produk",
+          "start": 177.04,
+          "end": 177.38,
+          "score": 0.776
+        },
+        {
+          "word": "pertamanya",
+          "start": 177.38,
+          "end": 177.78,
+          "score": 0.95
+        },
+        {
+          "word": "adalah",
+          "start": 177.78,
+          "end": 177.98,
+          "score": 0.978
+        },
+        {
+          "word": "kartu",
+          "start": 177.98,
+          "end": 178.24,
+          "score": 0.879
+        },
+        {
+          "word": "halo,",
+          "start": 178.24,
+          "end": 178.5,
+          "score": 0.259
+        },
+        {
+          "word": "layanan",
+          "start": 178.88,
+          "end": 179.14,
+          "score": 0.963
+        },
+        {
+          "word": "pas",
+          "start": 179.14,
+          "end": 179.34,
+          "score": 0.933
+        },
+        {
+          "word": "cabaiar.",
+          "start": 179.34,
+          "end": 179.76,
+          "score": 0.513
+        }
+      ]
+    },
+    {
+      "start": 180.34,
+      "end": 183.64,
+      "text": "Jakarta sendiri baru kebagian layanan Telkomsel pada Mei 1996.",
+      "words": [
+        {
+          "word": "Jakarta",
+          "start": 180.34,
+          "end": 180.86,
+          "score": 0.977
+        },
+        {
+          "word": "sendiri",
+          "start": 180.86,
+          "end": 181.14,
+          "score": 0.937
+        },
+        {
+          "word": "baru",
+          "start": 181.14,
+          "end": 181.4,
+          "score": 0.88
+        },
+        {
+          "word": "kebagian",
+          "start": 181.4,
+          "end": 181.78,
+          "score": 0.811
+        },
+        {
+          "word": "layanan",
+          "start": 181.78,
+          "end": 182.0,
+          "score": 0.974
+        },
+        {
+          "word": "Telkomsel",
+          "start": 182.0,
+          "end": 182.52,
+          "score": 0.979
+        },
+        {
+          "word": "pada",
+          "start": 182.52,
+          "end": 182.7,
+          "score": 0.996
+        },
+        {
+          "word": "Mei",
+          "start": 182.7,
+          "end": 182.88,
+          "score": 0.949
+        },
+        {
+          "word": "1996.",
+          "start": 182.88,
+          "end": 183.64,
+          "score": 0.994
+        }
+      ]
+    },
+    {
+      "start": 184.72,
+      "end": 188.74,
+      "text": "Coba tanya orang tuamu, mungkin mereka ingat masa ketika punya hape berarti kamu orang penting.",
+      "words": [
+        {
+          "word": "Coba",
+          "start": 184.72,
+          "end": 184.98,
+          "score": 0.877
+        },
+        {
+          "word": "tanya",
+          "start": 184.98,
+          "end": 185.18,
+          "score": 0.993
+        },
+        {
+          "word": "orang",
+          "start": 185.18,
+          "end": 185.32,
+          "score": 0.996
+        },
+        {
+          "word": "tuamu,",
+          "start": 185.32,
+          "end": 185.72,
+          "score": 0.864
+        },
+        {
+          "word": "mungkin",
+          "start": 186.06,
+          "end": 186.24,
+          "score": 0.55
+        },
+        {
+          "word": "mereka",
+          "start": 186.24,
+          "end": 186.46,
+          "score": 0.977
+        },
+        {
+          "word": "ingat",
+          "start": 186.46,
+          "end": 186.74,
+          "score": 0.99
+        },
+        {
+          "word": "masa",
+          "start": 186.74,
+          "end": 186.96,
+          "score": 0.966
+        },
+        {
+          "word": "ketika",
+          "start": 186.96,
+          "end": 187.2,
+          "score": 0.983
+        },
+        {
+          "word": "punya",
+          "start": 187.2,
+          "end": 187.42,
+          "score": 0.994
+        },
+        {
+          "word": "hape",
+          "start": 187.42,
+          "end": 187.68,
+          "score": 0.761
+        },
+        {
+          "word": "berarti",
+          "start": 187.68,
+          "end": 187.96,
+          "score": 0.976
+        },
+        {
+          "word": "kamu",
+          "start": 187.96,
+          "end": 188.16,
+          "score": 0.995
+        },
+        {
+          "word": "orang",
+          "start": 188.16,
+          "end": 188.32,
+          "score": 0.998
+        },
+        {
+          "word": "penting.",
+          "start": 188.32,
+          "end": 188.74,
+          "score": 0.999
+        }
+      ]
+    },
+    {
+      "start": 189.0,
+      "end": 190.58,
+      "text": "Dan setiap menit mendalpon rasa mahal.",
+      "words": [
+        {
+          "word": "Dan",
+          "start": 189.0,
+          "end": 189.2,
+          "score": 0.897
+        },
+        {
+          "word": "setiap",
+          "start": 189.2,
+          "end": 189.46,
+          "score": 0.999
+        },
+        {
+          "word": "menit",
+          "start": 189.46,
+          "end": 189.6,
+          "score": 0.949
+        },
+        {
+          "word": "mendalpon",
+          "start": 189.6,
+          "end": 190.0,
+          "score": 0.613
+        },
+        {
+          "word": "rasa",
+          "start": 190.0,
+          "end": 190.16,
+          "score": 0.969
+        },
+        {
+          "word": "mahal.",
+          "start": 190.16,
+          "end": 190.58,
+          "score": 0.986
+        }
+      ]
+    },
+    {
+      "start": 190.58,
+      "end": 192.46,
+      "text": "Tapi hape saat itu masih punya satu fungsi.",
+      "words": [
+        {
+          "word": "Tapi",
+          "start": 190.58,
+          "end": 190.98,
+          "score": 0.832
+        },
+        {
+          "word": "hape",
+          "start": 190.98,
+          "end": 191.2,
+          "score": 0.552
+        },
+        {
+          "word": "saat",
+          "start": 191.2,
+          "end": 191.34,
+          "score": 0.972
+        },
+        {
+          "word": "itu",
+          "start": 191.34,
+          "end": 191.54,
+          "score": 0.996
+        },
+        {
+          "word": "masih",
+          "start": 191.54,
+          "end": 191.72,
+          "score": 0.977
+        },
+        {
+          "word": "punya",
+          "start": 191.72,
+          "end": 191.94,
+          "score": 0.997
+        },
+        {
+          "word": "satu",
+          "start": 191.94,
+          "end": 192.12,
+          "score": 0.901
+        },
+        {
+          "word": "fungsi.",
+          "start": 192.12,
+          "end": 192.46,
+          "score": 0.989
+        }
+      ]
+    },
+    {
+      "start": 192.82,
+      "end": 195.74,
+      "text": "Menelpon, sampai sebuah pesan pendek mengubah cara kita bicara.",
+      "words": [
+        {
+          "word": "Menelpon,",
+          "start": 192.82,
+          "end": 193.28,
+          "score": 0.639
+        },
+        {
+          "word": "sampai",
+          "start": 193.6,
+          "end": 193.92,
+          "score": 0.926
+        },
+        {
+          "word": "sebuah",
+          "start": 193.92,
+          "end": 194.24,
+          "score": 0.999
+        },
+        {
+          "word": "pesan",
+          "start": 194.24,
+          "end": 194.42,
+          "score": 0.989
+        },
+        {
+          "word": "pendek",
+          "start": 194.42,
+          "end": 194.72,
+          "score": 0.868
+        },
+        {
+          "word": "mengubah",
+          "start": 194.72,
+          "end": 195.06,
+          "score": 0.996
+        },
+        {
+          "word": "cara",
+          "start": 195.06,
+          "end": 195.24,
+          "score": 0.99
+        },
+        {
+          "word": "kita",
+          "start": 195.24,
+          "end": 195.44,
+          "score": 0.961
+        },
+        {
+          "word": "bicara.",
+          "start": 195.44,
+          "end": 195.74,
+          "score": 0.955
+        }
+      ]
+    },
+    {
+      "start": 196.04,
+      "end": 198.46,
+      "text": "3 Desember 1992, di Inggris.",
+      "words": [
+        {
+          "word": "3",
+          "start": 196.04,
+          "end": 196.2,
+          "score": 0.51
+        },
+        {
+          "word": "Desember",
+          "start": 196.2,
+          "end": 196.56,
+          "score": 0.903
+        },
+        {
+          "word": "1992,",
+          "start": 196.56,
+          "end": 197.22,
+          "score": 0.99
+        },
+        {
+          "word": "di",
+          "start": 197.86,
+          "end": 198.1,
+          "score": 0.956
+        },
+        {
+          "word": "Inggris.",
+          "start": 198.1,
+          "end": 198.46,
+          "score": 0.98
+        }
+      ]
+    },
+    {
+      "start": 198.92,
+      "end": 202.52,
+      "text": "Seorang insinyur bernama Neil Popworth mengirim SMS pertama di dunia lewat jaringan Fodafone.",
+      "words": [
+        {
+          "word": "Seorang",
+          "start": 198.92,
+          "end": 199.1,
+          "score": 0.983
+        },
+        {
+          "word": "insinyur",
+          "start": 199.1,
+          "end": 199.48,
+          "score": 0.839
+        },
+        {
+          "word": "bernama",
+          "start": 199.48,
+          "end": 199.74,
+          "score": 0.988
+        },
+        {
+          "word": "Neil",
+          "start": 199.74,
+          "end": 199.9,
+          "score": 0.948
+        },
+        {
+          "word": "Popworth",
+          "start": 199.9,
+          "end": 200.28,
+          "score": 0.323
+        },
+        {
+          "word": "mengirim",
+          "start": 200.28,
+          "end": 200.56,
+          "score": 0.865
+        },
+        {
+          "word": "SMS",
+          "start": 200.56,
+          "end": 200.84,
+          "score": 0.915
+        },
+        {
+          "word": "pertama",
+          "start": 200.84,
+          "end": 201.1,
+          "score": 0.981
+        },
+        {
+          "word": "di",
+          "start": 201.1,
+          "end": 201.32,
+          "score": 0.967
+        },
+        {
+          "word": "dunia",
+          "start": 201.32,
+          "end": 201.56,
+          "score": 0.905
+        },
+        {
+          "word": "lewat",
+          "start": 201.56,
+          "end": 201.82,
+          "score": 0.987
+        },
+        {
+          "word": "jaringan",
+          "start": 201.82,
+          "end": 202.1,
+          "score": 0.952
+        },
+        {
+          "word": "Fodafone.",
+          "start": 202.1,
+          "end": 202.52,
+          "score": 0.557
+        }
+      ]
+    },
+    {
+      "start": 202.84,
+      "end": 206.06,
+      "text": "Ia mengetiknya dari komputer, dan pesannya masuk ke hape milik Rachel Jarvis.",
+      "words": [
+        {
+          "word": "Ia",
+          "start": 202.84,
+          "end": 203.24,
+          "score": 0.875
+        },
+        {
+          "word": "mengetiknya",
+          "start": 203.24,
+          "end": 203.6,
+          "score": 0.854
+        },
+        {
+          "word": "dari",
+          "start": 203.6,
+          "end": 203.72,
+          "score": 0.999
+        },
+        {
+          "word": "komputer,",
+          "start": 203.72,
+          "end": 204.04,
+          "score": 0.978
+        },
+        {
+          "word": "dan",
+          "start": 204.52,
+          "end": 204.56,
+          "score": 0.993
+        },
+        {
+          "word": "pesannya",
+          "start": 204.56,
+          "end": 204.86,
+          "score": 0.981
+        },
+        {
+          "word": "masuk",
+          "start": 204.86,
+          "end": 205.04,
+          "score": 0.999
+        },
+        {
+          "word": "ke",
+          "start": 205.04,
+          "end": 205.2,
+          "score": 0.921
+        },
+        {
+          "word": "hape",
+          "start": 205.2,
+          "end": 205.32,
+          "score": 0.678
+        },
+        {
+          "word": "milik",
+          "start": 205.32,
+          "end": 205.54,
+          "score": 0.792
+        },
+        {
+          "word": "Rachel",
+          "start": 205.54,
+          "end": 205.74,
+          "score": 0.495
+        },
+        {
+          "word": "Jarvis.",
+          "start": 205.74,
+          "end": 206.06,
+          "score": 0.79
+        }
+      ]
+    },
+    {
+      "start": 206.46,
+      "end": 208.14,
+      "text": "Isinya cuma dua kata, Merry Christmas.",
+      "words": [
+        {
+          "word": "Isinya",
+          "start": 206.46,
+          "end": 206.78,
+          "score": 0.934
+        },
+        {
+          "word": "cuma",
+          "start": 206.78,
+          "end": 206.96,
+          "score": 0.976
+        },
+        {
+          "word": "dua",
+          "start": 206.96,
+          "end": 207.14,
+          "score": 0.677
+        },
+        {
+          "word": "kata,",
+          "start": 207.14,
+          "end": 207.34,
+          "score": 0.998
+        },
+        {
+          "word": "Merry",
+          "start": 207.78,
+          "end": 207.92,
+          "score": 0.567
+        },
+        {
+          "word": "Christmas.",
+          "start": 207.92,
+          "end": 208.14,
+          "score": 0.991
+        }
+      ]
+    },
+    {
+      "start": 208.7,
+      "end": 216.5,
+      "text": "Pesan sependek itu melahirkan budaya baru, singkatan, emoticon, dan kebiasaan memadatkan kalimat supaya muat satu pesan.",
+      "words": [
+        {
+          "word": "Pesan",
+          "start": 208.7,
+          "end": 209.12,
+          "score": 0.956
+        },
+        {
+          "word": "sependek",
+          "start": 209.12,
+          "end": 209.56,
+          "score": 0.886
+        },
+        {
+          "word": "itu",
+          "start": 209.56,
+          "end": 209.84,
+          "score": 0.995
+        },
+        {
+          "word": "melahirkan",
+          "start": 209.84,
+          "end": 210.38,
+          "score": 0.97
+        },
+        {
+          "word": "budaya",
+          "start": 210.38,
+          "end": 210.7,
+          "score": 0.986
+        },
+        {
+          "word": "baru,",
+          "start": 210.7,
+          "end": 211.06,
+          "score": 0.991
+        },
+        {
+          "word": "singkatan,",
+          "start": 211.44,
+          "end": 212.08,
+          "score": 0.964
+        },
+        {
+          "word": "emoticon,",
+          "start": 212.44,
+          "end": 212.92,
+          "score": 0.886
+        },
+        {
+          "word": "dan",
+          "start": 213.44,
+          "end": 213.52,
+          "score": 0.998
+        },
+        {
+          "word": "kebiasaan",
+          "start": 213.52,
+          "end": 214.12,
+          "score": 0.981
+        },
+        {
+          "word": "memadatkan",
+          "start": 214.12,
+          "end": 214.74,
+          "score": 0.947
+        },
+        {
+          "word": "kalimat",
+          "start": 214.74,
+          "end": 215.14,
+          "score": 0.963
+        },
+        {
+          "word": "supaya",
+          "start": 215.14,
+          "end": 215.6,
+          "score": 0.989
+        },
+        {
+          "word": "muat",
+          "start": 215.6,
+          "end": 215.92,
+          "score": 0.964
+        },
+        {
+          "word": "satu",
+          "start": 215.92,
+          "end": 216.12,
+          "score": 0.993
+        },
+        {
+          "word": "pesan.",
+          "start": 216.12,
+          "end": 216.5,
+          "score": 0.997
+        }
+      ]
+    },
+    {
+      "start": 216.5,
+      "end": 221.62,
+      "text": "Dua tahun kemudian, tahun 1994, IBM release Simon.",
+      "words": [
+        {
+          "word": "Dua",
+          "start": 216.5,
+          "end": 216.98,
+          "score": 0.76
+        },
+        {
+          "word": "tahun",
+          "start": 216.98,
+          "end": 217.22,
+          "score": 0.992
+        },
+        {
+          "word": "kemudian,",
+          "start": 217.22,
+          "end": 217.74,
+          "score": 0.998
+        },
+        {
+          "word": "tahun",
+          "start": 217.98,
+          "end": 218.2,
+          "score": 0.941
+        },
+        {
+          "word": "1994,",
+          "start": 218.2,
+          "end": 219.16,
+          "score": 0.99
+        },
+        {
+          "word": "IBM",
+          "start": 220.28,
+          "end": 220.78,
+          "score": 0.997
+        },
+        {
+          "word": "release",
+          "start": 220.78,
+          "end": 221.22,
+          "score": 0.65
+        },
+        {
+          "word": "Simon.",
+          "start": 221.22,
+          "end": 221.62,
+          "score": 0.598
+        }
+      ]
+    },
+    {
+      "start": 221.96,
+      "end": 224.84,
+      "text": "Layarnya sudah layar sentuh, lengkap dengan pena stylus.",
+      "words": [
+        {
+          "word": "Layarnya",
+          "start": 221.96,
+          "end": 222.24,
+          "score": 0.918
+        },
+        {
+          "word": "sudah",
+          "start": 222.24,
+          "end": 222.54,
+          "score": 0.986
+        },
+        {
+          "word": "layar",
+          "start": 222.54,
+          "end": 222.86,
+          "score": 0.989
+        },
+        {
+          "word": "sentuh,",
+          "start": 222.86,
+          "end": 223.24,
+          "score": 0.969
+        },
+        {
+          "word": "lengkap",
+          "start": 223.48,
+          "end": 223.9,
+          "score": 0.995
+        },
+        {
+          "word": "dengan",
+          "start": 223.9,
+          "end": 224.14,
+          "score": 0.996
+        },
+        {
+          "word": "pena",
+          "start": 224.14,
+          "end": 224.4,
+          "score": 0.248
+        },
+        {
+          "word": "stylus.",
+          "start": 224.4,
+          "end": 224.84,
+          "score": 0.827
+        }
+      ]
+    },
+    {
+      "start": 225.2,
+      "end": 227.82,
+      "text": "Banyak orang sekarang menyebutnya smartphone sejati pertama.",
+      "words": [
+        {
+          "word": "Banyak",
+          "start": 225.2,
+          "end": 225.44,
+          "score": 0.988
+        },
+        {
+          "word": "orang",
+          "start": 225.44,
+          "end": 225.64,
+          "score": 0.999
+        },
+        {
+          "word": "sekarang",
+          "start": 225.64,
+          "end": 225.94,
+          "score": 0.995
+        },
+        {
+          "word": "menyebutnya",
+          "start": 225.94,
+          "end": 226.48,
+          "score": 0.947
+        },
+        {
+          "word": "smartphone",
+          "start": 226.48,
+          "end": 226.88,
+          "score": 0.908
+        },
+        {
+          "word": "sejati",
+          "start": 226.88,
+          "end": 227.4,
+          "score": 0.974
+        },
+        {
+          "word": "pertama.",
+          "start": 227.4,
+          "end": 227.82,
+          "score": 0.992
+        }
+      ]
+    },
+    {
+      "start": 228.22,
+      "end": 233.16,
+      "text": "Tapi baterainya hanya tahan sekitar satu jam, dan ia cuma terjual sekitar 50 ribu unit.",
+      "words": [
+        {
+          "word": "Tapi",
+          "start": 228.22,
+          "end": 228.54,
+          "score": 0.985
+        },
+        {
+          "word": "baterainya",
+          "start": 228.54,
+          "end": 229.08,
+          "score": 0.882
+        },
+        {
+          "word": "hanya",
+          "start": 229.08,
+          "end": 229.32,
+          "score": 0.98
+        },
+        {
+          "word": "tahan",
+          "start": 229.32,
+          "end": 229.58,
+          "score": 0.996
+        },
+        {
+          "word": "sekitar",
+          "start": 229.58,
+          "end": 229.92,
+          "score": 0.991
+        },
+        {
+          "word": "satu",
+          "start": 229.92,
+          "end": 230.18,
+          "score": 0.471
+        },
+        {
+          "word": "jam,",
+          "start": 230.18,
+          "end": 230.44,
+          "score": 0.994
+        },
+        {
+          "word": "dan",
+          "start": 230.74,
+          "end": 230.94,
+          "score": 0.985
+        },
+        {
+          "word": "ia",
+          "start": 230.94,
+          "end": 231.18,
+          "score": 0.795
+        },
+        {
+          "word": "cuma",
+          "start": 231.18,
+          "end": 231.4,
+          "score": 0.962
+        },
+        {
+          "word": "terjual",
+          "start": 231.4,
+          "end": 231.8,
+          "score": 0.987
+        },
+        {
+          "word": "sekitar",
+          "start": 231.8,
+          "end": 232.16,
+          "score": 0.995
+        },
+        {
+          "word": "50",
+          "start": 232.16,
+          "end": 232.54,
+          "score": 0.797
+        },
+        {
+          "word": "ribu",
+          "start": 232.54,
+          "end": 232.92,
+          "score": 0.795
+        },
+        {
+          "word": "unit.",
+          "start": 232.92,
+          "end": 233.16,
+          "score": 0.965
+        }
+      ]
+    },
+    {
+      "start": 233.4,
+      "end": 234.72,
+      "text": "Dunia ternyata belum siap.",
+      "words": [
+        {
+          "word": "Dunia",
+          "start": 233.4,
+          "end": 233.78,
+          "score": 0.991
+        },
+        {
+          "word": "ternyata",
+          "start": 233.78,
+          "end": 234.16,
+          "score": 0.988
+        },
+        {
+          "word": "belum",
+          "start": 234.16,
+          "end": 234.32,
+          "score": 0.995
+        },
+        {
+          "word": "siap.",
+          "start": 234.32,
+          "end": 234.72,
+          "score": 0.996
+        }
+      ]
+    },
+    {
+      "start": 234.9,
+      "end": 239.44,
+      "text": "Yang siap justru hape sederhana yang baterainya awet berhari-hari, dan punya seekor ular.",
+      "words": [
+        {
+          "word": "Yang",
+          "start": 234.9,
+          "end": 235.04,
+          "score": 0.98
+        },
+        {
+          "word": "siap",
+          "start": 235.04,
+          "end": 235.34,
+          "score": 0.998
+        },
+        {
+          "word": "justru",
+          "start": 235.34,
+          "end": 235.68,
+          "score": 0.96
+        },
+        {
+          "word": "hape",
+          "start": 235.68,
+          "end": 235.96,
+          "score": 0.607
+        },
+        {
+          "word": "sederhana",
+          "start": 235.96,
+          "end": 236.4,
+          "score": 0.977
+        },
+        {
+          "word": "yang",
+          "start": 236.4,
+          "end": 236.62,
+          "score": 0.978
+        },
+        {
+          "word": "baterainya",
+          "start": 236.62,
+          "end": 237.08,
+          "score": 0.99
+        },
+        {
+          "word": "awet",
+          "start": 237.08,
+          "end": 237.38,
+          "score": 0.972
+        },
+        {
+          "word": "berhari",
+          "start": 237.38,
+          "end": 237.7,
+          "score": 0.944
+        },
+        {
+          "word": "-hari,",
+          "start": 237.7,
+          "end": 237.98,
+          "score": 0.987
+        },
+        {
+          "word": "dan",
+          "start": 238.3,
+          "end": 238.46,
+          "score": 0.995
+        },
+        {
+          "word": "punya",
+          "start": 238.46,
+          "end": 238.76,
+          "score": 0.996
+        },
+        {
+          "word": "seekor",
+          "start": 238.76,
+          "end": 239.16,
+          "score": 0.848
+        },
+        {
+          "word": "ular.",
+          "start": 239.16,
+          "end": 239.44,
+          "score": 0.839
+        }
+      ]
+    },
+    {
+      "start": 239.66,
+      "end": 244.32,
+      "text": "Tahun 1998, Game Snake dipasang di Nokia 6.110.",
+      "words": [
+        {
+          "word": "Tahun",
+          "start": 239.66,
+          "end": 239.9,
+          "score": 0.979
+        },
+        {
+          "word": "1998,",
+          "start": 239.9,
+          "end": 240.92,
+          "score": 0.955
+        },
+        {
+          "word": "Game",
+          "start": 241.84,
+          "end": 242.04,
+          "score": 0.424
+        },
+        {
+          "word": "Snake",
+          "start": 242.04,
+          "end": 242.3,
+          "score": 0.426
+        },
+        {
+          "word": "dipasang",
+          "start": 242.3,
+          "end": 242.78,
+          "score": 0.938
+        },
+        {
+          "word": "di",
+          "start": 242.78,
+          "end": 242.92,
+          "score": 0.789
+        },
+        {
+          "word": "Nokia",
+          "start": 242.92,
+          "end": 243.18,
+          "score": 0.977
+        },
+        {
+          "word": "6",
+          "start": 243.18,
+          "end": 243.56,
+          "score": 0.918
+        },
+        {
+          "word": ".110.",
+          "start": 243.56,
+          "end": 244.32,
+          "score": 0.589
+        }
+      ]
+    },
+    {
+      "start": 244.32,
+      "end": 249.22,
+      "text": "Hanya ular, titik makanan, dan layar monochrome, tapi jutaan orang ketagihan.",
+      "words": [
+        {
+          "word": "Hanya",
+          "start": 244.32,
+          "end": 244.84,
+          "score": 0.303
+        },
+        {
+          "word": "ular,",
+          "start": 244.84,
+          "end": 245.22,
+          "score": 0.674
+        },
+        {
+          "word": "titik",
+          "start": 245.48,
+          "end": 245.76,
+          "score": 0.992
+        },
+        {
+          "word": "makanan,",
+          "start": 245.76,
+          "end": 246.1,
+          "score": 0.981
+        },
+        {
+          "word": "dan",
+          "start": 246.4,
+          "end": 246.62,
+          "score": 0.994
+        },
+        {
+          "word": "layar",
+          "start": 246.62,
+          "end": 246.96,
+          "score": 0.998
+        },
+        {
+          "word": "monochrome,",
+          "start": 246.96,
+          "end": 247.44,
+          "score": 0.763
+        },
+        {
+          "word": "tapi",
+          "start": 247.62,
+          "end": 247.88,
+          "score": 0.99
+        },
+        {
+          "word": "jutaan",
+          "start": 247.88,
+          "end": 248.42,
+          "score": 0.995
+        },
+        {
+          "word": "orang",
+          "start": 248.42,
+          "end": 248.6,
+          "score": 0.994
+        },
+        {
+          "word": "ketagihan.",
+          "start": 248.6,
+          "end": 249.22,
+          "score": 0.853
+        }
+      ]
+    },
+    {
+      "start": 249.38,
+      "end": 253.48,
+      "text": "Lalu tahun 2000, lahirlah sebuah legenda, Nokia 3310.",
+      "words": [
+        {
+          "word": "Lalu",
+          "start": 249.38,
+          "end": 249.6,
+          "score": 0.989
+        },
+        {
+          "word": "tahun",
+          "start": 249.6,
+          "end": 249.82,
+          "score": 0.958
+        },
+        {
+          "word": "2000,",
+          "start": 249.82,
+          "end": 250.18,
+          "score": 0.986
+        },
+        {
+          "word": "lahirlah",
+          "start": 250.6,
+          "end": 251.04,
+          "score": 0.936
+        },
+        {
+          "word": "sebuah",
+          "start": 251.04,
+          "end": 251.36,
+          "score": 0.999
+        },
+        {
+          "word": "legenda,",
+          "start": 251.36,
+          "end": 251.72,
+          "score": 0.868
+        },
+        {
+          "word": "Nokia",
+          "start": 252.16,
+          "end": 252.42,
+          "score": 0.992
+        },
+        {
+          "word": "3310.",
+          "start": 252.42,
+          "end": 253.48,
+          "score": 0.97
+        }
+      ]
+    },
+    {
+      "start": 253.86,
+      "end": 257.98,
+      "text": "Ia terkenal tahan banting, baterainya awet, dan ada Game Snake 2 didalamnya.",
+      "words": [
+        {
+          "word": "Ia",
+          "start": 253.86,
+          "end": 254.02,
+          "score": 0.909
+        },
+        {
+          "word": "terkenal",
+          "start": 254.02,
+          "end": 254.38,
+          "score": 0.994
+        },
+        {
+          "word": "tahan",
+          "start": 254.38,
+          "end": 254.56,
+          "score": 0.989
+        },
+        {
+          "word": "banting,",
+          "start": 254.56,
+          "end": 254.9,
+          "score": 0.735
+        },
+        {
+          "word": "baterainya",
+          "start": 255.3,
+          "end": 255.76,
+          "score": 0.811
+        },
+        {
+          "word": "awet,",
+          "start": 255.76,
+          "end": 256.1,
+          "score": 0.95
+        },
+        {
+          "word": "dan",
+          "start": 256.44,
+          "end": 256.46,
+          "score": 0.998
+        },
+        {
+          "word": "ada",
+          "start": 256.46,
+          "end": 256.72,
+          "score": 0.997
+        },
+        {
+          "word": "Game",
+          "start": 256.72,
+          "end": 256.9,
+          "score": 0.083
+        },
+        {
+          "word": "Snake",
+          "start": 256.9,
+          "end": 257.14,
+          "score": 0.714
+        },
+        {
+          "word": "2",
+          "start": 257.14,
+          "end": 257.36,
+          "score": 0.601
+        },
+        {
+          "word": "didalamnya.",
+          "start": 257.36,
+          "end": 257.98,
+          "score": 0.907
+        }
+      ]
+    },
+    {
+      "start": 258.22,
+      "end": 263.0,
+      "text": "Bersama saudaranya, Nokia 3330, ia terjual 126 juta unit.",
+      "words": [
+        {
+          "word": "Bersama",
+          "start": 258.22,
+          "end": 258.52,
+          "score": 0.966
+        },
+        {
+          "word": "saudaranya,",
+          "start": 258.52,
+          "end": 259.08,
+          "score": 0.92
+        },
+        {
+          "word": "Nokia",
+          "start": 259.42,
+          "end": 259.72,
+          "score": 0.995
+        },
+        {
+          "word": "3330,",
+          "start": 259.72,
+          "end": 260.7,
+          "score": 0.96
+        },
+        {
+          "word": "ia",
+          "start": 260.96,
+          "end": 261.14,
+          "score": 0.809
+        },
+        {
+          "word": "terjual",
+          "start": 261.14,
+          "end": 261.52,
+          "score": 0.981
+        },
+        {
+          "word": "126",
+          "start": 261.52,
+          "end": 262.5,
+          "score": 0.945
+        },
+        {
+          "word": "juta",
+          "start": 262.5,
+          "end": 262.78,
+          "score": 0.974
+        },
+        {
+          "word": "unit.",
+          "start": 262.78,
+          "end": 263.0,
+          "score": 0.97
+        }
+      ]
+    },
+    {
+      "start": 263.44,
+      "end": 267.38,
+      "text": "Sampai sekarang, internet masih bercanda bahwa hape ini tidak bisa dihancurkan.",
+      "words": [
+        {
+          "word": "Sampai",
+          "start": 263.44,
+          "end": 263.84,
+          "score": 0.889
+        },
+        {
+          "word": "sekarang,",
+          "start": 263.84,
+          "end": 264.26,
+          "score": 0.998
+        },
+        {
+          "word": "internet",
+          "start": 264.58,
+          "end": 264.88,
+          "score": 0.941
+        },
+        {
+          "word": "masih",
+          "start": 264.88,
+          "end": 265.2,
+          "score": 0.999
+        },
+        {
+          "word": "bercanda",
+          "start": 265.2,
+          "end": 265.6,
+          "score": 0.825
+        },
+        {
+          "word": "bahwa",
+          "start": 265.6,
+          "end": 265.96,
+          "score": 0.996
+        },
+        {
+          "word": "hape",
+          "start": 265.96,
+          "end": 266.2,
+          "score": 0.798
+        },
+        {
+          "word": "ini",
+          "start": 266.2,
+          "end": 266.36,
+          "score": 0.999
+        },
+        {
+          "word": "tidak",
+          "start": 266.36,
+          "end": 266.54,
+          "score": 0.987
+        },
+        {
+          "word": "bisa",
+          "start": 266.54,
+          "end": 266.78,
+          "score": 0.999
+        },
+        {
+          "word": "dihancurkan.",
+          "start": 266.78,
+          "end": 267.38,
+          "score": 0.888
+        }
+      ]
+    },
+    {
+      "start": 267.82,
+      "end": 269.32,
+      "text": "Tapi juaranya bukan dia.",
+      "words": [
+        {
+          "word": "Tapi",
+          "start": 267.82,
+          "end": 268.28,
+          "score": 0.989
+        },
+        {
+          "word": "juaranya",
+          "start": 268.28,
+          "end": 268.76,
+          "score": 0.732
+        },
+        {
+          "word": "bukan",
+          "start": 268.76,
+          "end": 269.02,
+          "score": 0.991
+        },
+        {
+          "word": "dia.",
+          "start": 269.02,
+          "end": 269.32,
+          "score": 0.997
+        }
+      ]
+    },
+    {
+      "start": 269.32,
+      "end": 275.56,
+      "text": "Hape terlaris sepanjang masa adalah Nokia 1100, yang terjual lebih dari 250 juta unit.",
+      "words": [
+        {
+          "word": "Hape",
+          "start": 269.32,
+          "end": 270.2,
+          "score": 0.575
+        },
+        {
+          "word": "terlaris",
+          "start": 270.2,
+          "end": 270.68,
+          "score": 0.764
+        },
+        {
+          "word": "sepanjang",
+          "start": 270.68,
+          "end": 271.08,
+          "score": 0.973
+        },
+        {
+          "word": "masa",
+          "start": 271.08,
+          "end": 271.34,
+          "score": 0.996
+        },
+        {
+          "word": "adalah",
+          "start": 271.34,
+          "end": 271.66,
+          "score": 0.998
+        },
+        {
+          "word": "Nokia",
+          "start": 271.66,
+          "end": 272.0,
+          "score": 0.987
+        },
+        {
+          "word": "1100,",
+          "start": 272.0,
+          "end": 272.78,
+          "score": 0.979
+        },
+        {
+          "word": "yang",
+          "start": 273.02,
+          "end": 273.42,
+          "score": 0.995
+        },
+        {
+          "word": "terjual",
+          "start": 273.42,
+          "end": 273.78,
+          "score": 0.972
+        },
+        {
+          "word": "lebih",
+          "start": 273.78,
+          "end": 274.04,
+          "score": 0.995
+        },
+        {
+          "word": "dari",
+          "start": 274.04,
+          "end": 274.24,
+          "score": 0.989
+        },
+        {
+          "word": "250",
+          "start": 274.24,
+          "end": 274.7,
+          "score": 0.99
+        },
+        {
+          "word": "juta",
+          "start": 274.7,
+          "end": 275.34,
+          "score": 0.944
+        },
+        {
+          "word": "unit.",
+          "start": 275.34,
+          "end": 275.56,
+          "score": 0.993
+        }
+      ]
+    },
+    {
+      "start": 276.04,
+      "end": 280.52,
+      "text": "Kecil, sederhana, layarnya hijau, dan mungkin salah satunya pernah ada di rumahmu.",
+      "words": [
+        {
+          "word": "Kecil,",
+          "start": 276.04,
+          "end": 276.5,
+          "score": 0.758
+        },
+        {
+          "word": "sederhana,",
+          "start": 276.78,
+          "end": 277.18,
+          "score": 0.986
+        },
+        {
+          "word": "layarnya",
+          "start": 277.46,
+          "end": 277.78,
+          "score": 0.992
+        },
+        {
+          "word": "hijau,",
+          "start": 277.78,
+          "end": 278.22,
+          "score": 0.981
+        },
+        {
+          "word": "dan",
+          "start": 278.6,
+          "end": 278.66,
+          "score": 0.999
+        },
+        {
+          "word": "mungkin",
+          "start": 278.66,
+          "end": 278.9,
+          "score": 0.998
+        },
+        {
+          "word": "salah",
+          "start": 278.9,
+          "end": 279.2,
+          "score": 0.996
+        },
+        {
+          "word": "satunya",
+          "start": 279.2,
+          "end": 279.54,
+          "score": 0.992
+        },
+        {
+          "word": "pernah",
+          "start": 279.54,
+          "end": 279.78,
+          "score": 0.998
+        },
+        {
+          "word": "ada",
+          "start": 279.78,
+          "end": 280.02,
+          "score": 0.997
+        },
+        {
+          "word": "di",
+          "start": 280.02,
+          "end": 280.16,
+          "score": 0.969
+        },
+        {
+          "word": "rumahmu.",
+          "start": 280.16,
+          "end": 280.52,
+          "score": 0.98
+        }
+      ]
+    },
+    {
+      "start": 281.26,
+      "end": 286.04,
+      "text": "Sementara itu, di Jepang sesuatu yang lebih besar sedang terjadi, hape mulai punya mata.",
+      "words": [
+        {
+          "word": "Sementara",
+          "start": 281.26,
+          "end": 281.74,
+          "score": 0.969
+        },
+        {
+          "word": "itu,",
+          "start": 281.74,
+          "end": 282.1,
+          "score": 0.991
+        },
+        {
+          "word": "di",
+          "start": 282.46,
+          "end": 282.56,
+          "score": 0.994
+        },
+        {
+          "word": "Jepang",
+          "start": 282.56,
+          "end": 282.88,
+          "score": 0.954
+        },
+        {
+          "word": "sesuatu",
+          "start": 282.88,
+          "end": 283.28,
+          "score": 0.947
+        },
+        {
+          "word": "yang",
+          "start": 283.28,
+          "end": 283.46,
+          "score": 0.999
+        },
+        {
+          "word": "lebih",
+          "start": 283.46,
+          "end": 283.62,
+          "score": 0.997
+        },
+        {
+          "word": "besar",
+          "start": 283.62,
+          "end": 283.88,
+          "score": 0.997
+        },
+        {
+          "word": "sedang",
+          "start": 283.88,
+          "end": 284.14,
+          "score": 0.999
+        },
+        {
+          "word": "terjadi,",
+          "start": 284.14,
+          "end": 284.52,
+          "score": 0.995
+        },
+        {
+          "word": "hape",
+          "start": 284.94,
+          "end": 285.26,
+          "score": 0.888
+        },
+        {
+          "word": "mulai",
+          "start": 285.26,
+          "end": 285.54,
+          "score": 0.998
+        },
+        {
+          "word": "punya",
+          "start": 285.54,
+          "end": 285.78,
+          "score": 0.989
+        },
+        {
+          "word": "mata.",
+          "start": 285.78,
+          "end": 286.04,
+          "score": 0.993
+        }
+      ]
+    },
+    {
+      "start": 286.68,
+      "end": 293.42,
+      "text": "May 1999, Kioseram rilis VP210 di Jepang, hape pertama yang dijual dengan kamera berwarna.",
+      "words": [
+        {
+          "word": "May",
+          "start": 286.68,
+          "end": 286.94,
+          "score": 0.508
+        },
+        {
+          "word": "1999,",
+          "start": 286.94,
+          "end": 287.8,
+          "score": 0.98
+        },
+        {
+          "word": "Kioseram",
+          "start": 288.94,
+          "end": 289.38,
+          "score": 0.72
+        },
+        {
+          "word": "rilis",
+          "start": 289.38,
+          "end": 289.7,
+          "score": 0.784
+        },
+        {
+          "word": "VP210",
+          "start": 289.7,
+          "end": 290.58,
+          "score": 0.732
+        },
+        {
+          "word": "di",
+          "start": 290.58,
+          "end": 290.78,
+          "score": 0.995
+        },
+        {
+          "word": "Jepang,",
+          "start": 290.78,
+          "end": 291.08,
+          "score": 0.989
+        },
+        {
+          "word": "hape",
+          "start": 291.32,
+          "end": 291.54,
+          "score": 0.961
+        },
+        {
+          "word": "pertama",
+          "start": 291.54,
+          "end": 291.8,
+          "score": 0.993
+        },
+        {
+          "word": "yang",
+          "start": 291.8,
+          "end": 292.08,
+          "score": 0.999
+        },
+        {
+          "word": "dijual",
+          "start": 292.08,
+          "end": 292.36,
+          "score": 0.954
+        },
+        {
+          "word": "dengan",
+          "start": 292.36,
+          "end": 292.58,
+          "score": 0.998
+        },
+        {
+          "word": "kamera",
+          "start": 292.58,
+          "end": 292.98,
+          "score": 0.998
+        },
+        {
+          "word": "berwarna.",
+          "start": 292.98,
+          "end": 293.42,
+          "score": 0.987
+        }
+      ]
+    },
+    {
+      "start": 293.42,
+      "end": 299.4,
+      "text": "Tak lama kemudian, Sharp membuat JSH-04, hape berkamera pertama yang lengkap dengan jaringannya,",
+      "words": [
+        {
+          "word": "Tak",
+          "start": 293.42,
+          "end": 294.34,
+          "score": 0.662
+        },
+        {
+          "word": "lama",
+          "start": 294.34,
+          "end": 294.56,
+          "score": 0.998
+        },
+        {
+          "word": "kemudian,",
+          "start": 294.56,
+          "end": 295.02,
+          "score": 0.997
+        },
+        {
+          "word": "Sharp",
+          "start": 295.4,
+          "end": 295.56,
+          "score": 0.818
+        },
+        {
+          "word": "membuat",
+          "start": 295.56,
+          "end": 295.94,
+          "score": 0.986
+        },
+        {
+          "word": "JSH",
+          "start": 295.94,
+          "end": 296.38,
+          "score": 0.526
+        },
+        {
+          "word": "-04,",
+          "start": 296.38,
+          "end": 296.72,
+          "score": 0.761
+        },
+        {
+          "word": "hape",
+          "start": 297.16,
+          "end": 297.42,
+          "score": 0.585
+        },
+        {
+          "word": "berkamera",
+          "start": 297.42,
+          "end": 297.84,
+          "score": 0.885
+        },
+        {
+          "word": "pertama",
+          "start": 297.84,
+          "end": 298.14,
+          "score": 0.986
+        },
+        {
+          "word": "yang",
+          "start": 298.14,
+          "end": 298.4,
+          "score": 0.998
+        },
+        {
+          "word": "lengkap",
+          "start": 298.4,
+          "end": 298.68,
+          "score": 0.994
+        },
+        {
+          "word": "dengan",
+          "start": 298.68,
+          "end": 298.88,
+          "score": 0.995
+        },
+        {
+          "word": "jaringannya,",
+          "start": 298.88,
+          "end": 299.4,
+          "score": 0.976
+        }
+      ]
+    },
+    {
+      "start": 299.76,
+      "end": 301.0,
+      "text": "dipasarkan oleh Jephon.",
+      "words": [
+        {
+          "word": "dipasarkan",
+          "start": 299.76,
+          "end": 300.26,
+          "score": 0.936
+        },
+        {
+          "word": "oleh",
+          "start": 300.26,
+          "end": 300.54,
+          "score": 1.0
+        },
+        {
+          "word": "Jephon.",
+          "start": 300.54,
+          "end": 301.0,
+          "score": 0.464
+        }
+      ]
+    },
+    {
+      "start": 301.64,
+      "end": 305.4,
+      "text": "Untuk pertama kalinya, kamu bisa memotret sesuatu lalu langsung menyerimnya.",
+      "words": [
+        {
+          "word": "Untuk",
+          "start": 301.64,
+          "end": 302.06,
+          "score": 0.999
+        },
+        {
+          "word": "pertama",
+          "start": 302.06,
+          "end": 302.32,
+          "score": 0.979
+        },
+        {
+          "word": "kalinya,",
+          "start": 302.32,
+          "end": 302.72,
+          "score": 0.978
+        },
+        {
+          "word": "kamu",
+          "start": 303.14,
+          "end": 303.32,
+          "score": 0.99
+        },
+        {
+          "word": "bisa",
+          "start": 303.32,
+          "end": 303.58,
+          "score": 0.999
+        },
+        {
+          "word": "memotret",
+          "start": 303.58,
+          "end": 303.92,
+          "score": 0.982
+        },
+        {
+          "word": "sesuatu",
+          "start": 303.92,
+          "end": 304.34,
+          "score": 0.999
+        },
+        {
+          "word": "lalu",
+          "start": 304.34,
+          "end": 304.64,
+          "score": 0.945
+        },
+        {
+          "word": "langsung",
+          "start": 304.64,
+          "end": 304.9,
+          "score": 0.997
+        },
+        {
+          "word": "menyerimnya.",
+          "start": 304.9,
+          "end": 305.4,
+          "score": 0.756
+        }
+      ]
+    },
+    {
+      "start": 305.96,
+      "end": 308.6,
+      "text": "Dari sinilah lahir kebiasaan yang kita lakukan setiap hari,",
+      "words": [
+        {
+          "word": "Dari",
+          "start": 305.96,
+          "end": 306.2,
+          "score": 0.985
+        },
+        {
+          "word": "sinilah",
+          "start": 306.2,
+          "end": 306.54,
+          "score": 0.853
+        },
+        {
+          "word": "lahir",
+          "start": 306.54,
+          "end": 306.92,
+          "score": 0.91
+        },
+        {
+          "word": "kebiasaan",
+          "start": 306.92,
+          "end": 307.36,
+          "score": 0.974
+        },
+        {
+          "word": "yang",
+          "start": 307.36,
+          "end": 307.54,
+          "score": 0.996
+        },
+        {
+          "word": "kita",
+          "start": 307.54,
+          "end": 307.72,
+          "score": 0.998
+        },
+        {
+          "word": "lakukan",
+          "start": 307.72,
+          "end": 308.0,
+          "score": 0.995
+        },
+        {
+          "word": "setiap",
+          "start": 308.0,
+          "end": 308.38,
+          "score": 0.999
+        },
+        {
+          "word": "hari,",
+          "start": 308.38,
+          "end": 308.6,
+          "score": 0.994
+        }
+      ]
+    },
+    {
+      "start": 309.02,
+      "end": 312.48,
+      "text": "memotret makanan, sua foto, dan mengirim foto ke grup keluarga.",
+      "words": [
+        {
+          "word": "memotret",
+          "start": 309.02,
+          "end": 309.4,
+          "score": 0.984
+        },
+        {
+          "word": "makanan,",
+          "start": 309.4,
+          "end": 309.8,
+          "score": 0.988
+        },
+        {
+          "word": "sua",
+          "start": 310.24,
+          "end": 310.36,
+          "score": 0.22
+        },
+        {
+          "word": "foto,",
+          "start": 310.36,
+          "end": 310.68,
+          "score": 0.97
+        },
+        {
+          "word": "dan",
+          "start": 311.14,
+          "end": 311.18,
+          "score": 0.998
+        },
+        {
+          "word": "mengirim",
+          "start": 311.18,
+          "end": 311.46,
+          "score": 0.847
+        },
+        {
+          "word": "foto",
+          "start": 311.46,
+          "end": 311.72,
+          "score": 0.997
+        },
+        {
+          "word": "ke",
+          "start": 311.72,
+          "end": 311.88,
+          "score": 0.997
+        },
+        {
+          "word": "grup",
+          "start": 311.88,
+          "end": 312.04,
+          "score": 0.967
+        },
+        {
+          "word": "keluarga.",
+          "start": 312.04,
+          "end": 312.48,
+          "score": 0.998
+        }
+      ]
+    },
+    {
+      "start": 313.16,
+      "end": 315.38,
+      "text": "Setelah itu, hape berubah jadi barang fashion.",
+      "words": [
+        {
+          "word": "Setelah",
+          "start": 313.16,
+          "end": 313.56,
+          "score": 0.993
+        },
+        {
+          "word": "itu,",
+          "start": 313.56,
+          "end": 313.78,
+          "score": 0.992
+        },
+        {
+          "word": "hape",
+          "start": 314.1,
+          "end": 314.34,
+          "score": 0.993
+        },
+        {
+          "word": "berubah",
+          "start": 314.34,
+          "end": 314.66,
+          "score": 0.996
+        },
+        {
+          "word": "jadi",
+          "start": 314.66,
+          "end": 314.86,
+          "score": 0.947
+        },
+        {
+          "word": "barang",
+          "start": 314.86,
+          "end": 315.1,
+          "score": 0.993
+        },
+        {
+          "word": "fashion.",
+          "start": 315.1,
+          "end": 315.38,
+          "score": 0.87
+        }
+      ]
+    },
+    {
+      "start": 315.8,
+      "end": 318.76,
+      "text": "Tahun 2004, Motorola Razer V3 hadir.",
+      "words": [
+        {
+          "word": "Tahun",
+          "start": 315.8,
+          "end": 316.12,
+          "score": 0.91
+        },
+        {
+          "word": "2004,",
+          "start": 316.12,
+          "end": 316.68,
+          "score": 0.998
+        },
+        {
+          "word": "Motorola",
+          "start": 317.1,
+          "end": 317.42,
+          "score": 0.982
+        },
+        {
+          "word": "Razer",
+          "start": 317.42,
+          "end": 317.94,
+          "score": 0.789
+        },
+        {
+          "word": "V3",
+          "start": 317.94,
+          "end": 318.3,
+          "score": 0.868
+        },
+        {
+          "word": "hadir.",
+          "start": 318.3,
+          "end": 318.76,
+          "score": 0.983
+        }
+      ]
+    },
+    {
+      "start": 319.08,
+      "end": 322.16,
+      "text": "Tipis, bisa dilipat, dan berkilau seperti logam.",
+      "words": [
+        {
+          "word": "Tipis,",
+          "start": 319.08,
+          "end": 319.58,
+          "score": 0.964
+        },
+        {
+          "word": "bisa",
+          "start": 319.84,
+          "end": 320.1,
+          "score": 0.999
+        },
+        {
+          "word": "dilipat,",
+          "start": 320.1,
+          "end": 320.6,
+          "score": 0.941
+        },
+        {
+          "word": "dan",
+          "start": 320.84,
+          "end": 321.02,
+          "score": 0.994
+        },
+        {
+          "word": "berkilau",
+          "start": 321.02,
+          "end": 321.48,
+          "score": 0.911
+        },
+        {
+          "word": "seperti",
+          "start": 321.48,
+          "end": 321.68,
+          "score": 0.995
+        },
+        {
+          "word": "logam.",
+          "start": 321.68,
+          "end": 322.16,
+          "score": 0.86
+        }
+      ]
+    },
+    {
+      "start": 322.16,
+      "end": 325.94,
+      "text": "Banyak media menyebut penjualannya sekitar 130 juta unit.",
+      "words": [
+        {
+          "word": "Banyak",
+          "start": 322.16,
+          "end": 323.0,
+          "score": 0.769
+        },
+        {
+          "word": "media",
+          "start": 323.0,
+          "end": 323.34,
+          "score": 0.997
+        },
+        {
+          "word": "menyebut",
+          "start": 323.34,
+          "end": 323.64,
+          "score": 0.944
+        },
+        {
+          "word": "penjualannya",
+          "start": 323.64,
+          "end": 324.26,
+          "score": 0.962
+        },
+        {
+          "word": "sekitar",
+          "start": 324.26,
+          "end": 324.6,
+          "score": 0.993
+        },
+        {
+          "word": "130",
+          "start": 324.6,
+          "end": 325.02,
+          "score": 0.99
+        },
+        {
+          "word": "juta",
+          "start": 325.02,
+          "end": 325.66,
+          "score": 0.983
+        },
+        {
+          "word": "unit.",
+          "start": 325.66,
+          "end": 325.94,
+          "score": 0.991
+        }
+      ]
+    },
+    {
+      "start": 326.56,
+      "end": 330.04,
+      "text": "Orang membeli hape bukan cuma karena fungsinya, tapi karena gayanya.",
+      "words": [
+        {
+          "word": "Orang",
+          "start": 326.56,
+          "end": 327.0,
+          "score": 0.988
+        },
+        {
+          "word": "membeli",
+          "start": 327.0,
+          "end": 327.32,
+          "score": 0.981
+        },
+        {
+          "word": "hape",
+          "start": 327.32,
+          "end": 327.54,
+          "score": 0.719
+        },
+        {
+          "word": "bukan",
+          "start": 327.54,
+          "end": 327.76,
+          "score": 0.984
+        },
+        {
+          "word": "cuma",
+          "start": 327.76,
+          "end": 327.98,
+          "score": 0.979
+        },
+        {
+          "word": "karena",
+          "start": 327.98,
+          "end": 328.2,
+          "score": 0.951
+        },
+        {
+          "word": "fungsinya,",
+          "start": 328.2,
+          "end": 328.76,
+          "score": 0.976
+        },
+        {
+          "word": "tapi",
+          "start": 329.0,
+          "end": 329.32,
+          "score": 0.991
+        },
+        {
+          "word": "karena",
+          "start": 329.32,
+          "end": 329.6,
+          "score": 0.994
+        },
+        {
+          "word": "gayanya.",
+          "start": 329.6,
+          "end": 330.04,
+          "score": 0.704
+        }
+      ]
+    },
+    {
+      "start": 330.78,
+      "end": 336.0,
+      "text": "Tapi semua hape itu masih punya satu kesamaan, tombol, dan seseorang ingin menghapusnya.",
+      "words": [
+        {
+          "word": "Tapi",
+          "start": 330.78,
+          "end": 331.36,
+          "score": 0.991
+        },
+        {
+          "word": "semua",
+          "start": 331.36,
+          "end": 331.54,
+          "score": 0.914
+        },
+        {
+          "word": "hape",
+          "start": 331.54,
+          "end": 331.82,
+          "score": 0.993
+        },
+        {
+          "word": "itu",
+          "start": 331.82,
+          "end": 332.02,
+          "score": 0.995
+        },
+        {
+          "word": "masih",
+          "start": 332.02,
+          "end": 332.18,
+          "score": 0.99
+        },
+        {
+          "word": "punya",
+          "start": 332.18,
+          "end": 332.42,
+          "score": 0.999
+        },
+        {
+          "word": "satu",
+          "start": 332.42,
+          "end": 332.6,
+          "score": 0.984
+        },
+        {
+          "word": "kesamaan,",
+          "start": 332.6,
+          "end": 332.96,
+          "score": 0.958
+        },
+        {
+          "word": "tombol,",
+          "start": 333.6,
+          "end": 333.96,
+          "score": 0.897
+        },
+        {
+          "word": "dan",
+          "start": 334.38,
+          "end": 334.68,
+          "score": 0.998
+        },
+        {
+          "word": "seseorang",
+          "start": 334.68,
+          "end": 335.14,
+          "score": 0.99
+        },
+        {
+          "word": "ingin",
+          "start": 335.14,
+          "end": 335.44,
+          "score": 0.995
+        },
+        {
+          "word": "menghapusnya.",
+          "start": 335.44,
+          "end": 336.0,
+          "score": 0.981
+        }
+      ]
+    },
+    {
+      "start": 337.02,
+      "end": 343.46,
+      "text": "9 Januari 2007, Steve Jobs naik ke panggung Macworld dan memperkenalkan iPhone, tanpa keyboard fisik.",
+      "words": [
+        {
+          "word": "9",
+          "start": 337.02,
+          "end": 337.46,
+          "score": 0.863
+        },
+        {
+          "word": "Januari",
+          "start": 337.46,
+          "end": 337.92,
+          "score": 0.978
+        },
+        {
+          "word": "2007,",
+          "start": 337.92,
+          "end": 338.36,
+          "score": 0.987
+        },
+        {
+          "word": "Steve",
+          "start": 338.92,
+          "end": 339.2,
+          "score": 0.991
+        },
+        {
+          "word": "Jobs",
+          "start": 339.2,
+          "end": 339.46,
+          "score": 0.988
+        },
+        {
+          "word": "naik",
+          "start": 339.46,
+          "end": 339.66,
+          "score": 0.991
+        },
+        {
+          "word": "ke",
+          "start": 339.66,
+          "end": 339.8,
+          "score": 0.943
+        },
+        {
+          "word": "panggung",
+          "start": 339.8,
+          "end": 340.06,
+          "score": 0.935
+        },
+        {
+          "word": "Macworld",
+          "start": 340.06,
+          "end": 340.46,
+          "score": 0.888
+        },
+        {
+          "word": "dan",
+          "start": 340.46,
+          "end": 340.84,
+          "score": 0.936
+        },
+        {
+          "word": "memperkenalkan",
+          "start": 340.84,
+          "end": 341.44,
+          "score": 0.988
+        },
+        {
+          "word": "iPhone,",
+          "start": 341.44,
+          "end": 341.78,
+          "score": 0.95
+        },
+        {
+          "word": "tanpa",
+          "start": 342.18,
+          "end": 342.62,
+          "score": 0.989
+        },
+        {
+          "word": "keyboard",
+          "start": 342.62,
+          "end": 342.92,
+          "score": 0.99
+        },
+        {
+          "word": "fisik.",
+          "start": 342.92,
+          "end": 343.46,
+          "score": 0.948
+        }
+      ]
+    },
+    {
+      "start": 343.84,
+      "end": 347.52,
+      "text": "Satu layar besar, satu tombol, dan jari sebagai alatnya.",
+      "words": [
+        {
+          "word": "Satu",
+          "start": 343.84,
+          "end": 344.26,
+          "score": 0.907
+        },
+        {
+          "word": "layar",
+          "start": 344.26,
+          "end": 344.5,
+          "score": 0.991
+        },
+        {
+          "word": "besar,",
+          "start": 344.5,
+          "end": 344.76,
+          "score": 0.99
+        },
+        {
+          "word": "satu",
+          "start": 345.2,
+          "end": 345.5,
+          "score": 0.972
+        },
+        {
+          "word": "tombol,",
+          "start": 345.5,
+          "end": 345.84,
+          "score": 0.997
+        },
+        {
+          "word": "dan",
+          "start": 346.22,
+          "end": 346.48,
+          "score": 0.999
+        },
+        {
+          "word": "jari",
+          "start": 346.48,
+          "end": 346.8,
+          "score": 0.971
+        },
+        {
+          "word": "sebagai",
+          "start": 346.8,
+          "end": 347.0,
+          "score": 0.988
+        },
+        {
+          "word": "alatnya.",
+          "start": 347.0,
+          "end": 347.52,
+          "score": 0.994
+        }
+      ]
+    },
+    {
+      "start": 348.24,
+      "end": 355.08,
+      "text": "iPhone mulai dijual di Amerika pada 29 Juni 2007, seharga $499 dengan kontrak dua tahun.",
+      "words": [
+        {
+          "word": "iPhone",
+          "start": 348.24,
+          "end": 348.92,
+          "score": 0.758
+        },
+        {
+          "word": "mulai",
+          "start": 348.92,
+          "end": 349.2,
+          "score": 0.947
+        },
+        {
+          "word": "dijual",
+          "start": 349.2,
+          "end": 349.52,
+          "score": 0.982
+        },
+        {
+          "word": "di",
+          "start": 349.52,
+          "end": 349.66,
+          "score": 0.984
+        },
+        {
+          "word": "Amerika",
+          "start": 349.66,
+          "end": 350.02,
+          "score": 0.992
+        },
+        {
+          "word": "pada",
+          "start": 350.02,
+          "end": 350.26,
+          "score": 1.0
+        },
+        {
+          "word": "29",
+          "start": 350.26,
+          "end": 350.56,
+          "score": 0.967
+        },
+        {
+          "word": "Juni",
+          "start": 350.56,
+          "end": 351.1,
+          "score": 0.935
+        },
+        {
+          "word": "2007,",
+          "start": 351.1,
+          "end": 351.6,
+          "score": 0.987
+        },
+        {
+          "word": "seharga",
+          "start": 351.98,
+          "end": 352.44,
+          "score": 0.978
+        },
+        {
+          "word": "$499",
+          "start": 352.44,
+          "end": 353.42,
+          "score": 0.76
+        },
+        {
+          "word": "dengan",
+          "start": 353.42,
+          "end": 354.18,
+          "score": 0.936
+        },
+        {
+          "word": "kontrak",
+          "start": 354.18,
+          "end": 354.58,
+          "score": 0.978
+        },
+        {
+          "word": "dua",
+          "start": 354.58,
+          "end": 354.76,
+          "score": 0.511
+        },
+        {
+          "word": "tahun.",
+          "start": 354.76,
+          "end": 355.08,
+          "score": 0.998
+        }
+      ]
+    },
+    {
+      "start": 355.88,
+      "end": 361.66,
+      "text": "Setahun kemudian, Oktober 2008, HTC Dream, yang juga dikenal sebagai T-Mobile G1,",
+      "words": [
+        {
+          "word": "Setahun",
+          "start": 355.88,
+          "end": 356.4,
+          "score": 0.981
+        },
+        {
+          "word": "kemudian,",
+          "start": 356.4,
+          "end": 356.82,
+          "score": 0.997
+        },
+        {
+          "word": "Oktober",
+          "start": 357.14,
+          "end": 357.52,
+          "score": 0.861
+        },
+        {
+          "word": "2008,",
+          "start": 357.52,
+          "end": 358.06,
+          "score": 0.992
+        },
+        {
+          "word": "HTC",
+          "start": 358.68,
+          "end": 359.18,
+          "score": 0.992
+        },
+        {
+          "word": "Dream,",
+          "start": 359.18,
+          "end": 359.42,
+          "score": 0.922
+        },
+        {
+          "word": "yang",
+          "start": 359.7,
+          "end": 359.88,
+          "score": 0.996
+        },
+        {
+          "word": "juga",
+          "start": 359.88,
+          "end": 360.1,
+          "score": 0.997
+        },
+        {
+          "word": "dikenal",
+          "start": 360.1,
+          "end": 360.42,
+          "score": 0.989
+        },
+        {
+          "word": "sebagai",
+          "start": 360.42,
+          "end": 360.62,
+          "score": 0.999
+        },
+        {
+          "word": "T",
+          "start": 360.62,
+          "end": 360.92,
+          "score": 0.767
+        },
+        {
+          "word": "-Mobile",
+          "start": 360.92,
+          "end": 361.14,
+          "score": 0.909
+        },
+        {
+          "word": "G1,",
+          "start": 361.14,
+          "end": 361.66,
+          "score": 0.961
+        }
+      ]
+    },
+    {
+      "start": 362.06,
+      "end": 364.12,
+      "text": "menjadi hape pertama yang dijual dengan Android.",
+      "words": [
+        {
+          "word": "menjadi",
+          "start": 362.06,
+          "end": 362.3,
+          "score": 0.995
+        },
+        {
+          "word": "hape",
+          "start": 362.3,
+          "end": 362.58,
+          "score": 0.706
+        },
+        {
+          "word": "pertama",
+          "start": 362.58,
+          "end": 362.92,
+          "score": 0.993
+        },
+        {
+          "word": "yang",
+          "start": 362.92,
+          "end": 363.16,
+          "score": 0.999
+        },
+        {
+          "word": "dijual",
+          "start": 363.16,
+          "end": 363.5,
+          "score": 0.993
+        },
+        {
+          "word": "dengan",
+          "start": 363.5,
+          "end": 363.72,
+          "score": 0.989
+        },
+        {
+          "word": "Android.",
+          "start": 363.72,
+          "end": 364.12,
+          "score": 0.976
+        }
+      ]
+    },
+    {
+      "start": 365.14,
+      "end": 368.7,
+      "text": "Dari dua sistem inilah lahir dunia aplikasi yang kita kenal sekarang.",
+      "words": [
+        {
+          "word": "Dari",
+          "start": 365.14,
+          "end": 365.66,
+          "score": 0.997
+        },
+        {
+          "word": "dua",
+          "start": 365.66,
+          "end": 365.84,
+          "score": 0.983
+        },
+        {
+          "word": "sistem",
+          "start": 365.84,
+          "end": 366.08,
+          "score": 0.973
+        },
+        {
+          "word": "inilah",
+          "start": 366.08,
+          "end": 366.44,
+          "score": 0.954
+        },
+        {
+          "word": "lahir",
+          "start": 366.44,
+          "end": 367.0,
+          "score": 0.343
+        },
+        {
+          "word": "dunia",
+          "start": 367.0,
+          "end": 367.28,
+          "score": 0.99
+        },
+        {
+          "word": "aplikasi",
+          "start": 367.28,
+          "end": 367.74,
+          "score": 0.997
+        },
+        {
+          "word": "yang",
+          "start": 367.74,
+          "end": 367.92,
+          "score": 0.994
+        },
+        {
+          "word": "kita",
+          "start": 367.92,
+          "end": 368.14,
+          "score": 0.998
+        },
+        {
+          "word": "kenal",
+          "start": 368.14,
+          "end": 368.4,
+          "score": 0.984
+        },
+        {
+          "word": "sekarang.",
+          "start": 368.4,
+          "end": 368.7,
+          "score": 0.998
+        }
+      ]
+    },
+    {
+      "start": 369.2,
+      "end": 373.16,
+      "text": "Ojek online, belanja online, mobile banking, sampai video pendek.",
+      "words": [
+        {
+          "word": "Ojek",
+          "start": 369.2,
+          "end": 369.5,
+          "score": 0.835
+        },
+        {
+          "word": "online,",
+          "start": 369.5,
+          "end": 369.88,
+          "score": 0.792
+        },
+        {
+          "word": "belanja",
+          "start": 370.3,
+          "end": 370.5,
+          "score": 0.946
+        },
+        {
+          "word": "online,",
+          "start": 370.5,
+          "end": 370.9,
+          "score": 0.998
+        },
+        {
+          "word": "mobile",
+          "start": 371.24,
+          "end": 371.46,
+          "score": 0.482
+        },
+        {
+          "word": "banking,",
+          "start": 371.46,
+          "end": 371.86,
+          "score": 0.996
+        },
+        {
+          "word": "sampai",
+          "start": 372.24,
+          "end": 372.46,
+          "score": 0.969
+        },
+        {
+          "word": "video",
+          "start": 372.46,
+          "end": 372.8,
+          "score": 0.86
+        },
+        {
+          "word": "pendek.",
+          "start": 372.8,
+          "end": 373.16,
+          "score": 0.925
+        }
+      ]
+    },
+    {
+      "start": 373.16,
+      "end": 375.92,
+      "text": "Hape berhenti jadi alat untuk menelefon saja.",
+      "words": [
+        {
+          "word": "Hape",
+          "start": 373.16,
+          "end": 373.9,
+          "score": 0.576
+        },
+        {
+          "word": "berhenti",
+          "start": 373.9,
+          "end": 374.3,
+          "score": 0.995
+        },
+        {
+          "word": "jadi",
+          "start": 374.3,
+          "end": 374.56,
+          "score": 0.97
+        },
+        {
+          "word": "alat",
+          "start": 374.56,
+          "end": 374.88,
+          "score": 0.996
+        },
+        {
+          "word": "untuk",
+          "start": 374.88,
+          "end": 375.14,
+          "score": 0.996
+        },
+        {
+          "word": "menelefon",
+          "start": 375.14,
+          "end": 375.6,
+          "score": 0.803
+        },
+        {
+          "word": "saja.",
+          "start": 375.6,
+          "end": 375.92,
+          "score": 0.996
+        }
+      ]
+    },
+    {
+      "start": 376.4,
+      "end": 380.76,
+      "text": "Ia jadi dompet, peta, kamera, kantor, dan bioskop di dalam Saku.",
+      "words": [
+        {
+          "word": "Ia",
+          "start": 376.4,
+          "end": 376.74,
+          "score": 0.893
+        },
+        {
+          "word": "jadi",
+          "start": 376.74,
+          "end": 376.92,
+          "score": 0.976
+        },
+        {
+          "word": "dompet,",
+          "start": 376.92,
+          "end": 377.34,
+          "score": 0.926
+        },
+        {
+          "word": "peta,",
+          "start": 377.68,
+          "end": 378.06,
+          "score": 0.707
+        },
+        {
+          "word": "kamera,",
+          "start": 378.26,
+          "end": 378.54,
+          "score": 0.999
+        },
+        {
+          "word": "kantor,",
+          "start": 378.92,
+          "end": 379.34,
+          "score": 0.994
+        },
+        {
+          "word": "dan",
+          "start": 379.44,
+          "end": 379.54,
+          "score": 0.953
+        },
+        {
+          "word": "bioskop",
+          "start": 379.54,
+          "end": 380.02,
+          "score": 0.961
+        },
+        {
+          "word": "di",
+          "start": 380.02,
+          "end": 380.2,
+          "score": 0.687
+        },
+        {
+          "word": "dalam",
+          "start": 380.2,
+          "end": 380.38,
+          "score": 0.968
+        },
+        {
+          "word": "Saku.",
+          "start": 380.38,
+          "end": 380.76,
+          "score": 0.604
+        }
+      ]
+    },
+    {
+      "start": 381.42,
+      "end": 387.46,
+      "text": "Tahun 2019, Samsung ngerilis Galaxy Fold, smartphone dengan layar yang bisa dilipat seperti buku.",
+      "words": [
+        {
+          "word": "Tahun",
+          "start": 381.42,
+          "end": 382.0,
+          "score": 0.992
+        },
+        {
+          "word": "2019,",
+          "start": 382.0,
+          "end": 382.58,
+          "score": 0.995
+        },
+        {
+          "word": "Samsung",
+          "start": 383.26,
+          "end": 383.42,
+          "score": 0.996
+        },
+        {
+          "word": "ngerilis",
+          "start": 383.42,
+          "end": 383.94,
+          "score": 0.637
+        },
+        {
+          "word": "Galaxy",
+          "start": 383.94,
+          "end": 384.2,
+          "score": 0.963
+        },
+        {
+          "word": "Fold,",
+          "start": 384.2,
+          "end": 384.62,
+          "score": 0.936
+        },
+        {
+          "word": "smartphone",
+          "start": 384.94,
+          "end": 385.4,
+          "score": 0.873
+        },
+        {
+          "word": "dengan",
+          "start": 385.4,
+          "end": 385.68,
+          "score": 0.997
+        },
+        {
+          "word": "layar",
+          "start": 385.68,
+          "end": 386.04,
+          "score": 0.998
+        },
+        {
+          "word": "yang",
+          "start": 386.04,
+          "end": 386.2,
+          "score": 0.998
+        },
+        {
+          "word": "bisa",
+          "start": 386.2,
+          "end": 386.46,
+          "score": 0.999
+        },
+        {
+          "word": "dilipat",
+          "start": 386.46,
+          "end": 386.88,
+          "score": 0.954
+        },
+        {
+          "word": "seperti",
+          "start": 386.88,
+          "end": 387.08,
+          "score": 0.999
+        },
+        {
+          "word": "buku.",
+          "start": 387.08,
+          "end": 387.46,
+          "score": 0.932
+        }
+      ]
+    },
+    {
+      "start": 388.3,
+      "end": 393.22,
+      "text": "Bentuk lipat kembali lagi, seperti zaman Razer, tapi kali ini seluruhnya layar.",
+      "words": [
+        {
+          "word": "Bentuk",
+          "start": 388.3,
+          "end": 388.76,
+          "score": 0.893
+        },
+        {
+          "word": "lipat",
+          "start": 388.76,
+          "end": 389.1,
+          "score": 0.885
+        },
+        {
+          "word": "kembali",
+          "start": 389.1,
+          "end": 389.52,
+          "score": 0.997
+        },
+        {
+          "word": "lagi,",
+          "start": 389.52,
+          "end": 389.82,
+          "score": 0.998
+        },
+        {
+          "word": "seperti",
+          "start": 390.14,
+          "end": 390.42,
+          "score": 0.999
+        },
+        {
+          "word": "zaman",
+          "start": 390.42,
+          "end": 390.8,
+          "score": 0.677
+        },
+        {
+          "word": "Razer,",
+          "start": 390.8,
+          "end": 391.24,
+          "score": 0.849
+        },
+        {
+          "word": "tapi",
+          "start": 391.54,
+          "end": 391.8,
+          "score": 0.996
+        },
+        {
+          "word": "kali",
+          "start": 391.8,
+          "end": 392.04,
+          "score": 0.995
+        },
+        {
+          "word": "ini",
+          "start": 392.04,
+          "end": 392.3,
+          "score": 0.998
+        },
+        {
+          "word": "seluruhnya",
+          "start": 392.3,
+          "end": 392.86,
+          "score": 0.989
+        },
+        {
+          "word": "layar.",
+          "start": 392.86,
+          "end": 393.22,
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "start": 393.92,
+      "end": 397.62,
+      "text": "Nah, sekarang pertanyaannya, apa artinya semua ini buat kita?",
+      "words": [
+        {
+          "word": "Nah,",
+          "start": 393.92,
+          "end": 394.24,
+          "score": 0.989
+        },
+        {
+          "word": "sekarang",
+          "start": 394.58,
+          "end": 394.88,
+          "score": 0.996
+        },
+        {
+          "word": "pertanyaannya,",
+          "start": 394.88,
+          "end": 395.54,
+          "score": 0.981
+        },
+        {
+          "word": "apa",
+          "start": 396.02,
+          "end": 396.26,
+          "score": 0.942
+        },
+        {
+          "word": "artinya",
+          "start": 396.26,
+          "end": 396.6,
+          "score": 0.998
+        },
+        {
+          "word": "semua",
+          "start": 396.6,
+          "end": 396.86,
+          "score": 0.997
+        },
+        {
+          "word": "ini",
+          "start": 396.86,
+          "end": 397.14,
+          "score": 0.993
+        },
+        {
+          "word": "buat",
+          "start": 397.14,
+          "end": 397.36,
+          "score": 0.998
+        },
+        {
+          "word": "kita?",
+          "start": 397.36,
+          "end": 397.62,
+          "score": 0.999
+        }
+      ]
+    },
+    {
+      "start": 398.54,
+      "end": 402.4,
+      "text": "Menurut laporan State of Mobile 2024 dari data.ai,",
+      "words": [
+        {
+          "word": "Menurut",
+          "start": 398.54,
+          "end": 399.22,
+          "score": 0.905
+        },
+        {
+          "word": "laporan",
+          "start": 399.22,
+          "end": 399.64,
+          "score": 0.935
+        },
+        {
+          "word": "State",
+          "start": 399.64,
+          "end": 399.84,
+          "score": 0.644
+        },
+        {
+          "word": "of",
+          "start": 399.84,
+          "end": 400.06,
+          "score": 0.895
+        },
+        {
+          "word": "Mobile",
+          "start": 400.06,
+          "end": 400.38,
+          "score": 0.981
+        },
+        {
+          "word": "2024",
+          "start": 400.38,
+          "end": 401.12,
+          "score": 0.988
+        },
+        {
+          "word": "dari",
+          "start": 401.12,
+          "end": 401.66,
+          "score": 0.984
+        },
+        {
+          "word": "data",
+          "start": 401.66,
+          "end": 401.94,
+          "score": 0.643
+        },
+        {
+          "word": ".ai,",
+          "start": 401.94,
+          "end": 402.4,
+          "score": 0.889
+        }
+      ]
+    },
+    {
+      "start": 402.96,
+      "end": 408.14,
+      "text": "orang Indonesia rata-rata memakai perangkat mobile 6,05 jam sehari sepanjang 2023.",
+      "words": [
+        {
+          "word": "orang",
+          "start": 402.96,
+          "end": 403.16,
+          "score": 0.96
+        },
+        {
+          "word": "Indonesia",
+          "start": 403.16,
+          "end": 403.58,
+          "score": 0.993
+        },
+        {
+          "word": "rata",
+          "start": 403.58,
+          "end": 403.84,
+          "score": 0.947
+        },
+        {
+          "word": "-rata",
+          "start": 403.84,
+          "end": 404.06,
+          "score": 0.971
+        },
+        {
+          "word": "memakai",
+          "start": 404.06,
+          "end": 404.52,
+          "score": 0.988
+        },
+        {
+          "word": "perangkat",
+          "start": 404.52,
+          "end": 404.88,
+          "score": 0.962
+        },
+        {
+          "word": "mobile",
+          "start": 404.88,
+          "end": 405.1,
+          "score": 0.798
+        },
+        {
+          "word": "6",
+          "start": 405.1,
+          "end": 405.58,
+          "score": 0.985
+        },
+        {
+          "word": ",05",
+          "start": 405.58,
+          "end": 406.16,
+          "score": 0.873
+        },
+        {
+          "word": "jam",
+          "start": 406.16,
+          "end": 406.5,
+          "score": 0.997
+        },
+        {
+          "word": "sehari",
+          "start": 406.5,
+          "end": 406.88,
+          "score": 0.977
+        },
+        {
+          "word": "sepanjang",
+          "start": 406.88,
+          "end": 407.42,
+          "score": 0.963
+        },
+        {
+          "word": "2023.",
+          "start": 407.42,
+          "end": 408.14,
+          "score": 0.992
+        }
+      ]
+    },
+    {
+      "start": 409.1,
+      "end": 410.52,
+      "text": "Itu yang tertinggi di dunia.",
+      "words": [
+        {
+          "word": "Itu",
+          "start": 409.1,
+          "end": 409.46,
+          "score": 0.971
+        },
+        {
+          "word": "yang",
+          "start": 409.46,
+          "end": 409.64,
+          "score": 0.996
+        },
+        {
+          "word": "tertinggi",
+          "start": 409.64,
+          "end": 410.08,
+          "score": 0.879
+        },
+        {
+          "word": "di",
+          "start": 410.08,
+          "end": 410.2,
+          "score": 0.983
+        },
+        {
+          "word": "dunia.",
+          "start": 410.2,
+          "end": 410.52,
+          "score": 0.991
+        }
+      ]
+    },
+    {
+      "start": 411.04,
+      "end": 414.4,
+      "text": "Indonesia jadi satu-satunya negara yang melewati 6 jam per hari.",
+      "words": [
+        {
+          "word": "Indonesia",
+          "start": 411.04,
+          "end": 411.48,
+          "score": 0.993
+        },
+        {
+          "word": "jadi",
+          "start": 411.48,
+          "end": 411.8,
+          "score": 0.951
+        },
+        {
+          "word": "satu",
+          "start": 411.8,
+          "end": 412.04,
+          "score": 0.901
+        },
+        {
+          "word": "-satunya",
+          "start": 412.04,
+          "end": 412.32,
+          "score": 0.986
+        },
+        {
+          "word": "negara",
+          "start": 412.32,
+          "end": 412.7,
+          "score": 0.996
+        },
+        {
+          "word": "yang",
+          "start": 412.7,
+          "end": 412.96,
+          "score": 0.995
+        },
+        {
+          "word": "melewati",
+          "start": 412.96,
+          "end": 413.4,
+          "score": 0.991
+        },
+        {
+          "word": "6",
+          "start": 413.4,
+          "end": 413.74,
+          "score": 0.694
+        },
+        {
+          "word": "jam",
+          "start": 413.74,
+          "end": 413.96,
+          "score": 0.997
+        },
+        {
+          "word": "per",
+          "start": 413.96,
+          "end": 414.14,
+          "score": 0.992
+        },
+        {
+          "word": "hari.",
+          "start": 414.14,
+          "end": 414.4,
+          "score": 0.986
+        }
+      ]
+    },
+    {
+      "start": 415.12,
+      "end": 421.3,
+      "text": "Coba hitung, kalau kamu tidur 8 jam, berarti lebih dari sepertiga waktu bangunmu habis di layar.",
+      "words": [
+        {
+          "word": "Coba",
+          "start": 415.12,
+          "end": 415.7,
+          "score": 0.932
+        },
+        {
+          "word": "hitung,",
+          "start": 415.7,
+          "end": 416.06,
+          "score": 0.947
+        },
+        {
+          "word": "kalau",
+          "start": 416.56,
+          "end": 416.84,
+          "score": 0.818
+        },
+        {
+          "word": "kamu",
+          "start": 416.84,
+          "end": 417.1,
+          "score": 0.983
+        },
+        {
+          "word": "tidur",
+          "start": 417.1,
+          "end": 417.38,
+          "score": 0.999
+        },
+        {
+          "word": "8",
+          "start": 417.38,
+          "end": 417.66,
+          "score": 0.963
+        },
+        {
+          "word": "jam,",
+          "start": 417.66,
+          "end": 418.0,
+          "score": 0.997
+        },
+        {
+          "word": "berarti",
+          "start": 418.38,
+          "end": 418.7,
+          "score": 0.969
+        },
+        {
+          "word": "lebih",
+          "start": 418.7,
+          "end": 418.96,
+          "score": 0.999
+        },
+        {
+          "word": "dari",
+          "start": 418.96,
+          "end": 419.24,
+          "score": 0.999
+        },
+        {
+          "word": "sepertiga",
+          "start": 419.24,
+          "end": 419.74,
+          "score": 0.837
+        },
+        {
+          "word": "waktu",
+          "start": 419.74,
+          "end": 419.98,
+          "score": 0.991
+        },
+        {
+          "word": "bangunmu",
+          "start": 419.98,
+          "end": 420.52,
+          "score": 0.994
+        },
+        {
+          "word": "habis",
+          "start": 420.52,
+          "end": 420.86,
+          "score": 0.984
+        },
+        {
+          "word": "di",
+          "start": 420.86,
+          "end": 421.0,
+          "score": 0.977
+        },
+        {
+          "word": "layar.",
+          "start": 421.0,
+          "end": 421.3,
+          "score": 0.993
+        }
+      ]
+    },
+    {
+      "start": 421.92,
+      "end": 424.78,
+      "text": "Kita membuka hape saat bangun tidur, saat makan,",
+      "words": [
+        {
+          "word": "Kita",
+          "start": 421.92,
+          "end": 422.32,
+          "score": 0.988
+        },
+        {
+          "word": "membuka",
+          "start": 422.32,
+          "end": 422.68,
+          "score": 0.982
+        },
+        {
+          "word": "hape",
+          "start": 422.68,
+          "end": 423.0,
+          "score": 0.663
+        },
+        {
+          "word": "saat",
+          "start": 423.0,
+          "end": 423.28,
+          "score": 0.995
+        },
+        {
+          "word": "bangun",
+          "start": 423.28,
+          "end": 423.6,
+          "score": 0.997
+        },
+        {
+          "word": "tidur,",
+          "start": 423.6,
+          "end": 423.92,
+          "score": 0.999
+        },
+        {
+          "word": "saat",
+          "start": 424.2,
+          "end": 424.42,
+          "score": 0.998
+        },
+        {
+          "word": "makan,",
+          "start": 424.42,
+          "end": 424.78,
+          "score": 0.996
+        }
+      ]
+    },
+    {
+      "start": 424.78,
+      "end": 428.12,
+      "text": "saat menunggu, bahkan saat sedang ngobrol dengan orang lain.",
+      "words": [
+        {
+          "word": "saat",
+          "start": 424.78,
+          "end": 425.38,
+          "score": 0.022
+        },
+        {
+          "word": "menunggu,",
+          "start": 425.38,
+          "end": 425.88,
+          "score": 0.981
+        },
+        {
+          "word": "bahkan",
+          "start": 426.08,
+          "end": 426.6,
+          "score": 0.999
+        },
+        {
+          "word": "saat",
+          "start": 426.6,
+          "end": 426.82,
+          "score": 0.995
+        },
+        {
+          "word": "sedang",
+          "start": 426.82,
+          "end": 427.06,
+          "score": 0.995
+        },
+        {
+          "word": "ngobrol",
+          "start": 427.06,
+          "end": 427.4,
+          "score": 0.9
+        },
+        {
+          "word": "dengan",
+          "start": 427.4,
+          "end": 427.62,
+          "score": 0.997
+        },
+        {
+          "word": "orang",
+          "start": 427.62,
+          "end": 427.84,
+          "score": 0.999
+        },
+        {
+          "word": "lain.",
+          "start": 427.84,
+          "end": 428.12,
+          "score": 0.999
+        }
+      ]
+    },
+    {
+      "start": 428.52,
+      "end": 432.64,
+      "text": "Benda yang dulu seberat 36 kilo dan cuma bisa dipasang di mobil,",
+      "words": [
+        {
+          "word": "Benda",
+          "start": 428.52,
+          "end": 428.96,
+          "score": 0.978
+        },
+        {
+          "word": "yang",
+          "start": 428.96,
+          "end": 429.18,
+          "score": 0.995
+        },
+        {
+          "word": "dulu",
+          "start": 429.18,
+          "end": 429.42,
+          "score": 0.95
+        },
+        {
+          "word": "seberat",
+          "start": 429.42,
+          "end": 429.9,
+          "score": 0.966
+        },
+        {
+          "word": "36",
+          "start": 429.9,
+          "end": 430.28,
+          "score": 0.99
+        },
+        {
+          "word": "kilo",
+          "start": 430.28,
+          "end": 430.84,
+          "score": 0.711
+        },
+        {
+          "word": "dan",
+          "start": 430.84,
+          "end": 431.26,
+          "score": 0.888
+        },
+        {
+          "word": "cuma",
+          "start": 431.26,
+          "end": 431.54,
+          "score": 0.967
+        },
+        {
+          "word": "bisa",
+          "start": 431.54,
+          "end": 431.78,
+          "score": 0.999
+        },
+        {
+          "word": "dipasang",
+          "start": 431.78,
+          "end": 432.22,
+          "score": 0.979
+        },
+        {
+          "word": "di",
+          "start": 432.22,
+          "end": 432.34,
+          "score": 0.967
+        },
+        {
+          "word": "mobil,",
+          "start": 432.34,
+          "end": 432.64,
+          "score": 0.982
+        }
+      ]
+    },
+    {
+      "start": 433.08,
+      "end": 435.42,
+      "text": "sekarang hampir tidak pernah lepas dari genggaman.",
+      "words": [
+        {
+          "word": "sekarang",
+          "start": 433.08,
+          "end": 433.46,
+          "score": 0.949
+        },
+        {
+          "word": "hampir",
+          "start": 433.46,
+          "end": 433.94,
+          "score": 0.996
+        },
+        {
+          "word": "tidak",
+          "start": 433.94,
+          "end": 434.16,
+          "score": 0.995
+        },
+        {
+          "word": "pernah",
+          "start": 434.16,
+          "end": 434.4,
+          "score": 0.999
+        },
+        {
+          "word": "lepas",
+          "start": 434.4,
+          "end": 434.76,
+          "score": 0.986
+        },
+        {
+          "word": "dari",
+          "start": 434.76,
+          "end": 434.98,
+          "score": 0.997
+        },
+        {
+          "word": "genggaman.",
+          "start": 434.98,
+          "end": 435.42,
+          "score": 0.774
+        }
+      ]
+    },
+    {
+      "start": 436.14,
+      "end": 439.56,
+      "text": "Tapi tunggu, ada satu perbandingan yang jauh lebih kila.",
+      "words": [
+        {
+          "word": "Tapi",
+          "start": 436.14,
+          "end": 436.64,
+          "score": 0.982
+        },
+        {
+          "word": "tunggu,",
+          "start": 436.64,
+          "end": 437.06,
+          "score": 0.823
+        },
+        {
+          "word": "ada",
+          "start": 437.44,
+          "end": 437.68,
+          "score": 0.995
+        },
+        {
+          "word": "satu",
+          "start": 437.68,
+          "end": 437.94,
+          "score": 0.987
+        },
+        {
+          "word": "perbandingan",
+          "start": 437.94,
+          "end": 438.56,
+          "score": 0.984
+        },
+        {
+          "word": "yang",
+          "start": 438.56,
+          "end": 438.7,
+          "score": 0.998
+        },
+        {
+          "word": "jauh",
+          "start": 438.7,
+          "end": 439.08,
+          "score": 0.998
+        },
+        {
+          "word": "lebih",
+          "start": 439.08,
+          "end": 439.28,
+          "score": 0.998
+        },
+        {
+          "word": "kila.",
+          "start": 439.28,
+          "end": 439.56,
+          "score": 0.896
+        }
+      ]
+    },
+    {
+      "start": 440.5,
+      "end": 445.02,
+      "text": "Tahun 1969, manusia pertama kali mendarat di bulan.",
+      "words": [
+        {
+          "word": "Tahun",
+          "start": 440.5,
+          "end": 440.88,
+          "score": 0.977
+        },
+        {
+          "word": "1969,",
+          "start": 440.88,
+          "end": 442.0,
+          "score": 0.994
+        },
+        {
+          "word": "manusia",
+          "start": 443.08,
+          "end": 443.54,
+          "score": 0.985
+        },
+        {
+          "word": "pertama",
+          "start": 443.54,
+          "end": 443.76,
+          "score": 0.997
+        },
+        {
+          "word": "kali",
+          "start": 443.76,
+          "end": 444.14,
+          "score": 0.991
+        },
+        {
+          "word": "mendarat",
+          "start": 444.14,
+          "end": 444.54,
+          "score": 0.782
+        },
+        {
+          "word": "di",
+          "start": 444.54,
+          "end": 444.68,
+          "score": 0.882
+        },
+        {
+          "word": "bulan.",
+          "start": 444.68,
+          "end": 445.02,
+          "score": 0.961
+        }
+      ]
+    },
+    {
+      "start": 445.78,
+      "end": 451.42,
+      "text": "Komputer pemandu Apollo yang ikut mengantar mereka hanya punya 2048 kata memori kerja.",
+      "words": [
+        {
+          "word": "Komputer",
+          "start": 445.78,
+          "end": 446.2,
+          "score": 0.844
+        },
+        {
+          "word": "pemandu",
+          "start": 446.2,
+          "end": 446.68,
+          "score": 0.803
+        },
+        {
+          "word": "Apollo",
+          "start": 446.68,
+          "end": 447.04,
+          "score": 0.761
+        },
+        {
+          "word": "yang",
+          "start": 447.04,
+          "end": 447.28,
+          "score": 0.996
+        },
+        {
+          "word": "ikut",
+          "start": 447.28,
+          "end": 447.56,
+          "score": 0.997
+        },
+        {
+          "word": "mengantar",
+          "start": 447.56,
+          "end": 447.96,
+          "score": 0.978
+        },
+        {
+          "word": "mereka",
+          "start": 447.96,
+          "end": 448.28,
+          "score": 0.996
+        },
+        {
+          "word": "hanya",
+          "start": 448.28,
+          "end": 448.92,
+          "score": 0.52
+        },
+        {
+          "word": "punya",
+          "start": 448.92,
+          "end": 449.24,
+          "score": 0.999
+        },
+        {
+          "word": "2048",
+          "start": 449.24,
+          "end": 450.28,
+          "score": 0.928
+        },
+        {
+          "word": "kata",
+          "start": 450.28,
+          "end": 450.68,
+          "score": 0.995
+        },
+        {
+          "word": "memori",
+          "start": 450.68,
+          "end": 451.04,
+          "score": 0.682
+        },
+        {
+          "word": "kerja.",
+          "start": 451.04,
+          "end": 451.42,
+          "score": 0.991
+        }
+      ]
+    },
+    {
+      "start": 451.42,
+      "end": 455.86,
+      "text": "Kalau diubah keukuran sekarang, itu kira-kira 4 kb saja.",
+      "words": [
+        {
+          "word": "Kalau",
+          "start": 451.42,
+          "end": 452.42,
+          "score": 0.548
+        },
+        {
+          "word": "diubah",
+          "start": 452.42,
+          "end": 452.86,
+          "score": 0.955
+        },
+        {
+          "word": "keukuran",
+          "start": 452.86,
+          "end": 453.26,
+          "score": 0.942
+        },
+        {
+          "word": "sekarang,",
+          "start": 453.26,
+          "end": 453.74,
+          "score": 0.988
+        },
+        {
+          "word": "itu",
+          "start": 454.08,
+          "end": 454.3,
+          "score": 0.986
+        },
+        {
+          "word": "kira",
+          "start": 454.3,
+          "end": 454.52,
+          "score": 0.993
+        },
+        {
+          "word": "-kira",
+          "start": 454.52,
+          "end": 454.76,
+          "score": 0.976
+        },
+        {
+          "word": "4",
+          "start": 454.76,
+          "end": 455.12,
+          "score": 0.941
+        },
+        {
+          "word": "kb",
+          "start": 455.12,
+          "end": 455.48,
+          "score": 0.372
+        },
+        {
+          "word": "saja.",
+          "start": 455.48,
+          "end": 455.86,
+          "score": 0.959
+        }
+      ]
+    },
+    {
+      "start": 456.7,
+      "end": 460.56,
+      "text": "Sekarang bandingkan dengan hape kelas menengah yang punya RAM 8igb.",
+      "words": [
+        {
+          "word": "Sekarang",
+          "start": 456.7,
+          "end": 457.42,
+          "score": 0.996
+        },
+        {
+          "word": "bandingkan",
+          "start": 457.42,
+          "end": 457.98,
+          "score": 0.873
+        },
+        {
+          "word": "dengan",
+          "start": 457.98,
+          "end": 458.16,
+          "score": 0.999
+        },
+        {
+          "word": "hape",
+          "start": 458.16,
+          "end": 458.46,
+          "score": 0.643
+        },
+        {
+          "word": "kelas",
+          "start": 458.46,
+          "end": 458.7,
+          "score": 0.867
+        },
+        {
+          "word": "menengah",
+          "start": 458.7,
+          "end": 459.12,
+          "score": 0.961
+        },
+        {
+          "word": "yang",
+          "start": 459.12,
+          "end": 459.3,
+          "score": 0.986
+        },
+        {
+          "word": "punya",
+          "start": 459.3,
+          "end": 459.58,
+          "score": 0.998
+        },
+        {
+          "word": "RAM",
+          "start": 459.58,
+          "end": 459.74,
+          "score": 0.801
+        },
+        {
+          "word": "8igb.",
+          "start": 459.74,
+          "end": 460.56,
+          "score": 0.586
+        }
+      ]
+    },
+    {
+      "start": 461.14,
+      "end": 466.36,
+      "text": "Memori kerjanya sekitar 2 juta kali lebih besar dari komputer yang ikut membawa manusia ke bulan.",
+      "words": [
+        {
+          "word": "Memori",
+          "start": 461.14,
+          "end": 461.8,
+          "score": 0.956
+        },
+        {
+          "word": "kerjanya",
+          "start": 461.8,
+          "end": 462.22,
+          "score": 0.988
+        },
+        {
+          "word": "sekitar",
+          "start": 462.22,
+          "end": 462.66,
+          "score": 0.99
+        },
+        {
+          "word": "2",
+          "start": 462.66,
+          "end": 462.92,
+          "score": 0.975
+        },
+        {
+          "word": "juta",
+          "start": 462.92,
+          "end": 463.24,
+          "score": 0.975
+        },
+        {
+          "word": "kali",
+          "start": 463.24,
+          "end": 463.48,
+          "score": 0.992
+        },
+        {
+          "word": "lebih",
+          "start": 463.48,
+          "end": 463.68,
+          "score": 0.994
+        },
+        {
+          "word": "besar",
+          "start": 463.68,
+          "end": 464.0,
+          "score": 0.998
+        },
+        {
+          "word": "dari",
+          "start": 464.0,
+          "end": 464.24,
+          "score": 0.998
+        },
+        {
+          "word": "komputer",
+          "start": 464.24,
+          "end": 464.66,
+          "score": 0.987
+        },
+        {
+          "word": "yang",
+          "start": 464.66,
+          "end": 464.86,
+          "score": 0.997
+        },
+        {
+          "word": "ikut",
+          "start": 464.86,
+          "end": 465.14,
+          "score": 0.996
+        },
+        {
+          "word": "membawa",
+          "start": 465.14,
+          "end": 465.44,
+          "score": 0.993
+        },
+        {
+          "word": "manusia",
+          "start": 465.44,
+          "end": 465.9,
+          "score": 0.998
+        },
+        {
+          "word": "ke",
+          "start": 465.9,
+          "end": 466.0,
+          "score": 0.985
+        },
+        {
+          "word": "bulan.",
+          "start": 466.0,
+          "end": 466.36,
+          "score": 0.57
+        }
+      ]
+    },
+    {
+      "start": 467.2,
+      "end": 468.18,
+      "text": "2 juta kali.",
+      "words": [
+        {
+          "word": "2",
+          "start": 467.2,
+          "end": 467.46,
+          "score": 0.415
+        },
+        {
+          "word": "juta",
+          "start": 467.46,
+          "end": 467.82,
+          "score": 0.988
+        },
+        {
+          "word": "kali.",
+          "start": 467.82,
+          "end": 468.18,
+          "score": 0.994
+        }
+      ]
+    },
+    {
+      "start": 468.9,
+      "end": 472.54,
+      "text": "Artinya, benda yang kamu pakai untuk scroll video sebelum tidur",
+      "words": [
+        {
+          "word": "Artinya,",
+          "start": 468.9,
+          "end": 469.5,
+          "score": 0.992
+        },
+        {
+          "word": "benda",
+          "start": 469.96,
+          "end": 470.16,
+          "score": 0.986
+        },
+        {
+          "word": "yang",
+          "start": 470.16,
+          "end": 470.36,
+          "score": 0.999
+        },
+        {
+          "word": "kamu",
+          "start": 470.36,
+          "end": 470.58,
+          "score": 0.986
+        },
+        {
+          "word": "pakai",
+          "start": 470.58,
+          "end": 470.82,
+          "score": 0.98
+        },
+        {
+          "word": "untuk",
+          "start": 470.82,
+          "end": 471.1,
+          "score": 0.999
+        },
+        {
+          "word": "scroll",
+          "start": 471.1,
+          "end": 471.4,
+          "score": 0.945
+        },
+        {
+          "word": "video",
+          "start": 471.4,
+          "end": 471.78,
+          "score": 0.987
+        },
+        {
+          "word": "sebelum",
+          "start": 471.78,
+          "end": 472.14,
+          "score": 0.998
+        },
+        {
+          "word": "tidur",
+          "start": 472.14,
+          "end": 472.54,
+          "score": 0.998
+        }
+      ]
+    },
+    {
+      "start": 472.54,
+      "end": 476.32,
+      "text": "punya tenaga yang dulu bahkan tak terbayangkan oleh para insinyur luar angkasa.",
+      "words": [
+        {
+          "word": "punya",
+          "start": 472.54,
+          "end": 473.0,
+          "score": 0.676
+        },
+        {
+          "word": "tenaga",
+          "start": 473.0,
+          "end": 473.4,
+          "score": 0.993
+        },
+        {
+          "word": "yang",
+          "start": 473.4,
+          "end": 473.58,
+          "score": 0.999
+        },
+        {
+          "word": "dulu",
+          "start": 473.58,
+          "end": 473.78,
+          "score": 0.971
+        },
+        {
+          "word": "bahkan",
+          "start": 473.78,
+          "end": 474.16,
+          "score": 0.997
+        },
+        {
+          "word": "tak",
+          "start": 474.16,
+          "end": 474.28,
+          "score": 0.947
+        },
+        {
+          "word": "terbayangkan",
+          "start": 474.28,
+          "end": 474.86,
+          "score": 0.981
+        },
+        {
+          "word": "oleh",
+          "start": 474.86,
+          "end": 475.04,
+          "score": 0.999
+        },
+        {
+          "word": "para",
+          "start": 475.04,
+          "end": 475.28,
+          "score": 0.922
+        },
+        {
+          "word": "insinyur",
+          "start": 475.28,
+          "end": 475.74,
+          "score": 0.911
+        },
+        {
+          "word": "luar",
+          "start": 475.74,
+          "end": 475.94,
+          "score": 0.992
+        },
+        {
+          "word": "angkasa.",
+          "start": 475.94,
+          "end": 476.32,
+          "score": 0.989
+        }
+      ]
+    },
+    {
+      "start": 476.32,
+      "end": 482.24,
+      "text": "Dari telefon seberat 36 kilo di bagasi mobil, kebatu bata seharga hampir $4,000,",
+      "words": [
+        {
+          "word": "Dari",
+          "start": 476.32,
+          "end": 477.54,
+          "score": 0.918
+        },
+        {
+          "word": "telefon",
+          "start": 477.54,
+          "end": 477.84,
+          "score": 0.294
+        },
+        {
+          "word": "seberat",
+          "start": 477.84,
+          "end": 478.28,
+          "score": 0.929
+        },
+        {
+          "word": "36",
+          "start": 478.28,
+          "end": 478.64,
+          "score": 0.984
+        },
+        {
+          "word": "kilo",
+          "start": 478.64,
+          "end": 479.08,
+          "score": 0.394
+        },
+        {
+          "word": "di",
+          "start": 479.08,
+          "end": 479.26,
+          "score": 0.938
+        },
+        {
+          "word": "bagasi",
+          "start": 479.26,
+          "end": 479.56,
+          "score": 0.733
+        },
+        {
+          "word": "mobil,",
+          "start": 479.56,
+          "end": 479.92,
+          "score": 0.966
+        },
+        {
+          "word": "kebatu",
+          "start": 480.36,
+          "end": 480.72,
+          "score": 0.902
+        },
+        {
+          "word": "bata",
+          "start": 480.72,
+          "end": 480.96,
+          "score": 0.668
+        },
+        {
+          "word": "seharga",
+          "start": 480.96,
+          "end": 481.38,
+          "score": 0.975
+        },
+        {
+          "word": "hampir",
+          "start": 481.38,
+          "end": 481.68,
+          "score": 0.917
+        },
+        {
+          "word": "$4",
+          "start": 481.68,
+          "end": 481.96,
+          "score": 0.738
+        },
+        {
+          "word": ",000,",
+          "start": 481.96,
+          "end": 482.24,
+          "score": 0.738
+        }
+      ]
+    },
+    {
+      "start": 482.74,
+      "end": 486.46,
+      "text": "lalu ular di layar hijau sampai komputer super di dalam sakumu.",
+      "words": [
+        {
+          "word": "lalu",
+          "start": 482.74,
+          "end": 483.18,
+          "score": 0.994
+        },
+        {
+          "word": "ular",
+          "start": 483.18,
+          "end": 483.52,
+          "score": 0.836
+        },
+        {
+          "word": "di",
+          "start": 483.52,
+          "end": 483.66,
+          "score": 0.971
+        },
+        {
+          "word": "layar",
+          "start": 483.66,
+          "end": 483.92,
+          "score": 0.997
+        },
+        {
+          "word": "hijau",
+          "start": 483.92,
+          "end": 484.32,
+          "score": 0.98
+        },
+        {
+          "word": "sampai",
+          "start": 484.32,
+          "end": 484.88,
+          "score": 0.762
+        },
+        {
+          "word": "komputer",
+          "start": 484.88,
+          "end": 485.32,
+          "score": 0.991
+        },
+        {
+          "word": "super",
+          "start": 485.32,
+          "end": 485.6,
+          "score": 0.814
+        },
+        {
+          "word": "di",
+          "start": 485.6,
+          "end": 485.84,
+          "score": 0.897
+        },
+        {
+          "word": "dalam",
+          "start": 485.84,
+          "end": 486.04,
+          "score": 0.992
+        },
+        {
+          "word": "sakumu.",
+          "start": 486.04,
+          "end": 486.46,
+          "score": 0.706
+        }
+      ]
+    },
+    {
+      "start": 486.98,
+      "end": 492.22,
+      "text": "Semua itu terjadi dalam waktu kurang dari 80 tahun dan perjalanannya belum selesai.",
+      "words": [
+        {
+          "word": "Semua",
+          "start": 486.98,
+          "end": 487.4,
+          "score": 0.797
+        },
+        {
+          "word": "itu",
+          "start": 487.4,
+          "end": 487.56,
+          "score": 0.992
+        },
+        {
+          "word": "terjadi",
+          "start": 487.56,
+          "end": 487.94,
+          "score": 0.998
+        },
+        {
+          "word": "dalam",
+          "start": 487.94,
+          "end": 488.18,
+          "score": 0.997
+        },
+        {
+          "word": "waktu",
+          "start": 488.18,
+          "end": 488.44,
+          "score": 0.989
+        },
+        {
+          "word": "kurang",
+          "start": 488.44,
+          "end": 488.88,
+          "score": 0.999
+        },
+        {
+          "word": "dari",
+          "start": 488.88,
+          "end": 489.1,
+          "score": 0.996
+        },
+        {
+          "word": "80",
+          "start": 489.1,
+          "end": 489.52,
+          "score": 0.981
+        },
+        {
+          "word": "tahun",
+          "start": 489.52,
+          "end": 489.94,
+          "score": 0.99
+        },
+        {
+          "word": "dan",
+          "start": 489.94,
+          "end": 490.7,
+          "score": 0.307
+        },
+        {
+          "word": "perjalanannya",
+          "start": 490.7,
+          "end": 491.5,
+          "score": 0.983
+        },
+        {
+          "word": "belum",
+          "start": 491.5,
+          "end": 491.7,
+          "score": 0.998
+        },
+        {
+          "word": "selesai.",
+          "start": 491.7,
+          "end": 492.22,
+          "score": 0.998
+        }
+      ]
+    },
+    {
+      "start": 492.68,
+      "end": 494.92,
+      "text": "Sekarang giliranmu, hape pertamamu apa?",
+      "words": [
+        {
+          "word": "Sekarang",
+          "start": 492.68,
+          "end": 493.14,
+          "score": 0.996
+        },
+        {
+          "word": "giliranmu,",
+          "start": 493.14,
+          "end": 493.66,
+          "score": 0.912
+        },
+        {
+          "word": "hape",
+          "start": 493.96,
+          "end": 494.22,
+          "score": 0.64
+        },
+        {
+          "word": "pertamamu",
+          "start": 494.22,
+          "end": 494.7,
+          "score": 0.673
+        },
+        {
+          "word": "apa?",
+          "start": 494.7,
+          "end": 494.92,
+          "score": 0.997
+        }
+      ]
+    },
+    {
+      "start": 495.4,
+      "end": 498.28,
+      "text": "Tulis di kolom komentar dan kita lihat siapa yang paling jadul.",
+      "words": [
+        {
+          "word": "Tulis",
+          "start": 495.4,
+          "end": 495.64,
+          "score": 0.977
+        },
+        {
+          "word": "di",
+          "start": 495.64,
+          "end": 495.76,
+          "score": 0.995
+        },
+        {
+          "word": "kolom",
+          "start": 495.76,
+          "end": 495.94,
+          "score": 0.995
+        },
+        {
+          "word": "komentar",
+          "start": 495.94,
+          "end": 496.32,
+          "score": 0.997
+        },
+        {
+          "word": "dan",
+          "start": 496.32,
+          "end": 496.72,
+          "score": 0.69
+        },
+        {
+          "word": "kita",
+          "start": 496.72,
+          "end": 496.94,
+          "score": 0.996
+        },
+        {
+          "word": "lihat",
+          "start": 496.94,
+          "end": 497.22,
+          "score": 0.991
+        },
+        {
+          "word": "siapa",
+          "start": 497.22,
+          "end": 497.58,
+          "score": 0.98
+        },
+        {
+          "word": "yang",
+          "start": 497.58,
+          "end": 497.72,
+          "score": 0.998
+        },
+        {
+          "word": "paling",
+          "start": 497.72,
+          "end": 497.88,
+          "score": 0.995
+        },
+        {
+          "word": "jadul.",
+          "start": 497.88,
+          "end": 498.28,
+          "score": 0.921
+        }
+      ]
+    },
+    {
+      "start": 498.78,
+      "end": 501.48,
+      "text": "Pencet tombol ikuti buat tambah wawasan bareng catakins.",
+      "words": [
+        {
+          "word": "Pencet",
+          "start": 498.78,
+          "end": 499.22,
+          "score": 0.964
+        },
+        {
+          "word": "tombol",
+          "start": 499.22,
+          "end": 499.42,
+          "score": 0.922
+        },
+        {
+          "word": "ikuti",
+          "start": 499.42,
+          "end": 499.72,
+          "score": 0.99
+        },
+        {
+          "word": "buat",
+          "start": 499.72,
+          "end": 499.96,
+          "score": 0.929
+        },
+        {
+          "word": "tambah",
+          "start": 499.96,
+          "end": 500.3,
+          "score": 0.982
+        },
+        {
+          "word": "wawasan",
+          "start": 500.3,
+          "end": 500.68,
+          "score": 0.938
+        },
+        {
+          "word": "bareng",
+          "start": 500.68,
+          "end": 501.02,
+          "score": 0.863
+        },
+        {
+          "word": "catakins.",
+          "start": 501.02,
+          "end": 501.48,
+          "score": 0.609
+        }
+      ]
+    }
+  ]
+}

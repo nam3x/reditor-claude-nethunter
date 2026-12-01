@@ -32,14 +32,16 @@ const Chip: React.FC<{ label: string; dur: number }> = ({ label, dur }) => {
 
 export const SourceChip: React.FC<{ scenes: Scene[]; sources: Source[] }> = ({ scenes, sources }) => (
   <>
-    {sources.flatMap((src, i) =>
-      scenes
-        .filter((sc) => src.scenes?.includes(sc.id))
-        .map((sc) => (
-          <Sequence key={`${i}-${sc.id}`} from={sc.startFrame} durationInFrames={sc.durationInFrames} layout="none">
-            <Chip label={`Sumber: ${src.short}${src.year ? ' · ' + src.year : ''}`} dur={sc.durationInFrames} />
-          </Sequence>
-        )),
-    )}
+    {scenes.map((sc) => {
+      // satu chip per adegan; beberapa sumber digabung "A · B" agar tidak bertumpuk
+      const hits = sources.filter((src) => src.scenes?.includes(sc.id));
+      if (!hits.length) return null;
+      const label = hits.map((src) => `${src.short}${src.year ? ' (' + src.year + ')' : ''}`).join(' · ');
+      return (
+        <Sequence key={sc.id} from={sc.startFrame} durationInFrames={sc.durationInFrames} layout="none">
+          <Chip label={`Sumber: ${label}`} dur={sc.durationInFrames} />
+        </Sequence>
+      );
+    })}
   </>
 );

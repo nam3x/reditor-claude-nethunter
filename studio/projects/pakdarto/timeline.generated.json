@@ -1,0 +1,994 @@
+{
+  "projectTitle": "Ular Sebesar Sedotan",
+  "fps": 30,
+  "audioPath": "audio/voiceover.mp3",
+  "fullDurationInFrames": 2941,
+  "highlightDurationInFrames": 0,
+  "fullScenes": [
+    {
+      "id": "s01-hook",
+      "energy": "T3",
+      "visualType": "blueprint",
+      "bp": "hook",
+      "transitionIn": "none",
+      "captionText": "Pak Darto memotong jarinya sendiri, gara-gara ular sebesar sedotan.",
+      "startFrame": 0,
+      "durationInFrames": 178,
+      "audioStartFrame": 0,
+      "wordTimings": [
+        {
+          "word": "Pak",
+          "startFrame": 0,
+          "endFrame": 13
+        },
+        {
+          "word": "Darto",
+          "startFrame": 13,
+          "endFrame": 24
+        },
+        {
+          "word": "memotong",
+          "startFrame": 24,
+          "endFrame": 50
+        },
+        {
+          "word": "jarinya",
+          "startFrame": 50,
+          "endFrame": 67
+        },
+        {
+          "word": "sendiri,",
+          "startFrame": 67,
+          "endFrame": 79
+        },
+        {
+          "word": "gara-gara",
+          "startFrame": 91,
+          "endFrame": 107
+        },
+        {
+          "word": "ular",
+          "startFrame": 107,
+          "endFrame": 121
+        },
+        {
+          "word": "sebesar",
+          "startFrame": 121,
+          "endFrame": 141
+        },
+        {
+          "word": "sedotan.",
+          "startFrame": 141,
+          "endFrame": 160
+        }
+      ]
+    },
+    {
+      "id": "s02-kebun",
+      "energy": "T1",
+      "visualType": "blueprint",
+      "bp": "kebun",
+      "transitionIn": "none",
+      "captionText": "Sore itu, dia sedang mencabut rumput di belakang rumah.",
+      "startFrame": 178,
+      "durationInFrames": 162,
+      "audioStartFrame": 178,
+      "wordTimings": [
+        {
+          "word": "Sore",
+          "startFrame": 4,
+          "endFrame": 24
+        },
+        {
+          "word": "itu,",
+          "startFrame": 24,
+          "endFrame": 34
+        },
+        {
+          "word": "dia",
+          "startFrame": 51,
+          "endFrame": 61
+        },
+        {
+          "word": "sedang",
+          "startFrame": 61,
+          "endFrame": 73
+        },
+        {
+          "word": "mencabut",
+          "startFrame": 73,
+          "endFrame": 90
+        },
+        {
+          "word": "rumput",
+          "startFrame": 90,
+          "endFrame": 105
+        },
+        {
+          "word": "di",
+          "startFrame": 105,
+          "endFrame": 111
+        },
+        {
+          "word": "belakang",
+          "startFrame": 111,
+          "endFrame": 126
+        },
+        {
+          "word": "rumah.",
+          "startFrame": 126,
+          "endFrame": 134
+        }
+      ]
+    },
+    {
+      "id": "s03-gigit",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "gigit",
+      "transitionIn": "none",
+      "captionText": "Seekor ular kecil menggigit jarinya, lalu kabur ke semak.",
+      "startFrame": 340,
+      "durationInFrames": 181,
+      "audioStartFrame": 340,
+      "wordTimings": [
+        {
+          "word": "Seekor",
+          "startFrame": 4,
+          "endFrame": 27
+        },
+        {
+          "word": "ular",
+          "startFrame": 27,
+          "endFrame": 39
+        },
+        {
+          "word": "kecil",
+          "startFrame": 39,
+          "endFrame": 55
+        },
+        {
+          "word": "menggigit",
+          "startFrame": 70,
+          "endFrame": 87
+        },
+        {
+          "word": "jarinya,",
+          "startFrame": 87,
+          "endFrame": 106
+        },
+        {
+          "word": "lalu",
+          "startFrame": 118,
+          "endFrame": 131
+        },
+        {
+          "word": "kabur",
+          "startFrame": 131,
+          "endFrame": 146
+        },
+        {
+          "word": "ke",
+          "startFrame": 146,
+          "endFrame": 150
+        },
+        {
+          "word": "semak.",
+          "startFrame": 150,
+          "endFrame": 162
+        }
+      ]
+    },
+    {
+      "id": "s04-panik",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "panik",
+      "transitionIn": "none",
+      "captionText": "Pak Darto panik. Dia ingat film koboi: racun harus dibuang sebelum sampai ke jantung.",
+      "startFrame": 521,
+      "durationInFrames": 247,
+      "audioStartFrame": 521,
+      "wordTimings": [
+        {
+          "word": "Pak",
+          "startFrame": 5,
+          "endFrame": 14
+        },
+        {
+          "word": "Darto",
+          "startFrame": 14,
+          "endFrame": 27
+        },
+        {
+          "word": "panik.",
+          "startFrame": 27,
+          "endFrame": 48
+        },
+        {
+          "word": "Dia",
+          "startFrame": 65,
+          "endFrame": 72
+        },
+        {
+          "word": "ingat",
+          "startFrame": 72,
+          "endFrame": 86
+        },
+        {
+          "word": "film",
+          "startFrame": 86,
+          "endFrame": 94
+        },
+        {
+          "word": "koboi:",
+          "startFrame": 94,
+          "endFrame": 113
+        },
+        {
+          "word": "racun",
+          "startFrame": 131,
+          "endFrame": 146
+        },
+        {
+          "word": "harus",
+          "startFrame": 146,
+          "endFrame": 156
+        },
+        {
+          "word": "dibuang",
+          "startFrame": 156,
+          "endFrame": 175
+        },
+        {
+          "word": "sebelum",
+          "startFrame": 175,
+          "endFrame": 194
+        },
+        {
+          "word": "sampai",
+          "startFrame": 194,
+          "endFrame": 210
+        },
+        {
+          "word": "ke",
+          "startFrame": 210,
+          "endFrame": 218
+        },
+        {
+          "word": "jantung.",
+          "startFrame": 218,
+          "endFrame": 233
+        }
+      ]
+    },
+    {
+      "id": "s05-pisau",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "pisau",
+      "transitionIn": "none",
+      "captionText": "Tapi dia tidak punya pisau kecil.",
+      "startFrame": 768,
+      "durationInFrames": 111,
+      "audioStartFrame": 768,
+      "wordTimings": [
+        {
+          "word": "Tapi",
+          "startFrame": 5,
+          "endFrame": 27
+        },
+        {
+          "word": "dia",
+          "startFrame": 42,
+          "endFrame": 50
+        },
+        {
+          "word": "tidak",
+          "startFrame": 50,
+          "endFrame": 58
+        },
+        {
+          "word": "punya",
+          "startFrame": 58,
+          "endFrame": 68
+        },
+        {
+          "word": "pisau",
+          "startFrame": 68,
+          "endFrame": 80
+        },
+        {
+          "word": "kecil.",
+          "startFrame": 80,
+          "endFrame": 93
+        }
+      ]
+    },
+    {
+      "id": "s06-golok",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "golok",
+      "transitionIn": "none",
+      "captionText": "Yang ada cuma golok pembelah kelapa.",
+      "startFrame": 879,
+      "durationInFrames": 124,
+      "audioStartFrame": 879,
+      "wordTimings": [
+        {
+          "word": "Yang",
+          "startFrame": 4,
+          "endFrame": 19
+        },
+        {
+          "word": "ada",
+          "startFrame": 19,
+          "endFrame": 35
+        },
+        {
+          "word": "cuma",
+          "startFrame": 35,
+          "endFrame": 46
+        },
+        {
+          "word": "golok",
+          "startFrame": 46,
+          "endFrame": 67
+        },
+        {
+          "word": "pembelah",
+          "startFrame": 67,
+          "endFrame": 81
+        },
+        {
+          "word": "kelapa.",
+          "startFrame": 81,
+          "endFrame": 96
+        }
+      ]
+    },
+    {
+      "id": "s07-tebas",
+      "energy": "T3",
+      "visualType": "blueprint",
+      "bp": "tebas",
+      "transitionIn": "none",
+      "captionText": "Satu tebasan. Satu teriakan. Satu jari melayang ke ember.",
+      "startFrame": 1003,
+      "durationInFrames": 236,
+      "audioStartFrame": 1003,
+      "wordTimings": [
+        {
+          "word": "Satu",
+          "startFrame": 4,
+          "endFrame": 27
+        },
+        {
+          "word": "tebasan.",
+          "startFrame": 27,
+          "endFrame": 52
+        },
+        {
+          "word": "Satu",
+          "startFrame": 64,
+          "endFrame": 81
+        },
+        {
+          "word": "teriakan.",
+          "startFrame": 81,
+          "endFrame": 105
+        },
+        {
+          "word": "Satu",
+          "startFrame": 123,
+          "endFrame": 144
+        },
+        {
+          "word": "jari",
+          "startFrame": 144,
+          "endFrame": 162
+        },
+        {
+          "word": "melayang",
+          "startFrame": 162,
+          "endFrame": 197
+        },
+        {
+          "word": "ke",
+          "startFrame": 197,
+          "endFrame": 204
+        },
+        {
+          "word": "ember.",
+          "startFrame": 204,
+          "endFrame": 216
+        }
+      ]
+    },
+    {
+      "id": "s08-tunggu",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "tunggu",
+      "transitionIn": "none",
+      "captionText": "Tunggu. Ceritanya belum selesai.",
+      "startFrame": 1239,
+      "durationInFrames": 122,
+      "audioStartFrame": 1239,
+      "wordTimings": [
+        {
+          "word": "Tunggu.",
+          "startFrame": 5,
+          "endFrame": 25
+        },
+        {
+          "word": "Ceritanya",
+          "startFrame": 46,
+          "endFrame": 64
+        },
+        {
+          "word": "belum",
+          "startFrame": 64,
+          "endFrame": 75
+        },
+        {
+          "word": "selesai.",
+          "startFrame": 75,
+          "endFrame": 97
+        }
+      ]
+    },
+    {
+      "id": "s09-puskesmas",
+      "energy": "T1",
+      "visualType": "blueprint",
+      "bp": "puskesmas",
+      "transitionIn": "none",
+      "captionText": "Di puskesmas, dokter memeriksa foto ular itu di HP tetangga.",
+      "startFrame": 1361,
+      "durationInFrames": 157,
+      "audioStartFrame": 1361,
+      "wordTimings": [
+        {
+          "word": "Di",
+          "startFrame": 5,
+          "endFrame": 17
+        },
+        {
+          "word": "puskesmas,",
+          "startFrame": 17,
+          "endFrame": 30
+        },
+        {
+          "word": "dokter",
+          "startFrame": 45,
+          "endFrame": 56
+        },
+        {
+          "word": "memeriksa",
+          "startFrame": 56,
+          "endFrame": 72
+        },
+        {
+          "word": "foto",
+          "startFrame": 72,
+          "endFrame": 80
+        },
+        {
+          "word": "ular",
+          "startFrame": 80,
+          "endFrame": 92
+        },
+        {
+          "word": "itu",
+          "startFrame": 92,
+          "endFrame": 101
+        },
+        {
+          "word": "di",
+          "startFrame": 101,
+          "endFrame": 110
+        },
+        {
+          "word": "HP",
+          "startFrame": 110,
+          "endFrame": 119
+        },
+        {
+          "word": "tetangga.",
+          "startFrame": 119,
+          "endFrame": 135
+        }
+      ]
+    },
+    {
+      "id": "s10-diagnosis",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "diagnosis",
+      "transitionIn": "none",
+      "captionText": "\"Ini ular tidak berbisa, Pak. Cukup dicuci pakai sabun dan air.\"",
+      "startFrame": 1518,
+      "durationInFrames": 159,
+      "audioStartFrame": 1518,
+      "wordTimings": [
+        {
+          "word": "Ini",
+          "startFrame": 4,
+          "endFrame": 19
+        },
+        {
+          "word": "ular",
+          "startFrame": 19,
+          "endFrame": 34
+        },
+        {
+          "word": "tidak",
+          "startFrame": 34,
+          "endFrame": 41
+        },
+        {
+          "word": "berbisa,",
+          "startFrame": 41,
+          "endFrame": 56
+        },
+        {
+          "word": "Pak.",
+          "startFrame": 56,
+          "endFrame": 64
+        },
+        {
+          "word": "Cukup",
+          "startFrame": 83,
+          "endFrame": 93
+        },
+        {
+          "word": "dicuci",
+          "startFrame": 93,
+          "endFrame": 104
+        },
+        {
+          "word": "pakai",
+          "startFrame": 104,
+          "endFrame": 113
+        },
+        {
+          "word": "sabun",
+          "startFrame": 113,
+          "endFrame": 127
+        },
+        {
+          "word": "dan",
+          "startFrame": 127,
+          "endFrame": 132
+        },
+        {
+          "word": "air.",
+          "startFrame": 132,
+          "endFrame": 140
+        }
+      ]
+    },
+    {
+      "id": "s11-lemas",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "lemas",
+      "transitionIn": "none",
+      "captionText": "Pak Darto lemas. Tapi masalahnya bukan di situ.",
+      "startFrame": 1677,
+      "durationInFrames": 192,
+      "audioStartFrame": 1677,
+      "wordTimings": [
+        {
+          "word": "Pak",
+          "startFrame": 4,
+          "endFrame": 21
+        },
+        {
+          "word": "Darto",
+          "startFrame": 21,
+          "endFrame": 37
+        },
+        {
+          "word": "lemas.",
+          "startFrame": 37,
+          "endFrame": 76
+        },
+        {
+          "word": "Tapi",
+          "startFrame": 92,
+          "endFrame": 113
+        },
+        {
+          "word": "masalahnya",
+          "startFrame": 113,
+          "endFrame": 138
+        },
+        {
+          "word": "bukan",
+          "startFrame": 138,
+          "endFrame": 155
+        },
+        {
+          "word": "di",
+          "startFrame": 155,
+          "endFrame": 166
+        },
+        {
+          "word": "situ.",
+          "startFrame": 166,
+          "endFrame": 175
+        }
+      ]
+    },
+    {
+      "id": "s12-tunjuk",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "tunjuk",
+      "transitionIn": "none",
+      "captionText": "Dokter menunjuk tangannya. Bekas gigitan masih ada, di jari telunjuk.",
+      "startFrame": 1869,
+      "durationInFrames": 207,
+      "audioStartFrame": 1869,
+      "wordTimings": [
+        {
+          "word": "Dokter",
+          "startFrame": 5,
+          "endFrame": 24
+        },
+        {
+          "word": "menunjuk",
+          "startFrame": 24,
+          "endFrame": 40
+        },
+        {
+          "word": "tangannya.",
+          "startFrame": 40,
+          "endFrame": 59
+        },
+        {
+          "word": "Bekas",
+          "startFrame": 78,
+          "endFrame": 91
+        },
+        {
+          "word": "gigitan",
+          "startFrame": 91,
+          "endFrame": 104
+        },
+        {
+          "word": "masih",
+          "startFrame": 104,
+          "endFrame": 115
+        },
+        {
+          "word": "ada,",
+          "startFrame": 115,
+          "endFrame": 127
+        },
+        {
+          "word": "di",
+          "startFrame": 127,
+          "endFrame": 152
+        },
+        {
+          "word": "jari",
+          "startFrame": 152,
+          "endFrame": 164
+        },
+        {
+          "word": "telunjuk.",
+          "startFrame": 164,
+          "endFrame": 183
+        }
+      ]
+    },
+    {
+      "id": "s13-salahjari",
+      "energy": "T3",
+      "visualType": "blueprint",
+      "bp": "salahjari",
+      "transitionIn": "none",
+      "captionText": "Yang dia potong… jari tengah.",
+      "startFrame": 2076,
+      "durationInFrames": 136,
+      "audioStartFrame": 2076,
+      "wordTimings": [
+        {
+          "word": "Yang",
+          "startFrame": 4,
+          "endFrame": 13
+        },
+        {
+          "word": "dia",
+          "startFrame": 13,
+          "endFrame": 22
+        },
+        {
+          "word": "potong…",
+          "startFrame": 22,
+          "endFrame": 41
+        },
+        {
+          "word": "jari",
+          "startFrame": 70,
+          "endFrame": 93
+        },
+        {
+          "word": "tengah.",
+          "startFrame": 93,
+          "endFrame": 115
+        }
+      ]
+    },
+    {
+      "id": "s14-aturan",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "aturan",
+      "transitionIn": "none",
+      "captionText": "Kata dokter, luka gigitan ular tidak boleh diiris, apalagi dipotong.",
+      "startFrame": 2212,
+      "durationInFrames": 170,
+      "audioStartFrame": 2212,
+      "wordTimings": [
+        {
+          "word": "Kata",
+          "startFrame": 5,
+          "endFrame": 18
+        },
+        {
+          "word": "dokter,",
+          "startFrame": 18,
+          "endFrame": 34
+        },
+        {
+          "word": "luka",
+          "startFrame": 46,
+          "endFrame": 55
+        },
+        {
+          "word": "gigitan",
+          "startFrame": 55,
+          "endFrame": 68
+        },
+        {
+          "word": "ular",
+          "startFrame": 68,
+          "endFrame": 82
+        },
+        {
+          "word": "tidak",
+          "startFrame": 82,
+          "endFrame": 93
+        },
+        {
+          "word": "boleh",
+          "startFrame": 93,
+          "endFrame": 106
+        },
+        {
+          "word": "diiris,",
+          "startFrame": 106,
+          "endFrame": 127
+        },
+        {
+          "word": "apalagi",
+          "startFrame": 127,
+          "endFrame": 153
+        },
+        {
+          "word": "dipotong.",
+          "startFrame": 153,
+          "endFrame": 170
+        }
+      ]
+    },
+    {
+      "id": "s15-berbisa",
+      "energy": "T2",
+      "visualType": "blueprint",
+      "bp": "berbisa",
+      "transitionIn": "none",
+      "captionText": "Bahkan kalau ularnya berbisa: tenang, diamkan tangannya, lalu segera ke rumah sakit.",
+      "startFrame": 2382,
+      "durationInFrames": 267,
+      "audioStartFrame": 2382,
+      "wordTimings": [
+        {
+          "word": "Bahkan",
+          "startFrame": 4,
+          "endFrame": 49
+        },
+        {
+          "word": "kalau",
+          "startFrame": 49,
+          "endFrame": 70
+        },
+        {
+          "word": "ularnya",
+          "startFrame": 70,
+          "endFrame": 85
+        },
+        {
+          "word": "berbisa:",
+          "startFrame": 85,
+          "endFrame": 102
+        },
+        {
+          "word": "tenang,",
+          "startFrame": 124,
+          "endFrame": 136
+        },
+        {
+          "word": "diamkan",
+          "startFrame": 136,
+          "endFrame": 161
+        },
+        {
+          "word": "tangannya,",
+          "startFrame": 161,
+          "endFrame": 187
+        },
+        {
+          "word": "lalu",
+          "startFrame": 187,
+          "endFrame": 213
+        },
+        {
+          "word": "segera",
+          "startFrame": 213,
+          "endFrame": 228
+        },
+        {
+          "word": "ke",
+          "startFrame": 228,
+          "endFrame": 232
+        },
+        {
+          "word": "rumah",
+          "startFrame": 232,
+          "endFrame": 236
+        },
+        {
+          "word": "sakit.",
+          "startFrame": 236,
+          "endFrame": 250
+        }
+      ]
+    },
+    {
+      "id": "s16-penutup",
+      "energy": "T1",
+      "visualType": "blueprint",
+      "bp": "penutup",
+      "transitionIn": "none",
+      "captionText": "Sekarang Pak Darto mencabut rumput pakai sarung tangan tebal. Dan tiap melihat sedotan, dia menyembunyikan tangannya.",
+      "startFrame": 2649,
+      "durationInFrames": 292,
+      "audioStartFrame": 2649,
+      "wordTimings": [
+        {
+          "word": "Sekarang",
+          "startFrame": 4,
+          "endFrame": 35
+        },
+        {
+          "word": "Pak",
+          "startFrame": 35,
+          "endFrame": 53
+        },
+        {
+          "word": "Darto",
+          "startFrame": 53,
+          "endFrame": 62
+        },
+        {
+          "word": "mencabut",
+          "startFrame": 62,
+          "endFrame": 80
+        },
+        {
+          "word": "rumput",
+          "startFrame": 80,
+          "endFrame": 93
+        },
+        {
+          "word": "pakai",
+          "startFrame": 93,
+          "endFrame": 103
+        },
+        {
+          "word": "sarung",
+          "startFrame": 103,
+          "endFrame": 113
+        },
+        {
+          "word": "tangan",
+          "startFrame": 113,
+          "endFrame": 121
+        },
+        {
+          "word": "tebal.",
+          "startFrame": 121,
+          "endFrame": 134
+        },
+        {
+          "word": "Dan",
+          "startFrame": 150,
+          "endFrame": 167
+        },
+        {
+          "word": "tiap",
+          "startFrame": 167,
+          "endFrame": 179
+        },
+        {
+          "word": "melihat",
+          "startFrame": 179,
+          "endFrame": 188
+        },
+        {
+          "word": "sedotan,",
+          "startFrame": 188,
+          "endFrame": 209
+        },
+        {
+          "word": "dia",
+          "startFrame": 209,
+          "endFrame": 235
+        },
+        {
+          "word": "menyembunyikan",
+          "startFrame": 235,
+          "endFrame": 252
+        },
+        {
+          "word": "tangannya.",
+          "startFrame": 252,
+          "endFrame": 274
+        }
+      ]
+    }
+  ],
+  "highlightScenes": [],
+  "sources": [
+    {
+      "short": "MedlinePlus",
+      "year": "",
+      "full": "Snake bites — MedlinePlus Medical Encyclopedia, U.S. National Library of Medicine",
+      "url": "https://medlineplus.gov/ency/article/000031.htm",
+      "claim": "Sebagian besar spesies ular tidak berbahaya; jangan mengiris gigitan ular; segera hubungi layanan darurat",
+      "scenes": [
+        "s10-diagnosis",
+        "s15-berbisa"
+      ]
+    },
+    {
+      "short": "UMass Memorial",
+      "year": "",
+      "full": "Snakebites — UMass Memorial Health (konten WebMD Ignite)",
+      "url": "https://www.ummhealth.org/health-library/snakebites",
+      "claim": "Gigitan ular tak berbisa: cuci dengan sabun dan air, tutup longgar dengan kasa bersih",
+      "scenes": [
+        "s10-diagnosis"
+      ]
+    },
+    {
+      "short": "WHO",
+      "year": "",
+      "full": "Snakebite envenoming — Treatment, World Health Organization",
+      "url": "https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment",
+      "claim": "Insisi atau eksisi luka gigitan, mengisap, dan 'batu hitam' harus dihindari",
+      "scenes": [
+        "s14-aturan"
+      ]
+    }
+  ],
+  "disclaimer": "Tokoh & tempat ilustrasi",
+  "musicPath": null,
+  "musicVolume": 0.06
+}

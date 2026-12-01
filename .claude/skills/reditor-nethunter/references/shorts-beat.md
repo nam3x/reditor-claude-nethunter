@@ -19,7 +19,7 @@ Beri versi di nama file (`_v1`, `_v2`, …) — `reditor shorts render v2`.
 
 ## Hubungan dengan aturan reditor
 - Gerbang Aset: raw footage pengguna = acuan visual. **Mode ini tidak butuh VO** (edit musik); bila ada VO di `VO/`,
-  isi `"vo"` di `plan.json` → musik di-duck dan VO dipakai apa adanya (aturan Tempo VO tetap berlaku).
+  isi `"vo"` di `plan.json` → musik di-duck dan VO mengikuti aturan Tempo & Intonasi Voiceover (boleh diolah, wajib sinkron ulang).
 - Loudness: pengecualian −9 LUFS hanya untuk edit musik tanpa VO; selain itu −14 LUFS.
 - Aturan voiceover: kalau Claude menulis naskah VO, berhenti setelah naskah dan tunggu pengguna mengirim VO; jangan lanjut
   storyboard, kode, SFX, atau render sebelum itu.
@@ -88,7 +88,7 @@ Tidak semua shot diberi efek; sisakan shot polos agar tidak ramai.
 - `--concurrency` ≤ `nproc` (default 2, `REDITOR_CONCURRENCY`). Render penuh bisa kena OOM/SIGKILL → `render_chunks.sh`
   merender per 300 frame (HP 8 GB boleh 600–670 via `REDITOR_CHUNK`), potongan yang sudah ada dilewati, lalu
   digabung + mux `audio_full.m4a`.
-- Perbaiki satu shot: hapus potongan `studio/out/parts/p_A-B.mp4` yang memuat shot itu, jalankan render lagi.
+- Perbaiki satu shot: hapus potongan `studio/out/parts/ShortsBeat/p_A-B.mp4` yang memuat shot itu, jalankan render lagi.
 - Hanya audio berubah: mux ulang dengan `-c:v copy`.
 - Pratinjau cepat: `reditor still ShortsBeat N` (skala penuh) atau `npx remotion still ... --scale=0.5`.
 

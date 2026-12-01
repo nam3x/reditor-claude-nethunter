@@ -1,0 +1,1022 @@
+{
+ "language": "id",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 7.02,
+   "text": "YangkamulihatdiGooglecumasekitar4%dariinternet,sisanyatersembunyidibawah,berlapissepertigunung es",
+   "words": [
+    {
+     "word": "Yang",
+     "start": 0.0,
+     "end": 0.2,
+     "score": 0.307
+    },
+    {
+     "word": "kamu",
+     "start": 0.2,
+     "end": 0.42,
+     "score": 0.988
+    },
+    {
+     "word": "lihat",
+     "start": 0.42,
+     "end": 0.7,
+     "score": 0.975
+    },
+    {
+     "word": "di",
+     "start": 0.7,
+     "end": 0.88,
+     "score": 0.986
+    },
+    {
+     "word": "Google",
+     "start": 0.88,
+     "end": 1.16,
+     "score": 0.933
+    },
+    {
+     "word": "cuma",
+     "start": 1.16,
+     "end": 1.62,
+     "score": 0.844
+    },
+    {
+     "word": "sekitar",
+     "start": 1.62,
+     "end": 1.98,
+     "score": 0.997
+    },
+    {
+     "word": "4%",
+     "start": 1.98,
+     "end": 2.62,
+     "score": 0.967
+    },
+    {
+     "word": "dari",
+     "start": 2.62,
+     "end": 2.9,
+     "score": 0.999
+    },
+    {
+     "word": "internet,",
+     "start": 2.9,
+     "end": 3.28,
+     "score": 0.879
+    },
+    {
+     "word": "sisanya",
+     "start": 3.8,
+     "end": 4.26,
+     "score": 0.837
+    },
+    {
+     "word": "tersembunyi",
+     "start": 4.26,
+     "end": 4.96,
+     "score": 0.921
+    },
+    {
+     "word": "di",
+     "start": 4.96,
+     "end": 5.1,
+     "score": 0.767
+    },
+    {
+     "word": "bawah,",
+     "start": 5.1,
+     "end": 5.5,
+     "score": 0.998
+    },
+    {
+     "word": "berlapis",
+     "start": 5.66,
+     "end": 6.12,
+     "score": 0.922
+    },
+    {
+     "word": "seperti",
+     "start": 6.12,
+     "end": 6.36,
+     "score": 0.998
+    },
+    {
+     "word": "gunung",
+     "start": 6.36,
+     "end": 6.74,
+     "score": 0.853
+    },
+    {
+     "word": " es",
+     "start": 6.74,
+     "end": 7.02,
+     "score": 0.897
+    }
+   ]
+  },
+  {
+   "start": 7.02,
+   "end": 13.14,
+   "text": "Lapisanpertama,surfaceweb,semuayangbisadicariGoogle,berita,video,tokoonline",
+   "words": [
+    {
+     "word": "Lapisan",
+     "start": 7.02,
+     "end": 7.98,
+     "score": 0.503
+    },
+    {
+     "word": "pertama,",
+     "start": 7.98,
+     "end": 8.3,
+     "score": 0.981
+    },
+    {
+     "word": "surface",
+     "start": 8.7,
+     "end": 8.94,
+     "score": 0.306
+    },
+    {
+     "word": "web,",
+     "start": 8.94,
+     "end": 9.28,
+     "score": 0.875
+    },
+    {
+     "word": "semua",
+     "start": 9.6,
+     "end": 9.94,
+     "score": 0.972
+    },
+    {
+     "word": "yang",
+     "start": 9.94,
+     "end": 10.16,
+     "score": 0.997
+    },
+    {
+     "word": "bisa",
+     "start": 10.16,
+     "end": 10.34,
+     "score": 0.999
+    },
+    {
+     "word": "dicari",
+     "start": 10.34,
+     "end": 10.62,
+     "score": 0.903
+    },
+    {
+     "word": "Google,",
+     "start": 10.62,
+     "end": 10.98,
+     "score": 0.959
+    },
+    {
+     "word": "berita,",
+     "start": 11.2,
+     "end": 11.7,
+     "score": 0.952
+    },
+    {
+     "word": "video,",
+     "start": 12.02,
+     "end": 12.26,
+     "score": 0.991
+    },
+    {
+     "word": "toko",
+     "start": 12.64,
+     "end": 12.8,
+     "score": 0.919
+    },
+    {
+     "word": "online",
+     "start": 12.8,
+     "end": 13.14,
+     "score": 0.984
+    }
+   ]
+  },
+  {
+   "start": 13.14,
+   "end": 16.02,
+   "text": "Tapiturunsedikit,kamumasukdeepweb",
+   "words": [
+    {
+     "word": "Tapi",
+     "start": 13.14,
+     "end": 14.02,
+     "score": 0.191
+    },
+    {
+     "word": "turun",
+     "start": 14.02,
+     "end": 14.36,
+     "score": 0.973
+    },
+    {
+     "word": "sedikit,",
+     "start": 14.36,
+     "end": 14.7,
+     "score": 0.998
+    },
+    {
+     "word": "kamu",
+     "start": 15.04,
+     "end": 15.16,
+     "score": 0.997
+    },
+    {
+     "word": "masuk",
+     "start": 15.16,
+     "end": 15.46,
+     "score": 0.998
+    },
+    {
+     "word": "deep",
+     "start": 15.46,
+     "end": 15.72,
+     "score": 0.89
+    },
+    {
+     "word": "web",
+     "start": 15.72,
+     "end": 16.02,
+     "score": 0.919
+    }
+   ]
+  },
+  {
+   "start": 16.02,
+   "end": 19.18,
+   "text": "Kedengarannyaseram,padahalkamu ke sanasetiaphari",
+   "words": [
+    {
+     "word": "Kedengarannya",
+     "start": 16.02,
+     "end": 16.98,
+     "score": 0.792
+    },
+    {
+     "word": "seram,",
+     "start": 16.98,
+     "end": 17.36,
+     "score": 0.98
+    },
+    {
+     "word": "padahal",
+     "start": 17.7,
+     "end": 18.1,
+     "score": 0.949
+    },
+    {
+     "word": "kamu",
+     "start": 18.1,
+     "end": 18.32,
+     "score": 0.993
+    },
+    {
+     "word": " ke sana",
+     "start": 18.32,
+     "end": 18.66,
+     "score": 0.918
+    },
+    {
+     "word": "setiap",
+     "start": 18.66,
+     "end": 18.94,
+     "score": 0.999
+    },
+    {
+     "word": "hari",
+     "start": 18.94,
+     "end": 19.18,
+     "score": 0.992
+    }
+   ]
+  },
+  {
+   "start": 19.18,
+   "end": 25.86,
+   "text": "Kotakemailmu,akun bankmu,kelasonlinemu,semuaterkuncikata sandi,jadiGoogletidakbisamelihatnya",
+   "words": [
+    {
+     "word": "Kotak",
+     "start": 19.18,
+     "end": 19.98,
+     "score": 0.694
+    },
+    {
+     "word": "emailmu,",
+     "start": 19.98,
+     "end": 20.44,
+     "score": 0.844
+    },
+    {
+     "word": "akun",
+     "start": 20.78,
+     "end": 20.98,
+     "score": 0.993
+    },
+    {
+     "word": " bankmu,",
+     "start": 20.98,
+     "end": 21.36,
+     "score": 0.866
+    },
+    {
+     "word": "kelas",
+     "start": 21.66,
+     "end": 21.82,
+     "score": 0.946
+    },
+    {
+     "word": "onlinemu,",
+     "start": 21.82,
+     "end": 22.36,
+     "score": 0.899
+    },
+    {
+     "word": "semua",
+     "start": 22.68,
+     "end": 23.0,
+     "score": 0.992
+    },
+    {
+     "word": "terkunci",
+     "start": 23.0,
+     "end": 23.38,
+     "score": 0.881
+    },
+    {
+     "word": "kata",
+     "start": 23.38,
+     "end": 23.64,
+     "score": 0.909
+    },
+    {
+     "word": " sandi,",
+     "start": 23.64,
+     "end": 23.94,
+     "score": 0.456
+    },
+    {
+     "word": "jadi",
+     "start": 24.28,
+     "end": 24.48,
+     "score": 0.993
+    },
+    {
+     "word": "Google",
+     "start": 24.48,
+     "end": 24.76,
+     "score": 0.957
+    },
+    {
+     "word": "tidak",
+     "start": 24.76,
+     "end": 25.0,
+     "score": 0.994
+    },
+    {
+     "word": "bisa",
+     "start": 25.0,
+     "end": 25.24,
+     "score": 0.995
+    },
+    {
+     "word": "melihatnya",
+     "start": 25.24,
+     "end": 25.86,
+     "score": 0.986
+    }
+   ]
+  },
+  {
+   "start": 25.86,
+   "end": 28.44,
+   "text": "Nah,didasarpalinggelapadadarkweb",
+   "words": [
+    {
+     "word": "Nah,",
+     "start": 25.86,
+     "end": 26.54,
+     "score": 0.876
+    },
+    {
+     "word": "di",
+     "start": 26.86,
+     "end": 26.9,
+     "score": 0.834
+    },
+    {
+     "word": "dasar",
+     "start": 26.9,
+     "end": 27.14,
+     "score": 0.965
+    },
+    {
+     "word": "paling",
+     "start": 27.14,
+     "end": 27.36,
+     "score": 0.999
+    },
+    {
+     "word": "gelap",
+     "start": 27.36,
+     "end": 27.68,
+     "score": 0.987
+    },
+    {
+     "word": "ada",
+     "start": 27.68,
+     "end": 27.98,
+     "score": 0.575
+    },
+    {
+     "word": "dark",
+     "start": 27.98,
+     "end": 28.22,
+     "score": 0.324
+    },
+    {
+     "word": "web",
+     "start": 28.22,
+     "end": 28.44,
+     "score": 0.896
+    }
+   ]
+  },
+  {
+   "start": 28.44,
+   "end": 30.82,
+   "text": " Di sini, perambanbiasatidakbisamasuk",
+   "words": [
+    {
+     "word": " Di sini,",
+     "start": 28.44,
+     "end": 29.34,
+     "score": 0.619
+    },
+    {
+     "word": " peramban",
+     "start": 29.6,
+     "end": 29.88,
+     "score": 0.882
+    },
+    {
+     "word": "biasa",
+     "start": 29.88,
+     "end": 30.14,
+     "score": 0.995
+    },
+    {
+     "word": "tidak",
+     "start": 30.14,
+     "end": 30.34,
+     "score": 0.997
+    },
+    {
+     "word": "bisa",
+     "start": 30.34,
+     "end": 30.52,
+     "score": 0.998
+    },
+    {
+     "word": "masuk",
+     "start": 30.52,
+     "end": 30.82,
+     "score": 0.999
+    }
+   ]
+  },
+  {
+   "start": 30.82,
+   "end": 35.74,
+   "text": "KamubutuhTor,yangmelemparkoneksimulewattigaserver,berlapis-lapissepertibawang",
+   "words": [
+    {
+     "word": "Kamu",
+     "start": 30.82,
+     "end": 31.56,
+     "score": 0.516
+    },
+    {
+     "word": "butuh",
+     "start": 31.56,
+     "end": 31.78,
+     "score": 0.991
+    },
+    {
+     "word": "Tor,",
+     "start": 31.78,
+     "end": 32.0,
+     "score": 0.158
+    },
+    {
+     "word": "yang",
+     "start": 32.36,
+     "end": 32.54,
+     "score": 0.988
+    },
+    {
+     "word": "melempar",
+     "start": 32.54,
+     "end": 32.88,
+     "score": 0.632
+    },
+    {
+     "word": "koneksimu",
+     "start": 32.88,
+     "end": 33.4,
+     "score": 0.864
+    },
+    {
+     "word": "lewat",
+     "start": 33.4,
+     "end": 33.58,
+     "score": 0.984
+    },
+    {
+     "word": "tiga",
+     "start": 33.58,
+     "end": 33.74,
+     "score": 0.898
+    },
+    {
+     "word": "server,",
+     "start": 33.74,
+     "end": 34.08,
+     "score": 0.911
+    },
+    {
+     "word": "berlapis",
+     "start": 34.42,
+     "end": 34.8,
+     "score": 0.927
+    },
+    {
+     "word": "-lapis",
+     "start": 34.8,
+     "end": 35.06,
+     "score": 0.983
+    },
+    {
+     "word": "seperti",
+     "start": 35.06,
+     "end": 35.28,
+     "score": 0.997
+    },
+    {
+     "word": "bawang",
+     "start": 35.28,
+     "end": 35.74,
+     "score": 0.954
+    }
+   ]
+  },
+  {
+   "start": 35.74,
+   "end": 38.56,
+   "text": "Alamatnyapunaneh,berakhirantitikonion",
+   "words": [
+    {
+     "word": "Alamatnya",
+     "start": 35.74,
+     "end": 36.76,
+     "score": 0.671
+    },
+    {
+     "word": "pun",
+     "start": 36.76,
+     "end": 36.88,
+     "score": 0.996
+    },
+    {
+     "word": "aneh,",
+     "start": 36.88,
+     "end": 37.24,
+     "score": 0.99
+    },
+    {
+     "word": "berakhiran",
+     "start": 37.56,
+     "end": 38.0,
+     "score": 0.767
+    },
+    {
+     "word": "titik",
+     "start": 38.0,
+     "end": 38.3,
+     "score": 0.947
+    },
+    {
+     "word": "onion",
+     "start": 38.3,
+     "end": 38.56,
+     "score": 0.195
+    }
+   ]
+  },
+  {
+   "start": 38.56,
+   "end": 41.26,
+   "text": "Memang,banyakkejahatanbersembunyi di sini",
+   "words": [
+    {
+     "word": "Memang,",
+     "start": 38.56,
+     "end": 39.56,
+     "score": 0.965
+    },
+    {
+     "word": "banyak",
+     "start": 39.78,
+     "end": 40.08,
+     "score": 0.996
+    },
+    {
+     "word": "kejahatan",
+     "start": 40.08,
+     "end": 40.46,
+     "score": 0.935
+    },
+    {
+     "word": "bersembunyi",
+     "start": 40.46,
+     "end": 40.92,
+     "score": 0.839
+    },
+    {
+     "word": " di sini",
+     "start": 40.92,
+     "end": 41.26,
+     "score": 0.974
+    }
+   ]
+  },
+  {
+   "start": 41.26,
+   "end": 45.66,
+   "text": "Tapitunggu,teknologiinijustrulahirdarilaboratoriumAngkatanLautAmerika",
+   "words": [
+    {
+     "word": "Tapi",
+     "start": 41.26,
+     "end": 41.9,
+     "score": 0.618
+    },
+    {
+     "word": "tunggu,",
+     "start": 41.9,
+     "end": 42.22,
+     "score": 0.961
+    },
+    {
+     "word": "teknologi",
+     "start": 42.64,
+     "end": 43.08,
+     "score": 0.991
+    },
+    {
+     "word": "ini",
+     "start": 43.08,
+     "end": 43.18,
+     "score": 0.992
+    },
+    {
+     "word": "justru",
+     "start": 43.18,
+     "end": 43.52,
+     "score": 0.986
+    },
+    {
+     "word": "lahir",
+     "start": 43.52,
+     "end": 43.84,
+     "score": 0.983
+    },
+    {
+     "word": "dari",
+     "start": 43.84,
+     "end": 44.04,
+     "score": 0.998
+    },
+    {
+     "word": "laboratorium",
+     "start": 44.04,
+     "end": 44.58,
+     "score": 0.959
+    },
+    {
+     "word": "Angkatan",
+     "start": 44.58,
+     "end": 45.06,
+     "score": 0.724
+    },
+    {
+     "word": "Laut",
+     "start": 45.06,
+     "end": 45.18,
+     "score": 0.346
+    },
+    {
+     "word": "Amerika",
+     "start": 45.18,
+     "end": 45.66,
+     "score": 0.952
+    }
+   ]
+  },
+  {
+   "start": 45.66,
+   "end": 51.42,
+   "text": "DanBBCpunyasitusdarkwebsendiri,supayaberitanyatetapbisadibacadinegarayangmenyensornya",
+   "words": [
+    {
+     "word": "Dan",
+     "start": 45.66,
+     "end": 46.44,
+     "score": 0.544
+    },
+    {
+     "word": "BBC",
+     "start": 46.44,
+     "end": 46.72,
+     "score": 0.966
+    },
+    {
+     "word": "punya",
+     "start": 46.72,
+     "end": 47.36,
+     "score": 0.671
+    },
+    {
+     "word": "situs",
+     "start": 47.36,
+     "end": 47.6,
+     "score": 0.929
+    },
+    {
+     "word": "dark",
+     "start": 47.6,
+     "end": 47.78,
+     "score": 0.553
+    },
+    {
+     "word": "web",
+     "start": 47.78,
+     "end": 47.96,
+     "score": 0.797
+    },
+    {
+     "word": "sendiri,",
+     "start": 47.96,
+     "end": 48.3,
+     "score": 0.994
+    },
+    {
+     "word": "supaya",
+     "start": 48.56,
+     "end": 49.04,
+     "score": 0.991
+    },
+    {
+     "word": "beritanya",
+     "start": 49.04,
+     "end": 49.46,
+     "score": 0.981
+    },
+    {
+     "word": "tetap",
+     "start": 49.46,
+     "end": 49.78,
+     "score": 0.983
+    },
+    {
+     "word": "bisa",
+     "start": 49.78,
+     "end": 49.88,
+     "score": 0.998
+    },
+    {
+     "word": "dibaca",
+     "start": 49.88,
+     "end": 50.24,
+     "score": 0.968
+    },
+    {
+     "word": "di",
+     "start": 50.24,
+     "end": 50.38,
+     "score": 0.84
+    },
+    {
+     "word": "negara",
+     "start": 50.38,
+     "end": 50.66,
+     "score": 0.993
+    },
+    {
+     "word": "yang",
+     "start": 50.66,
+     "end": 50.82,
+     "score": 0.997
+    },
+    {
+     "word": "menyensornya",
+     "start": 50.82,
+     "end": 51.42,
+     "score": 0.716
+    }
+   ]
+  },
+  {
+   "start": 51.42,
+   "end": 55.66,
+   "text": "Jadi,yanggelapbelumtentujahat,yangterangjugabelumtentuaman",
+   "words": [
+    {
+     "word": "Jadi,",
+     "start": 51.42,
+     "end": 52.26,
+     "score": 0.811
+    },
+    {
+     "word": "yang",
+     "start": 52.7,
+     "end": 52.74,
+     "score": 0.987
+    },
+    {
+     "word": "gelap",
+     "start": 52.74,
+     "end": 52.96,
+     "score": 0.953
+    },
+    {
+     "word": "belum",
+     "start": 52.96,
+     "end": 53.12,
+     "score": 0.955
+    },
+    {
+     "word": "tentu",
+     "start": 53.12,
+     "end": 53.34,
+     "score": 0.995
+    },
+    {
+     "word": "jahat,",
+     "start": 53.34,
+     "end": 53.72,
+     "score": 0.973
+    },
+    {
+     "word": "yang",
+     "start": 53.98,
+     "end": 54.18,
+     "score": 0.986
+    },
+    {
+     "word": "terang",
+     "start": 54.18,
+     "end": 54.5,
+     "score": 0.997
+    },
+    {
+     "word": "juga",
+     "start": 54.5,
+     "end": 54.92,
+     "score": 0.812
+    },
+    {
+     "word": "belum",
+     "start": 54.92,
+     "end": 55.16,
+     "score": 0.987
+    },
+    {
+     "word": "tentu",
+     "start": 55.16,
+     "end": 55.42,
+     "score": 0.957
+    },
+    {
+     "word": "aman",
+     "start": 55.42,
+     "end": 55.66,
+     "score": 0.988
+    }
+   ]
+  },
+  {
+   "start": 56.12,
+   "end": 58.82,
+   "text": "Pencettombolikutibuattambah wawasan bareng Cetakinds",
+   "words": [
+    {
+     "word": "Pencet",
+     "start": 56.12,
+     "end": 56.44,
+     "score": 0.947
+    },
+    {
+     "word": "tombol",
+     "start": 56.44,
+     "end": 56.68,
+     "score": 0.959
+    },
+    {
+     "word": "ikuti",
+     "start": 56.68,
+     "end": 57.0,
+     "score": 0.983
+    },
+    {
+     "word": "buat",
+     "start": 57.0,
+     "end": 57.26,
+     "score": 0.916
+    },
+    {
+     "word": "tambah",
+     "start": 57.26,
+     "end": 57.58,
+     "score": 0.97
+    },
+    {
+     "word": " wawasan",
+     "start": 57.58,
+     "end": 57.94,
+     "score": 0.699
+    },
+    {
+     "word": " bareng",
+     "start": 57.94,
+     "end": 58.28,
+     "score": 0.884
+    },
+    {
+     "word": " Cetakinds",
+     "start": 58.28,
+     "end": 58.82,
+     "score": 0.741
+    }
+   ]
+  },
+  {
+   "start": 58.82,
+   "end": 61.82,
+   "text": "DanlainkalikamubukaGoogle, ingat",
+   "words": [
+    {
+     "word": "Dan",
+     "start": 58.82,
+     "end": 59.8,
+     "score": 0.078
+    },
+    {
+     "word": "lain",
+     "start": 59.8,
+     "end": 60.02,
+     "score": 0.997
+    },
+    {
+     "word": "kali",
+     "start": 60.02,
+     "end": 60.26,
+     "score": 0.938
+    },
+    {
+     "word": "kamu",
+     "start": 60.26,
+     "end": 60.48,
+     "score": 0.973
+    },
+    {
+     "word": "buka",
+     "start": 60.48,
+     "end": 60.72,
+     "score": 0.99
+    },
+    {
+     "word": "Google,",
+     "start": 60.72,
+     "end": 61.06,
+     "score": 0.888
+    },
+    {
+     "word": " ingat",
+     "start": 61.38,
+     "end": 61.82,
+     "score": 0.892
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1336 @@
+{
+ "projectTitle": "HP 128GB kok sisa segini",
+ "fps": 30,
+ "audioPath": "audio/voiceover_hp128gb.mp3",
+ "fullDurationInFrames": 1903,
+ "highlightDurationInFrames": 0,
+ "fullScenes": [
+  {
+   "id": "h01-hook",
+   "shot": "under",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "HP 128 giga, kok yang bisa dipakai cuma segini?",
+   "energy": "T3",
+   "ui": [
+    {
+     "type": "hookText",
+     "text": "128GB, KOK SISA SEGINI?"
+    },
+    {
+     "type": "storage",
+     "mode": "full",
+     "at": "segini"
+    }
+   ],
+   "expr": "worried",
+   "expr2": {
+    "expr": "shock",
+    "at": "segini"
+   },
+   "sfx": [
+    {
+     "file": "sfx_hum",
+     "vol": 0.5
+    },
+    {
+     "file": "sfx_notif",
+     "at": "segini",
+     "frac": 0.6,
+     "vol": 0.5
+    }
+   ],
+   "startFrame": 0,
+   "durationInFrames": 117,
+   "audioStartFrame": 0,
+   "wordTimings": [
+    {
+     "word": "HP",
+     "startFrame": 0,
+     "endFrame": 12
+    },
+    {
+     "word": "128",
+     "startFrame": 12,
+     "endFrame": 24
+    },
+    {
+     "word": "giga,",
+     "startFrame": 24,
+     "endFrame": 36
+    },
+    {
+     "word": "kok",
+     "startFrame": 36,
+     "endFrame": 48
+    },
+    {
+     "word": "yang",
+     "startFrame": 48,
+     "endFrame": 59
+    },
+    {
+     "word": "bisa",
+     "startFrame": 59,
+     "endFrame": 71
+    },
+    {
+     "word": "dipakai",
+     "startFrame": 71,
+     "endFrame": 83
+    },
+    {
+     "word": "cuma",
+     "startFrame": 83,
+     "endFrame": 95
+    },
+    {
+     "word": "segini?",
+     "startFrame": 95,
+     "endFrame": 107
+    }
+   ]
+  },
+  {
+   "id": "h02-tipu",
+   "shot": "face",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Ketipu? Bukan. Dan jawaban yang paling sering kamu dengar, ternyata sudah basi.",
+   "ui": [
+    {
+     "type": "stamp",
+     "text": "KETIPU?",
+     "at": "ketipu"
+    },
+    {
+     "type": "tag",
+     "text": "JAWABAN BASI?",
+     "color": "#DC2626",
+     "at": "basi"
+    }
+   ],
+   "expr": "angry",
+   "expr2": {
+    "expr": "smug",
+    "at": "bukan"
+   },
+   "sfx": [
+    {
+     "file": "motif_q",
+     "at": "basi",
+     "frac": 0.8,
+     "vol": 0.55
+    }
+   ],
+   "startFrame": 117,
+   "durationInFrames": 155,
+   "audioStartFrame": 117,
+   "wordTimings": [
+    {
+     "word": "Ketipu?",
+     "startFrame": 4,
+     "endFrame": 16
+    },
+    {
+     "word": "Bukan.",
+     "startFrame": 16,
+     "endFrame": 28
+    },
+    {
+     "word": "Dan",
+     "startFrame": 28,
+     "endFrame": 39
+    },
+    {
+     "word": "jawaban",
+     "startFrame": 39,
+     "endFrame": 51
+    },
+    {
+     "word": "yang",
+     "startFrame": 51,
+     "endFrame": 63
+    },
+    {
+     "word": "paling",
+     "startFrame": 63,
+     "endFrame": 75
+    },
+    {
+     "word": "sering",
+     "startFrame": 75,
+     "endFrame": 87
+    },
+    {
+     "word": "kamu",
+     "startFrame": 87,
+     "endFrame": 99
+    },
+    {
+     "word": "dengar,",
+     "startFrame": 99,
+     "endFrame": 110
+    },
+    {
+     "word": "ternyata",
+     "startFrame": 110,
+     "endFrame": 122
+    },
+    {
+     "word": "sudah",
+     "startFrame": 122,
+     "endFrame": 134
+    },
+    {
+     "word": "basi.",
+     "startFrame": 134,
+     "endFrame": 146
+    }
+   ]
+  },
+  {
+   "id": "h03-populer",
+   "shot": "board",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Penjelasan populernya begini.",
+   "ui": [
+    {
+     "type": "tag",
+     "text": "PENJELASAN POPULER",
+     "color": "#1D3A5F",
+     "at": "penjelasan"
+    }
+   ],
+   "expr": "neutral",
+   "pose": "point",
+   "startFrame": 272,
+   "durationInFrames": 58,
+   "audioStartFrame": 272,
+   "wordTimings": [
+    {
+     "word": "Penjelasan",
+     "startFrame": 5,
+     "endFrame": 19
+    },
+    {
+     "word": "populernya",
+     "startFrame": 19,
+     "endFrame": 33
+    },
+    {
+     "word": "begini.",
+     "startFrame": 33,
+     "endFrame": 47
+    }
+   ]
+  },
+  {
+   "id": "h04-pabrik",
+   "shot": "board",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Pabrik menghitung 1 giga sama dengan 1 miliar byte.",
+   "ui": [
+    {
+     "type": "unit",
+     "icon": "🏭",
+     "label": "PABRIK",
+     "eq": "1 GB = 1.000.000.000 byte",
+     "at": "pabrik"
+    }
+   ],
+   "expr": "happy",
+   "pose": "point",
+   "startFrame": 330,
+   "durationInFrames": 98,
+   "audioStartFrame": 330,
+   "wordTimings": [
+    {
+     "word": "Pabrik",
+     "startFrame": 5,
+     "endFrame": 16
+    },
+    {
+     "word": "menghitung",
+     "startFrame": 16,
+     "endFrame": 26
+    },
+    {
+     "word": "1",
+     "startFrame": 26,
+     "endFrame": 37
+    },
+    {
+     "word": "giga",
+     "startFrame": 37,
+     "endFrame": 48
+    },
+    {
+     "word": "sama",
+     "startFrame": 48,
+     "endFrame": 58
+    },
+    {
+     "word": "dengan",
+     "startFrame": 58,
+     "endFrame": 69
+    },
+    {
+     "word": "1",
+     "startFrame": 69,
+     "endFrame": 76
+    },
+    {
+     "word": "miliar",
+     "startFrame": 76,
+     "endFrame": 84
+    },
+    {
+     "word": "byte.",
+     "startFrame": 84,
+     "endFrame": 91
+    }
+   ]
+  },
+  {
+   "id": "h05-komputer",
+   "shot": "board",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Komputer menghitung pakai kelipatan 1024.",
+   "ui": [
+    {
+     "type": "unit",
+     "icon": "💻",
+     "label": "KOMPUTER",
+     "eq": "1 GiB = 1.073.741.824 byte",
+     "at": "komputer"
+    }
+   ],
+   "expr": "squint",
+   "pose": "point",
+   "startFrame": 428,
+   "durationInFrames": 95,
+   "audioStartFrame": 428,
+   "wordTimings": [
+    {
+     "word": "Komputer",
+     "startFrame": 5,
+     "endFrame": 20
+    },
+    {
+     "word": "menghitung",
+     "startFrame": 20,
+     "endFrame": 35
+    },
+    {
+     "word": "pakai",
+     "startFrame": 35,
+     "endFrame": 51
+    },
+    {
+     "word": "kelipatan",
+     "startFrame": 51,
+     "endFrame": 66
+    },
+    {
+     "word": "1024.",
+     "startFrame": 66,
+     "endFrame": 81
+    }
+   ]
+  },
+  {
+   "id": "h06-119",
+   "shot": "under",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Jadi 128 giga terbaca cuma sekitar 119. Masuk akal, kan?",
+   "ui": [
+    {
+     "type": "counter",
+     "from": 128,
+     "to": 119,
+     "suffix": " GB",
+     "at": "terbaca"
+    }
+   ],
+   "expr": "neutral",
+   "expr2": {
+    "expr": "smug",
+    "at": "masuk"
+   },
+   "startFrame": 523,
+   "durationInFrames": 160,
+   "audioStartFrame": 523,
+   "wordTimings": [
+    {
+     "word": "Jadi",
+     "startFrame": 4,
+     "endFrame": 21
+    },
+    {
+     "word": "128",
+     "startFrame": 21,
+     "endFrame": 38
+    },
+    {
+     "word": "giga",
+     "startFrame": 38,
+     "endFrame": 54
+    },
+    {
+     "word": "terbaca",
+     "startFrame": 54,
+     "endFrame": 71
+    },
+    {
+     "word": "cuma",
+     "startFrame": 71,
+     "endFrame": 88
+    },
+    {
+     "word": "sekitar",
+     "startFrame": 88,
+     "endFrame": 104
+    },
+    {
+     "word": "119.",
+     "startFrame": 104,
+     "endFrame": 121
+    },
+    {
+     "word": "Masuk",
+     "startFrame": 121,
+     "endFrame": 138
+    },
+    {
+     "word": "akal,",
+     "startFrame": 138,
+     "endFrame": 144
+    },
+    {
+     "word": "kan?",
+     "startFrame": 144,
+     "endFrame": 151
+    }
+   ]
+  },
+  {
+   "id": "h07-tunggu",
+   "shot": "face",
+   "mood": "dark",
+   "visualType": "stick",
+   "captionText": "Tunggu dulu.",
+   "energy": "T2",
+   "transitionIn": "cut",
+   "ui": [
+    {
+     "type": "mark",
+     "text": "!",
+     "at": "tunggu"
+    }
+   ],
+   "expr": "shock",
+   "freeze": true,
+   "musicMute": true,
+   "sfx": [
+    {
+     "file": "sfx_tapestop",
+     "vol": 0.6
+    }
+   ],
+   "startFrame": 683,
+   "durationInFrames": 30,
+   "audioStartFrame": 683,
+   "wordTimings": [
+    {
+     "word": "Tunggu",
+     "startFrame": 5,
+     "endFrame": 12
+    },
+    {
+     "word": "dulu.",
+     "startFrame": 12,
+     "endFrame": 19
+    }
+   ]
+  },
+  {
+   "id": "h08-windows",
+   "shot": "desk",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Itu memang terjadi di laptop Windows.",
+   "ui": [
+    {
+     "type": "tag",
+     "text": "LAPTOP WINDOWS",
+     "color": "#0EA5E9",
+     "at": "laptop"
+    }
+   ],
+   "expr": "neutral",
+   "pose": "point",
+   "startFrame": 713,
+   "durationInFrames": 59,
+   "audioStartFrame": 713,
+   "wordTimings": [
+    {
+     "word": "Itu",
+     "startFrame": 2,
+     "endFrame": 10
+    },
+    {
+     "word": "memang",
+     "startFrame": 10,
+     "endFrame": 18
+    },
+    {
+     "word": "terjadi",
+     "startFrame": 18,
+     "endFrame": 26
+    },
+    {
+     "word": "di",
+     "startFrame": 26,
+     "endFrame": 35
+    },
+    {
+     "word": "laptop",
+     "startFrame": 35,
+     "endFrame": 43
+    },
+    {
+     "word": "Windows.",
+     "startFrame": 43,
+     "endFrame": 51
+    }
+   ]
+  },
+  {
+   "id": "h09-berhenti",
+   "shot": "phone",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Tapi HP kamu sudah lama berhenti menghitung begitu.",
+   "ui": [
+    {
+     "type": "strike",
+     "text": "÷ 1024",
+     "at": "berhenti"
+    }
+   ],
+   "expr": "confused",
+   "startFrame": 772,
+   "durationInFrames": 65,
+   "audioStartFrame": 772,
+   "wordTimings": [
+    {
+     "word": "Tapi",
+     "startFrame": 4,
+     "endFrame": 12
+    },
+    {
+     "word": "HP",
+     "startFrame": 12,
+     "endFrame": 19
+    },
+    {
+     "word": "kamu",
+     "startFrame": 19,
+     "endFrame": 27
+    },
+    {
+     "word": "sudah",
+     "startFrame": 27,
+     "endFrame": 34
+    },
+    {
+     "word": "lama",
+     "startFrame": 34,
+     "endFrame": 42
+    },
+    {
+     "word": "berhenti",
+     "startFrame": 42,
+     "endFrame": 50
+    },
+    {
+     "word": "menghitung",
+     "startFrame": 50,
+     "endFrame": 57
+    },
+    {
+     "word": "begitu.",
+     "startFrame": 57,
+     "endFrame": 65
+    }
+   ]
+  },
+  {
+   "id": "h10-android",
+   "shot": "under",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Android sejak versi 8, dan iPhone sekarang, sudah pakai hitungan yang sama dengan pabrik.",
+   "ui": [
+    {
+     "type": "chips",
+     "items": [
+      {
+       "t": "🤖 Android 8+",
+       "at": "android"
+      },
+      {
+       "t": "📱 iPhone sekarang",
+       "at": "iphone"
+      },
+      {
+       "t": "= hitungan pabrik ✓",
+       "at": "pabrik"
+      }
+     ]
+    }
+   ],
+   "expr": "happy",
+   "pose": "cheer",
+   "startFrame": 837,
+   "durationInFrames": 168,
+   "audioStartFrame": 837,
+   "wordTimings": [
+    {
+     "word": "Android",
+     "startFrame": 4,
+     "endFrame": 15
+    },
+    {
+     "word": "sejak",
+     "startFrame": 15,
+     "endFrame": 26
+    },
+    {
+     "word": "versi",
+     "startFrame": 26,
+     "endFrame": 37
+    },
+    {
+     "word": "8,",
+     "startFrame": 37,
+     "endFrame": 49
+    },
+    {
+     "word": "dan",
+     "startFrame": 49,
+     "endFrame": 60
+    },
+    {
+     "word": "iPhone",
+     "startFrame": 60,
+     "endFrame": 71
+    },
+    {
+     "word": "sekarang,",
+     "startFrame": 71,
+     "endFrame": 82
+    },
+    {
+     "word": "sudah",
+     "startFrame": 82,
+     "endFrame": 93
+    },
+    {
+     "word": "pakai",
+     "startFrame": 93,
+     "endFrame": 104
+    },
+    {
+     "word": "hitungan",
+     "startFrame": 104,
+     "endFrame": 115
+    },
+    {
+     "word": "yang",
+     "startFrame": 115,
+     "endFrame": 127
+    },
+    {
+     "word": "sama",
+     "startFrame": 127,
+     "endFrame": 138
+    },
+    {
+     "word": "dengan",
+     "startFrame": 138,
+     "endFrame": 149
+    },
+    {
+     "word": "pabrik.",
+     "startFrame": 149,
+     "endFrame": 160
+    }
+   ]
+  },
+  {
+   "id": "h11-kemana",
+   "shot": "face",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Lalu, ke mana sisanya?",
+   "energy": "T2",
+   "ui": [
+    {
+     "type": "mark",
+     "text": "?",
+     "at": "sisanya"
+    }
+   ],
+   "expr": "confused",
+   "sfx": [
+    {
+     "file": "motif_q",
+     "at": "sisanya",
+     "frac": 0.4,
+     "vol": 0.55
+    },
+    {
+     "file": "sfx_riser",
+     "at": "sisanya",
+     "frac": 0.4,
+     "offset": 6,
+     "vol": 0.4
+    }
+   ],
+   "startFrame": 1005,
+   "durationInFrames": 48,
+   "audioStartFrame": 1005,
+   "wordTimings": [
+    {
+     "word": "Lalu,",
+     "startFrame": 5,
+     "endFrame": 14
+    },
+    {
+     "word": "ke",
+     "startFrame": 14,
+     "endFrame": 18
+    },
+    {
+     "word": "mana",
+     "startFrame": 18,
+     "endFrame": 23
+    },
+    {
+     "word": "sisanya?",
+     "startFrame": 23,
+     "endFrame": 35
+    }
+   ]
+  },
+  {
+   "id": "h12-buka",
+   "shot": "under",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Buka Pengaturan, masuk ke Penyimpanan. Cari bagian bernama Sistem.",
+   "ui": [
+    {
+     "type": "storage",
+     "mode": "nav",
+     "at": "pengaturan",
+     "at2": "penyimpanan",
+     "at3": "sistem"
+    }
+   ],
+   "expr": "neutral",
+   "pose": "phone",
+   "startFrame": 1053,
+   "durationInFrames": 117,
+   "audioStartFrame": 1053,
+   "wordTimings": [
+    {
+     "word": "Buka",
+     "startFrame": 4,
+     "endFrame": 15
+    },
+    {
+     "word": "Pengaturan,",
+     "startFrame": 15,
+     "endFrame": 27
+    },
+    {
+     "word": "masuk",
+     "startFrame": 27,
+     "endFrame": 38
+    },
+    {
+     "word": "ke",
+     "startFrame": 38,
+     "endFrame": 49
+    },
+    {
+     "word": "Penyimpanan.",
+     "startFrame": 49,
+     "endFrame": 61
+    },
+    {
+     "word": "Cari",
+     "startFrame": 61,
+     "endFrame": 72
+    },
+    {
+     "word": "bagian",
+     "startFrame": 72,
+     "endFrame": 83
+    },
+    {
+     "word": "bernama",
+     "startFrame": 83,
+     "endFrame": 95
+    },
+    {
+     "word": "Sistem.",
+     "startFrame": 95,
+     "endFrame": 106
+    }
+   ]
+  },
+  {
+   "id": "h13-nah",
+   "shot": "under",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Nah, di situlah ruangmu terpakai.",
+   "ui": [
+    {
+     "type": "storage",
+     "mode": "ring",
+     "at": "ruangmu"
+    }
+   ],
+   "expr": "shock",
+   "pose": "point",
+   "startFrame": 1170,
+   "durationInFrames": 60,
+   "audioStartFrame": 1170,
+   "wordTimings": [
+    {
+     "word": "Nah,",
+     "startFrame": 4,
+     "endFrame": 7
+    },
+    {
+     "word": "di",
+     "startFrame": 12,
+     "endFrame": 21
+    },
+    {
+     "word": "situlah",
+     "startFrame": 21,
+     "endFrame": 30
+    },
+    {
+     "word": "ruangmu",
+     "startFrame": 30,
+     "endFrame": 39
+    },
+    {
+     "word": "terpakai.",
+     "startFrame": 39,
+     "endFrame": 53
+    }
+   ]
+  },
+  {
+   "id": "h14-format",
+   "shot": "under",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Sebagian dipakai untuk format memori, sisanya untuk sistem operasi yang menjalankan HP-mu.",
+   "ui": [
+    {
+     "type": "split",
+     "at": "format",
+     "at2": "sistem"
+    }
+   ],
+   "expr": "neutral",
+   "pose": "point",
+   "startFrame": 1230,
+   "durationInFrames": 138,
+   "audioStartFrame": 1230,
+   "wordTimings": [
+    {
+     "word": "Sebagian",
+     "startFrame": 4,
+     "endFrame": 14
+    },
+    {
+     "word": "dipakai",
+     "startFrame": 14,
+     "endFrame": 25
+    },
+    {
+     "word": "untuk",
+     "startFrame": 25,
+     "endFrame": 35
+    },
+    {
+     "word": "format",
+     "startFrame": 35,
+     "endFrame": 46
+    },
+    {
+     "word": "memori,",
+     "startFrame": 46,
+     "endFrame": 56
+    },
+    {
+     "word": "sisanya",
+     "startFrame": 56,
+     "endFrame": 67
+    },
+    {
+     "word": "untuk",
+     "startFrame": 67,
+     "endFrame": 77
+    },
+    {
+     "word": "sistem",
+     "startFrame": 77,
+     "endFrame": 88
+    },
+    {
+     "word": "operasi",
+     "startFrame": 88,
+     "endFrame": 98
+    },
+    {
+     "word": "yang",
+     "startFrame": 98,
+     "endFrame": 109
+    },
+    {
+     "word": "menjalankan",
+     "startFrame": 109,
+     "endFrame": 119
+    },
+    {
+     "word": "HP-mu.",
+     "startFrame": 119,
+     "endFrame": 130
+    }
+   ]
+  },
+  {
+   "id": "h15-apple",
+   "shot": "board",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Bahkan Apple menulisnya terang-terangan: kapasitas sebenarnya lebih kecil.",
+   "transitionIn": "flash",
+   "energy": "T3",
+   "ui": [
+    {
+     "type": "quote",
+     "en": "“actual formatted capacity less”",
+     "id": "kapasitas sebenarnya lebih kecil",
+     "at": "apple",
+     "at2": "kapasitas"
+    }
+   ],
+   "expr": "shock",
+   "pose": "point",
+   "sfx": [
+    {
+     "file": "sfx_impact",
+     "vol": 0.6
+    }
+   ],
+   "startFrame": 1368,
+   "durationInFrames": 120,
+   "audioStartFrame": 1368,
+   "wordTimings": [
+    {
+     "word": "Bahkan",
+     "startFrame": 4,
+     "endFrame": 18
+    },
+    {
+     "word": "Apple",
+     "startFrame": 18,
+     "endFrame": 32
+    },
+    {
+     "word": "menulisnya",
+     "startFrame": 32,
+     "endFrame": 45
+    },
+    {
+     "word": "terang-terangan:",
+     "startFrame": 45,
+     "endFrame": 59
+    },
+    {
+     "word": "kapasitas",
+     "startFrame": 59,
+     "endFrame": 73
+    },
+    {
+     "word": "sebenarnya",
+     "startFrame": 73,
+     "endFrame": 86
+    },
+    {
+     "word": "lebih",
+     "startFrame": 86,
+     "endFrame": 100
+    },
+    {
+     "word": "kecil.",
+     "startFrame": 100,
+     "endFrame": 114
+    }
+   ]
+  },
+  {
+   "id": "h16-rumah",
+   "shot": "duo",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Jadi HP 128 giga kamu nggak ketipu. Kamu cuma berbagi rumah dengan sistemnya.",
+   "ui": [
+    {
+     "type": "stamp2",
+     "text": "NGGAK KETIPU ✓",
+     "at": "ketipu"
+    },
+    {
+     "type": "tag",
+     "text": "BERBAGI RUMAH",
+     "color": "#F08A24",
+     "at": "rumah"
+    }
+   ],
+   "expr": "happy",
+   "energy": "T2",
+   "major": true,
+   "sfx": [
+    {
+     "file": "motif_res",
+     "at": "ketipu",
+     "frac": 0.3,
+     "vol": 0.55
+    }
+   ],
+   "startFrame": 1488,
+   "durationInFrames": 165,
+   "audioStartFrame": 1488,
+   "wordTimings": [
+    {
+     "word": "Jadi",
+     "startFrame": 4,
+     "endFrame": 16
+    },
+    {
+     "word": "HP",
+     "startFrame": 16,
+     "endFrame": 29
+    },
+    {
+     "word": "128",
+     "startFrame": 29,
+     "endFrame": 41
+    },
+    {
+     "word": "giga",
+     "startFrame": 41,
+     "endFrame": 54
+    },
+    {
+     "word": "kamu",
+     "startFrame": 54,
+     "endFrame": 66
+    },
+    {
+     "word": "nggak",
+     "startFrame": 66,
+     "endFrame": 78
+    },
+    {
+     "word": "ketipu.",
+     "startFrame": 78,
+     "endFrame": 91
+    },
+    {
+     "word": "Kamu",
+     "startFrame": 91,
+     "endFrame": 103
+    },
+    {
+     "word": "cuma",
+     "startFrame": 103,
+     "endFrame": 115
+    },
+    {
+     "word": "berbagi",
+     "startFrame": 115,
+     "endFrame": 128
+    },
+    {
+     "word": "rumah",
+     "startFrame": 128,
+     "endFrame": 140
+    },
+    {
+     "word": "dengan",
+     "startFrame": 140,
+     "endFrame": 153
+    },
+    {
+     "word": "sistemnya.",
+     "startFrame": 153,
+     "endFrame": 165
+    }
+   ]
+  },
+  {
+   "id": "h17-komen",
+   "shot": "tip",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Sistem di HP kamu makan berapa giga? Tulis di komentar.",
+   "ui": [
+    {
+     "type": "comment",
+     "at": "sistem"
+    }
+   ],
+   "expr": "smug",
+   "pose": "wave",
+   "startFrame": 1653,
+   "durationInFrames": 132,
+   "audioStartFrame": 1653,
+   "wordTimings": [
+    {
+     "word": "Sistem",
+     "startFrame": 5,
+     "endFrame": 17
+    },
+    {
+     "word": "di",
+     "startFrame": 17,
+     "endFrame": 29
+    },
+    {
+     "word": "HP",
+     "startFrame": 29,
+     "endFrame": 41
+    },
+    {
+     "word": "kamu",
+     "startFrame": 41,
+     "endFrame": 53
+    },
+    {
+     "word": "makan",
+     "startFrame": 53,
+     "endFrame": 64
+    },
+    {
+     "word": "berapa",
+     "startFrame": 64,
+     "endFrame": 76
+    },
+    {
+     "word": "giga?",
+     "startFrame": 76,
+     "endFrame": 88
+    },
+    {
+     "word": "Tulis",
+     "startFrame": 88,
+     "endFrame": 100
+    },
+    {
+     "word": "di",
+     "startFrame": 100,
+     "endFrame": 112
+    },
+    {
+     "word": "komentar.",
+     "startFrame": 112,
+     "endFrame": 124
+    }
+   ]
+  },
+  {
+   "id": "h18-cta",
+   "shot": "tip",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Pencet tombol ikuti buat tambah wawasan bareng Cetakinds.",
+   "endcard": true,
+   "expr": "happy",
+   "pose": "wave",
+   "startFrame": 1785,
+   "durationInFrames": 118,
+   "audioStartFrame": 1785,
+   "wordTimings": [
+    {
+     "word": "Pencet",
+     "startFrame": 5,
+     "endFrame": 20
+    },
+    {
+     "word": "tombol",
+     "startFrame": 20,
+     "endFrame": 27
+    },
+    {
+     "word": "ikuti",
+     "startFrame": 27,
+     "endFrame": 39
+    },
+    {
+     "word": "buat",
+     "startFrame": 39,
+     "endFrame": 52
+    },
+    {
+     "word": "tambah",
+     "startFrame": 52,
+     "endFrame": 64
+    },
+    {
+     "word": "wawasan",
+     "startFrame": 64,
+     "endFrame": 77
+    },
+    {
+     "word": "bareng",
+     "startFrame": 77,
+     "endFrame": 89
+    },
+    {
+     "word": "Cetakinds.",
+     "startFrame": 89,
+     "endFrame": 100
+    }
+   ]
+  }
+ ],
+ "highlightScenes": [],
+ "sources": [
+  {
+   "short": "Apple Support",
+   "year": "",
+   "full": "How storage capacity is measured on Apple devices — Apple Support",
+   "url": "https://support.apple.com/102119",
+   "claim": "1 GB = 1 miliar byte; iOS 10 ke bawah memakai biner; kapasitas terformat lebih kecil karena format & sistem operasi",
+   "scenes": [
+    "h04-pabrik",
+    "h10-android",
+    "h14-format",
+    "h15-apple"
+   ]
+  },
+  {
+   "short": "Seagate",
+   "year": "",
+   "full": "Storage Capacity Measurement Standards — Seagate Support",
+   "url": "https://www.seagate.com/in/en/support/kb/storage-capacity-measurement-standards-194563en/",
+   "claim": "Produsen penyimpanan memakai nilai desimal",
+   "scenes": [
+    "h04-pabrik"
+   ]
+  },
+  {
+   "short": "Wikipedia",
+   "year": "",
+   "full": "Binary prefix — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Binary_prefix",
+   "claim": "1 GiB = 2^30 = 1.073.741.824 byte; Windows masih memakai GB untuk nilai biner",
+   "scenes": [
+    "h05-komputer",
+    "h06-119",
+    "h08-windows"
+   ]
+  },
+  {
+   "short": "Android Developers",
+   "year": "",
+   "full": "android.text.format.Formatter — Android Developers",
+   "url": "https://developer.android.com/reference/android/text/format/Formatter",
+   "claim": "Sejak Android O (8), kB = 1000 byte; N ke bawah memakai 1024",
+   "scenes": [
+    "h10-android"
+   ]
+  }
+ ],
+ "disclaimer": null,
+ "watermark": null,
+ "look": "stick",
+ "musicPath": "stick/hp128/music.wav",
+ "musicVolume": 0.14,
+ "keywords": [
+  "giga",
+  "gb",
+  "pabrik",
+  "komputer",
+  "miliar",
+  "byte",
+  "windows",
+  "android",
+  "iphone",
+  "sistem",
+  "format",
+  "apple",
+  "ketipu",
+  "basi",
+  "tunggu",
+  "pengaturan",
+  "penyimpanan",
+  "seratus",
+  "sembilan",
+  "belas",
+  "delapan",
+  "seribu",
+  "kecil",
+  "rumah",
+  "operasi"
+ ],
+ "bigWords": [
+  "ketipu",
+  "basi",
+  "tunggu",
+  "sistem",
+  "kecil"
+ ],
+ "thumbnail": {
+  "text": [
+   "128GB KOK SISA SEGINI?",
+   "BUKAN KETIPU!",
+   "GB vs GiB SUDAH BASI"
+  ],
+  "coverFrame": 20
+ },
+ "upload": {
+  "title": "Kok Bisa HP 128GB Cuma Sisa Segini? Ternyata Bukan Ketipu",
+  "description": "Beli HP 128GB, tapi memori yang bisa dipakai jauh lebih sedikit? Penjelasan \"GB vs GiB\" yang sering kamu dengar ternyata sudah basi untuk HP zaman sekarang. Android sejak versi 8 dan iPhone sekarang sudah menghitung penyimpanan dengan cara yang sama seperti pabrik. Lalu ke mana sisanya? Cek bagian \"Sistem\" di menu Penyimpanan HP kamu.\n\nSistem di HP kamu makan berapa giga? Tulis di komentar!\n\nCatatan: tampilan menu HP di video adalah ilustrasi generik; nama menu bisa sedikit berbeda di tiap merek.",
+  "hashtags": [
+   "#memorihppenuh",
+   "#tipshp",
+   "#kokbisa",
+   "#android",
+   "#iphone",
+   "#penyimpananhp",
+   "#faktaunik",
+   "#cetakinds",
+   "#shorts"
+  ]
+ },
+ "slug": "hp128"
+}

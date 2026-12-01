@@ -1,0 +1,1236 @@
+{
+  "projectTitle": "Lapisan Web: Surface, Deep, Dark",
+  "fps": 30,
+  "audioPath": "audio/voiceover_weblayers.mp3",
+  "fullDurationInFrames": 1873,
+  "highlightDurationInFrames": 0,
+  "fullScenes": [
+    {
+      "id": "w01-hook",
+      "shot": "phone",
+      "mood": "day",
+      "visualType": "stick",
+      "captionText": "Yang kamu lihat di Google, cuma sekitar empat persen dari internet.",
+      "energy": "T3",
+      "ui": [
+        {
+          "type": "search",
+          "at": "google"
+        },
+        {
+          "type": "counter",
+          "to": 4,
+          "suffix": "%",
+          "at": "empat"
+        }
+      ],
+      "expr": "smug",
+      "startFrame": 0,
+      "durationInFrames": 110,
+      "audioStartFrame": 0,
+      "wordTimings": [
+        {
+          "word": "Yang",
+          "startFrame": 0,
+          "endFrame": 6
+        },
+        {
+          "word": "kamu",
+          "startFrame": 6,
+          "endFrame": 13
+        },
+        {
+          "word": "lihat",
+          "startFrame": 13,
+          "endFrame": 21
+        },
+        {
+          "word": "di",
+          "startFrame": 21,
+          "endFrame": 26
+        },
+        {
+          "word": "Google",
+          "startFrame": 26,
+          "endFrame": 35
+        },
+        {
+          "word": "cuma",
+          "startFrame": 35,
+          "endFrame": 49
+        },
+        {
+          "word": "sekitar",
+          "startFrame": 49,
+          "endFrame": 59
+        },
+        {
+          "word": "4%",
+          "startFrame": 59,
+          "endFrame": 79
+        },
+        {
+          "word": "dari",
+          "startFrame": 79,
+          "endFrame": 87
+        },
+        {
+          "word": "internet,",
+          "startFrame": 87,
+          "endFrame": 98
+        }
+      ]
+    },
+    {
+      "id": "w02-gunung",
+      "shot": "reveal",
+      "mood": "day",
+      "visualType": "stick",
+      "captionText": "Sisanya tersembunyi di bawah, berlapis seperti gunung es.",
+      "ui": [
+        {
+          "type": "tag",
+          "text": "GUNUNG ES",
+          "at": "gunung"
+        }
+      ],
+      "expr": "shock",
+      "startFrame": 110,
+      "durationInFrames": 96,
+      "audioStartFrame": 110,
+      "wordTimings": [
+        {
+          "word": "sisanya",
+          "startFrame": 4,
+          "endFrame": 18
+        },
+        {
+          "word": "tersembunyi",
+          "startFrame": 18,
+          "endFrame": 39
+        },
+        {
+          "word": "di",
+          "startFrame": 39,
+          "endFrame": 43
+        },
+        {
+          "word": "bawah,",
+          "startFrame": 43,
+          "endFrame": 55
+        },
+        {
+          "word": "berlapis",
+          "startFrame": 60,
+          "endFrame": 74
+        },
+        {
+          "word": "seperti",
+          "startFrame": 74,
+          "endFrame": 81
+        },
+        {
+          "word": "gunung",
+          "startFrame": 81,
+          "endFrame": 92
+        },
+        {
+          "word": "es",
+          "startFrame": 92,
+          "endFrame": 96
+        }
+      ]
+    },
+    {
+      "id": "w03-surface",
+      "shot": "tip",
+      "mood": "day",
+      "visualType": "stick",
+      "captionText": "Lapisan pertama, surface web.",
+      "ui": [
+        {
+          "type": "tag",
+          "text": "SURFACE WEB",
+          "color": "#22C55E",
+          "at": "surface"
+        }
+      ],
+      "expr": "happy",
+      "pose": "wave",
+      "startFrame": 206,
+      "durationInFrames": 78,
+      "audioStartFrame": 206,
+      "wordTimings": [
+        {
+          "word": "Lapisan",
+          "startFrame": 5,
+          "endFrame": 33
+        },
+        {
+          "word": "pertama,",
+          "startFrame": 33,
+          "endFrame": 43
+        },
+        {
+          "word": "surface",
+          "startFrame": 55,
+          "endFrame": 62
+        },
+        {
+          "word": "web,",
+          "startFrame": 62,
+          "endFrame": 72
+        }
+      ]
+    },
+    {
+      "id": "w04-isi",
+      "shot": "tip",
+      "mood": "day",
+      "visualType": "stick",
+      "captionText": "Semua yang bisa dicari Google. Berita, video, toko online.",
+      "ui": [
+        {
+          "type": "chips",
+          "items": [
+            {
+              "t": "📰 berita",
+              "at": "berita"
+            },
+            {
+              "t": "▶ video",
+              "at": "video"
+            },
+            {
+              "t": "🛒 toko online",
+              "at": "toko"
+            }
+          ]
+        }
+      ],
+      "expr": "happy",
+      "pose": "point",
+      "startFrame": 284,
+      "durationInFrames": 106,
+      "audioStartFrame": 284,
+      "wordTimings": [
+        {
+          "word": "semua",
+          "startFrame": 4,
+          "endFrame": 14
+        },
+        {
+          "word": "yang",
+          "startFrame": 14,
+          "endFrame": 21
+        },
+        {
+          "word": "bisa",
+          "startFrame": 21,
+          "endFrame": 26
+        },
+        {
+          "word": "dicari",
+          "startFrame": 26,
+          "endFrame": 35
+        },
+        {
+          "word": "Google,",
+          "startFrame": 35,
+          "endFrame": 45
+        },
+        {
+          "word": "berita,",
+          "startFrame": 52,
+          "endFrame": 67
+        },
+        {
+          "word": "video,",
+          "startFrame": 77,
+          "endFrame": 84
+        },
+        {
+          "word": "toko",
+          "startFrame": 95,
+          "endFrame": 100
+        },
+        {
+          "word": "online",
+          "startFrame": 100,
+          "endFrame": 106
+        }
+      ]
+    },
+    {
+      "id": "w05-deep",
+      "shot": "dive",
+      "mood": "water",
+      "visualType": "stick",
+      "captionText": "Tapi turun sedikit, kamu masuk deep web.",
+      "ui": [
+        {
+          "type": "tag",
+          "text": "DEEP WEB",
+          "color": "#38BDF8",
+          "at": "deep"
+        }
+      ],
+      "expr": "worried",
+      "pose": "swim",
+      "startFrame": 390,
+      "durationInFrames": 86,
+      "audioStartFrame": 390,
+      "wordTimings": [
+        {
+          "word": "Tapi",
+          "startFrame": 4,
+          "endFrame": 31
+        },
+        {
+          "word": "turun",
+          "startFrame": 31,
+          "endFrame": 41
+        },
+        {
+          "word": "sedikit,",
+          "startFrame": 41,
+          "endFrame": 51
+        },
+        {
+          "word": "kamu",
+          "startFrame": 61,
+          "endFrame": 65
+        },
+        {
+          "word": "masuk",
+          "startFrame": 65,
+          "endFrame": 74
+        },
+        {
+          "word": "deep",
+          "startFrame": 74,
+          "endFrame": 82
+        },
+        {
+          "word": "web",
+          "startFrame": 82,
+          "endFrame": 86
+        }
+      ]
+    },
+    {
+      "id": "w06-seram",
+      "shot": "face",
+      "mood": "water",
+      "visualType": "stick",
+      "captionText": "Kedengarannya seram? Padahal kamu ke sana setiap hari.",
+      "ui": [
+        {
+          "type": "mark",
+          "text": "?",
+          "at": "seram"
+        }
+      ],
+      "expr": "scared",
+      "expr2": {
+        "expr": "smug",
+        "at": "padahal"
+      },
+      "startFrame": 476,
+      "durationInFrames": 95,
+      "audioStartFrame": 476,
+      "wordTimings": [
+        {
+          "word": "Kedengarannya",
+          "startFrame": 5,
+          "endFrame": 33
+        },
+        {
+          "word": "seram,",
+          "startFrame": 33,
+          "endFrame": 45
+        },
+        {
+          "word": "padahal",
+          "startFrame": 55,
+          "endFrame": 67
+        },
+        {
+          "word": "kamu",
+          "startFrame": 67,
+          "endFrame": 74
+        },
+        {
+          "word": "ke sana",
+          "startFrame": 74,
+          "endFrame": 84
+        },
+        {
+          "word": "setiap",
+          "startFrame": 84,
+          "endFrame": 92
+        },
+        {
+          "word": "hari",
+          "startFrame": 92,
+          "endFrame": 95
+        }
+      ]
+    },
+    {
+      "id": "w07-sandi",
+      "shot": "board",
+      "mood": "water",
+      "visualType": "stick",
+      "captionText": "Kotak emailmu, akun bankmu, kelas onlinemu. Semua terkunci kata sandi, jadi Google tidak bisa melihatnya.",
+      "ui": [
+        {
+          "type": "locks",
+          "items": [
+            {
+              "t": "Email",
+              "at": "emailmu"
+            },
+            {
+              "t": "Akun bank",
+              "at": "bankmu"
+            },
+            {
+              "t": "Kelas online",
+              "at": "kelas"
+            }
+          ],
+          "lockAt": "terkunci"
+        }
+      ],
+      "expr": "neutral",
+      "startFrame": 571,
+      "durationInFrames": 200,
+      "audioStartFrame": 571,
+      "wordTimings": [
+        {
+          "word": "Kotak",
+          "startFrame": 4,
+          "endFrame": 28
+        },
+        {
+          "word": "emailmu,",
+          "startFrame": 28,
+          "endFrame": 42
+        },
+        {
+          "word": "akun",
+          "startFrame": 52,
+          "endFrame": 58
+        },
+        {
+          "word": "bankmu,",
+          "startFrame": 58,
+          "endFrame": 70
+        },
+        {
+          "word": "kelas",
+          "startFrame": 79,
+          "endFrame": 84
+        },
+        {
+          "word": "onlinemu,",
+          "startFrame": 84,
+          "endFrame": 100
+        },
+        {
+          "word": "semua",
+          "startFrame": 109,
+          "endFrame": 119
+        },
+        {
+          "word": "terkunci",
+          "startFrame": 119,
+          "endFrame": 130
+        },
+        {
+          "word": "kata",
+          "startFrame": 130,
+          "endFrame": 138
+        },
+        {
+          "word": "sandi,",
+          "startFrame": 138,
+          "endFrame": 147
+        },
+        {
+          "word": "jadi",
+          "startFrame": 157,
+          "endFrame": 163
+        },
+        {
+          "word": "Google",
+          "startFrame": 163,
+          "endFrame": 172
+        },
+        {
+          "word": "tidak",
+          "startFrame": 172,
+          "endFrame": 179
+        },
+        {
+          "word": "bisa",
+          "startFrame": 179,
+          "endFrame": 186
+        },
+        {
+          "word": "melihatnya",
+          "startFrame": 186,
+          "endFrame": 200
+        }
+      ]
+    },
+    {
+      "id": "w08-dark",
+      "shot": "abyss",
+      "mood": "dark",
+      "visualType": "stick",
+      "captionText": "Nah, di dasar paling gelap, ada dark web.",
+      "ui": [
+        {
+          "type": "tag",
+          "text": "DARK WEB",
+          "color": "#EF4444",
+          "at": "dark"
+        }
+      ],
+      "expr": "scared",
+      "pose": "swim",
+      "startFrame": 771,
+      "durationInFrames": 78,
+      "audioStartFrame": 771,
+      "wordTimings": [
+        {
+          "word": "Nah,",
+          "startFrame": 5,
+          "endFrame": 25
+        },
+        {
+          "word": "di",
+          "startFrame": 35,
+          "endFrame": 36
+        },
+        {
+          "word": "dasar",
+          "startFrame": 36,
+          "endFrame": 43
+        },
+        {
+          "word": "paling",
+          "startFrame": 43,
+          "endFrame": 50
+        },
+        {
+          "word": "gelap",
+          "startFrame": 50,
+          "endFrame": 59
+        },
+        {
+          "word": "ada",
+          "startFrame": 59,
+          "endFrame": 68
+        },
+        {
+          "word": "dark",
+          "startFrame": 68,
+          "endFrame": 76
+        },
+        {
+          "word": "web",
+          "startFrame": 76,
+          "endFrame": 78
+        }
+      ]
+    },
+    {
+      "id": "w09-tolak",
+      "shot": "abyss",
+      "mood": "dark",
+      "visualType": "stick",
+      "captionText": "Di sini, peramban biasa tidak bisa masuk.",
+      "ui": [
+        {
+          "type": "browser",
+          "at": "peramban"
+        },
+        {
+          "type": "stamp",
+          "text": "DITOLAK",
+          "at": "tidak"
+        }
+      ],
+      "expr": "confused",
+      "startFrame": 849,
+      "durationInFrames": 71,
+      "audioStartFrame": 849,
+      "wordTimings": [
+        {
+          "word": "Di sini,",
+          "startFrame": 4,
+          "endFrame": 31
+        },
+        {
+          "word": "peramban",
+          "startFrame": 39,
+          "endFrame": 47
+        },
+        {
+          "word": "biasa",
+          "startFrame": 47,
+          "endFrame": 55
+        },
+        {
+          "word": "tidak",
+          "startFrame": 55,
+          "endFrame": 61
+        },
+        {
+          "word": "bisa",
+          "startFrame": 61,
+          "endFrame": 67
+        },
+        {
+          "word": "masuk",
+          "startFrame": 67,
+          "endFrame": 71
+        }
+      ]
+    },
+    {
+      "id": "w10-tor",
+      "shot": "relay",
+      "mood": "dark",
+      "visualType": "stick",
+      "captionText": "Kamu butuh Tor, yang melempar koneksimu lewat tiga server, berlapis-lapis seperti bawang.",
+      "ui": [
+        {
+          "type": "relays",
+          "at": "tiga"
+        },
+        {
+          "type": "onion",
+          "at": "bawang"
+        },
+        {
+          "type": "tag",
+          "text": "TOR",
+          "color": "#A855F7",
+          "at": "tor"
+        }
+      ],
+      "expr": "neutral",
+      "startFrame": 920,
+      "durationInFrames": 148,
+      "audioStartFrame": 920,
+      "wordTimings": [
+        {
+          "word": "Kamu",
+          "startFrame": 5,
+          "endFrame": 27
+        },
+        {
+          "word": "butuh",
+          "startFrame": 27,
+          "endFrame": 33
+        },
+        {
+          "word": "Tor,",
+          "startFrame": 33,
+          "endFrame": 40
+        },
+        {
+          "word": "yang",
+          "startFrame": 51,
+          "endFrame": 56
+        },
+        {
+          "word": "melempar",
+          "startFrame": 56,
+          "endFrame": 66
+        },
+        {
+          "word": "koneksimu",
+          "startFrame": 66,
+          "endFrame": 82
+        },
+        {
+          "word": "lewat",
+          "startFrame": 82,
+          "endFrame": 87
+        },
+        {
+          "word": "tiga",
+          "startFrame": 87,
+          "endFrame": 92
+        },
+        {
+          "word": "server,",
+          "startFrame": 92,
+          "endFrame": 102
+        },
+        {
+          "word": "berlapis-lapis",
+          "startFrame": 113,
+          "endFrame": 132
+        },
+        {
+          "word": "seperti",
+          "startFrame": 132,
+          "endFrame": 138
+        },
+        {
+          "word": "bawang",
+          "startFrame": 138,
+          "endFrame": 148
+        }
+      ]
+    },
+    {
+      "id": "w11-onion",
+      "shot": "abyss",
+      "mood": "dark",
+      "visualType": "stick",
+      "captionText": "Alamatnya pun aneh, berakhiran titik onion.",
+      "ui": [
+        {
+          "type": "address",
+          "at": "alamatnya",
+          "hiAt": "onion"
+        }
+      ],
+      "expr": "squint",
+      "startFrame": 1068,
+      "durationInFrames": 84,
+      "audioStartFrame": 1068,
+      "wordTimings": [
+        {
+          "word": "Alamatnya",
+          "startFrame": 4,
+          "endFrame": 35
+        },
+        {
+          "word": "pun",
+          "startFrame": 35,
+          "endFrame": 38
+        },
+        {
+          "word": "aneh,",
+          "startFrame": 38,
+          "endFrame": 49
+        },
+        {
+          "word": "berakhiran",
+          "startFrame": 59,
+          "endFrame": 72
+        },
+        {
+          "word": "titik",
+          "startFrame": 72,
+          "endFrame": 81
+        },
+        {
+          "word": "onion",
+          "startFrame": 81,
+          "endFrame": 84
+        }
+      ]
+    },
+    {
+      "id": "w12-jahat",
+      "shot": "hoods",
+      "mood": "danger",
+      "visualType": "stick",
+      "captionText": "Memang, banyak kejahatan bersembunyi di sini.",
+      "ui": [
+        {
+          "type": "tag",
+          "text": "⚠ BERBAHAYA",
+          "color": "#EF4444",
+          "at": "kejahatan"
+        }
+      ],
+      "expr": "scared",
+      "startFrame": 1152,
+      "durationInFrames": 81,
+      "audioStartFrame": 1152,
+      "wordTimings": [
+        {
+          "word": "Memang,",
+          "startFrame": 5,
+          "endFrame": 35
+        },
+        {
+          "word": "banyak",
+          "startFrame": 41,
+          "endFrame": 50
+        },
+        {
+          "word": "kejahatan",
+          "startFrame": 50,
+          "endFrame": 62
+        },
+        {
+          "word": "bersembunyi",
+          "startFrame": 62,
+          "endFrame": 76
+        },
+        {
+          "word": "di sini",
+          "startFrame": 76,
+          "endFrame": 81
+        }
+      ]
+    },
+    {
+      "id": "w13-navy",
+      "shot": "lab",
+      "mood": "indoor",
+      "visualType": "stick",
+      "captionText": "Tapi tunggu. Teknologi ini justru lahir dari laboratorium Angkatan Laut Amerika.",
+      "transitionIn": "flash",
+      "energy": "T3",
+      "ui": [
+        {
+          "type": "tag",
+          "text": "U.S. NAVAL RESEARCH LAB",
+          "color": "#1D3A5F",
+          "at": "laboratorium"
+        }
+      ],
+      "expr": "shock",
+      "startFrame": 1233,
+      "durationInFrames": 132,
+      "audioStartFrame": 1233,
+      "wordTimings": [
+        {
+          "word": "Tapi",
+          "startFrame": 5,
+          "endFrame": 24
+        },
+        {
+          "word": "tunggu,",
+          "startFrame": 24,
+          "endFrame": 34
+        },
+        {
+          "word": "teknologi",
+          "startFrame": 46,
+          "endFrame": 59
+        },
+        {
+          "word": "ini",
+          "startFrame": 59,
+          "endFrame": 62
+        },
+        {
+          "word": "justru",
+          "startFrame": 62,
+          "endFrame": 73
+        },
+        {
+          "word": "lahir",
+          "startFrame": 73,
+          "endFrame": 82
+        },
+        {
+          "word": "dari",
+          "startFrame": 82,
+          "endFrame": 88
+        },
+        {
+          "word": "laboratorium",
+          "startFrame": 88,
+          "endFrame": 104
+        },
+        {
+          "word": "Angkatan",
+          "startFrame": 104,
+          "endFrame": 119
+        },
+        {
+          "word": "Laut",
+          "startFrame": 119,
+          "endFrame": 122
+        },
+        {
+          "word": "Amerika",
+          "startFrame": 122,
+          "endFrame": 132
+        }
+      ]
+    },
+    {
+      "id": "w14-bbc",
+      "shot": "news",
+      "mood": "indoor",
+      "visualType": "stick",
+      "captionText": "Dan BBC punya situs dark web sendiri, supaya beritanya tetap bisa dibaca di negara yang menyensornya.",
+      "ui": [
+        {
+          "type": "yearCard",
+          "year": "2019",
+          "chip": "BBC .onion",
+          "at": "bbc"
+        },
+        {
+          "type": "cross",
+          "at": "menyensornya"
+        }
+      ],
+      "expr": "happy",
+      "pose": "point",
+      "startFrame": 1365,
+      "durationInFrames": 173,
+      "audioStartFrame": 1365,
+      "wordTimings": [
+        {
+          "word": "Dan",
+          "startFrame": 5,
+          "endFrame": 28
+        },
+        {
+          "word": "BBC",
+          "startFrame": 28,
+          "endFrame": 37
+        },
+        {
+          "word": "punya",
+          "startFrame": 37,
+          "endFrame": 56
+        },
+        {
+          "word": "situs",
+          "startFrame": 56,
+          "endFrame": 63
+        },
+        {
+          "word": "dark",
+          "startFrame": 63,
+          "endFrame": 68
+        },
+        {
+          "word": "web",
+          "startFrame": 68,
+          "endFrame": 74
+        },
+        {
+          "word": "sendiri,",
+          "startFrame": 74,
+          "endFrame": 84
+        },
+        {
+          "word": "supaya",
+          "startFrame": 92,
+          "endFrame": 106
+        },
+        {
+          "word": "beritanya",
+          "startFrame": 106,
+          "endFrame": 119
+        },
+        {
+          "word": "tetap",
+          "startFrame": 119,
+          "endFrame": 128
+        },
+        {
+          "word": "bisa",
+          "startFrame": 128,
+          "endFrame": 131
+        },
+        {
+          "word": "dibaca",
+          "startFrame": 131,
+          "endFrame": 142
+        },
+        {
+          "word": "di",
+          "startFrame": 142,
+          "endFrame": 146
+        },
+        {
+          "word": "negara",
+          "startFrame": 146,
+          "endFrame": 155
+        },
+        {
+          "word": "yang",
+          "startFrame": 155,
+          "endFrame": 160
+        },
+        {
+          "word": "menyensornya",
+          "startFrame": 160,
+          "endFrame": 173
+        }
+      ]
+    },
+    {
+      "id": "w15-moral",
+      "shot": "split",
+      "mood": "dusk",
+      "visualType": "stick",
+      "captionText": "Jadi yang gelap belum tentu jahat. Yang terang juga belum tentu aman.",
+      "ui": [
+        {
+          "type": "stamp",
+          "text": "BELUM TENTU JAHAT",
+          "at": "jahat"
+        },
+        {
+          "type": "stamp2",
+          "text": "BELUM TENTU AMAN",
+          "at": "aman"
+        }
+      ],
+      "expr": "smug",
+      "energy": "T2",
+      "startFrame": 1538,
+      "durationInFrames": 141,
+      "audioStartFrame": 1538,
+      "wordTimings": [
+        {
+          "word": "Jadi,",
+          "startFrame": 5,
+          "endFrame": 30
+        },
+        {
+          "word": "yang",
+          "startFrame": 43,
+          "endFrame": 44
+        },
+        {
+          "word": "gelap",
+          "startFrame": 44,
+          "endFrame": 51
+        },
+        {
+          "word": "belum",
+          "startFrame": 51,
+          "endFrame": 56
+        },
+        {
+          "word": "tentu",
+          "startFrame": 56,
+          "endFrame": 62
+        },
+        {
+          "word": "jahat,",
+          "startFrame": 62,
+          "endFrame": 74
+        },
+        {
+          "word": "yang",
+          "startFrame": 81,
+          "endFrame": 87
+        },
+        {
+          "word": "terang",
+          "startFrame": 87,
+          "endFrame": 97
+        },
+        {
+          "word": "juga",
+          "startFrame": 97,
+          "endFrame": 110
+        },
+        {
+          "word": "belum",
+          "startFrame": 110,
+          "endFrame": 117
+        },
+        {
+          "word": "tentu",
+          "startFrame": 117,
+          "endFrame": 125
+        },
+        {
+          "word": "aman",
+          "startFrame": 125,
+          "endFrame": 132
+        }
+      ]
+    },
+    {
+      "id": "w16-cta",
+      "shot": "tip",
+      "mood": "day",
+      "visualType": "stick",
+      "captionText": "Pencet tombol ikuti buat tambah wawasan bareng Cetakinds.",
+      "endcard": true,
+      "expr": "happy",
+      "pose": "wave",
+      "startFrame": 1679,
+      "durationInFrames": 81,
+      "audioStartFrame": 1679,
+      "wordTimings": [
+        {
+          "word": "Pencet",
+          "startFrame": 5,
+          "endFrame": 14
+        },
+        {
+          "word": "tombol",
+          "startFrame": 14,
+          "endFrame": 21
+        },
+        {
+          "word": "ikuti",
+          "startFrame": 21,
+          "endFrame": 31
+        },
+        {
+          "word": "buat",
+          "startFrame": 31,
+          "endFrame": 39
+        },
+        {
+          "word": "tambah",
+          "startFrame": 39,
+          "endFrame": 48
+        },
+        {
+          "word": "wawasan",
+          "startFrame": 48,
+          "endFrame": 59
+        },
+        {
+          "word": "bareng",
+          "startFrame": 59,
+          "endFrame": 69
+        },
+        {
+          "word": "Cetakinds",
+          "startFrame": 69,
+          "endFrame": 81
+        }
+      ]
+    },
+    {
+      "id": "w17-loop",
+      "shot": "phone",
+      "mood": "day",
+      "visualType": "stick",
+      "captionText": "Dan lain kali kamu buka Google, ingat.",
+      "ui": [
+        {
+          "type": "search",
+          "at": "google"
+        }
+      ],
+      "expr": "neutral",
+      "loop": true,
+      "startFrame": 1760,
+      "durationInFrames": 113,
+      "audioStartFrame": 1760,
+      "wordTimings": [
+        {
+          "word": "Dan",
+          "startFrame": 5,
+          "endFrame": 34
+        },
+        {
+          "word": "lain",
+          "startFrame": 34,
+          "endFrame": 41
+        },
+        {
+          "word": "kali",
+          "startFrame": 41,
+          "endFrame": 48
+        },
+        {
+          "word": "kamu",
+          "startFrame": 48,
+          "endFrame": 54
+        },
+        {
+          "word": "buka",
+          "startFrame": 54,
+          "endFrame": 62
+        },
+        {
+          "word": "Google,",
+          "startFrame": 62,
+          "endFrame": 72
+        },
+        {
+          "word": "ingat",
+          "startFrame": 81,
+          "endFrame": 95
+        }
+      ]
+    }
+  ],
+  "highlightScenes": [],
+  "sources": [
+    {
+      "short": "Britannica",
+      "year": "",
+      "full": "deep Web — Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/technology/deep-Web",
+      "claim": "Hanya sekitar 4 persen konten online yang bisa diakses bebas (surface web); sisanya deep web",
+      "scenes": [
+        "w01-hook",
+        "w02-gunung"
+      ]
+    },
+    {
+      "short": "Kaspersky",
+      "year": "",
+      "full": "Darknet, dark web, deep web, and surface web — what's the difference? — Kaspersky Daily (Leonid Grustniy, 1 Feb 2021)",
+      "url": "https://www.kaspersky.com/blog/deep-web-dark-web-darknet-surface-web-difference/38623",
+      "claim": "Surface web = bisa diindeks mesin pencari; deep web = halaman yang tidak bisa diindeks, mis. butuh kata sandi atau langganan",
+      "scenes": [
+        "w04-isi",
+        "w07-sandi"
+      ]
+    },
+    {
+      "short": "Tor Project",
+      "year": "",
+      "full": "What Tor is, how it works — Tor Project Support; Tor Browser Manual",
+      "url": "https://support.torproject.org/about-tor/how-tor-works/overview/",
+      "claim": "Tor melewatkan lalu lintas lewat tiga relay dengan enkripsi berlapis; onion services (.onion)",
+      "scenes": [
+        "w10-tor",
+        "w11-onion"
+      ]
+    },
+    {
+      "short": "Tor Project FAQ",
+      "year": "",
+      "full": "Tor Project FAQ (arsip) — Tor lahir dari proyek onion routing Naval Research Lab",
+      "url": "https://archive.torproject.org/websites/support.torproject.org/about/",
+      "claim": "Tor lahir dari proyek onion routing U.S. Naval Research Laboratory",
+      "scenes": [
+        "w13-navy"
+      ]
+    },
+    {
+      "short": "NPR",
+      "year": "",
+      "full": "BBC Launches Tor Mirror Site To Thwart Media Censorship — NPR (24 Okt 2019)",
+      "url": "https://www.npr.org/2019/10/24/773060596/bbc-launches-tor-mirror-site-to-thwart-media-censorship",
+      "claim": "BBC meluncurkan situs Tor (.onion) untuk pembaca di negara yang menyensor",
+      "scenes": [
+        "w14-bbc"
+      ]
+    }
+  ],
+  "disclaimer": null,
+  "watermark": {
+    "file": "brand/watermark.png",
+    "pos": "bottom",
+    "width": 0.11,
+    "opacity": 0.9
+  },
+  "look": "stick",
+  "musicPath": "weblayers/music.wav",
+  "musicVolume": 0.1
+}

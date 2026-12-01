@@ -93,6 +93,18 @@ Kepala Divisi + 6 agen dari `reditor lapor`, dan 30 baris terakhir `out/*.log`. 
 `reditor kantor status`. Server bind `0.0.0.0` (bisa dibuka dari perangkat lain di WiFi yang sama);
 `REDITOR_WEBUI_HOST=127.0.0.1 reditor kantor` untuk membatasi ke HP ini saja.
 
+### Antarmuka web & alat lain
+| Perintah | Fungsi | Port |
+|---|---|---|
+| `reditor web` | Web UI: unggah bahan, chat Claude (`claude -p`, sesi dilanjutkan), pratinjau `studio/out/` | **8787** (`REDITOR_WEB_PORT`) |
+| `reditor kantor` | WebUI Process Monitor (status aset, proses, pipeline agen, log) | **5173** (`REDITOR_WEBUI_PORT`) |
+| `reditor yt cek\|cari\|channel\|retensi` | data YouTube (kunci `YOUTUBE_KEY` di `~/.config/reditor/keys`); `channel` → `kantor/channel.json` | – |
+| `reditor stick …` | Stick Explainer: video baru cukup manifest (build/still/thumb/render) | – |
+| `reditor fx list\|coba` | efek ala CapCut lewat `edit.json` | – |
+| `reditor stok cari\|ambil\|kredit` | footage stok Pixabay/Pexels (kredit di `raw-footage/.kredit.json`) | – |
+
+Port tidak bentrok: Web UI 8787, monitor 5173. Keduanya bisa jalan bersamaan.
+
 ### graphify
 Peta kode `bin/`, `editor/`, `studio/`, `kantor/` (AST, offline, tanpa API key): `reditor graph` atau `/graph` di
 `reditor multi`. Claude wajib mengecek peta ini (`graphify explain`, `graphify path`) sebelum mengubah kode.

@@ -60,7 +60,7 @@ def main():
     out = a.out or a.clip
     W, H = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                                     "stream=width,height", "-of", "csv=p=0:s=x", orig],
-                                   capture_output=True, text=True).stdout.strip().split("x"))
+                                   capture_output=True, text=True).stdout.strip().split("x")[:2])  # ffprobe 9: "1080x1440x"
     w2, h2 = W // 2, H // 2
     ell = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))  # setara ellipse15 di 1/1 resolusi
     cache = {}

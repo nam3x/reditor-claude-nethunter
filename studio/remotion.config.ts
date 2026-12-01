@@ -26,13 +26,14 @@ Config.setChromiumOpenGlRenderer((env.REDITOR_GL as 'swangle' | 'angle' | 'egl' 
 // 3) HP punya RAM terbatas: concurrency kecil, JPEG frame (lebih ringan dari PNG).
 Config.setConcurrency(Number(env.REDITOR_CONCURRENCY || 2));
 Config.setVideoImageFormat('jpeg');
-Config.setJpegQuality(Number(env.REDITOR_JPEG_QUALITY || 88));
+Config.setJpegQuality(Number(env.REDITOR_JPEG_QUALITY || 95));
 Config.setOverwriteOutput(true);
 
-// 4) Encoding: H.264 + AAC, CRF moderat (cukup tajam untuk Shorts/YouTube).
+// 4) Encoding: H.264 + AAC, CRF 18 + BT.709 (warna konsisten di HP/YouTube/TikTok). Lihat references/visual-tajam.md.
 Config.setCodec('h264');
-Config.setCrf(Number(env.REDITOR_CRF || 20));
+Config.setCrf(Number(env.REDITOR_CRF || 18));
 Config.setPixelFormat('yuv420p');
+Config.setColorSpace('bt709');
 
 // 5) Timeout lebih panjang: CPU HP lambat saat frame pertama / adegan 3D.
 Config.setDelayRenderTimeoutInMilliseconds(Number(env.REDITOR_TIMEOUT_MS || 120000));

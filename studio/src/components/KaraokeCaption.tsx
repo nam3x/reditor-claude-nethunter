@@ -31,7 +31,7 @@ function groupLines(words: WordTiming[]) {
   return pages;
 }
 
-export const KaraokeCaption: React.FC<{ words: WordTiming[] }> = ({ words }) => {
+export const KaraokeCaption: React.FC<{ words: WordTiming[]; accent?: string; backdrop?: boolean }> = ({ words, accent, backdrop }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const isVertical = height > width;
@@ -56,9 +56,9 @@ export const KaraokeCaption: React.FC<{ words: WordTiming[] }> = ({ words }) => 
         pointerEvents: 'none',
       }}
     >
-      <div style={{ transform: `scale(${0.92 + pop * 0.08})`, opacity: pop, textAlign: 'center' }}>
+      <div style={{ transform: `scale(${0.92 + pop * 0.08})`, opacity: pop, textAlign: 'center', ...(backdrop ? { background: 'rgba(8,10,16,0.55)', padding: '8px 30px', borderRadius: 18 } : {}) }}>
         {page.map((line, li) => (
-          <div key={li} style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'nowrap' }}>
+          <div key={li} style={{ display: 'flex', justifyContent: 'center', gap: theme.look === 'blueprint' ? 30 : theme.look === 'kraft' ? 26 : 16, flexWrap: 'nowrap' }}>
             {line.map((w, wi) => {
               const active = frame >= w.startFrame && frame < Math.max(w.endFrame, w.startFrame + 3);
               const past = frame >= w.endFrame;
@@ -71,7 +71,7 @@ export const KaraokeCaption: React.FC<{ words: WordTiming[] }> = ({ words }) => 
                     fontWeight: 800,
                     fontSize: isVertical ? 64 : 56,
                     lineHeight: 1.25,
-                    color: active ? theme.colors.accentHighlight : past ? theme.colors.textPrimary : 'rgba(248,250,252,0.55)',
+                    color: active ? (accent ?? theme.colors.accentHighlight) : past ? theme.colors.textPrimary : 'rgba(248,250,252,0.55)',
                     WebkitTextStroke: '2px rgba(0,0,0,0.55)',
                     paintOrder: 'stroke fill',
                     textShadow: '0 4px 18px rgba(0,0,0,0.6)',

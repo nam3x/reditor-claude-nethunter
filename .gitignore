@@ -38,9 +38,13 @@ plan.json
 # kantor: laporan agen berubah tiap kerja (jangan bikin working tree kotor)
 kantor/laporan.json
 kantor/laporan.json.tmp
+kantor/channel.json
 kantor/src/
 kantor/node_modules/
 
 # hasil pra-produksi Gemini (naskah pribadi)
 naskah/*
 !naskah/README.md
+
+# antarmuka web lokal (token, sesi, riwayat chat)
+.reditor-web/

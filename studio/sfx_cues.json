@@ -1,0 +1,95 @@
+{
+ "sfx": [
+  {
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "t": 0.0,
+   "db": -14
+  },
+  {
+   "file": "VFX/sfx/stamp.wav",
+   "t": 2.0,
+   "db": -6
+  },
+  {
+   "file": "VFX/sfx/stamp.wav",
+   "t": 3.733,
+   "db": -4
+  },
+  {
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "t": 5.3,
+   "db": -12
+  },
+  {
+   "file": "VFX/sfx/impact_low.wav",
+   "t": 6.833,
+   "db": -7
+  },
+  {
+   "file": "VFX/sfx/swish.wav",
+   "t": 7.767,
+   "db": -6
+  },
+  {
+   "file": "VFX/sfx/pop.wav",
+   "t": 8.2,
+   "db": -9
+  },
+  {
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "t": 9.3,
+   "db": -14
+  },
+  {
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "t": 13.133,
+   "db": -14
+  },
+  {
+   "file": "VFX/sfx/pop.wav",
+   "t": 15.967,
+   "db": -8
+  },
+  {
+   "file": "VFX/sfx/pop.wav",
+   "t": 16.867,
+   "db": -11
+  },
+  {
+   "file": "VFX/sfx/pop.wav",
+   "t": 17.533,
+   "db": -11
+  },
+  {
+   "file": "VFX/sfx/pop.wav",
+   "t": 18.233,
+   "db": -11
+  },
+  {
+   "file": "VFX/sfx/ding.wav",
+   "t": 19.2,
+   "db": -10
+  },
+  {
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "t": 19.3,
+   "db": -14
+  },
+  {
+   "file": "VFX/sfx/click.wav",
+   "t": 20.933,
+   "db": -12
+  },
+  {
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "t": 22.867,
+   "db": -14
+  },
+  {
+   "file": "VFX/sfx/stamp.wav",
+   "t": 28.667,
+   "db": -4
+  }
+ ],
+ "musicMute": []
+}
