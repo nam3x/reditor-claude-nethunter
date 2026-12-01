@@ -2,27 +2,18 @@
 // mesin tik & telegraf digambar dengan kode. Proyek 03 "keyboard QWERTY".
 // Data kata: src/arsip/kb03.json (editor/align_naskah.py, dari VO olahan). Audio di-mux terpisah.
 import React from 'react';
-import { AbsoluteFill, Easing, interpolate, random, Sequence, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Easing, interpolate, random, useCurrentFrame } from 'remotion';
 import data from './kb03.json';
+import { clamp, eOut, FONT, Scenes, sec, SourceChip, useSp, WordCaption, type WordsData } from '../kit';
 
-const D = data as { fps: number; total: number; words: { w: string; s: number; e: number }[] };
+const D = data as WordsData;
 export const ARSIP_TOTAL = D.total;
 
-const FONT = 'Inter, sans-serif';
 const MONO = '"DejaVu Sans Mono", monospace';
 const PAPER = '#E9DCC0';
 const INK = '#2B2118';
 const BROWN = '#6B4F2E';
 const STAMP = '#B0302A';
-const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
-const eOut = Easing.out(Easing.cubic);
-const sec = (s: number) => Math.round(s * 30);
-
-const useSp = (from: number, damping = 14) => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  return spring({ frame: f - from, fps, config: { damping, stiffness: 180 } });
-};
 
 // ------------------------------------------------------------- lapisan kertas & film
 const Paper: React.FC<{ color?: number }> = ({ color = 0 }) => (
@@ -57,28 +48,6 @@ const Film: React.FC<{ strength?: number }> = ({ strength = 1 }) => {
 };
 
 // ------------------------------------------------------------- takarir satu kata
-const Caption: React.FC = () => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const W = D.words;
-  let idx = -1;
-  for (let i = 0; i < W.length; i++) {
-    const end = i + 1 < W.length ? Math.min(W[i + 1].s, W[i].e + 10) : W[i].e + 8;
-    if (f >= W[i].s && f < end) idx = i;
-  }
-  if (idx < 0) return null;
-  const w = W[idx];
-  const text = w.w.replace(/[.,:?!"]+$/g, '').replace(/^"/, '');
-  const sp = spring({ frame: f - w.s, fps, config: { damping: 13, stiffness: 260 } });
-  return (
-    <div style={{
-      position: 'absolute', top: 1360, left: 0, width: 1080, textAlign: 'center', fontFamily: FONT, fontWeight: 800,
-      fontSize: text.length > 10 ? 96 : 116, color: '#FFF6E2', WebkitTextStroke: `16px ${INK}`, paintOrder: 'stroke fill',
-      transform: `scale(${interpolate(sp, [0, 1], [0.72, 1])})`, textShadow: '0 6px 16px rgba(40,25,10,0.5)',
-    }}>{text}</div>
-  );
-};
-
 // ------------------------------------------------------------- elemen
 const ROWS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
 
@@ -384,16 +353,6 @@ const SceneFollow: React.FC<{ tap: number }> = ({ tap }) => {
   );
 };
 
-const Chip: React.FC<{ text: string; from: number; dur: number }> = ({ text, from, dur }) => {
-  const f = useCurrentFrame();
-  const op = interpolate(f, [from, from + 8, from + dur - 8, from + dur], [0, 1, 1, 0], clamp);
-  if (op <= 0) return null;
-  return (
-    <div style={{ position: 'absolute', top: 1570, left: 540, transform: 'translateX(-50%)', opacity: op, background: 'rgba(43,33,24,0.82)',
-      color: '#F3E7D3', fontFamily: 'Poppins, Inter, sans-serif', fontWeight: 700, fontSize: 30, padding: '10px 24px', borderRadius: 999, whiteSpace: 'nowrap' }}>{text}</div>
-  );
-};
-
 // ------------------------------------------------------------- susunan
 type Sc = { from: number; to: number; el: (dur: number) => React.ReactNode };
 const SCENES: Sc[] = [
@@ -415,21 +374,12 @@ export const ArsipSepia: React.FC = () => {
   const modern = f >= sec(27.83) + 14 && f < sec(32.47);
   return (
     <AbsoluteFill style={{ background: PAPER }}>
-      {SCENES.map((s, i) => (
-        <Sequence key={i} from={s.from} durationInFrames={Math.max(1, s.to - s.from)} layout="none">
-          <AbsoluteFill>{s.el(s.to - s.from)}</AbsoluteFill>
-        </Sequence>
-      ))}
-      {SCENES.slice(1).map((s, i) => {
-        const o = interpolate(f, [s.from - 1, s.from, s.from + 5], [0, 0.45, 0], clamp);
-        return o > 0 ? <AbsoluteFill key={i} style={{ background: '#FFF6E2', opacity: o }} /> : null;
-      })}
+      <Scenes scenes={SCENES.map((s) => ({ a: s.from / 30, b: s.to / 30, el: s.el }))} flash="#FFF6E2" flashOpacity={0.45} />
       <Film strength={modern ? 0.3 : 1} />
-      <Caption />
-      <Chip text="Sumber: Yasuoka & Yasuoka, ZINBUN No.42 (2009/2010)" from={sec(5.37)} dur={sec(4.2)} />
-      <Chip text="Kyoto University · Kyoto University of Foreign Studies" from={sec(15.23)} dur={sec(4.8)} />
-      <Chip text="Sumber: Yasuoka & Yasuoka, On the Prehistory of QWERTY" from={sec(20.03)} dur={sec(7.8)} />
-      <div style={{ position: 'absolute', right: 40, bottom: 50, color: INK, opacity: 0.55, fontFamily: FONT, fontWeight: 800, fontSize: 34 }}>cetakinds</div>
+      <WordCaption data={D} top={1360} color="#FFF6E2" strokeColor={INK} shadow="0 6px 16px rgba(40,25,10,0.5)" />
+      <SourceChip text="Sumber: Yasuoka & Yasuoka, ZINBUN No.42 (2009/2010)" from={sec(5.37)} dur={sec(4.2)} top={1570} bg="rgba(43,33,24,0.82)" fg="#F3E7D3" />
+      <SourceChip text="Kyoto University · Kyoto University of Foreign Studies" from={sec(15.23)} dur={sec(4.8)} top={1570} bg="rgba(43,33,24,0.82)" fg="#F3E7D3" />
+      <SourceChip text="Sumber: Yasuoka & Yasuoka, On the Prehistory of QWERTY" from={sec(20.03)} dur={sec(7.8)} top={1570} bg="rgba(43,33,24,0.82)" fg="#F3E7D3" />
     </AbsoluteFill>
   );
 };

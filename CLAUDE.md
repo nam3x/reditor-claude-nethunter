@@ -7,6 +7,15 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
   (edit raw footage, motion graphic, takarir, VFX, render). Aturan kerasnya (Gerbang Aset, VO boleh diolah tempo/intonasinya asal tetap sinkron dan file asli tidak ditimpa,
   Sumber Fakta, loudness) tidak boleh dilanggar.
 - CLI satu pintu: `bin/reditor` (`reditor help`). Mulai dengan `reditor doctor` bila ada error lingkungan.
+- **Alur baku Shorts: `docs/alur-produksi.md`.** Satu video = `studio/projects/<slug>/manifest.json` → `reditor produksi <slug>`
+  → tepat satu file `out/<slug>.mp4` (+ `-seo.json/.md`, `-qc.json`). Jangan membuat skrip mix/render per proyek; perbaiki
+  `editor/produksi.py` / `editor/mix_audio.py` / `studio/src/kit` bila perlu. QC harus lulus sebelum diserahkan.
+- Audio: standar `references/audio-mix.md` (VO jernih, musik carving 1,5–4 kHz + ducking halus, −14 LUFS / −1 dBTP).
+- **Tanpa watermark** di video. Logo hanya di kartu CTA/end card.
+- Gaya referensi aktif: `referensi/active-style.json` (dibuat `reditor belajar "<link|playlist|channel|topik>" --aktifkan`;
+  bawaan `referensi/cetakinds-base-style.md`). Naskah & animasi meniru POLA-nya (ritme, struktur hook), bukan isinya.
+- Data channel: `reditor channel sync` → `kantor/yt-channel-data.json` + `kantor/yt-channel-brief.md`. Untuk tiap video
+  baru tulis di manifest `seo`: 5 judul high-CTR, konsep thumbnail, evaluasi hook 3 dtk, deskripsi & tag, sesuai pola di brief.
 - Folder input pengguna: `raw-footage/`, `referensi/`, `VO/`, `Musik/`, `VFX/`. Jangan commit media pengguna.
 - Tiga alur: `reditor edit` (ffmpeg, footage + VO), `reditor shorts` (Shorts sinkron beat dari footage + musik,
   aturan dari skill video-editor-shorts di `references/shorts-beat.md`), dan `studio/` Remotion (motion graphic).
@@ -15,13 +24,15 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
 - Permintaan channel (ide, niche, naskah, editing, VFX, SFX) → `references/tim-agen.md`; musik/SFX/mix → `references/sfx-spesialis.md`.
 - Setelah naskah voiceover selesai: berhenti, tunggu VO pengguna.
 - **Kepala Divisi** (`kepala`) memegang kemauan pengguna: menerjemahkannya jadi arahan (`reditor lapor kepala ... --arahan ...`), membagi tugas, dan memeriksa tiap serah terima. Tiap agen membaca `reditor lapor --lihat-arahan` sebelum mulai.
-- Selesai tiap agen: `reditor lapor <kepala|ide|niche|naskah|editor|vfx|sfx> "ringkasan" ...` (tersimpan di `kantor/laporan.json`).
+- Selesai tiap agen: `reditor lapor <kepala|ide|niche|naskah|editor|vfx|sfx> "ringkasan" --status jalan|selesai|gagal`
+  (tersimpan di `kantor/laporan.json`, tampil di WebUI `reditor kantor`).
 - **Claude Code mengerjakan semua agen.** Gemini tidak dijalankan dari terminal (jangan pasang Gemini CLI, jangan minta API key).
   Untuk riset di aplikasi Gemini, buatkan prompt siap salin (`reditor multi` → `/prompt`); jawabannya masuk lewat `/tempel`.
 - `naskah/brief-produksi.md` (dari Claude atau tempelan Gemini) adalah bahan: fakta di dalamnya dicek ulang ke sumber sebelum tampil di video.
-- `kantor/` = Python stdlib: `multi_tui.py` (terminal `reditor multi`) (WebUI Process Monitor `webui.py` sudah dihapus). `kantor/LICENSE` (kredit Maliki Saputra) wajib dipertahankan.
+- `kantor/` = Python stdlib: `multi_tui.py` (terminal `reditor multi`), `webui.py` (pantau & kendali `reditor kantor`, port 5173,
+  token di `.reditor-work/webui.token`), `yt_reference_learner.py`, `youtube_channel.py`. `kantor/LICENSE` (kredit Maliki Saputra) wajib dipertahankan.
 
-- Antarmuka web lokal: `reditor web` (`web/server.py` stdlib + `web/index.html`, port 8787, token di `.reditor-web/token`);
+- Antarmuka web lokal: `reditor web` (`web/server.py` stdlib + `web/index.html`, port 8787, token di `.reditor-web/token`; beda dengan WebUI `reditor kantor` port 5173);
   Pesan dari web dijalankan sebagai `claude -p` di folder ini: pengguna tidak bisa menjawab prompt izin/AskUserQuestion,
   jadi tulis pilihan bernomor di jawaban. Hasil di `studio/out/` otomatis tampil di tab Pratinjau.
 

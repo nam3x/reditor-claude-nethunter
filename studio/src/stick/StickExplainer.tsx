@@ -567,11 +567,6 @@ export const StickExplainer: React.FC = () => {
           <Caption words={sc.wordTimings} />
         </Sequence>
       ))}
-      {!isEnd ? (
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 1545 - 18, textAlign: 'center', fontFamily: POP, fontWeight: 800, fontSize: 30, letterSpacing: 1, color: 'rgba(255,255,255,0.85)', textShadow: '0 2px 6px rgba(0,0,0,0.6)' }}>
-          cetakinds
-        </div>
-      ) : null}
       {flash > 0 ? <AbsoluteFill style={{ background: `rgba(255,255,255,${flash})` }} /> : null}
       {T.audioPath ? <Audio src={staticFile(T.audioPath)} /> : null}
       {T.musicPath ? <Audio src={staticFile(T.musicPath)} volume={T.musicVolume ?? 0.1} /> : null}

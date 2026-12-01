@@ -2,9 +2,9 @@
 # sfx_qc.sh — alat SFX Spesialis (langkah 08–10 sound design). Semua offline, hanya ffmpeg.
 #
 #   sfx_qc.sh ukur <file...>              loudness I / LRA / true peak tiap file (mix atau trek terpisah)
-#   sfx_qc.sh jarak <vo> <musik> [amb]   selisih LU VO vs musik/ambience (target: musik >=18 LU, amb >=15 LU di bawah VO)
+#   sfx_qc.sh jarak <vo> <musik> [amb]   selisih LU VO vs musik (integrated) / ambience (>=15 LU). Keseimbangan saat bicara: lihat QC mix_audio.py
 #   sfx_qc.sh eq <musik_in> <musik_out> [dB]   potong pita bicara 1-4 kHz di musik (default -7 dB) + highpass 40 Hz
-#   sfx_qc.sh mix <vo> <musik> [amb] [sfx_bus] <out>   ducking musik oleh VO + loudness -14 LUFS / TP -1.5
+#   sfx_qc.sh mix <vo> <musik> [amb] [sfx_bus] <out>   = editor/mix_audio.py (carving + ducking + -14 LUFS / -1 dBTP)
 #   sfx_qc.sh hp <mix> [out]             simulasi speaker HP (mono, 500 Hz–3,5 kHz) untuk didengar
 #   sfx_qc.sh fase <mix>                 korelasi fase stereo (mendekati -1 = hilang saat mono)
 set -euo pipefail
@@ -33,7 +33,7 @@ case "$cmd" in
     vo="${1:?vo}"; mu="${2:?musik}"; am="${3:-}"
     IFS=$'\t' read -r Iv _ _ < <(ukur_satu "$vo")
     IFS=$'\t' read -r Im _ _ < <(ukur_satu "$mu")
-    awk -v v="$Iv" -v m="$Im" 'BEGIN{d=v-m; printf "VO %.1f LUFS | musik %.1f LUFS | selisih %.1f LU -> %s\n", v, m, d, (d>=18?"OK (>=18)":"TURUNKAN musik")}'
+    awk -v v="$Iv" -v m="$Im" 'BEGIN{d=v-m; printf "VO %.1f LUFS | musik %.1f LUFS | selisih %.1f LU -> %s\n", v, m, d, (d>=12?"OK (>=12 LU integrated; cek juga QC saat bicara >=15 dB)":"TURUNKAN musik")}'
     if [ -n "$am" ]; then
       IFS=$'\t' read -r Ia _ _ < <(ukur_satu "$am")
       awk -v v="$Iv" -v a="$Ia" 'BEGIN{d=v-a; printf "VO %.1f LUFS | ambience %.1f LUFS | selisih %.1f LU -> %s\n", v, a, d, (d>=15?"OK (>=15)":"TURUNKAN ambience")}'
@@ -45,15 +45,11 @@ case "$cmd" in
     echo "musik diberi ruang bicara ($g dB di ±1–4 kHz) -> $out"
     ;;
   mix)
+    # satu mixer untuk seluruh proyek: editor/mix_audio.py (VO chain, carving musik, ducking, -14 LUFS / -1 dBTP + QC)
     [ $# -ge 3 ] || { echo "pakai: sfx_qc.sh mix <vo> <musik> [amb] [sfx_bus] <out>" >&2; exit 2; }
-    args=("$@"); out="${args[-1]}"; unset 'args[-1]'
-    vo="${args[0]}"; mu="${args[1]}"; extra=("${args[@]:2}")
-    inputs=(-i "$vo" -i "$mu"); labels="[vo][mus]"; n=2
-    for x in "${extra[@]}"; do inputs+=(-i "$x"); labels+="[$n]"; n=$((n+1)); done
-    ffmpeg -v error -y "${inputs[@]}" -filter_complex \
-      "[0]asplit=2[vo][sc];[1][sc]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=350:makeup=1[mus];${labels}amix=inputs=$n:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=false" \
-      -ar 48000 "$out"
-    echo "mix -> $out"; "$0" ukur "$out"
+    args=("$@"); out="${args[-1]}"; vo="${args[0]}"; mu="${args[1]}"
+    dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$vo")
+    python3 "$(dirname "$0")/mix_audio.py" --vo "$vo" --music "$mu" --dur "$dur" --out "$out" --report "${out%.*}_qc.json"
     ;;
   hp)
     in="${1:?mix}"; out="${2:-${in%.*}_cek_hp.wav}"

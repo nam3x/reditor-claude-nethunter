@@ -33,10 +33,15 @@ Mengelola keenam agen sesuai kemauan pengguna. Tidak mengerjakan tugas agen lain
 4. **Kemauan berubah.** Pengguna mengubah keinginan di tengah jalan → perbarui arahan dengan `reditor lapor kepala ... --arahan ...`, sebutkan agen mana yang perlu mengulang.
 5. Keputusan yang memang milik pengguna (pilih ide, rekam VO, setujui mix) dicatat sebagai `--menunggu`; Kepala Divisi tidak memutuskannya sendiri kecuali pengguna menyuruh jalan langsung. Aturan 1 (berhenti setelah naskah) tetap berlaku.
 
+## Bahan wajib semua agen
+- `kantor/yt-channel-brief.md` (perbarui: `reditor channel sync`): pola judul/format yang menang vs kalah di channel sendiri, jadwal.
+- `referensi/active-style.json` + profilnya di `referensi/learned-styles/` (`reditor belajar ...`): ritme potongan, struktur hook. Tiru pola, bukan isi.
+- Alur & aturan produksi: `docs/alur-produksi.md`.
+
 ## Agen 1 · Ide
 1. Beberapa pencarian berbeda dalam satu giliran: berita terbaru, pertanyaan "kenapa / kok bisa / apakah benar", momen kalender, topik serupa di YouTube Indonesia.
 2. Saring: bisa dijelaskan dengan fakta bersumber; punya momen "ternyata" (paradoks/twist); cocok gaya Cetakinds (ekonomi & teknologi di balik barang sehari-hari, percetakan, "kok bisa").
-3. Keluaran: tabel 5 ide (judul kerja, hook satu kalimat, sumber, kenapa sekarang). Tandai 1–2 terkuat. `reditor lapor ide ... --menunggu "Pilih ide episode berikutnya"`.
+3. Keluaran: tabel 5 ide (judul kerja, hook satu kalimat, sumber, kenapa sekarang, pola video atas di brief channel yang diperluas). Tandai 1–2 terkuat. `reditor lapor ide ... --menunggu "Pilih ide episode berikutnya"`.
 
 ## Agen 2 · Niche
 1. Untuk ide terpilih, catat 5–10 video pesaing yang benar-benar dilihat: pola judul, sudut jenuh, celah (sudut lokal, perbandingan, pertanyaan belum dijawab).
@@ -47,12 +52,13 @@ Mengelola keenam agen sesuai kemauan pengguna. Tidak mengerjakan tugas agen lain
 1. Kerangka terpilih; kata kunci utama terucap di 15 detik pertama; anggaran kata = durasi × 2,9.
 2. Hanya teks dalam tanda kutip "…" yang dibaca; arahan [kurung siku] tidak dibaca. Sertakan catatan tempo untuk pengisi suara.
 3. CTA tetap: "Pencet tombol ikuti buat tambah wawasan bareng Cetakinds."
-4. Lampirkan tabel klaim → sumber + versi bersih siap rekam. `reditor lapor naskah ... --mendesak "Rekam voiceover"`.
+4. Lampirkan tabel klaim → sumber + versi bersih siap rekam (simpan `naskah/<slug>.txt`, format "TEKS VO"). Isi manifest `seo`: 5 judul high-CTR (≤ 60 karakter), konsep + teks thumbnail (≤ 3 kata, tidak mengulang judul), evaluasi hook 3 dtk, deskripsi (2 baris pertama = kueri), tag (≤ 15) & hashtag. `reditor lapor naskah ... --mendesak "Rekam voiceover"`.
 5. **Berhenti** (aturan 1).
 
 ## Agen 4 · Editor
 - Raw footage + VO → Mode Editor. Footage + musik → Mode Shorts Beat. Motion graphic → Remotion. (Lihat "Memilih Mesin".)
 - Keluaran wajib sebelum SFX jalan: **picture lock** — timeline final (detik tiap cut). Editan masih berubah → SFX belum mulai.
+- Remotion Shorts: komposisi di atas `studio/src/kit`, struktur Hook → Masalah → Mekanisme → Payoff → CTA → loop, perubahan visual tiap ≤ 2,5 dtk; produksi lewat `reditor produksi <slug>` (QC ritme otomatis).
 
 ## Agen 5 · VFX
 - Gaya dari preset (Stick-figure Kok Bisa, Explainer Sejarah Chibi, A1–B7) + Resep "Clean Modern" (satu LUT, leak ≤1 per 3 klip, transisi ≤0,4 dtk).
@@ -60,10 +66,10 @@ Mengelola keenam agen sesuai kemauan pengguna. Tidak mengerjakan tugas agen lain
 - Catat detik/frame tiap transisi dan pop-in keras → bahan spotting SFX.
 
 ## Agen 6 · SFX
-Jalankan `references/sfx-spesialis.md` langkah 01–10 berurutan, setelah picture lock.
+Jalankan `references/sfx-spesialis.md` langkah 01–10 berurutan, setelah picture lock. Cue SFX ditulis di manifest `sfx` ({t, file, gain, nama}); mix & QC oleh `editor/mix_audio.py` (`references/audio-mix.md`).
 
 ## Paket unggah
-Setelah video final: judul + teks thumbnail (selaras janji naskah), deskripsi dengan sumber bernomor (`out/caption.txt`), tag/hashtag dari kata kunci Niche.
+Dibuat otomatis oleh `reditor produksi`: `out/<slug>-seo.md` / `.json` (5 judul, thumbnail, hook, deskripsi + sumber bernomor + kredit stok, tag/hashtag). Tombol salin ada di WebUI.
 
 ## Alur `reditor multi` (satu terminal)
 2. Topik → pilih format/durasi → pilih pelaksana:

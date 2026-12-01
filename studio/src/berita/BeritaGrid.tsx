@@ -3,52 +3,22 @@
 // Screenshot: editor/shot_berita.mjs -> public/apk06/*.png, metadata src/berita/apk06_shots.json.
 // Proyek 06 "penipuan APK kurir". Kata: src/berita/apk06_words.json (VO olahan). Audio di-mux terpisah.
 import React from 'react';
-import { AbsoluteFill, Easing, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import words from './apk06_words.json';
 import shots from './apk06_shots.json';
-import { GridBand } from '../grid/GridKisah';
+import { clamp, eOut, FONT, GridBand, Scenes, sec, useSp, WordCaption, type Scene, type WordsData } from '../kit';
 
-const W = words as { fps: number; total: number; words: { w: string; s: number; e: number }[] };
+const W = words as WordsData;
 const SH = shots as Record<string, { file: string; w: number; h: number; outlet: string; date: string }>;
 export const BERITA_TOTAL = W.total;
 
-const FONT = 'Inter, sans-serif';
 const RED = '#E5383B';
 const YEL = '#FFD23F';
 const GREEN = '#2FBF71';
 const BOX_Y = 420;
 const BOX = 1080;
-const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
-const eOut = Easing.out(Easing.cubic);
-const sec = (s: number) => Math.round(s * 30);
-
-const useSp = (from: number, damping = 14) => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  return spring({ frame: f - from, fps, config: { damping, stiffness: 180 } });
-};
 
 // ------------------------------------------------------------- takarir satu kata (di bawah kotak, agar screenshot tetap terbaca)
-const Caption: React.FC = () => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const L = W.words;
-  let idx = -1;
-  for (let i = 0; i < L.length; i++) {
-    const end = i + 1 < L.length ? Math.min(L[i + 1].s, L[i].e + 10) : L[i].e + 8;
-    if (f >= L[i].s && f < end) idx = i;
-  }
-  if (idx < 0) return null;
-  const w = L[idx];
-  const text = w.w.replace(/[.,:?!"]+$/g, '').replace(/^"/, '');
-  const sp = spring({ frame: f - w.s, fps, config: { damping: 13, stiffness: 260 } });
-  return (
-    <div style={{ position: 'absolute', top: 1560, left: 0, width: 1080, textAlign: 'center', fontFamily: FONT, fontWeight: 800,
-      fontSize: text.length > 10 ? 100 : 120, color: '#fff', WebkitTextStroke: '18px #000', paintOrder: 'stroke fill',
-      transform: `scale(${interpolate(sp, [0, 1], [0.72, 1])})`, textShadow: '0 6px 18px rgba(0,0,0,0.6)' }}>{text}</div>
-  );
-};
-
 // ------------------------------------------------------------- screenshot berita
 const Shot: React.FC<{ names: string[]; dur: number; gap?: number }> = ({ names, dur }) => {
   const f = useCurrentFrame();
@@ -260,9 +230,8 @@ const SceneFollow: React.FC<{ tap: number }> = ({ tap }) => {
 };
 
 // ------------------------------------------------------------- susunan (detik dari VO olahan)
-type Sc = { a: number; b: number; el: (dur: number) => React.ReactNode };
-const S = (a: number, b: number, el: (d: number) => React.ReactNode): Sc => ({ a, b, el });
-const SCENES: Sc[] = [
+const S = (a: number, b: number, el: (d: number) => React.ReactNode): Scene => ({ a, b, el });
+const SCENES: Scene[] = [
   S(0, 2.27, () => <SceneHookChat />),
   S(2.27, 4.17, (d) => <Shot names={['jp_800']} dur={d} />),
   S(4.17, 6.33, () => <Headlines />),
@@ -299,25 +268,15 @@ const Title: React.FC = () => (
 );
 
 export const BeritaGrid: React.FC = () => {
-  const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: '#000' }}>
       <GridBand y0={0} h={BOX_Y} />
       <GridBand y0={BOX_Y + BOX} h={1920 - BOX_Y - BOX} />
       <div style={{ position: 'absolute', top: BOX_Y, left: 0, width: BOX, height: BOX, overflow: 'hidden', background: '#000' }}>
-        {SCENES.map((s, i) => (
-          <Sequence key={i} from={sec(s.a)} durationInFrames={Math.max(1, sec(s.b) - sec(s.a))} layout="none">
-            <AbsoluteFill>{s.el(sec(s.b) - sec(s.a))}</AbsoluteFill>
-          </Sequence>
-        ))}
-        {SCENES.slice(1).map((s, i) => {
-          const o = interpolate(f, [sec(s.a) - 1, sec(s.a), sec(s.a) + 4], [0, 0.35, 0], clamp);
-          return o > 0 ? <AbsoluteFill key={i} style={{ background: '#fff', opacity: o }} /> : null;
-        })}
+        <Scenes scenes={SCENES} flashOpacity={0.35} />
       </div>
       <Title />
-      <Caption />
-      <div style={{ position: 'absolute', right: 40, bottom: 40, color: '#fff', opacity: 0.55, fontFamily: FONT, fontWeight: 800, fontSize: 34, textShadow: '0 2px 6px #000' }}>cetakinds</div>
+      <WordCaption data={W} top={1560} />
     </AbsoluteFill>
   );
 };

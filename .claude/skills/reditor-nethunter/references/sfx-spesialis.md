@@ -63,7 +63,7 @@ Ambil baris SFX dan FOL. Tabel: detik, nama penanda, SFX/FOL, deskripsi, sumber 
 ### 08 Kejelasan dialog
 - Potong pita 1–4 kHz di trek musik sebesar 5–10 dB (DPA). Sekitar 72% bobot kejelasan bicara ada di pita oktaf 1–4 kHz dengan puncak 2 kHz (ANSI/ASA S3.5-1997).
 - Ducking: musik turun saat VO bicara, naik lagi setelahnya. Tulis berapa dB turunnya, attack, dan release.
-- Jarak minimal: narasi ≥10 LU di atas musik dan ≥15 LU di atas ambience (Torcoli dkk., JAES 2019). Aturan studio ini lebih ketat: musik 18–22 LU di bawah VO (WCAG menyarankan latar ≥20 dB lebih pelan).
+- Jarak minimal: narasi ≥10 LU di atas musik dan ≥15 LU di atas ambience (Torcoli dkk., JAES 2019). Aturan studio: `references/audio-mix.md` — VO ≥ 15 dB di atas musik saat bicara (≥ 20 dB di pita 1–4 kHz), musik tetap terdengar 8–16 dB di bawah level bicara saat jeda; diukur otomatis oleh `editor/mix_audio.py`.
 - Bagian tanpa VO: musik boleh naik.
 - Periksa naskah: tandai kalimat berisiko tertutup (banyak s, t, k, atau diucap cepat). Tiap kalimat dapat satu saran: turunkan musik, geser waktu, atau rekam ulang dengan cara bicara berbeda.
 

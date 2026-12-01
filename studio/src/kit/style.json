@@ -1,0 +1,18 @@
+{
+ "_catatan": "Disalin otomatis dari referensi/active-style.json oleh `reditor produksi` (jangan diedit manual).",
+ "slug": "cetakinds-base",
+ "caption": {
+  "wordsPerScreen": 1,
+  "uppercase": false,
+  "fontSize": 116,
+  "stroke": 16,
+  "highlight": "#FFD23F"
+ },
+ "pacing": {
+  "targetCutSec": 2.5,
+  "maxStaticSec": 2.5
+ },
+ "hook": {
+  "maxSec": 3
+ }
+}

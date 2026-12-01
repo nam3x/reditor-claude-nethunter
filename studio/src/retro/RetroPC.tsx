@@ -2,13 +2,13 @@
 // generik (tanpa logo/merek OS), disket digambar dengan kode. Proyek 05 "ikon Save gambar disket".
 // Data kata: src/retro/dk05.json (editor/align_naskah.py). Audio di-mux terpisah.
 import React from 'react';
-import { AbsoluteFill, Easing, Img, interpolate, random, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame } from 'remotion';
 import data from './dk05.json';
+import { clamp, eOut, Scenes, sec, SourceChip, useSp, WordCaption, type WordsData } from '../kit';
 
-const D = data as { fps: number; total: number; words: { w: string; s: number; e: number }[] };
+const D = data as WordsData;
 export const RETRO_TOTAL = D.total;
 
-const FONT = 'Inter, sans-serif';
 const MONO = '"DejaVu Sans Mono", monospace';
 const DESK = '#0E7C7B';
 const GREY = '#C3C3C3';
@@ -16,15 +16,6 @@ const NAVY = '#0A1F7A';
 const GREEN = '#39FF6A';
 const RED = '#E5383B';
 const YEL = '#FFD23F';
-const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
-const eOut = Easing.out(Easing.cubic);
-const sec = (s: number) => Math.round(s * 30);
-
-const useSp = (from: number, damping = 14) => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  return spring({ frame: f - from, fps, config: { damping, stiffness: 180 } });
-};
 
 // ------------------------------------------------------------- CRT
 const CRT: React.FC<{ off?: number }> = ({ off = 0 }) => {
@@ -42,30 +33,6 @@ const CRT: React.FC<{ off?: number }> = ({ off = 0 }) => {
 };
 
 // ------------------------------------------------------------- takarir satu kata (RGB split)
-const Caption: React.FC = () => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const W = D.words;
-  let idx = -1;
-  for (let i = 0; i < W.length; i++) {
-    const end = i + 1 < W.length ? Math.min(W[i + 1].s, W[i].e + 10) : W[i].e + 8;
-    if (f >= W[i].s && f < end) idx = i;
-  }
-  if (idx < 0) return null;
-  const w = W[idx];
-  const text = w.w.replace(/[.,:?!"]+$/g, '').replace(/^"/, '');
-  const sp = spring({ frame: f - w.s, fps, config: { damping: 13, stiffness: 260 } });
-  const split = interpolate(f - w.s, [0, 6], [8, 3], clamp);
-  return (
-    <div style={{
-      position: 'absolute', top: 1390, left: 0, width: 1080, textAlign: 'center', fontFamily: FONT, fontWeight: 800,
-      fontSize: text.length > 10 ? 96 : 116, color: '#fff', WebkitTextStroke: '16px #000', paintOrder: 'stroke fill',
-      transform: `scale(${interpolate(sp, [0, 1], [0.72, 1])})`,
-      textShadow: `${split}px 0 0 rgba(255,0,80,0.75), ${-split}px 0 0 rgba(0,220,255,0.75)`,
-    }}>{text}</div>
-  );
-};
-
 // ------------------------------------------------------------- elemen
 const Floppy: React.FC<{ size?: number; rotY?: number; shutter?: number }> = ({ size = 440, rotY = 0, shutter = 0 }) => (
   <div style={{ width: size, height: size, transform: `perspective(1200px) rotateY(${rotY}deg)`, filter: 'drop-shadow(0 30px 30px rgba(0,0,0,0.5))' }}>
@@ -380,16 +347,6 @@ const SceneFollow: React.FC<{ tap: number }> = ({ tap }) => {
   );
 };
 
-const Chip: React.FC<{ text: string; from: number; dur: number }> = ({ text, from, dur }) => {
-  const f = useCurrentFrame();
-  const op = interpolate(f, [from, from + 8, from + dur - 8, from + dur], [0, 1, 1, 0], clamp);
-  if (op <= 0) return null;
-  return (
-    <div style={{ position: 'absolute', top: 1590, left: 540, transform: 'translateX(-50%)', opacity: op, background: 'rgba(0,0,0,0.78)', color: '#fff',
-      fontFamily: 'Poppins, Inter, sans-serif', fontWeight: 700, fontSize: 30, padding: '10px 24px', borderRadius: 999, whiteSpace: 'nowrap' }}>{text}</div>
-  );
-};
-
 // ------------------------------------------------------------- susunan
 type Sc = { from: number; to: number; el: (dur: number) => React.ReactNode; glitch?: boolean };
 const SCENES: Sc[] = [
@@ -422,23 +379,13 @@ const Glitch: React.FC<{ at: number }> = ({ at }) => {
 };
 
 export const RetroPC: React.FC = () => {
-  const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: '#000' }}>
-      {SCENES.map((s, i) => (
-        <Sequence key={i} from={s.from} durationInFrames={Math.max(1, s.to - s.from)} layout="none">
-          <AbsoluteFill>{s.el(s.to - s.from)}</AbsoluteFill>
-        </Sequence>
-      ))}
-      {SCENES.slice(1).map((s, i) => (s.glitch ? <Glitch key={i} at={s.from} /> : (() => {
-        const o = interpolate(f, [s.from - 1, s.from, s.from + 4], [0, 0.3, 0], clamp);
-        return o > 0 ? <AbsoluteFill key={i} style={{ background: '#fff', opacity: o }} /> : null;
-      })()))}
+      <Scenes scenes={SCENES.map((s) => ({ a: s.from / 30, b: s.to / 30, el: s.el, glitch: s.glitch }))} flashOpacity={0.3} glitch={(at) => <Glitch at={at} />} />
       <CRT />
-      <Caption />
-      <Chip text="Sumber: eWeek · Sony to End Production of Floppy Disks" from={sec(9.23)} dur={sec(2.6)} />
-      <Chip text="Sumber: Computerworld · Sony to halt floppy disk sales in 2011" from={sec(15.03)} dur={sec(4.1)} />
-      <div style={{ position: 'absolute', right: 40, top: 60, color: '#fff', opacity: 0.55, fontFamily: FONT, fontWeight: 800, fontSize: 34, textShadow: '0 2px 6px #000' }}>cetakinds</div>
+      <WordCaption data={D} top={1390} rgbSplit />
+      <SourceChip text="Sumber: eWeek · Sony to End Production of Floppy Disks" from={sec(9.23)} dur={sec(2.6)} top={1590} bg="rgba(0,0,0,0.78)" />
+      <SourceChip text="Sumber: Computerworld · Sony to halt floppy disk sales in 2011" from={sec(15.03)} dur={sec(4.1)} top={1590} bg="rgba(0,0,0,0.78)" />
     </AbsoluteFill>
   );
 };

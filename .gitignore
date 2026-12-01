@@ -38,6 +38,9 @@ plan.json
 # kantor: laporan agen berubah tiap kerja (jangan bikin working tree kotor)
 kantor/laporan.json
 kantor/laporan.json.tmp
+# data channel & brief (snapshot API, berubah tiap sinkron)
+kantor/yt-channel-data.json
+kantor/yt-channel-brief.md
 kantor/channel.json
 kantor/src/
 kantor/node_modules/

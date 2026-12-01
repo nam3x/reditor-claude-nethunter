@@ -4,7 +4,7 @@
   reditor yt cek                              cek kunci API (1 unit kuota)
   reditor yt cari "<kueri>" [--maks 15] [--hari 90]
         video pesaing + skor OUTLIER (views video ÷ rata-rata views per video channel-nya) -> analisis/yt_cari_<kueri>.json
-  reditor yt channel <@handle|ID channel>     statistik channel + 10 video terbaru -> kantor/channel.json
+  reditor yt channel <@handle|ID channel>     semua video + analisis (milik -> kantor/yt-channel-data.json, lain -> analisis/)
   reditor yt retensi <file.csv> [--slug <proyek>] [--durasi <dtk>]
         baca ekspor "Audience retention" YouTube Studio: titik penonton keluar paling tajam + adegan/kalimat di detik itu
 
@@ -16,7 +16,6 @@ import datetime as dt
 import json
 import os
 import re
-import statistics
 import sys
 import urllib.error
 import urllib.parse
@@ -100,28 +99,10 @@ def cari(kueri, maks=15, hari=90):
 
 
 def channel(h):
-    q = {"forHandle": h} if h.startswith("@") else {"id": h}
-    it = get("channels", part="snippet,statistics,contentDetails", **q).get("items")
-    if not it:
-        sys.exit("channel tidak ditemukan")
-    ch = it[0]
-    up = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-    pl = get("playlistItems", part="contentDetails", playlistId=up, maxResults=10).get("items", [])
-    vids = get("videos", part="snippet,statistics", id=",".join(p["contentDetails"]["videoId"] for p in pl)).get("items", []) if pl else []
-    st = ch["statistics"]
-    data = {"nama": ch["snippet"]["title"], "handle": h, "diambil": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
-            "subscriber": n(st.get("subscriberCount")), "views": n(st.get("viewCount")), "video": n(st.get("videoCount")),
-            "terbaru": [{"judul": v["snippet"]["title"], "tayang": v["snippet"]["publishedAt"][:10], "views": n(v["statistics"].get("viewCount")),
-                         "suka": n(v["statistics"].get("likeCount")), "url": f"https://youtu.be/{v['id']}"} for v in vids]}
-    med = statistics.median([v["views"] for v in data["terbaru"]]) if data["terbaru"] else 0
-    data["median_views_10"] = int(med)
-    p = os.path.join(ROOT, "kantor", "channel.json")
-    json.dump(data, open(p + ".tmp", "w"), ensure_ascii=False, indent=1)
-    os.replace(p + ".tmp", p)
-    print(f"[data] {data['nama']}: {ribu(data['subscriber'])} subscriber · {ribu(data['views'])} views · {data['video']} video · median 10 terbaru {ribu(int(med))}")
-    for v in data["terbaru"]:
-        print(f"  {ribu(v['views']):>7}  {v['tayang']}  {v['judul'][:70]}")
-    print("-> kantor/channel.json")
+    """satu sumber data channel: kantor/youtube_channel.py (channel milik -> kantor/yt-channel-data.json)."""
+    sys.path.insert(0, os.path.join(ROOT, "kantor"))
+    from youtube_channel import sync
+    sync(h)
 
 
 def retensi(path, slug=None, durasi=None):

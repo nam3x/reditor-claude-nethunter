@@ -10,7 +10,7 @@ VFX/           light leak, flare, dust, grain, LUT .cube, transisi, SFX (prosedu
 editor/        editor ffmpeg (EDL JSON), transkripsi, generator VFX/LUT, beat/track/outline (Shorts Beat)
 studio/        proyek Remotion (Shorts 9:16, YouTube 16:9, highlight; takarir karaoke; sumber fakta)
 bin/reditor    CLI satu pintu
-kantor/        reditor multi (Claude + prompt Gemini siap salin) + laporan agen
+kantor/        reditor multi, WebUI kantor (:5173), belajar referensi YouTube, data channel, laporan agen
 naskah/        brief-produksi.md, claude-prompt.txt, prompt-gemini.txt (pra-produksi)
 .claude/skills/reditor-nethunter/   skill Claude Code (aturan sutradara + referensi preset)
 docs/REKOMENDASI.md                 referensi kode lain yang lebih kuat + saran integrasi
@@ -86,6 +86,15 @@ Gemini (aktifkan pencarian web bila ada), lalu lanjut ke prompt berikutnya:
 
 Jawaban prompt 3 ditempel dengan `/tempel` (akhiri dengan baris `===SELESAI===` atau Ctrl+D) → `naskah/brief-produksi.md`
 + `naskah/claude-prompt.txt` + laporan agen. Fakta dari Gemini tetap dicek ulang Claude sebelum tampil di video.
+
+### Produksi satu pintu & WebUI kantor
+Alur lengkap: [`docs/alur-produksi.md`](docs/alur-produksi.md).
+```bash
+reditor produksi video-01 --galeri      # VO -> out/video-01.mp4 + -seo.md + -qc.json (cache, QC, bersih otomatis)
+reditor kantor                          # WebUI http://127.0.0.1:5173/?t=<token>: proses, progres, pipeline, aset, QC, pratinjau, SEO, log
+reditor belajar "<link/playlist/channel/topik>" --aktifkan   # profil gaya -> referensi/learned-styles/
+reditor channel sync                    # data channel -> kantor/yt-channel-data.json + brief agen
+```
 
 ### Antarmuka web & alat lain
 | Perintah | Fungsi | Port |

@@ -5,10 +5,7 @@ import { StoryComposition } from './StoryComposition';
 import type { Timeline } from './types';
 import { loadFonts } from './fonts';
 import { ShortsBeat, shortsData } from './shorts/ShortsBeat';
-import { EraShort, SHORT_TOTAL } from './era/EraShort';
-import { WebLayers, WEB_TOTAL } from './stick/WebLayers';
 import { StickExplainer, StickThumb, STICK_TOTAL } from './stick/StickExplainer';
-import { FgRecap, FG_TOTAL } from './fg4/FgRecap';
 import { GridKisah, GRID_TOTAL } from './grid/GridKisah';
 import { WaChat, WA_TOTAL } from './wa/WaChat';
 import { ArsipSepia, ARSIP_TOTAL } from './arsip/ArsipSepia';
@@ -52,16 +49,10 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ variant: 'highlight' as const }}
     />
-    {/* Shorts 9:16 "Evolusi HP": potongan adegan + ajakan ke video panjang */}
-    <Composition id="EraShort" component={EraShort} durationInFrames={Math.max(1, SHORT_TOTAL)} fps={fps} width={1080} height={1920} />
-    {/* Shorts stickman "Lapisan Web" (preset Stick-figure Cetakinds) */}
-    <Composition id="WebLayers" component={WebLayers} durationInFrames={Math.max(1, WEB_TOTAL)} fps={30} width={1080} height={1920} />
     {/* Stick Explainer umum (preset S1 Cetakinds): proyek aktif = src/timeline.stick.json (`reditor stick <slug>`) */}
     <Composition id="StickExplainer" component={StickExplainer} durationInFrames={Math.max(1, STICK_TOTAL)} fps={30} width={1080} height={1920} />
     {/* Thumbnail 16:9 Stick Explainer (`reditor stick thumb`) */}
     <Composition id="StickThumb" component={StickThumb} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{ text: 'KOK BISA?', variant: 0 }} />
-    {/* Recap Family Gathering 9:16 ±90 dtk (footage + MG M4/M8/M2/M5) */}
-    <Composition id="FgRecap" component={FgRecap} durationInFrames={Math.max(1, FG_TOTAL)} fps={30} width={1080} height={1920} />
     {/* Gaya grid kisah nyata 9:16 (latar grid bergelombang + takarir satu kata) */}
     <Composition id="GridKisah" component={GridKisah} durationInFrames={Math.max(1, GRID_TOTAL)} fps={30} width={1080} height={1920} />
     {/* UI chat penuh layar 9:16 (tiruan aplikasi chat generik) */}

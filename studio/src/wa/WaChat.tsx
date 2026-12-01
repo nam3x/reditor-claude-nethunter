@@ -1,13 +1,13 @@
 // UI chat penuh layar 9:16 (tiruan aplikasi chat generik, tanpa logo/merek asli) + takarir satu kata.
 // Proyek 02 "centang WA". Data kata: src/wa/wa02.json (editor/align_naskah.py). Audio di-mux terpisah.
 import React from 'react';
-import { AbsoluteFill, Easing, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import data from './wa02.json';
+import { clamp, eOut, FONT, Scenes, sec, SourceChip, useSp, WordCaption, type WordsData } from '../kit';
 
-const D = data as { fps: number; total: number; words: { w: string; s: number; e: number }[] };
+const D = data as WordsData;
 export const WA_TOTAL = D.total;
 
-const FONT = 'Inter, sans-serif';
 const HEAD = '#1F5F55';
 const WALL = '#EAE3D9';
 const MINE = '#D8F5C4';
@@ -16,39 +16,8 @@ const BLUE = '#34B7F1';
 const RED = '#E5383B';
 const YEL = '#FFD23F';
 const GREEN = '#2FBF71';
-const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
-const eOut = Easing.out(Easing.cubic);
-const sec = (s: number) => Math.round(s * 30);
-
-const useSp = (from: number, damping = 14) => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  return spring({ frame: f - from, fps, config: { damping, stiffness: 180 } });
-};
 
 // ------------------------------------------------------------- takarir satu kata
-const Caption: React.FC = () => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const W = D.words;
-  let idx = -1;
-  for (let i = 0; i < W.length; i++) {
-    const end = i + 1 < W.length ? Math.min(W[i + 1].s, W[i].e + 10) : W[i].e + 8;
-    if (f >= W[i].s && f < end) idx = i;
-  }
-  if (idx < 0) return null;
-  const w = W[idx];
-  const text = w.w.replace(/[.,:?!"]+$/g, '').replace(/^"/, '');
-  const sp = spring({ frame: f - w.s, fps, config: { damping: 13, stiffness: 260 } });
-  return (
-    <div style={{
-      position: 'absolute', top: 1400, left: 0, width: 1080, textAlign: 'center', fontFamily: FONT, fontWeight: 800,
-      fontSize: text.length > 10 ? 96 : 116, color: '#fff', WebkitTextStroke: '16px #000', paintOrder: 'stroke fill',
-      transform: `scale(${interpolate(sp, [0, 1], [0.72, 1])})`, textShadow: '0 6px 18px rgba(0,0,0,0.5)',
-    }}>{text}</div>
-  );
-};
-
 // ------------------------------------------------------------- komponen UI
 const Ticks: React.FC<{ n: 1 | 2; color: string; size?: number }> = ({ n, color, size = 34 }) => (
   <svg width={size * 1.5} height={size} viewBox="0 0 36 24" style={{ verticalAlign: 'middle' }}>
@@ -128,17 +97,6 @@ const Tap: React.FC<{ x: number; y: number; at: number }> = ({ x, y, at }) => {
 };
 
 const Dim: React.FC<{ p: number }> = ({ p }) => <AbsoluteFill style={{ background: `rgba(0,0,0,${0.5 * p})` }} />;
-
-const Chip: React.FC<{ text: string; from: number; dur: number }> = ({ text, from, dur }) => {
-  const f = useCurrentFrame();
-  const op = interpolate(f, [from, from + 8, from + dur - 8, from + dur], [0, 1, 1, 0], clamp);
-  if (op <= 0) return null;
-  return (
-    <div style={{ position: 'absolute', top: 1600, left: 540, transform: 'translateX(-50%)', opacity: op,
-      background: 'rgba(10,10,12,0.75)', color: '#fff', fontFamily: 'Poppins, Inter, sans-serif', fontWeight: 700, fontSize: 30,
-      padding: '10px 24px', borderRadius: 999, whiteSpace: 'nowrap' }}>{text}</div>
-  );
-};
 
 // ------------------------------------------------------------- adegan (frame lokal)
 const SceneOpen: React.FC<{ stamp?: number }> = ({ stamp }) => {
@@ -397,24 +355,13 @@ const Hook: React.FC = () => {
 };
 
 export const WaChat: React.FC = () => {
-  const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: '#000' }}>
-      {SCENES.map((s, i) => (
-        <Sequence key={i} from={s.from} durationInFrames={Math.max(1, s.to - s.from)} layout="none">
-          <AbsoluteFill>{s.el(s.to - s.from)}</AbsoluteFill>
-        </Sequence>
-      ))}
-      {SCENES.slice(1).map((s, i) => {
-        const o = interpolate(f, [s.from - 1, s.from, s.from + 4], [0, 0.3, 0], clamp);
-        return o > 0 ? <AbsoluteFill key={i} style={{ background: '#fff', opacity: o }} /> : null;
-      })}
+      <Scenes scenes={SCENES.map((s) => ({ a: s.from / 30, b: s.to / 30, el: s.el }))} flashOpacity={0.3} />
       <Hook />
-      <Caption />
-      <Chip text="Sumber: Pusat Bantuan WhatsApp · Cara Memeriksa Laporan Dibaca" from={sec(5.03)} dur={sec(8)} />
-      <Chip text="Sumber: Pusat Bantuan WhatsApp · Laporan dibaca" from={sec(15.67)} dur={sec(13.3)} />
-      <div style={{ position: 'absolute', right: 40, bottom: 30, color: '#fff', opacity: 0.55, fontFamily: FONT, fontWeight: 800,
-        fontSize: 34, textShadow: '0 2px 6px #000' }}>cetakinds</div>
+      <WordCaption data={D} top={1400} />
+      <SourceChip text="Sumber: Pusat Bantuan WhatsApp" from={sec(5.03)} dur={sec(8)} top={1600} />
+      <SourceChip text="Sumber: Pusat Bantuan WhatsApp · Laporan dibaca" from={sec(15.67)} dur={sec(13.3)} top={1600} />
     </AbsoluteFill>
   );
 };

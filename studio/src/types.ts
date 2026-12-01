@@ -51,5 +51,4 @@ export type Timeline = {
   highlightScenes: Scene[];
   sources?: Source[];
   disclaimer?: string;
-  watermark?: { file?: string; text?: string; pos?: string; width?: number; opacity?: number; margin?: number } | null;
 };

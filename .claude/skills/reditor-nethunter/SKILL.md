@@ -7,6 +7,11 @@ description: "Editor video + motion graphic storytelling di terminal Kali NetHun
 
 Skill ini adalah turunan `remotion-storyteller` yang disesuaikan untuk berjalan **di HP lewat terminal Kali NetHunter** (chroot arm64, tanpa GPU, RAM terbatas), ditambah **Mode Editor** berbasis ffmpeg untuk raw footage. Semua aturan keras remotion-storyteller tetap berlaku.
 
+## Alur baku (baca dulu): `docs/alur-produksi.md`
+- Produksi Shorts = manifest `studio/projects/<slug>/manifest.json` → `reditor produksi <slug>` (olah tempo VO, transkrip ber-cache, render, mix standar, QC, SEO, bersih) → satu file `out/<slug>.mp4`. Dipantau/dikendalikan dari WebUI `reditor kantor`.
+- Komposisi baru dibangun di atas `studio/src/kit` (takarir, chip, adegan, grid); jangan menyalin ulang komponen itu.
+- Ikuti `referensi/active-style.json` (ritme `pacing`, takarir `caption`) dan brief channel `kantor/yt-channel-brief.md`. Perubahan visual tiap 1,5–2,5 dtk. **Tanpa watermark.**
+
 ## Peta Proyek (baca dulu, jangan cari ulang)
 ```
 raw-footage/   klip & foto mentah dari pengguna            -> studio/public/footage/
@@ -20,7 +25,7 @@ analisis/      grid footage, beats.json, contact sheet shot (dibuat otomatis)
 plan.json      rencana shot Mode Shorts Beat (simpan untuk revisi)
 studio/        proyek Remotion (manifest.json, src/, scripts/sync_timeline.py, make_contact_sheet.sh, asset_cache.py)
 bin/reditor    CLI satu pintu (reditor help)
-kantor/        multi_tui.py (reditor multi: Claude + prompt Gemini siap salin), laporan.json
+kantor/        multi_tui.py (reditor multi), webui.py (reditor kantor :5173), yt_reference_learner.py (reditor belajar), youtube_channel.py (reditor channel), laporan.json
 naskah/        brief-produksi.md + claude-prompt.txt (+ prompt-gemini.txt siap salin)
 editor/lapor.py  tulis laporan agen ke kantor    editor/sfx_qc.sh  alat SFX (eq, jarak LU, mix+ducking, ukur, cek HP, fase)
 ```
@@ -32,7 +37,7 @@ editor/lapor.py  tulis laporan agen ke kantor    editor/sfx_qc.sh  alat SFX (eq,
 ## Tim Agen Studio Cetakinds (mengurus channel YouTube)
 Untuk permintaan seputar channel (cari ide, niche, naskah, editing, VFX, sound design), Claude bekerja sebagai tim 6 agen berurutan: **Ide → Niche → Naskah → Editor → VFX → SFX**. WAJIB baca `references/tim-agen.md` saat permintaan menyentuh lebih dari satu agen atau menyebut ide/niche/channel, dan `references/sfx-spesialis.md` sebelum mengerjakan musik/SFX/mix (agen SFX, 10 langkah: spotting, nada, lapisan, frekuensi, dinamika, SFX/Foley, ambience, kejelasan VO, cek HP, loudness+QC).
 - Setelah naskah voiceover selesai, BERHENTI dan tunggu VO pengguna (tanpa storyboard, kode, SFX, render).
-- Setelah tiap agen selesai: `reditor lapor <ide|niche|naskah|editor|vfx|sfx> "<ringkasan>" [--menunggu ...] [--mendesak ...] [--angka "Label=nilai"]` supaya status tiap agen tercatat di `kantor/laporan.json`. Tanpa nominal uang/data pribadi.
+- Setelah tiap agen selesai: `reditor lapor <ide|niche|naskah|editor|vfx|sfx> "<ringkasan>" [--menunggu ...] [--mendesak ...] [--angka "Label=nilai"]` (+ `--status jalan|selesai|gagal`) supaya status, waktu, dan durasi tiap agen tampil di WebUI `reditor kantor`. Tanpa nominal uang/data pribadi.
 - Permintaan satu mesin saja (mis. "edit footage ini") tetap langsung ke mesinnya; agen lain tidak perlu dijalankan.
 
 ### Mesin: Claude Code untuk semua agen, Gemini hanya lewat prompt salin
@@ -153,7 +158,7 @@ Skill boleh menambahkan musik latar dan efek suara (SFX) sesuai kebutuhan adegan
 - **Kapan dipakai:** SFX untuk momen yang terlihat di layar, misalnya pop-in label, centang, coretan, notifikasi HP, pintu, langkah, transisi, dan tombol ikuti. Paling banyak ±1 SFX per 1–2 detik, supaya tidak ramai. Musik mengikuti suasana (tegang, hangat, lucu) dan boleh berganti di pergantian babak.
 - **Sinkron:** waktu SFX diambil dari frame yang sama dengan animasinya (`wf()`/`startFrame` adegan + offset), lalu dipasang sebagai `<Sequence from><Audio src volume/></Sequence>` di Remotion, atau di-mix dengan ffmpeg `adelay`.
 - **ATURAN KERAS loudness:** musik dan SFX tidak boleh lebih keras dari VO.
-  - Musik di bawah VO dengan selisih ±18–22 LU, dan diturunkan lagi (ducking, mis. `sidechaincompress` dengan VO sebagai sidechain, atau volume rendah statis) selama ada ucapan.
+  - Pakai `editor/mix_audio.py` (otomatis di `reditor produksi`): VO highpass 80 Hz + presence +2,5 dB @3 kHz + kompresi ringan; musik carving −4 dB di 1,5–4 kHz + sidechain dari VO (−28 dB, 4:1, 20/300 ms). Target QC: VO ≥ 15 dB di atas musik saat bicara, musik tetap terdengar 8–16 dB di bawah level bicara saat jeda, ducking 3–9 dB. Detail: `references/audio-mix.md` (menggantikan aturan lama "18–22 LU").
   - Puncak SFX minimal 6 dB di bawah puncak VO di sekitarnya.
   - Fade-in/out musik 0,5–1 detik.
   - Setelah mix, cek dengan `ebur128`/`astats` pada trek terpisah: loudness musik dan SFX harus jelas di bawah loudness VO. Kalau tidak, turunkan musik/SFX, bukan menaikkan VO.

@@ -1,0 +1,205 @@
+{
+ "slug": "video-01",
+ "judulKerja": "Lubang Kecil di Samping Colokan HP Itu Buat Apa?",
+ "jadwal": "Sen 7 Des 2026, 18.30 WIB",
+ "composition": "GridKisah",
+ "vo": "VO/01-lubang.mp3",
+ "naskah": "naskah/video-01.txt",
+ "words": "studio/src/grid/g01.json",
+ "aset": [
+  "studio/public/grid01",
+  "studio/public/brand"
+ ],
+ "musik": "Musik/bed_procedural_clean.mp3",
+ "voProcessing": {
+  "auto": true,
+  "tempoMin": 2.6,
+  "tempoMaks": 1.35
+ },
+ "style": {
+  "name": "Grid kisah nyata",
+  "confirmed": true,
+  "palette": [
+   "#000000",
+   "#D9D9D9",
+   "#FFFFFF",
+   "#E5383B",
+   "#FFD23F"
+  ],
+  "struktur": "Hook 0-5 dtk -> Masalah 5-17 -> Mekanisme 17-28 -> Payoff/komentar 28-31 -> CTA 31-35 -> loop"
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "gain": -16,
+   "nama": "SFX_Jarum_MendekatiLubang"
+  },
+  {
+   "t": 2.3,
+   "file": "VFX/sfx/stamp.wav",
+   "gain": -13,
+   "nama": "SFX_Cap_Jangan"
+  },
+  {
+   "t": 3.73,
+   "file": "VFX/sfx/impact_low.wav",
+   "gain": -13,
+   "nama": "SFX_Silang_BukanLubangReset"
+  },
+  {
+   "t": 5.27,
+   "file": "VFX/sfx/swish.wav",
+   "gain": -18,
+   "nama": "SFX_Transisi_KeMikrofon"
+  },
+  {
+   "t": 7.57,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -16,
+   "nama": "SFX_Label_Mikrofon"
+  },
+  {
+   "t": 8.5,
+   "file": "VFX/sfx/swish.wav",
+   "gain": -18,
+   "nama": "SFX_Transisi_KeFootage"
+  },
+  {
+   "t": 10.33,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -18,
+   "nama": "SFX_Label_Telepon"
+  },
+  {
+   "t": 12.63,
+   "file": "VFX/sfx/click.wav",
+   "gain": -16,
+   "nama": "SFX_Peringatan_Ditusuk"
+  },
+  {
+   "t": 14.27,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -18,
+   "nama": "SFX_Label_Kecil"
+  },
+  {
+   "t": 15.53,
+   "file": "VFX/sfx/plung.wav",
+   "gain": -16,
+   "nama": "SFX_Suara_Hilang"
+  },
+  {
+   "t": 16.97,
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "gain": -16,
+   "nama": "SFX_Transisi_Pertanyaan"
+  },
+  {
+   "t": 20.07,
+   "file": "VFX/sfx/pen_scratch.wav",
+   "gain": -18,
+   "nama": "SFX_Lingkaran_BakiSIM"
+  },
+  {
+   "t": 22.77,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -18,
+   "nama": "SFX_Label_GarisTipis"
+  },
+  {
+   "t": 25.27,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -18,
+   "nama": "SFX_Label_SatuSatunya"
+  },
+  {
+   "t": 26.3,
+   "file": "VFX/sfx/click.wav",
+   "gain": -16,
+   "nama": "SFX_Baki_Keluar"
+  },
+  {
+   "t": 27.13,
+   "file": "VFX/sfx/ding.wav",
+   "gain": -18,
+   "nama": "SFX_Centang_Benar"
+  },
+  {
+   "t": 28.23,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -16,
+   "nama": "SFX_Kartu_Komentar"
+  },
+  {
+   "t": 31.5,
+   "file": "VFX/sfx/click.wav",
+   "gain": -14,
+   "nama": "SFX_Tombol_Ikuti"
+  },
+  {
+   "t": 35.4,
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "gain": -16,
+   "nama": "SFX_Loop_JarumLagi"
+  }
+ ],
+ "sources": [
+  {
+   "short": "Manual Samsung Galaxy S6",
+   "full": "Samsung Galaxy GS6 User guide (Bell Mobility), hlm. 7 Device layout & hlm. 9 Installing the SIM or USIM card",
+   "url": "https://support.bell.ca/_web/Guides/User-Guides/Mobile/Samsung/Samsung-EN/GS6-user-guide.pdf",
+   "claim": "Diagram Device layout mencantumkan Microphone; jarum ejeksi dimasukkan ke lubang pada baki kartu SIM"
+  }
+ ],
+ "seo": {
+  "judul": [
+   "Lubang Kecil di Samping Colokan HP Itu Buat Apa?",
+   "Jangan Tusuk Lubang Ini di HP-mu!",
+   "Kebanyakan Orang Salah Tusuk Lubang Ini",
+   "Lubang di Bawah HP Ini Bukan Lubang Reset",
+   "Kok Suara Telepon Jadi Kecil? Cek Lubang Ini"
+  ],
+  "thumbnail": {
+   "konsep": "Close-up bagian bawah HP, jarum SIM berhenti tepat di depan lubang mikrofon, lingkaran merah + tanda X besar.",
+   "teks": [
+    "JANGAN DITUSUK!",
+    "BUKAN LUBANG RESET",
+    "INI MIKROFON"
+   ],
+   "catatan": "Teks maks 3 kata, kuning/putih dengan outline hitam, jangan mengulang judul."
+  },
+  "hook3dtk": {
+   "kalimat": "Jangan colok lubang kecil di samping charger HP-mu pakai jarum. Itu bukan lubang reset.",
+   "evaluasi": "Kuat: larangan langsung + benda yang ada di tangan penonton + bantahan (bukan lubang reset) dalam 4 dtk. Visual frame 0 sudah bergerak (jarum mendekat) dan judul layar 'LUBANG INI BUAT APA?'. Risiko: kata 'colok' dan 'charger' berdempetan; jaga takarir tetap terbaca."
+  },
+  "deskripsi": "Lubang kecil di samping colokan charger HP itu bukan lubang reset. Di banyak HP, itu mikrofon — dan yang boleh ditusuk jarum cuma lubang di baki kartu SIM.\n\nKamu pernah salah tusuk? Jawab \"pernah\" atau \"nggak\" di komentar.\nPencet tombol ikuti buat tambah wawasan bareng Cetakinds.",
+  "tags": [
+   "lubang mikrofon hp",
+   "lubang kecil di hp",
+   "lubang reset hp",
+   "jarum sim",
+   "baki kartu sim",
+   "tips hp",
+   "fakta hp",
+   "kok bisa",
+   "cetakinds"
+  ],
+  "hashtags": [
+   "#Shorts",
+   "#faktaunik",
+   "#tipsHP",
+   "#kokbisa",
+   "#cetakinds"
+  ],
+  "kredit": "Footage: Pixabay (kurt_BID), https://pixabay.com/videos/id-227112/"
+ },
+ "galeriLama": [
+  "01-lubang-colokan.mp4",
+  "01-lubang-colokan_caption.txt"
+ ],
+ "qcRoi": [
+  420,
+  1120
+ ]
+}

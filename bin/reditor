@@ -21,6 +21,14 @@ usage() {
   cat <<'EOF'
 reditor — editor video di terminal NetHunter
 
+PRODUKSI SATU PINTU (disarankan; alur lengkap di docs/alur-produksi.md):
+  reditor produksi <slug> [--paksa] [--galeri]   studio/projects/<slug>/manifest.json -> out/<slug>.mp4 + -seo.json/.md + -qc.json
+                                 (olah tempo VO, transkrip ber-cache, render, mix VO/musik standar, QC, bersih otomatis)
+  reditor kantor                 WebUI pantau & kendali http://127.0.0.1:5173 (render, stop proses, log, QC, pratinjau, SEO)
+  reditor belajar "<link|topik>" [--maks 3] [--aktifkan]   pelajari gaya video/playlist/channel/topik YouTube
+  reditor belajar --daftar | --aktif <slug>       daftar / pilih profil gaya di referensi/learned-styles/
+  reditor channel sync | laporan  data & analisis channel Cetakinds -> kantor/yt-channel-data.json + yt-channel-brief.md
+
 ALUR CEPAT (editor ffmpeg, tanpa browser — paling ringan di HP):
   reditor doctor                 cek semua dependensi & folder
   reditor transcribe             VO/ -> transcript.json (takarir per kata, offline)
@@ -70,8 +78,8 @@ TIM AGEN, MULTI-AGENT & MONITOR (Studio Cetakinds):
 
 SFX SPESIALIS (sound design 10 langkah, langkah 08–10):
   reditor sfx eq <musik> <out> [dB]          potong pita bicara 1–4 kHz di musik
-  reditor sfx jarak <vo> <musik> [amb]       cek selisih LU (musik >=18, ambience >=15 di bawah VO)
-  reditor sfx mix <vo> <musik> [amb] [sfx] <out>   ducking + loudness -14 LUFS / TP -1.5
+  reditor sfx jarak <vo> <musik> [amb]       cek selisih LU VO vs musik/ambience
+  reditor sfx mix <vo> <musik> [amb] [sfx] <out>   = editor/mix_audio.py (carving + ducking + -14 LUFS / -1 dBTP)
   reditor sfx ukur <file...>                 I / LRA / true peak
   reditor sfx hp <mix>                       simulasi speaker HP (dengar sebelum kirim)
   reditor sfx fase <mix>                     cek aman saat HP mono
@@ -83,8 +91,8 @@ LAINNYA:
   reditor stok cari "kata" [--foto] [--vertikal]   cari footage/foto Pixabay & Pexels
   reditor stok ambil pixabay:<id> [--foto]         unduh ke raw-footage/ (+ kredit di .kredit.json)
   reditor web [--host H --port P] antarmuka web lokal: unggah bahan, edit, pratinjau, chat Claude (port 8787)
-  reditor export                 salin out/*.mp4 ke /sdcard/Movies/reditor (galeri HP)
-  reditor clean                  hapus file antara .reditor-work/ (cache klip)
+  reditor export                 salin hasil FINAL out/<slug>.mp4 (+ -seo.md) ke /sdcard/Movies/reditor (tanpa file antara)
+  reditor clean [--semua]        hapus file sementara (studio/out, unduhan referensi); --semua: juga cache render/transkrip
 EOF
 }
 
@@ -104,9 +112,10 @@ cmd_doctor() {
   grep -q ' lut3d ' <<<"$flt" && c_ok "  [ok] ffmpeg lut3d" || c_warn "  [..] ffmpeg tanpa lut3d"
   need graphify && c_ok "  [ok] graphify" || c_warn "  [..] graphify belum terpasang (pip install --break-system-packages graphifyy)"
   [ -f "$ROOT/graphify-out/graph.json" ] && c_ok "  [ok] peta graphify ada (graphify-out/)" || c_warn "  [..] peta graphify belum dibuat: reditor graph"
-  for f in kantor/multi_tui.py; do
+  for f in kantor/multi_tui.py kantor/webui.py kantor/yt_reference_learner.py kantor/youtube_channel.py editor/produksi.py editor/mix_audio.py editor/align_naskah.py; do
     if [ -f "$ROOT/$f" ] && python3 -m py_compile "$ROOT/$f" 2>/dev/null; then c_ok "  [ok] $f"; else c_err "  [!!] $f hilang/rusak"; bad=1; fi
   done
+  need yt-dlp && c_ok "  [ok] yt-dlp (reditor belajar)" || c_warn "  [..] yt-dlp belum ada: pip install --break-system-packages yt-dlp"
   need claude && c_ok "  [ok] claude (Claude Code)" || c_warn "  [..] Claude Code belum terpasang: npm install -g @anthropic-ai/claude-code"
   python3 -c 'import faster_whisper' 2>/dev/null && c_ok "  [ok] faster-whisper" || c_warn "  [..] faster-whisper belum ada (reditor transcribe akan gagal)"
   [ -d "$STUDIO/node_modules/remotion" ] && c_ok "  [ok] studio/node_modules" || c_warn "  [..] studio belum di-npm install (cd studio && npm install)"
@@ -182,8 +191,15 @@ cmd_render() {
 cmd_export() {
   local dst="${REDITOR_EXPORT:-/sdcard/Movies/reditor}"
   mkdir -p "$dst" 2>/dev/null || { c_err "Tidak bisa menulis ke $dst (izin storage NetHunter?)"; exit 1; }
-  find "$ROOT/out" "$STUDIO/out" -maxdepth 1 -name '*.mp4' -exec cp -v {} "$dst/" \; 2>/dev/null
-  c_ok "Disalin ke $dst — buka Galeri / File Manager Android."
+  local n=0 f
+  for f in "$ROOT"/out/*.mp4; do
+    [ -f "$f" ] || continue
+    case "$f" in *.part.mp4) continue ;; esac
+    cp -f "$f" "$dst/" && n=$((n+1))
+    [ -f "${f%.mp4}-seo.md" ] && cp -f "${f%.mp4}-seo.md" "$dst/"
+  done
+  [ "$n" -gt 0 ] || { c_warn "Belum ada hasil final di out/ (jalankan reditor produksi <slug>)"; return 0; }
+  c_ok "$n video final disalin ke $dst — buka Galeri / File Manager Android."
 }
 
 case "${1:-help}" in
@@ -229,14 +245,33 @@ case "${1:-help}" in
   web)        shift; exec python3 "$ROOT/web/server.py" "$@" ;;
   graph)      need graphify || { c_err "graphify belum ada: pip install --break-system-packages graphifyy"; exit 1; }
               graphify update "$ROOT" ;;
-  kantor)     c_warn "WebUI Process Monitor (kantor/webui.py) sudah dihapus. Laporan agen tetap di kantor/laporan.json"; exit 1 ;;
+  kantor)     shift
+              case "${1:-}" in
+                status) exec python3 "$ROOT/kantor/webui.py" --sekali ;;
+                stop)   [ -f "$ROOT/.reditor-work/webui.pid" ] && kill "$(cat "$ROOT/.reditor-work/webui.pid")" 2>/dev/null; c_ok "WebUI dihentikan" ;;
+                ""|start) exec python3 "$ROOT/kantor/webui.py" ;;
+                *) c_err "reditor kantor [start|stop|status]"; exit 1 ;;
+              esac ;;
+  produksi)   shift; exec python3 "$ROOT/editor/produksi.py" "$@" ;;
+  belajar)    shift; exec python3 "$ROOT/kantor/yt_reference_learner.py" "$@" ;;
+  channel)    shift; exec python3 "$ROOT/kantor/youtube_channel.py" "$@" ;;
   multi)      shift; exec "$ROOT/bin/reditor-multi" "$@" ;;
   lapor)      shift; python3 "$ROOT/editor/lapor.py" "$@" ;;
   stick)      shift; exec python3 "$ROOT/editor/stick.py" "$@" ;;
   yt)         shift; exec python3 "$ROOT/editor/yt.py" "$@" ;;
   sfx)        shift; bash "$ROOT/editor/sfx_qc.sh" "$@" ;;
   export)     cmd_export ;;
-  clean)      rm -rf -- "$ROOT/.reditor-work" && c_ok "cache klip dihapus" ;;
+  clean)      shift
+              case "${1:-}" in
+                -h|--help) echo "reditor clean [--semua]  hapus file sementara; --semua juga cache render/transkrip/klip"; exit 0 ;;
+              esac
+              rm -rf -- "$STUDIO/out" "$ROOT/.reditor-work/ref" /tmp/shot_berita_profile
+              find "$ROOT/out" "$ROOT/.reditor-work" -name '*.part.mp4' -delete 2>/dev/null
+              if [ "${1:-}" = "--semua" ]; then
+                rm -rf -- "$ROOT/.reditor-work/cache"; find "$ROOT/.reditor-work" -maxdepth 1 -type f \( -name "clip_*" -o -name "matte_*" -o -name "mfx_*" -o -name "behind_*" -o -name "captions.ass" \) -delete 2>/dev/null
+                find "$ROOT/.reditor-work" -mindepth 2 -maxdepth 2 \( -name video.mp4 -o -name mix.wav -o -name cache.json \) -delete 2>/dev/null
+              fi
+              c_ok "file sementara dihapus${1:+ (termasuk cache)}" ;;
   help|-h|--help) usage ;;
   *) c_err "perintah tidak dikenal: $1"; usage; exit 1 ;;
 esac
