@@ -1,0 +1,135 @@
+{
+ "bca_foto": {
+  "file": "apk06/bca_foto.png",
+  "w": 1080,
+  "h": 616,
+  "outlet": "BCA \u00b7 Awas Modus",
+  "date": "14 Des 2022"
+ },
+ "bca_judul": {
+  "file": "apk06/bca_judul.png",
+  "w": 1080,
+  "h": 815,
+  "outlet": "BCA \u00b7 Awas Modus",
+  "date": "14 Des 2022"
+ },
+ "bca_otp": {
+  "file": "apk06/bca_otp.png",
+  "w": 1080,
+  "h": 543,
+  "outlet": "BCA \u00b7 Awas Modus",
+  "date": "14 Des 2022"
+ },
+ "bca_sms": {
+  "file": "apk06/bca_sms.png",
+  "w": 1080,
+  "h": 616,
+  "outlet": "BCA \u00b7 Awas Modus",
+  "date": "14 Des 2022"
+ },
+ "jp_13": {
+  "file": "apk06/jp_13.png",
+  "w": 1080,
+  "h": 554,
+  "outlet": "JawaPos.com",
+  "date": "19 Jan 2023"
+ },
+ "jp_800": {
+  "file": "apk06/jp_800.png",
+  "w": 1080,
+  "h": 705,
+  "outlet": "JawaPos.com",
+  "date": "19 Jan 2023"
+ },
+ "jp_dpo": {
+  "file": "apk06/jp_dpo.png",
+  "w": 1080,
+  "h": 705,
+  "outlet": "JawaPos.com",
+  "date": "19 Jan 2023"
+ },
+ "jp_judul": {
+  "file": "apk06/jp_judul.png",
+  "w": 1080,
+  "h": 335,
+  "outlet": "JawaPos.com",
+  "date": "19 Jan 2023"
+ },
+ "jp_korban": {
+  "file": "apk06/jp_korban.png",
+  "w": 1080,
+  "h": 705,
+  "outlet": "JawaPos.com",
+  "date": "19 Jan 2023"
+ },
+ "jp_lp": {
+  "file": "apk06/jp_lp.png",
+  "w": 1080,
+  "h": 705,
+  "outlet": "JawaPos.com",
+  "date": "19 Jan 2023"
+ },
+ "jp_peran": {
+  "file": "apk06/jp_peran.png",
+  "w": 1080,
+  "h": 629,
+  "outlet": "JawaPos.com",
+  "date": "19 Jan 2023"
+ },
+ "kompas_493": {
+  "file": "apk06/kompas_493.png",
+  "w": 1080,
+  "h": 597,
+  "outlet": "Kompas TV",
+  "date": "20 Jan 2023"
+ },
+ "kompas_blokir": {
+  "file": "apk06/kompas_blokir.png",
+  "w": 1080,
+  "h": 532,
+  "outlet": "Kompas TV",
+  "date": "20 Jan 2023"
+ },
+ "kompas_judul": {
+  "file": "apk06/kompas_judul.png",
+  "w": 1080,
+  "h": 648,
+  "outlet": "Kompas TV",
+  "date": "20 Jan 2023"
+ },
+ "kompas_keahlian": {
+  "file": "apk06/kompas_keahlian.png",
+  "w": 1080,
+  "h": 394,
+  "outlet": "Kompas TV",
+  "date": "20 Jan 2023"
+ },
+ "kompas_orang": {
+  "file": "apk06/kompas_orang.png",
+  "w": 1080,
+  "h": 597,
+  "outlet": "Kompas TV",
+  "date": "20 Jan 2023"
+ },
+ "kompas_peran": {
+  "file": "apk06/kompas_peran.png",
+  "w": 1080,
+  "h": 597,
+  "outlet": "Kompas TV",
+  "date": "20 Jan 2023"
+ },
+ "kompas_peretas": {
+  "file": "apk06/kompas_peretas.png",
+  "w": 1080,
+  "h": 597,
+  "outlet": "Kompas TV",
+  "date": "20 Jan 2023"
+ },
+ "kompas_uninstall": {
+  "file": "apk06/kompas_uninstall.png",
+  "w": 1080,
+  "h": 532,
+  "outlet": "Kompas TV",
+  "date": "20 Jan 2023"
+ }
+}

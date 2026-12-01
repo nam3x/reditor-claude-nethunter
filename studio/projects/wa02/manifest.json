@@ -1,0 +1,22 @@
+{
+  "projectTitle": "Kok Centang WA Abu-abu, Padahal Dia Online?",
+  "mode": "short",
+  "composition": "WaChat",
+  "fps": 30,
+  "audioPath": "VO/02 centangwa.mp3",
+  "style": {
+    "name": "UI chat penuh layar",
+    "confirmed": true,
+    "palette": ["#1F5F55", "#EAE3D9", "#D8F5C4", "#34B7F1", "#E5383B"],
+    "fonts": "Inter 800 (takarir satu kata), Inter 400-700 (UI), Poppins 700 (chip sumber)",
+    "graphics": "tiruan aplikasi chat generik tanpa logo; layar Pengaturan > Privasi > Laporan dibaca",
+    "motion": "drift tangan, bubble masuk spring, label pop, tap jari dengan cincin"
+  },
+  "voProcessing": null,
+  "music": {"file": "Musik/bed_procedural_clean.mp3", "relLU": -20, "duck": "sidechaincompress"},
+  "sources": [
+    {"short": "Pusat Bantuan WhatsApp", "full": "WhatsApp Help Center, Cara Memeriksa Laporan Dibaca", "url": "https://faq.whatsapp.com/665923838265756", "claim": "arti centang satu/dua abu-abu/biru; mematikan laporan dibaca = tidak bisa melihat milik orang lain; tidak berlaku untuk chat grup", "scenes": ["ticks", "settings", "hisSide", "group"]},
+    {"short": "Pusat Bantuan WhatsApp", "full": "WhatsApp Help Center, Cara Mengubah Pengaturan Privasi", "url": "https://faq.whatsapp.com/3307102709559968", "claim": "Laporan dibaca selalu dikirim untuk chat grup", "scenes": ["group"]}
+  ],
+  "note": "VO mengucapkan 'tanda terima dibaca'; nama menu resmi bahasa Indonesia 'Laporan dibaca' ditampilkan di layar."
+}

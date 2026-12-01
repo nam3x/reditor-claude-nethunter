@@ -1,6 +1,6 @@
 ---
 name: "reditor-nethunter"
-description: "Editor video + motion graphic storytelling di terminal Kali NetHunter (Android arm64): Shorts/Reels sinkron beat dari raw footage + musik (video-editor-shorts: goyang kamera seperlunya, motion control, efek menempel di wajah/badan, kartu 3:4 modern clean), Remotion storyteller (Shorts 9:16, YouTube 16:9, hybrid highlight, takarir karaoke per kata, preset stickman/Cetakinds, sumber fakta di video) DIGABUNG editor ffmpeg ringan untuk raw footage (cut, transisi, LUT, VFX light leak/grain/dust, ducking musik, loudnorm). Juga tim 6 agen Studio Cetakinds (Ide, Niche, Naskah, Editor, VFX, SFX spesialis sound design 10 langkah) ; semua agen dikerjakan Claude Code (`reditor multi`), dengan pembuat prompt Gemini siap salin untuk riset ide/niche/naskah; WebUI Process Monitor `reditor kantor`. Pakai saat pengguna minta edit video, olah raw footage, motion graphic, takarir karaoke, VFX, sound design/SFX, cari ide/niche/naskah YouTube, mengurus channel Cetakinds, atau menyebut reditor/NetHunter/HP."
+description: "Editor video + motion graphic storytelling di terminal Kali NetHunter (Android arm64): Shorts/Reels sinkron beat dari raw footage + musik (video-editor-shorts: goyang kamera seperlunya, motion control, efek menempel di wajah/badan, kartu 3:4 modern clean), Remotion storyteller (Shorts 9:16, YouTube 16:9, hybrid highlight, takarir karaoke per kata, preset stickman/Cetakinds, sumber fakta di video) DIGABUNG editor ffmpeg ringan untuk raw footage (cut, transisi, LUT, VFX light leak/grain/dust, ducking musik, loudnorm). Juga tim 6 agen Studio Cetakinds (Ide, Niche, Naskah, Editor, VFX, SFX spesialis sound design 10 langkah) ; semua agen dikerjakan Claude Code (`reditor multi`), dengan pembuat prompt Gemini siap salin untuk riset ide/niche/naskah. Pakai saat pengguna minta edit video, olah raw footage, motion graphic, takarir karaoke, VFX, sound design/SFX, cari ide/niche/naskah YouTube, mengurus channel Cetakinds, atau menyebut reditor/NetHunter/HP."
 ---
 
 # reditor-nethunter — Director, Editor & Production Skill (Kali NetHunter)
@@ -20,7 +20,7 @@ analisis/      grid footage, beats.json, contact sheet shot (dibuat otomatis)
 plan.json      rencana shot Mode Shorts Beat (simpan untuk revisi)
 studio/        proyek Remotion (manifest.json, src/, scripts/sync_timeline.py, make_contact_sheet.sh, asset_cache.py)
 bin/reditor    CLI satu pintu (reditor help)
-kantor/        multi_tui.py (reditor multi: Claude + prompt Gemini siap salin), webui.py (monitor proses :5173), laporan.json
+kantor/        multi_tui.py (reditor multi: Claude + prompt Gemini siap salin), laporan.json
 naskah/        brief-produksi.md + claude-prompt.txt (+ prompt-gemini.txt siap salin)
 editor/lapor.py  tulis laporan agen ke kantor    editor/sfx_qc.sh  alat SFX (eq, jarak LU, mix+ducking, ukur, cek HP, fase)
 ```
@@ -32,7 +32,7 @@ editor/lapor.py  tulis laporan agen ke kantor    editor/sfx_qc.sh  alat SFX (eq,
 ## Tim Agen Studio Cetakinds (mengurus channel YouTube)
 Untuk permintaan seputar channel (cari ide, niche, naskah, editing, VFX, sound design), Claude bekerja sebagai tim 6 agen berurutan: **Ide → Niche → Naskah → Editor → VFX → SFX**. WAJIB baca `references/tim-agen.md` saat permintaan menyentuh lebih dari satu agen atau menyebut ide/niche/channel, dan `references/sfx-spesialis.md` sebelum mengerjakan musik/SFX/mix (agen SFX, 10 langkah: spotting, nada, lapisan, frekuensi, dinamika, SFX/Foley, ambience, kejelasan VO, cek HP, loudness+QC).
 - Setelah naskah voiceover selesai, BERHENTI dan tunggu VO pengguna (tanpa storyboard, kode, SFX, render).
-- Setelah tiap agen selesai: `reditor lapor <ide|niche|naskah|editor|vfx|sfx> "<ringkasan>" [--menunggu ...] [--mendesak ...] [--angka "Label=nilai"]` supaya WebUI Process Monitor (`reditor kantor`, port 5173) ikut berubah. Tanpa nominal uang/data pribadi.
+- Setelah tiap agen selesai: `reditor lapor <ide|niche|naskah|editor|vfx|sfx> "<ringkasan>" [--menunggu ...] [--mendesak ...] [--angka "Label=nilai"]` supaya status tiap agen tercatat di `kantor/laporan.json`. Tanpa nominal uang/data pribadi.
 - Permintaan satu mesin saja (mis. "edit footage ini") tetap langsung ke mesinnya; agen lain tidak perlu dijalankan.
 
 ### Mesin: Claude Code untuk semua agen, Gemini hanya lewat prompt salin

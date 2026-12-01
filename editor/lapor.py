@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tulis laporan satu agen ke kantor/laporan.json (ditampilkan WebUI Process Monitor, `reditor kantor`).
+"""Tulis laporan satu agen ke kantor/laporan.json .
 
 Contoh:
   reditor lapor naskah "Naskah 'Kok bisa es puter pakai garam' selesai, 2 sumber/angka." \
@@ -12,7 +12,7 @@ Arahan Kepala Divisi untuk semua agen (menggantikan arahan lama):
   reditor lapor kepala "Episode es puter, Shorts 60 dtk" --arahan "Gaya stick-figure" --arahan "Tanpa musik ber-lirik"
   reditor lapor --lihat-arahan    # tampilkan arahan aktif saja (dibaca tiap agen sebelum mulai)
 "menunggu" = butuh keputusan pengguna ; "mendesak" = perlu segera.
-Jangan tulis nominal uang, nomor rekening, atau data pribadi (WebUI bisa dibuka dari jaringan lokal).
+Jangan tulis nominal uang, nomor rekening, atau data pribadi (file ini dibaca alat lain dan bisa terbawa saat dibagikan).
 """
 import argparse
 import json

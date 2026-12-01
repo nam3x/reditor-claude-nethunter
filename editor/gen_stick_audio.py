@@ -110,9 +110,16 @@ if BUAT_KIT:
     w("sfx_impact", boom + 0.5 * click + 0.15 * rng.standard_normal(len(tt)) * env(len(tt), 0.001, 0.06), 0.85)
 
     # sisanya pakai kit "weblayers" yang sudah ada
+    # (kalau kit weblayers tidak ada di perangkat ini, pakai padanannya dari VFX/sfx/)
     WL = os.path.join(ROOT, "studio", "public", "weblayers")
-    for n in ["sfx_whoosh", "sfx_pop", "sfx_stamp", "sfx_tick", "sfx_thud", "sfx_ding", "sfx_click", "sfx_scribble", "sfx_bubble", "sfx_type"]:
-        shutil.copy(os.path.join(WL, n + ".wav"), os.path.join(OUT, n + ".wav"))
+    VS = os.path.join(ROOT, "VFX", "sfx")
+    ALT = {"sfx_whoosh": "whoosh_soft", "sfx_pop": "pop", "sfx_stamp": "stamp", "sfx_tick": "click", "sfx_thud": "impact_low",
+           "sfx_ding": "ding", "sfx_click": "click", "sfx_scribble": "pen_scratch", "sfx_bubble": "plung", "sfx_type": "click"}
+    for n, alt in ALT.items():
+        src = os.path.join(WL, n + ".wav")
+        if not os.path.exists(src):
+            src = os.path.join(VS, alt + ".wav")
+        shutil.copy(src, os.path.join(OUT, n + ".wav"))
     shutil.copy(os.path.join(ROOT, "VFX", "sfx", "swish.wav"), os.path.join(OUT, "sfx_swish.wav"))
 
 

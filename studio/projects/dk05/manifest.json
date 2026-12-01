@@ -1,0 +1,21 @@
+{
+  "projectTitle": "Kok Ikon Save Masih Gambar Disket?",
+  "mode": "short",
+  "composition": "RetroPC",
+  "fps": 30,
+  "audioPath": "VO/05disket.mp3",
+  "style": {
+    "name": "Retro komputer 90-an",
+    "confirmed": true,
+    "palette": ["#0E7C7B", "#C3C3C3", "#0A1F7A", "#39FF6A", "#FFD23F"],
+    "fonts": "Inter 800 (takarir, RGB split), DejaVu Sans Mono 700-800 (UI jendela, terminal)",
+    "graphics": "desktop CRT (scanline, vignette), jendela OS lama generik tanpa logo, disket digambar kode, terminal hijau, ikon flat",
+    "motion": "glitch RGB di pergantian babak, CRT mati di 2011, disket berputar, progress bar"
+  },
+  "voProcessing": null,
+  "sources": [
+    {"short": "eWeek", "full": "eWeek, Sony to End Production of Floppy Disks", "url": "https://www.eweek.com/small-business/sony-to-end-production-of-floppy-disks/", "claim": "disket 3,5 inci 1,44 MB sebagai kapasitas standar", "scenes": ["capacity"]},
+    {"short": "Computerworld", "full": "Computerworld, Sony to halt floppy disk sales in 2011", "url": "https://www.computerworld.com/article/1549660/sony-to-halt-floppy-disk-sales-in-2011.html", "claim": "Sony (salah satu dari sedikit pembuat tersisa) menghentikan produksi disket Maret 2011", "scenes": ["sony"]}
+  ],
+  "note": "Whisper mendengar '3,3 inci'; takarir memakai naskah '3,5'. 'Foto HP lebih besar dari 1,44 MB' dan analogi ikon telepon = penjelasan umum tanpa chip sumber."
+}

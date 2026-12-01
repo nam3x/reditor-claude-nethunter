@@ -390,7 +390,7 @@ const Ui: React.FC<{ s: Any; u: Any }> = ({ s, u }) => {
     }
     case 'comment': {
       const n = Math.max(0, Math.floor((frame - st) / 3));
-      const txt = 'Sistem HP-ku makan … GB';
+      const txt: string = u.text ?? 'Sistem HP-ku makan … GB';
       return (
         <Card k={k} top={320} dx={300}>
           <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}>

@@ -13,17 +13,14 @@ Perintah di menu:
   /produksi    buka Claude Code dengan naskah/claude-prompt.txt (Editor -> VFX -> SFX)
   /status      jumlah aset + laporan agen
   /graph       perbarui peta kode graphify
-  /webui       nyalakan/cek WebUI Process Monitor (port 5173)
   /keluar      keluar
 """
 from __future__ import annotations
 
 import os
 import shutil
-import socket
 import subprocess
 import sys
-import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REDITOR = os.path.join(ROOT, "bin", "reditor")
@@ -32,7 +29,6 @@ PROMPT_FILE = os.path.join(NASKAH_DIR, "prompt-gemini.txt")
 BRIEF = os.path.join(NASKAH_DIR, "brief-produksi.md")
 CPROMPT = os.path.join(NASKAH_DIR, "claude-prompt.txt")
 OUT_DIR = os.path.join(ROOT, "out")
-PORT = int(os.environ.get("REDITOR_WEBUI_PORT", "5173"))
 FOLDER_ASET = ["VO", "raw-footage", "Musik", "VFX"]
 DOWNLOAD_HP = os.environ.get("REDITOR_DOWNLOAD_DIR") or next((d for d in ("/sdcard/Download", "/storage/emulated/0/Download") if os.path.isdir(d)), None)
 
@@ -66,31 +62,6 @@ def hitung(folder: str) -> int:
     for _d, _s, files in os.walk(os.path.join(ROOT, folder)):
         n += sum(1 for f in files if not f.startswith(".") and f != "README.md")
     return n
-
-
-def port_hidup(port: int) -> bool:
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        s.settimeout(0.5)
-        return s.connect_ex(("127.0.0.1", port)) == 0
-
-
-def pastikan_webui(diam: bool = False) -> None:
-    if port_hidup(PORT):
-        if not diam:
-            ok(f"WebUI aktif: http://localhost:{PORT}")
-        return
-    os.makedirs(OUT_DIR, exist_ok=True)
-    log = open(os.path.join(OUT_DIR, "webui.log"), "a", encoding="utf-8")
-    subprocess.Popen([sys.executable, os.path.join(ROOT, "kantor", "webui.py")], cwd=ROOT,
-                     stdout=log, stderr=log, stdin=subprocess.DEVNULL, start_new_session=True)
-    for _ in range(20):
-        if port_hidup(PORT):
-            break
-        time.sleep(0.15)
-    if port_hidup(PORT):
-        ok(f"WebUI dinyalakan: http://localhost:{PORT}  (log: out/webui.log)")
-    else:
-        peringatan("WebUI belum menjawab; cek out/webui.log")
 
 
 def ambil_bagian(teks: str, nama: str) -> str:
@@ -327,7 +298,6 @@ def pra_produksi(topik: str | None = None) -> None:
         galat("Claude Code belum terpasang (npm install -g @anthropic-ai/claude-code).")
         return
     rasio, jenis, durasi = fmt
-    pastikan_webui(diam=True)
     lapor("ide", f"Claude mulai riset: {topik[:60]}", "--menunggu", "", "--mendesak", "")
     info("Membuka Claude Code untuk Ide -> Niche -> Naskah. Claude berhenti setelah naskah; ketik /exit untuk kembali.")
     try:
@@ -392,7 +362,6 @@ def produksi() -> None:
         return
     with open(CPROMPT, encoding="utf-8") as f:
         prompt = f.read().strip()
-    pastikan_webui(diam=True)
     info("Membuka Claude Code (interaktif penuh). Ketik /exit di Claude untuk kembali ke reditor multi.")
     try:
         subprocess.run(["claude", prompt], cwd=ROOT)
@@ -405,7 +374,6 @@ def produksi() -> None:
 # ---------------------------------------------------------------- menu
 def status_cmd() -> None:
     (ok if shutil.which("claude") else peringatan)(f"Claude Code: {'ada' if shutil.which('claude') else 'belum terpasang'}")
-    (ok if port_hidup(PORT) else peringatan)(f"WebUI      : {'aktif' if port_hidup(PORT) else 'mati'} (port {PORT})")
     print(f"Brief      : {'ada' if os.path.isfile(BRIEF) else 'belum ada'}   Prompt Claude: {'ada' if os.path.isfile(CPROMPT) else 'belum ada'}"
           f"   Prompt Gemini: {'ada' if os.path.isfile(PROMPT_FILE) else 'belum ada'}")
     tampil_aset()
@@ -419,13 +387,12 @@ def graph_cmd() -> None:
     subprocess.run(["graphify", "update", ROOT], cwd=ROOT)
 
 
-BANTUAN = "Perintah: <topik> | /baru | /prompt | /tempel | /produksi | /status | /graph | /webui | /keluar"
+BANTUAN = "Perintah: <topik> | /baru | /prompt | /tempel | /produksi | /status | /graph | /keluar"
 
 
 def main() -> int:
     os.chdir(ROOT)
     print(emas("reditor multi") + " — Claude Code (semua agen) + prompt Gemini siap salin")
-    pastikan_webui()
     if not shutil.which("claude"):
         peringatan("Claude Code belum terpasang: npm install -g @anthropic-ai/claude-code")
     print(BANTUAN)
@@ -452,8 +419,6 @@ def main() -> int:
             status_cmd()
         elif low == "/graph":
             graph_cmd()
-        elif low == "/webui":
-            pastikan_webui()
         elif low in ("/help", "/bantuan", "?"):
             print(BANTUAN)
         elif cmd.startswith("/"):

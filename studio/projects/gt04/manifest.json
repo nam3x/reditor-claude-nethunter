@@ -1,0 +1,343 @@
+{
+ "projectTitle": "Kok HP kerasa getar padahal nggak ada notif",
+ "mode": "short",
+ "fps": 30,
+ "audioPath": "audio/voiceover_gt04.mp3",
+ "musicPath": "stick/gt04/music.wav",
+ "musicVolume": 0.14,
+ "style": {
+  "preset": "stickfigure-kokbisa",
+  "brand": "Cetakinds",
+  "caption": "poppins",
+  "confirmed": true,
+  "look": "stick"
+ },
+ "disclaimer": null,
+ "keywords": [
+  "getar",
+  "saku",
+  "rusak",
+  "diteliti",
+  "hantu",
+  "phantom",
+  "vibration",
+  "otakmu",
+  "notif",
+  "kain",
+  "otot",
+  "paha",
+  "alarm",
+  "sensitif",
+  "umum",
+  "survei",
+  "mahasiswa",
+  "kebanyakan",
+  "pernah"
+ ],
+ "bigWords": [
+  "hantu",
+  "sensitif",
+  "kebanyakan"
+ ],
+ "thumbnail": {
+  "text": [
+   "HP GETAR, TAPI NGGAK ADA NOTIF?",
+   "GETARAN HANTU",
+   "OTAKMU YANG SALAH?"
+  ],
+  "coverFrame": 20
+ },
+ "upload": {
+  "title": "Kok HP Kerasa Getar, Padahal Nggak Ada Notif?",
+  "description": "Pernah ngerasa HP getar di saku, pas dicek nggak ada notif apa-apa? Bukan HP-mu yang rusak. Namanya getaran hantu (phantom vibration): otak yang terlalu sering menunggu notif bisa mengira gesekan kain atau kedutan otot sebagai getaran HP. Survei ke staf rumah sakit dan mahasiswa menemukan kebanyakan dari mereka pernah mengalaminya.\n\nKamu pernah? Ketik \"pernah\" di komentar!",
+  "hashtags": [
+   "#getaranhantu",
+   "#phantomvibration",
+   "#faktaunik",
+   "#kokbisa",
+   "#tipshp",
+   "#cetakinds",
+   "#shorts"
+  ]
+ },
+ "sources": [
+  {
+   "short": "Rothberg dkk., BMJ",
+   "year": "2010",
+   "full": "Rothberg MB dkk., Phantom vibration syndrome among medical staff: a cross sectional survey, BMJ 2010;341:c6914",
+   "url": "https://www.bmj.com/content/341/bmj.c6914",
+   "claim": "115 dari 169 staf medis (68%) pernah merasakan getaran hantu",
+   "scenes": [
+    "g03-nama",
+    "g07-survei"
+   ]
+  },
+  {
+   "short": "Drouin dkk., CHB",
+   "year": "2012",
+   "full": "Drouin M, Kaiser DH, Miller DA, Phantom vibrations among undergraduates: Prevalence and associated psychological characteristics, Computers in Human Behavior 28 (2012) 1490-1496",
+   "url": "https://doi.org/10.1016/j.chb.2012.03.013",
+   "claim": "89% dari 290 mahasiswa pernah merasakan getaran hantu",
+   "scenes": [
+    "g07-survei"
+   ]
+  },
+  {
+   "short": "Wikipedia",
+   "year": "",
+   "full": "Phantom vibration syndrome - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Phantom_vibration_syndrome",
+   "claim": "sensasi lain (mis. gesekan pakaian, kontraksi otot) disalahartikan sebagai getaran HP",
+   "scenes": [
+    "g04-otak"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "g01-getar",
+   "shot": "phone",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "HP-mu getar di saku. Kamu cek, nggak ada apa-apa.",
+   "anchor": "hpmu getar disaku",
+   "energy": "T3",
+   "ui": [
+    {
+     "type": "hookText",
+     "text": "GETAR, TAPI KOSONG?"
+    },
+    {
+     "type": "mark",
+     "text": "?",
+     "at": "apa-apa"
+    }
+   ],
+   "expr": "shock",
+   "expr2": {
+    "expr": "confused",
+    "at": "cek"
+   },
+   "sfx": [
+    {
+     "file": "sfx_hum",
+     "vol": 0.55
+    },
+    {
+     "file": "sfx_notif",
+     "at": "getar",
+     "frac": 0.3,
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "id": "g02-rusak",
+   "shot": "face",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Bukan HP-mu yang rusak.",
+   "anchor": "bukan hpmu yang",
+   "ui": [
+    {
+     "type": "strike",
+     "text": "HP RUSAK",
+     "at": "rusak"
+    }
+   ],
+   "expr": "smug"
+  },
+  {
+   "id": "g03-nama",
+   "shot": "board",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Ini sudah diteliti, dan namanya keren: getaran hantu. Phantom vibration.",
+   "anchor": "ini sudah diteliti",
+   "transitionIn": "flash",
+   "energy": "T2",
+   "ui": [
+    {
+     "type": "tag",
+     "text": "GETARAN HANTU",
+     "color": "#7C3AED",
+     "at": "getaran"
+    },
+    {
+     "type": "stamp",
+     "text": "PHANTOM VIBRATION",
+     "at": "phantom"
+    }
+   ],
+   "expr": "happy",
+   "pose": "point",
+   "sfx": [
+    {
+     "file": "motif_q",
+     "at": "hantu",
+     "frac": 0.5,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "id": "g04-otak",
+   "shot": "board",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Otakmu terlalu sering menunggu notif, sampai gesekan kain atau kedutan otot kecil di paha dikira getaran HP.",
+   "anchor": "otakmu terlalu sering",
+   "ui": [
+    {
+     "type": "chips",
+     "items": [
+      {
+       "t": "🧠 nunggu notif terus",
+       "at": "menunggu"
+      },
+      {
+       "t": "👖 gesekan kain",
+       "at": "gesekan"
+      },
+      {
+       "t": "💪 kedutan otot",
+       "at": "kedutan"
+      },
+      {
+       "t": "= dikira getaran HP",
+       "at": "dikira"
+      }
+     ]
+    }
+   ],
+   "expr": "neutral",
+   "pose": "point"
+  },
+  {
+   "id": "g05-alarm",
+   "shot": "under",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Ibarat alarm yang terlalu sensitif: lebih baik salah bunyi daripada kelewatan.",
+   "anchor": "ibarat alaram yang",
+   "ui": [
+    {
+     "type": "tag",
+     "text": "🚨 ALARM TERLALU SENSITIF",
+     "color": "#DC2626",
+     "at": "alarm"
+    },
+    {
+     "type": "mark",
+     "text": "!",
+     "at": "kelewatan"
+    }
+   ],
+   "expr": "worried",
+   "expr2": {
+    "expr": "squint",
+    "at": "lebih"
+   }
+  },
+  {
+   "id": "g06-umum",
+   "shot": "face",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Dan ini umum banget.",
+   "anchor": "dan ini umum",
+   "energy": "T2",
+   "transitionIn": "cut",
+   "ui": [
+    {
+     "type": "stamp2",
+     "text": "UMUM BANGET ✓",
+     "at": "umum"
+    }
+   ],
+   "expr": "happy"
+  },
+  {
+   "id": "g07-survei",
+   "shot": "board",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Survei ke staf rumah sakit dan mahasiswa menemukan kebanyakan dari mereka pernah mengalaminya.",
+   "anchor": "survei ke staf",
+   "energy": "T3",
+   "major": true,
+   "ui": [
+    {
+     "type": "chips",
+     "items": [
+      {
+       "t": "🏥 staf medis: 68%",
+       "at": "rumah"
+      },
+      {
+       "t": "🎓 mahasiswa: 89%",
+       "at": "mahasiswa"
+      },
+      {
+       "t": "= kebanyakan pernah ✓",
+       "at": "kebanyakan"
+      }
+     ]
+    }
+   ],
+   "expr": "shock",
+   "pose": "point",
+   "sfx": [
+    {
+     "file": "motif_res",
+     "at": "kebanyakan",
+     "frac": 0.2,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "id": "g08-komen",
+   "shot": "tip",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Kamu pernah? Ketik pernah di komentar.",
+   "anchor": "kamu pernah ketik",
+   "ui": [
+    {
+     "type": "comment",
+     "text": "Pernah! Tiap hari malah",
+     "at": "ketik"
+    }
+   ],
+   "expr": "smug",
+   "pose": "wave"
+  },
+  {
+   "id": "g09-cta",
+   "shot": "tip",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Ikuti Cetakinds, tiap hari satu kok bisa dari HP yang kamu pegang.",
+   "anchor": "ikuti cetakins tiap",
+   "endcard": true,
+   "expr": "happy",
+   "pose": "wave"
+  },
+  {
+   "id": "g10-loop",
+   "shot": "phone",
+   "mood": "indoor",
+   "visualType": "stick",
+   "captionText": "Jadi lain kali kalau",
+   "anchor": "jadi lain kali",
+   "expr": "neutral",
+   "sfx": [
+    {
+     "file": "sfx_hum",
+     "vol": 0.45
+    }
+   ]
+  }
+ ]
+}

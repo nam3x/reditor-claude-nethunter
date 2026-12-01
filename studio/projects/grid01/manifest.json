@@ -1,0 +1,23 @@
+{
+  "projectTitle": "Lubang Kecil di Samping Colokan HP Itu Buat Apa?",
+  "mode": "short",
+  "composition": "GridKisah",
+  "fps": 30,
+  "audioPath": "VO/01-lubang.mp3",
+  "style": {
+    "name": "Grid kisah nyata",
+    "confirmed": true,
+    "palette": ["#000000", "#D9D9D9", "#FFFFFF", "#E5383B", "#FFD23F"],
+    "fonts": "Inter 800 (takarir satu kata, outline hitam), Poppins 700 (chip sumber)",
+    "graphics": "latar grid bergelombang atas-bawah, kotak konten 1080x1080 di tengah: grafis HP 2D + 1 stok Pixabay",
+    "motion": "push-in + drift, flash tipis antar adegan, label pop spring"
+  },
+  "voProcessing": null,
+  "music": {"file": "Musik/bed_procedural_clean.mp3", "relLU": -20, "duck": "sidechaincompress"},
+  "sources": [
+    {"short": "Manual Samsung Galaxy S6", "year": "", "full": "Samsung Galaxy GS6 User guide (Bell Mobility), hlm. 7 Device layout", "url": "https://support.bell.ca/_web/Guides/User-Guides/Mobile/Samsung/Samsung-EN/GS6-user-guide.pdf", "claim": "Diagram Device layout mencantumkan Microphone (dua) di antara bagian luar HP, termasuk multipurpose jack", "scenes": ["mic"]},
+    {"short": "Manual Samsung Galaxy S6", "year": "", "full": "Samsung Galaxy GS6 User guide (Bell Mobility), hlm. 9 Installing the SIM or USIM card", "url": "https://support.bell.ca/_web/Guides/User-Guides/Mobile/Samsung/Samsung-EN/GS6-user-guide.pdf", "claim": "Jarum ejeksi dimasukkan ke lubang pada baki kartu SIM", "scenes": ["sim", "eject"]}
+  ],
+  "footage": [{"file": "raw-footage/pixabay_227112_phone-calling.mp4", "credit": "Pixabay kurt_BID", "license": "Pixabay Content License"}],
+  "build": "python3 analisis/grid01/prep.py; render GridKisah --muted; analisis/grid01/mix.sh; mux"
+}

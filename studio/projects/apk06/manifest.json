@@ -1,0 +1,22 @@
+{
+  "projectTitle": "Cuma Buka Foto Paket, Rekening Ratusan Juta Hilang",
+  "mode": "short",
+  "composition": "BeritaGrid",
+  "fps": 30,
+  "audioPath": "VO/olahan/06-apk-kurir_olah.wav",
+  "style": {
+    "name": "Grid kisah nyata + screenshot berita asli",
+    "confirmed": true,
+    "palette": ["#000000", "#D9D9D9", "#FFFFFF", "#E5383B", "#FFD23F"],
+    "fonts": "Inter 800 (takarir satu kata di bawah kotak), tampilan asli situs berita di screenshot",
+    "graphics": "setiap fakta = screenshot berita asli (stabilo kuning, label BERITA ASLI + media + tanggal) dari editor/shot_berita.mjs; cerita = ilustrasi berlabel ILUSTRASI",
+    "motion": "kartu screenshot masuk dari bawah + push-in pelan, flash tipis antar adegan"
+  },
+  "voProcessing": {"source": "VO/06apk kurir.mp3", "tempo": 1.1, "pauseMax": 0.32, "filter": "silenceremove=stop_periods=-1:stop_duration=0.45:stop_threshold=-42dB:stop_silence=0.32,rubberband=tempo=1.1:formant=preserved:pitchq=quality", "tempoBefore": 2.47, "tempoAfter": 2.73, "durBefore": 84.6, "durAfter": 76.7},
+  "screenshots": "analisis/apk06/berita/{jp,kompas,bca}_spec.json -> SHOT_VW=400 node editor/shot_berita.mjs",
+  "sources": [
+    {"short": "JawaPos", "url": "https://www.jawapos.com/nasional/hukum-kriminal/19/01/2023/polri-bongkar-sindikat-penipuan-modus-modifikasi-apk-dan-link-phishing/", "claim": "LP 20 Des 2022; 13 tersangka; 20 DPO; 483 korban, Rp12 miliar; satu korban Rp800 juta; peran developer dst."},
+    {"short": "Kompas TV", "url": "https://www.kompas.tv/article/370227/raup-rp12-m-ini-peran-pelaku-penipuan-modus-link-apk-kurir-dari-developer-hingga-penguras-rekening", "claim": "493 korban; peran; tidak punya keahlian peretas; belajar person by person; imbauan hapus/blokir/uninstall/hubungi bank"},
+    {"short": "BCA", "url": "https://www.bca.co.id/id/informasi/awas-modus/2022/12/14/10/11/waspadai-penipuan-dengan-modus-kurir-paket-yang-mengirimkan-file-apk", "claim": "modus kurir kirim file foto paket; APK mengakses SMS; penipu tahu kode OTP"}
+  ]
+}

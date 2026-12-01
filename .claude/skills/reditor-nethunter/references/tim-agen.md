@@ -1,6 +1,6 @@
 # Tim Agen Studio Cetakinds (Kepala Divisi + 6 agen)
 
-Mengurus channel YouTube **Cetakinds** dari cari ide sampai mix suara. Enam agen bekerja berurutan seperti tim produksi di bawah satu **Kepala Divisi** yang memegang kemauan pengguna; tiap agen punya keluaran jelas dan menyerahkannya ke agen berikutnya. Status tiap agen tampil di **WebUI Process Monitor** (`reditor kantor`, port 5173) lewat `reditor lapor`.
+Mengurus channel YouTube **Cetakinds** dari cari ide sampai mix suara. Enam agen bekerja berurutan seperti tim produksi di bawah satu **Kepala Divisi** yang memegang kemauan pengguna; tiap agen punya keluaran jelas dan menyerahkannya ke agen berikutnya. Status tiap agen dicatat ke `kantor/laporan.json` lewat `reditor lapor`.
 
 **Mesin:** semua agen dikerjakan **Claude Code**. Gemini tidak dijalankan dari terminal; bila pengguna mau riset di aplikasi Gemini, Claude/`reditor multi` membuatkan prompt siap salin (`/prompt`) dan jawabannya ditempel balik (`/tempel`) sebagai bahan yang tetap dicek ulang.
 
@@ -66,7 +66,6 @@ Jalankan `references/sfx-spesialis.md` langkah 01–10 berurutan, setelah pictur
 Setelah video final: judul + teks thumbnail (selaras janji naskah), deskripsi dengan sumber bernomor (`out/caption.txt`), tag/hashtag dari kata kunci Niche.
 
 ## Alur `reditor multi` (satu terminal)
-1. WebUI monitor dinyalakan otomatis bila port 5173 belum hidup (`out/webui.log`).
 2. Topik → pilih format/durasi → pilih pelaksana:
    - **[1] Claude** (default): Claude Code terbuka membawa prompt hulu (Kepala Divisi → Ide → Niche → Naskah), menulis `naskah/brief-produksi.md` + `naskah/claude-prompt.txt`, melapor, lalu berhenti.
    - **[2] Prompt Gemini**: tiga prompt dalam satu file `naskah/prompt-gemini.txt` (dipisah penanda ▼ SALIN / ▲ AKHIR), salinannya `Download/reditor-prompt-gemini.txt`; pengguna menjalankannya di aplikasi/web Gemini, lalu `/tempel` jawaban prompt 3 (format `===BRIEF-PRODUKSI===` … `===SELESAI===`).

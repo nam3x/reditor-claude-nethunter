@@ -62,9 +62,7 @@ ALUR SHORTS BEAT (video-editor-shorts: footage + musik, sinkron ketukan, kartu 3
 TIM AGEN, MULTI-AGENT & MONITOR (Studio Cetakinds):
   reditor multi                  satu terminal: Claude Code mengerjakan semua agen; /prompt membuat prompt Gemini
                                  siap salin (Ide, Niche, Naskah), /tempel memasukkan jawabannya. Perintah lain:
-                                 /baru /produksi /status /graph /webui /keluar
-  reditor kantor                 WebUI Process Monitor di http://localhost:5173 (REDITOR_WEBUI_PORT, REDITOR_WEBUI_HOST)
-  reditor kantor status          cetak status JSON sekali (aset, proses, pipeline, log)
+                                 /baru /produksi /status /graph /keluar
   reditor lapor <agen> "ringkasan" [--menunggu X] [--mendesak X] [--angka "Label=nilai"]   agen: kepala ide niche naskah editor vfx sfx
   reditor lapor kepala "ringkasan" --arahan X [--arahan Y]   Kepala Divisi memberi arahan ke semua agen
   reditor lapor --lihat-arahan   tampilkan arahan aktif (dibaca tiap agen sebelum mulai)
@@ -106,7 +104,7 @@ cmd_doctor() {
   grep -q ' lut3d ' <<<"$flt" && c_ok "  [ok] ffmpeg lut3d" || c_warn "  [..] ffmpeg tanpa lut3d"
   need graphify && c_ok "  [ok] graphify" || c_warn "  [..] graphify belum terpasang (pip install --break-system-packages graphifyy)"
   [ -f "$ROOT/graphify-out/graph.json" ] && c_ok "  [ok] peta graphify ada (graphify-out/)" || c_warn "  [..] peta graphify belum dibuat: reditor graph"
-  for f in kantor/webui.py kantor/multi_tui.py; do
+  for f in kantor/multi_tui.py; do
     if [ -f "$ROOT/$f" ] && python3 -m py_compile "$ROOT/$f" 2>/dev/null; then c_ok "  [ok] $f"; else c_err "  [!!] $f hilang/rusak"; bad=1; fi
   done
   need claude && c_ok "  [ok] claude (Claude Code)" || c_warn "  [..] Claude Code belum terpasang: npm install -g @anthropic-ai/claude-code"
@@ -231,12 +229,7 @@ case "${1:-help}" in
   web)        shift; exec python3 "$ROOT/web/server.py" "$@" ;;
   graph)      need graphify || { c_err "graphify belum ada: pip install --break-system-packages graphifyy"; exit 1; }
               graphify update "$ROOT" ;;
-  kantor)     shift
-              case "${1:-}" in
-                status) python3 "$ROOT/kantor/webui.py" --sekali ;;
-                ""|webui|dev) exec python3 "$ROOT/kantor/webui.py" ;;
-                *) c_err "reditor kantor [status]"; exit 1 ;;
-              esac ;;
+  kantor)     c_warn "WebUI Process Monitor (kantor/webui.py) sudah dihapus. Laporan agen tetap di kantor/laporan.json"; exit 1 ;;
   multi)      shift; exec "$ROOT/bin/reditor-multi" "$@" ;;
   lapor)      shift; python3 "$ROOT/editor/lapor.py" "$@" ;;
   stick)      shift; exec python3 "$ROOT/editor/stick.py" "$@" ;;

@@ -43,6 +43,6 @@ Contoh lengkap: `projects/hp128/build_manifest.py` (18 adegan).
 `hookText {text}` (frame 0, merah, di atas) · `tag {text, color}` · `stamp {text}` (merah) · `stamp2 {text}` (hijau ✓) ·
 `unit {icon, label, eq}` (kartu rumus) · `counter {from, to, suffix}` (angka bergulir + angka lama dicoret) · `mark {text: "?"|"!"}` ·
 `strike {text}` (dicoret merah) · `chips {items: [{t, at}]}` (chip terakhir hijau) · `split {at, at2}` (bar 3 bagian) ·
-`quote {en, id, at, at2}` (kutipan sumber + terjemahan) · `comment` (kolom komentar mengetik) ·
+`quote {en, id, at, at2}` (kutipan sumber + terjemahan) · `comment {text}` (kolom komentar mengetik; default teks hp128) ·
 `storage {mode: full|nav|ring, at, at2, at3}` (layar HP generik Pengaturan › Penyimpanan).
 SFX otomatis mengikuti elemen (pop, stamp, tick+ding, scribble, tap) dan transisi (whoosh); tambahan khusus lewat `sfx`.

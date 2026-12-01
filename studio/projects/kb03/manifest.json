@@ -1,0 +1,21 @@
+{
+  "projectTitle": "Keyboard HP Sengaja Diacak? Alasannya Bukan Itu",
+  "mode": "short",
+  "composition": "ArsipSepia",
+  "fps": 30,
+  "audioPath": "VO/olahan/03-keyboard-qwerty_olah.wav",
+  "style": {
+    "name": "Arsip sejarah / sepia",
+    "confirmed": true,
+    "palette": ["#E9DCC0", "#2B2118", "#6B4F2E", "#B0302A", "#F3E7D3"],
+    "fonts": "Inter 800 (takarir), DejaVu Serif (kliping & dokumen), DejaVu Sans Mono 800 (tahun, tuts mesin tik)",
+    "graphics": "kertas tua + grain film + goresan & debu, kliping koran, cap tinta, mesin tik, kipas tuas, telegraf + pita Morse; adegan masa kini berwarna",
+    "motion": "drift kamera, cap tinta jatuh (scale 2.2 -> 1), flash krem antar adegan"
+  },
+  "voProcessing": {"source": "VO/03-keyboard-qwerty.mp3", "tempo": 1.15, "pitchSemitone": 0, "pauseMax": 0.32, "filter": "silenceremove=stop_periods=-1:stop_duration=0.45:stop_threshold=-42dB:stop_silence=0.32,rubberband=tempo=1.15:formant=preserved:pitchq=quality", "tempoBefore": 2.27, "tempoAfter": 2.61, "durBefore": 46.2, "durAfter": 40.36},
+  "music": {"file": "Musik/bed_procedural_clean.mp3", "relLU": -18.5, "duck": "sidechaincompress"},
+  "sources": [
+    {"short": "Yasuoka & Yasuoka", "year": "2009/2010", "full": "Koichi Yasuoka & Motoko Yasuoka, On the Prehistory of QWERTY, ZINBUN No.42, hlm. 161-170", "url": "https://doi.org/10.14989/139379", "claim": "QWERTY dikembangkan untuk penerima Morse, susunannya sering berubah, Sholes tidak bermaksud memperlambat operator; Type-Writer 1868-1878", "scenes": ["qwerty", "paper", "change", "bukan"]}
+  ],
+  "note": "VO: 'dua peneliti dari Universitas Kyoto'; afiliasi sebenarnya Kyoto University & Kyoto University of Foreign Studies (ditampilkan di chip). 'Terlanjur hafal' = penjelasan umum, tanpa chip sumber."
+}
