@@ -11,7 +11,7 @@ editor/        editor ffmpeg (EDL JSON), transkripsi, generator VFX/LUT, beat/tr
 studio/        proyek Remotion (Shorts 9:16, YouTube 16:9, highlight; takarir karaoke; sumber fakta)
 bin/reditor    CLI satu pintu
 kantor/        reditor multi, WebUI kantor (:5173), belajar referensi YouTube, data channel, laporan agen
-naskah/        brief-produksi.md, claude-prompt.txt, prompt-gemini.txt (pra-produksi)
+naskah/        brief-produksi.md, claude-prompt.txt, <slug>.txt (naskah VO per video)
 .claude/skills/reditor-nethunter/   skill Claude Code (aturan sutradara + referensi preset)
 docs/REKOMENDASI.md                 referensi kode lain yang lebih kuat + saran integrasi
 ```
@@ -61,37 +61,20 @@ reditor render short                   # out: studio/out/short_9x16.mp4
 
 ## Satu terminal untuk channel: `reditor multi`
 Kepala Divisi + 6 agen Studio Cetakinds, **semuanya dikerjakan Claude Code** (aturan:
-`.claude/skills/reditor-nethunter/references/tim-agen.md`). Gemini tidak dijalankan dari terminal; reditor hanya
-membuatkan prompt siap salin bila Anda ingin riset di aplikasi Gemini.
+`.claude/skills/reditor-nethunter/references/tim-agen.md`).
 
 ```bash
 reditor multi        # atau reditor-multi
-# ketik topik -> pilih format & durasi -> pilih:
-#   [1] Claude      : Claude Code riset + tulis naskah/brief-produksi.md, lalu berhenti menunggu VO
-#   [2] Prompt Gemini: tiga prompt siap salin -> jalankan di aplikasi Gemini -> /tempel jawaban prompt 3
-# rekam VO ke VO/vo.mp3 -> [Enter] di checkpoint aset -> Claude Code produksi Editor -> VFX -> SFX
-# perintah lain: /prompt /tempel /produksi /status /graph /keluar
+# ketik topik -> pilih format & durasi -> Claude Code riset ide/niche + tulis naskah/brief-produksi.md, lalu berhenti menunggu VO
+# rekam VO ke VO/ -> [Enter] di checkpoint aset -> Claude Code produksi (docs/alur-produksi.md)
+# perintah lain: /baru /produksi /status /graph /keluar
 ```
-
-### Prompt Gemini siap salin (`/prompt`)
-Satu file `naskah/prompt-gemini.txt` (salinannya **Download/reditor-prompt-gemini.txt** di HP) berisi tiga prompt
-terpisah. Salin isi satu prompt (teks di antara `▼▼▼ SALIN PROMPT n` dan `▲▲▲ AKHIR PROMPT n`), tempel di aplikasi
-Gemini (aktifkan pencarian web bila ada), lalu lanjut ke prompt berikutnya:
-
-| Bagian | Isi |
-|---|---|
-| PROMPT 1 · IDE | 5 ide video bersumber + 1–2 terkuat |
-| PROMPT 2 · NICHE | bedah video pesaing, celah, kata kunci, sudut terpilih |
-| PROMPT 3 · NASKAH + BRIEF | brief lengkap + naskah VO dengan penanda `===BRIEF-PRODUKSI===` … `===SELESAI===` |
-
-Jawaban prompt 3 ditempel dengan `/tempel` (akhiri dengan baris `===SELESAI===` atau Ctrl+D) → `naskah/brief-produksi.md`
-+ `naskah/claude-prompt.txt` + laporan agen. Fakta dari Gemini tetap dicek ulang Claude sebelum tampil di video.
 
 ### Produksi satu pintu & WebUI kantor
 Alur lengkap: [`docs/alur-produksi.md`](docs/alur-produksi.md).
 ```bash
 reditor produksi video-01 --galeri      # VO -> out/video-01.mp4 + -seo.md + -qc.json (cache, QC, bersih otomatis)
-reditor kantor                          # WebUI http://127.0.0.1:5173/?t=<token>: proses, progres, pipeline, aset, QC, pratinjau, SEO, log
+reditor kantor                          # SATU WebUI http://127.0.0.1:5173/?t=<token>: tab Pantau + tab Studio (unggah, chat Claude)
 reditor belajar "<link/playlist/channel/topik>" --aktifkan   # profil gaya -> referensi/learned-styles/
 reditor channel sync                    # data channel -> kantor/yt-channel-data.json + brief agen
 ```
@@ -99,7 +82,7 @@ reditor channel sync                    # data channel -> kantor/yt-channel-data
 ### Antarmuka web & alat lain
 | Perintah | Fungsi | Port |
 |---|---|---|
-| `reditor web` | Web UI: unggah bahan, chat Claude (`claude -p`, sesi dilanjutkan), pratinjau `studio/out/` | **8787** (`REDITOR_WEB_PORT`) |
+| `reditor kantor` (= `reditor web`) | SATU WebUI: tab Pantau (proses, progres, QC, pratinjau, SEO, log) + tab Studio (unggah, chat Claude `claude -p`, edit file, job) | **5173** (`REDITOR_WEBUI_PORT`) |
 | `reditor yt cek\|cari\|channel\|retensi` | data YouTube (kunci `YOUTUBE_KEY` di `~/.config/reditor/keys`); `channel` → `kantor/channel.json` | – |
 | `reditor stick …` | Stick Explainer: video baru cukup manifest (build/still/thumb/render) | – |
 | `reditor fx list\|coba` | efek ala CapCut lewat `edit.json` | – |

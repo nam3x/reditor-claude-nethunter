@@ -173,11 +173,12 @@ def main():
     ap.add_argument("--galeri", action="store_true", help="salin hasil final ke /sdcard/Movies/reditor (mengganti versi lama)")
     ap.add_argument("--sampai", choices=["kata", "render", "mix"], help="berhenti setelah tahap ini")
     a = ap.parse_args()
-    SLUG = a.slug
     signal.signal(signal.SIGTERM, on_signal)
     signal.signal(signal.SIGINT, on_signal)
 
-    mpath = os.path.join(STUDIO, "projects", SLUG, "manifest.json")
+    if not re.fullmatch(r"[\w-]+", a.slug):
+        die(f"slug tidak valid: {a.slug!r} (huruf, angka, - dan _ saja)")
+    mpath = os.path.join(STUDIO, "projects", a.slug, "manifest.json")
     if not os.path.exists(mpath):
         die(f"manifest tidak ada: {mpath}")
     try:
@@ -187,7 +188,8 @@ def main():
     for k in ("composition", "vo", "naskah", "words"):
         if k not in M:
             die(f"manifest kurang kolom '{k}'")
-    W = os.path.join(WORK, SLUG)
+    SLUG = a.slug  # status untuk WebUI baru ditulis setelah manifest valid (slug salah tidak muncul sebagai proyek)
+    W = os.path.join(WORK, a.slug)
     os.makedirs(W, exist_ok=True)
     os.makedirs(OUT, exist_ok=True)
     lock = os.path.join(W, "lock")

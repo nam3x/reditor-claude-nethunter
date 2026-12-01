@@ -148,7 +148,7 @@ Catat pilihan sebagai `"style": { "preset": "stickman-a1-dark" }` (pola: `stickm
 ## 4. Pengganti aturan umum untuk preset ini
 - **Lapis 1/4/5** (gradien bergerak, color grade, grain/vignette) dimatikan untuk A1 dan B7; diganti tekstur kertas untuk A3, B1, B2, B5; diganti lapis TV untuk B3.
 - **Spring default** (snappy) diganti: A7 memakai damping rendah dengan overshoot; B7 memakai posisi yang dibulatkan ke grid piksel.
-- **Voiceover tetap dari pengguna.** Repo asli memakai TTS (Gemini dan lainnya); di skill ini TTS tetap dilarang, dan musik/SFX tetap dari pengguna atau prosedural.
+- **Voiceover tetap dari pengguna.** Repo asli memakai TTS; di skill ini TTS tetap dilarang, dan musik/SFX tetap dari pengguna atau prosedural.
 - **Micro-motion sinus** tetap boleh dipakai, tetapi tidak menggantikan Gerbang diam 2,5 detik.
 
 ## 5. Cek contact sheet tambahan

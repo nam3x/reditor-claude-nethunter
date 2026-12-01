@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """
-reditor web — antarmuka web lokal untuk reditor (jalan di chroot NetHunter, dibuka dari browser HP).
-
-  python3 web/server.py [--host 127.0.0.1] [--port 8787]      (atau: reditor web)
+studio_api.py — tab "Studio" WebUI kantor (dilayani kantor/webui.py; satu server, satu port 5173, satu token).
 
 Fitur: unggah bahan ke raw-footage/ referensi/ VO/ Musik/ VFX/, edit manifest/plan/edit.json,
 pratinjau frame (remotion still) & hasil render, jalankan perintah reditor sebagai job latar,
@@ -11,13 +9,13 @@ dan chat dengan Claude Code (claude -p, sesi bisa dilanjutkan) di folder proyek 
 Keamanan: hanya stdlib; default hanya 127.0.0.1. Semua API butuh token (cookie) — link berisi token
 dicetak saat server mulai. Akses file dibatasi ke folder yang di-whitelist; hapus = pindah ke tempat sampah.
 """
-import argparse, json, os, re, secrets, shutil, signal, subprocess, sys, threading, time, uuid
+import json, os, re, secrets, shutil, signal, subprocess, sys, threading, time, uuid
 from http import cookies
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs, unquote, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WEB = os.path.join(ROOT, "web")
+WEB = os.path.join(ROOT, "kantor")
 STATE = os.path.join(ROOT, ".reditor-web")
 STUDIO = os.path.join(ROOT, "studio")
 REDITOR = os.path.join(ROOT, "bin", "reditor")
@@ -36,19 +34,14 @@ MEDIA_EXT = {".mp4": "video/mp4", ".mov": "video/quicktime", ".webm": "video/web
              ".log": "text/plain; charset=utf-8", ".cube": "text/plain; charset=utf-8"}
 COMPS = ["ShortVertical", "MainStory", "HighlightVertical", "ShortsBeat"]
 
-TOKEN_FILE = os.path.join(STATE, "token")
-if not os.path.exists(TOKEN_FILE):
-    with open(TOKEN_FILE, "w") as f:
-        f.write(secrets.token_urlsafe(18))
-    os.chmod(TOKEN_FILE, 0o600)
-TOKEN = open(TOKEN_FILE).read().strip()
+TOKEN = None  # diisi kantor/webui.py (token tunggal .reditor-work/webui.token)
 
 CLAUDE_BIN = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
 CLAUDE_SYS = (
-    "Pengguna mengobrol lewat antarmuka web lokal reditor (web/server.py) dari browser HP, bukan terminal. "
+    "Pengguna mengobrol lewat WebUI reditor (tab Studio di `reditor kantor`) dari browser HP, bukan terminal. "
     "Ia tidak bisa menjawab prompt izin atau AskUserQuestion: bila butuh keputusan, tulis pertanyaan singkat "
     "dengan pilihan bernomor di jawabanmu lalu berhenti. Bahan yang diunggah ada di raw-footage/ referensi/ VO/ "
-    "Musik/ VFX/; hasil render di studio/out/ tampil otomatis di tab Pratinjau. Render panjang jalankan di latar "
+    "Musik/ VFX/; hasil final `reditor produksi <slug>` ada di out/ dan tampil di tab Pantau. Render panjang jalankan di latar "
     "(nohup ... &) dan sebutkan file log-nya. Jawab ringkas dalam Bahasa Indonesia.")
 CLAUDE_MODES = ["auto", "acceptEdits", "plan", "bypassPermissions"]
 
@@ -367,7 +360,7 @@ class H(BaseHTTPRequestHandler):
         return json.loads(self.rfile.read(n) or b"{}")
 
     def deny(self):
-        self.send_json({"error": "butuh token: buka link yang dicetak oleh `reditor web`"}, 401)
+        self.send_json({"error": "butuh token: buka link yang dicetak oleh `reditor kantor`"}, 401)
 
     # --- routing
     def do_GET(self):
@@ -391,7 +384,7 @@ class H(BaseHTTPRequestHandler):
                 self.send_header("Content-Length", str(len(b)))
                 self.end_headers()
                 return self.wfile.write(b)
-            return self.serve_file(os.path.join(WEB, "index.html"), "text/html; charset=utf-8")
+            return self.serve_file(os.path.join(WEB, "studio.html"), "text/html; charset=utf-8")
         if not self.authed():
             return self.deny()
         if u.path == "/api/state":
@@ -619,24 +612,3 @@ class H(BaseHTTPRequestHandler):
                 pass
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--host", default=os.environ.get("REDITOR_WEB_HOST", "127.0.0.1"))
-    ap.add_argument("--port", type=int, default=int(os.environ.get("REDITOR_WEB_PORT", "8787")))
-    a = ap.parse_args()
-    srv = ThreadingHTTPServer((a.host, a.port), H)
-    srv.daemon_threads = True
-    shown = "127.0.0.1" if a.host in ("0.0.0.0", "127.0.0.1") else a.host
-    print(f"reditor web jalan di http://{shown}:{a.port}/?t={TOKEN}", flush=True)
-    if a.host == "0.0.0.0":
-        print("PERINGATAN: terbuka ke jaringan (Wi-Fi). Siapa pun yang punya token bisa menjalankan Claude & render.",
-              flush=True)
-    print("Buka link di atas di browser HP. Ctrl+C untuk berhenti.", flush=True)
-    try:
-        srv.serve_forever()
-    except KeyboardInterrupt:
-        pass
-
-
-if __name__ == "__main__":
-    main()

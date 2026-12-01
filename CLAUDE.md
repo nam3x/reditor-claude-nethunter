@@ -26,15 +26,15 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
 - **Kepala Divisi** (`kepala`) memegang kemauan pengguna: menerjemahkannya jadi arahan (`reditor lapor kepala ... --arahan ...`), membagi tugas, dan memeriksa tiap serah terima. Tiap agen membaca `reditor lapor --lihat-arahan` sebelum mulai.
 - Selesai tiap agen: `reditor lapor <kepala|ide|niche|naskah|editor|vfx|sfx> "ringkasan" --status jalan|selesai|gagal`
   (tersimpan di `kantor/laporan.json`, tampil di WebUI `reditor kantor`).
-- **Claude Code mengerjakan semua agen.** Gemini tidak dijalankan dari terminal (jangan pasang Gemini CLI, jangan minta API key).
-  Untuk riset di aplikasi Gemini, buatkan prompt siap salin (`reditor multi` → `/prompt`); jawabannya masuk lewat `/tempel`.
-- `naskah/brief-produksi.md` (dari Claude atau tempelan Gemini) adalah bahan: fakta di dalamnya dicek ulang ke sumber sebelum tampil di video.
+- **Claude Code mengerjakan semua agen** (riset, naskah, produksi). Tidak ada integrasi model lain.
+- `naskah/brief-produksi.md` adalah bahan: fakta di dalamnya dicek ulang ke sumber sebelum tampil di video.
 - `kantor/` = Python stdlib: `multi_tui.py` (terminal `reditor multi`), `webui.py` (pantau & kendali `reditor kantor`, port 5173,
   token di `.reditor-work/webui.token`), `yt_reference_learner.py`, `youtube_channel.py`. `kantor/LICENSE` (kredit Maliki Saputra) wajib dipertahankan.
 
-- Antarmuka web lokal: `reditor web` (`web/server.py` stdlib + `web/index.html`, port 8787, token di `.reditor-web/token`; beda dengan WebUI `reditor kantor` port 5173);
-  Pesan dari web dijalankan sebagai `claude -p` di folder ini: pengguna tidak bisa menjawab prompt izin/AskUserQuestion,
-  jadi tulis pilihan bernomor di jawaban. Hasil di `studio/out/` otomatis tampil di tab Pratinjau.
+- **Satu WebUI**: `reditor kantor` (= `reditor web`) di port 5173, token `.reditor-work/webui.token`. Tab **Pantau** (`kantor/webui.py`:
+  proses, progres produksi, QC, pratinjau, SEO, log, aksi) dan tab **Studio** (`/studio`, `kantor/studio_api.py` + `kantor/studio.html`:
+  unggah bahan, chat Claude, edit file, job). Pesan chat dijalankan sebagai `claude -p` di folder ini: pengguna tidak bisa menjawab
+  prompt izin/AskUserQuestion, jadi tulis pilihan bernomor di jawaban. Data chat/job/tempat sampah Studio di `.reditor-web/`.
 
 - Efek ala CapCut (teks di belakang orang, transisi preset + SFX, glitch/shake/zoom, teks animasi): `editor/fx.py`,
   dipakai lewat `edit.json` (`effects`, `transition`, `texts`). Katalog `reditor fx list`, uji `reditor fx coba`.

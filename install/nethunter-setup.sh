@@ -114,7 +114,7 @@ cat <<'EOF'
 
 Langkah berikut:
   1) Taruh file: raw-footage/  referensi/  VO/  Musik/  (VFX/ sudah terisi)
-  2) reditor multi    -> tulis topik video (Claude mengerjakan, atau /prompt untuk prompt Gemini siap salin)
+  2) reditor multi    -> tulis topik video (Claude riset + naskah, lalu produksi)
      atau: cd ~/reditor-claude-nethunter && claude   -> minta: "buat video dari raw footage + VO"
      atau manual: reditor transcribe && reditor edit auto && reditor edit preview
 EOF

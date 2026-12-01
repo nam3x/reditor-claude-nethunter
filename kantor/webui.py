@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""webui.py — pusat pantau & kendali produksi (stdlib, tanpa animasi berat). `reditor kantor` -> http://127.0.0.1:5173/?t=<token>
+"""webui.py — SATU WebUI reditor (stdlib, tanpa animasi berat). `reditor kantor` (= `reditor web`) -> http://127.0.0.1:5173/?t=<token>
+Dua tab, satu server/port/token: "Pantau" (halaman ini) dan "Studio" (/studio: unggah bahan, chat Claude, file, job;
+API-nya di kantor/studio_api.py).
 
-Pantau (live lewat SSE tiap 2 dtk): proses (PID, CPU, RAM, uptime) claude/gemini/ffmpeg/node/remotion/whisper/python,
+Pantau (live lewat SSE tiap 2 dtk): proses (PID, CPU, RAM, uptime) claude/ffmpeg/node/remotion/chromium/whisper/python/yt-dlp,
 progres produksi (frame, %, ETA), papan 6 tahap (Ide->SFX + Kepala), kesiapan aset (durasi & spesifikasi VO/footage/musik),
 QC audio-video (LUFS, dBTP, VO vs musik, resolusi, ukuran), pratinjau out/<slug>.mp4 + paket SEO (tombol salin).
 Kendali (POST /api/aksi, butuh token): render proyek, matikan proses macet, bersihkan file sementara, sinkron channel,
@@ -9,10 +11,12 @@ pelajari referensi YouTube, aktifkan profil gaya. Log viewer: filter level, cari
 Lingkungan: REDITOR_WEBUI_PORT (5173), REDITOR_WEBUI_HOST (127.0.0.1; pakai 0.0.0.0 untuk dibuka dari perangkat lain).
 """
 import glob, json, os, re, secrets, shutil, signal, subprocess, sys, threading, time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import studio_api as ST  # noqa: E402  (tab Studio: unggah, chat Claude, file, job)
 WORK = os.path.join(ROOT, ".reditor-work")
 LOGS = os.path.join(WORK, "logs")
 OUT = os.path.join(ROOT, "out")
@@ -45,7 +49,7 @@ def classify(args):
         return None
     exe = os.path.basename(toks[0]).lower()
     rest = " ".join(os.path.basename(t) for t in toks[1:4]).lower()
-    if exe in ("ffmpeg", "ffprobe", "yt-dlp", "gemini"):
+    if exe in ("ffmpeg", "ffprobe", "yt-dlp"):
         return exe
     if exe.startswith("python"):
         return "whisper" if re.search(r"transcribe|whisper", rest) else "python"
@@ -298,7 +302,8 @@ def aksi(d):
 
 
 # ------------------------------------------------------------------ HTTP
-class H(BaseHTTPRequestHandler):
+class H(ST.H):
+    """Rute Pantau dicek dulu; sisanya (API Studio, unggah, chat, /media) diteruskan ke studio_api.H."""
     server_version = "reditor-kantor"
 
     def log_message(self, fmt, *args):
@@ -306,32 +311,40 @@ class H(BaseHTTPRequestHandler):
 
     def authed(self):
         q = parse_qs(urlparse(self.path).query)
-        ck = self.headers.get("Cookie", "")
-        return q.get("t", [""])[0] == TOKEN or f"kt={TOKEN}" in ck or self.headers.get("X-Token") == TOKEN
+        return q.get("t", [""])[0] == TOKEN or ST.H.authed(self)
 
-    def send(self, code, body, ctype="application/json", extra=None):
+    def send(self, code, body, ctype="application/json"):
         b = body if isinstance(body, bytes) else (json.dumps(body, ensure_ascii=False) if ctype == "application/json" else body).encode()
         self.send_response(code)
-        self.send_header("Content-Type", ctype + ("; charset=utf-8" if "json" in ctype or "html" in ctype else ""))
+        self.send_header("Content-Type", ctype + ("; charset=utf-8" if "json" in ctype or "html" in ctype or "plain" in ctype else ""))
         self.send_header("Content-Length", str(len(b)))
         self.send_header("Cache-Control", "no-store")
-        for k, v in (extra or {}).items():
-            self.send_header(k, v)
         self.end_headers()
         self.wfile.write(b)
 
     def do_GET(self):
         u = urlparse(self.path)
-        if not self.authed():
-            return self.send(401, "Butuh token: buka link dari `reditor kantor` (…/?t=TOKEN)", "text/plain")
         q = parse_qs(u.query)
-        if u.path == "/":
-            return self.send(200, PAGE, "text/html", {"Set-Cookie": f"kt={TOKEN}; HttpOnly; SameSite=Strict; Path=/"})
-        if u.path == "/api/status":
-            return self.send(200, status())
-        if u.path == "/api/log":
-            return self.send(200, read_log(q.get("f", [""])[0]))
-        if u.path == "/api/stream":
+        if u.path == "/" and q.get("t"):
+            return super().do_GET()          # simpan cookie token lalu alihkan ke "/"
+        if u.path in ("/", "/studio"):
+            if not self.authed():
+                return self.send(401, "Butuh token: buka link yang dicetak oleh `reditor kantor` (…/?t=TOKEN)", "text/plain")
+            if u.path == "/studio":
+                return self.serve_file(os.path.join(ROOT, "kantor", "studio.html"), "text/html; charset=utf-8")
+            return self.send(200, PAGE, "text/html")
+        if u.path in ("/api/status", "/api/log", "/api/stream") or u.path.startswith("/out/"):
+            if not self.authed():
+                return self.send(401, {"error": "butuh token"})
+            if u.path == "/api/status":
+                return self.send(200, status())
+            if u.path == "/api/log":
+                return self.send(200, read_log(q.get("f", [""])[0]))
+            if u.path.startswith("/out/"):
+                p = os.path.join(OUT, os.path.basename(u.path))
+                if not os.path.isfile(p):
+                    return self.send(404, {"error": "file tidak ada"})
+                return self.serve_file(p, "video/mp4" if p.endswith(".mp4") else "application/json" if p.endswith(".json") else "text/plain; charset=utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream")
             self.send_header("Cache-Control", "no-store")
@@ -343,45 +356,13 @@ class H(BaseHTTPRequestHandler):
                     time.sleep(2)
             except (BrokenPipeError, ConnectionResetError):
                 return
-        if u.path.startswith("/out/"):
-            return self.file(os.path.join(OUT, os.path.basename(u.path)))
-        self.send(404, {"error": "tidak ada"})
-
-    def file(self, p):
-        if not os.path.isfile(p):
-            return self.send(404, {"error": "file tidak ada"})
-        size = os.path.getsize(p)
-        ctype = "video/mp4" if p.endswith(".mp4") else "application/json" if p.endswith(".json") else "text/plain"
-        rng = self.headers.get("Range")
-        a, b = 0, size - 1
-        if rng and (m := re.match(r"bytes=(\d*)-(\d*)", rng)):
-            a = int(m.group(1) or 0)
-            b = int(m.group(2)) if m.group(2) else min(size - 1, a + 4 * 1024 * 1024)
-        self.send_response(206 if rng else 200)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Accept-Ranges", "bytes")
-        self.send_header("Content-Length", str(b - a + 1))
-        if rng:
-            self.send_header("Content-Range", f"bytes {a}-{b}/{size}")
-        self.end_headers()
-        with open(p, "rb") as f:
-            f.seek(a)
-            left = b - a + 1
-            try:
-                while left > 0:
-                    chunk = f.read(min(256 * 1024, left))
-                    if not chunk:
-                        break
-                    self.wfile.write(chunk)
-                    left -= len(chunk)
-            except (BrokenPipeError, ConnectionResetError):
-                pass
+        return super().do_GET()
 
     def do_POST(self):
+        if urlparse(self.path).path != "/api/aksi":
+            return super().do_POST()
         if not self.authed():
             return self.send(401, {"ok": False, "pesan": "token salah"})
-        if urlparse(self.path).path != "/api/aksi":
-            return self.send(404, {"error": "tidak ada"})
         try:
             n = int(self.headers.get("Content-Length", 0))
             d = json.loads(self.rfile.read(min(n, 10000)) or b"{}")
@@ -420,6 +401,7 @@ def main():
     if "--sekali" in sys.argv:
         print(json.dumps(status(), ensure_ascii=False, indent=1)); return
     TOKEN = token()
+    ST.TOKEN = TOKEN
     stop_old()
     ThreadingHTTPServer.allow_reuse_address = True
     ThreadingHTTPServer.daemon_threads = True
@@ -457,7 +439,7 @@ button{cursor:pointer}button:hover{border-color:var(--a)}.bar{height:8px;backgro
 #log{height:300px;overflow:auto;background:#010409;border:1px solid var(--b);padding:6px;white-space:pre-wrap;font-size:12px}.wide{grid-column:1/-1}
 video{width:100%;max-height:420px;background:#000}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}input[type=text]{flex:1;min-width:180px}
 #msg{color:var(--w)}</style></head><body>
-<header><h1>Kantor reditor</h1><span id="sys" class="m"></span><span id="conn" class="m">menghubungkan…</span><span id="msg"></span></header>
+<header><h1>Kantor reditor</h1><b>Pantau</b> · <a href="/studio" style="color:var(--a)">Studio (unggah · chat Claude · file)</a><span id="sys" class="m"></span><span id="conn" class="m">menghubungkan…</span><span id="msg"></span></header>
 <main>
 <section><h2>Produksi</h2><div id="prod"></div><div class="row"><select id="slug"></select><label><input type="checkbox" id="paksa"> paksa</label>
 <label><input type="checkbox" id="galeri"> salin ke galeri</label><button onclick="act({aksi:'render',slug:val('slug'),paksa:chk('paksa'),galeri:chk('galeri')})">Render</button></div></section>

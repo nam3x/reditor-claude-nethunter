@@ -24,7 +24,8 @@ reditor — editor video di terminal NetHunter
 PRODUKSI SATU PINTU (disarankan; alur lengkap di docs/alur-produksi.md):
   reditor produksi <slug> [--paksa] [--galeri]   studio/projects/<slug>/manifest.json -> out/<slug>.mp4 + -seo.json/.md + -qc.json
                                  (olah tempo VO, transkrip ber-cache, render, mix VO/musik standar, QC, bersih otomatis)
-  reditor kantor                 WebUI pantau & kendali http://127.0.0.1:5173 (render, stop proses, log, QC, pratinjau, SEO)
+  reditor kantor  (= reditor web)  SATU WebUI http://127.0.0.1:5173: tab Pantau (render, proses, QC, pratinjau, SEO, log)
+                                 + tab Studio (unggah bahan, chat Claude, edit file, job). reditor kantor stop|status
   reditor belajar "<link|topik>" [--maks 3] [--aktifkan]   pelajari gaya video/playlist/channel/topik YouTube
   reditor belajar --daftar | --aktif <slug>       daftar / pilih profil gaya di referensi/learned-styles/
   reditor channel sync | laporan  data & analisis channel Cetakinds -> kantor/yt-channel-data.json + yt-channel-brief.md
@@ -68,9 +69,8 @@ ALUR SHORTS BEAT (video-editor-shorts: footage + musik, sinkron ketukan, kartu 3
   reditor models                 unduh model u2net_human_seg (±176 MB) + Haar ke editor/models/
 
 TIM AGEN, MULTI-AGENT & MONITOR (Studio Cetakinds):
-  reditor multi                  satu terminal: Claude Code mengerjakan semua agen; /prompt membuat prompt Gemini
-                                 siap salin (Ide, Niche, Naskah), /tempel memasukkan jawabannya. Perintah lain:
-                                 /baru /produksi /status /graph /keluar
+  reditor multi                  satu terminal: Claude Code mengerjakan semua agen (topik -> naskah -> VO -> produksi)
+                                 perintah: /baru /produksi /status /graph /keluar
   reditor lapor <agen> "ringkasan" [--menunggu X] [--mendesak X] [--angka "Label=nilai"]   agen: kepala ide niche naskah editor vfx sfx
   reditor lapor kepala "ringkasan" --arahan X [--arahan Y]   Kepala Divisi memberi arahan ke semua agen
   reditor lapor --lihat-arahan   tampilkan arahan aktif (dibaca tiap agen sebelum mulai)
@@ -90,7 +90,6 @@ LAINNYA:
   reditor graph                  perbarui peta kode graphify (graphify-out/)
   reditor stok cari "kata" [--foto] [--vertikal]   cari footage/foto Pixabay & Pexels
   reditor stok ambil pixabay:<id> [--foto]         unduh ke raw-footage/ (+ kredit di .kredit.json)
-  reditor web [--host H --port P] antarmuka web lokal: unggah bahan, edit, pratinjau, chat Claude (port 8787)
   reditor export                 salin hasil FINAL out/<slug>.mp4 (+ -seo.md) ke /sdcard/Movies/reditor (tanpa file antara)
   reditor clean [--semua]        hapus file sementara (studio/out, unduhan referensi); --semua: juga cache render/transkrip
 EOF
@@ -112,7 +111,7 @@ cmd_doctor() {
   grep -q ' lut3d ' <<<"$flt" && c_ok "  [ok] ffmpeg lut3d" || c_warn "  [..] ffmpeg tanpa lut3d"
   need graphify && c_ok "  [ok] graphify" || c_warn "  [..] graphify belum terpasang (pip install --break-system-packages graphifyy)"
   [ -f "$ROOT/graphify-out/graph.json" ] && c_ok "  [ok] peta graphify ada (graphify-out/)" || c_warn "  [..] peta graphify belum dibuat: reditor graph"
-  for f in kantor/multi_tui.py kantor/webui.py kantor/yt_reference_learner.py kantor/youtube_channel.py editor/produksi.py editor/mix_audio.py editor/align_naskah.py; do
+  for f in kantor/multi_tui.py kantor/webui.py kantor/studio_api.py kantor/yt_reference_learner.py kantor/youtube_channel.py editor/produksi.py editor/mix_audio.py editor/align_naskah.py; do
     if [ -f "$ROOT/$f" ] && python3 -m py_compile "$ROOT/$f" 2>/dev/null; then c_ok "  [ok] $f"; else c_err "  [!!] $f hilang/rusak"; bad=1; fi
   done
   need yt-dlp && c_ok "  [ok] yt-dlp (reditor belajar)" || c_warn "  [..] yt-dlp belum ada: pip install --break-system-packages yt-dlp"
@@ -242,7 +241,7 @@ case "${1:-help}" in
   vfx)        shift; bash "$ROOT/editor/gen_vfx.sh" "$ROOT/VFX" 4 "${1:-}" ;;
   stok)       shift; exec python3 "$ROOT/editor/stok.py" "$@" ;;
   fx)         shift; exec python3 "$ROOT/editor/fx.py" "${@:-list}" ;;
-  web)        shift; exec python3 "$ROOT/web/server.py" "$@" ;;
+  web)        shift; exec "$0" kantor "$@" ;;
   graph)      need graphify || { c_err "graphify belum ada: pip install --break-system-packages graphifyy"; exit 1; }
               graphify update "$ROOT" ;;
   kantor)     shift

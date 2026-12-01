@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
-# reditor-multi — terminal satu layar: Claude Code (semua agen) + pembuat prompt Gemini siap salin
+# reditor-multi — terminal satu layar: Claude Code mengerjakan semua agen
 ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
 exec python3 "$ROOT/kantor/multi_tui.py" "$@"

@@ -1,6 +1,6 @@
 ---
 name: "reditor-nethunter"
-description: "Editor video + motion graphic storytelling di terminal Kali NetHunter (Android arm64): Shorts/Reels sinkron beat dari raw footage + musik (video-editor-shorts: goyang kamera seperlunya, motion control, efek menempel di wajah/badan, kartu 3:4 modern clean), Remotion storyteller (Shorts 9:16, YouTube 16:9, hybrid highlight, takarir karaoke per kata, preset stickman/Cetakinds, sumber fakta di video) DIGABUNG editor ffmpeg ringan untuk raw footage (cut, transisi, LUT, VFX light leak/grain/dust, ducking musik, loudnorm). Juga tim 6 agen Studio Cetakinds (Ide, Niche, Naskah, Editor, VFX, SFX spesialis sound design 10 langkah) ; semua agen dikerjakan Claude Code (`reditor multi`), dengan pembuat prompt Gemini siap salin untuk riset ide/niche/naskah. Pakai saat pengguna minta edit video, olah raw footage, motion graphic, takarir karaoke, VFX, sound design/SFX, cari ide/niche/naskah YouTube, mengurus channel Cetakinds, atau menyebut reditor/NetHunter/HP."
+description: "Editor video + motion graphic storytelling di terminal Kali NetHunter (Android arm64): Shorts/Reels sinkron beat dari raw footage + musik (video-editor-shorts: goyang kamera seperlunya, motion control, efek menempel di wajah/badan, kartu 3:4 modern clean), Remotion storyteller (Shorts 9:16, YouTube 16:9, hybrid highlight, takarir karaoke per kata, preset stickman/Cetakinds, sumber fakta di video) DIGABUNG editor ffmpeg ringan untuk raw footage (cut, transisi, LUT, VFX light leak/grain/dust, ducking musik, loudnorm). Juga tim 6 agen Studio Cetakinds (Ide, Niche, Naskah, Editor, VFX, SFX spesialis sound design 10 langkah) ; semua agen dikerjakan Claude Code (`reditor multi`). Pakai saat pengguna minta edit video, olah raw footage, motion graphic, takarir karaoke, VFX, sound design/SFX, cari ide/niche/naskah YouTube, mengurus channel Cetakinds, atau menyebut reditor/NetHunter/HP."
 ---
 
 # reditor-nethunter — Director, Editor & Production Skill (Kali NetHunter)
@@ -8,7 +8,7 @@ description: "Editor video + motion graphic storytelling di terminal Kali NetHun
 Skill ini adalah turunan `remotion-storyteller` yang disesuaikan untuk berjalan **di HP lewat terminal Kali NetHunter** (chroot arm64, tanpa GPU, RAM terbatas), ditambah **Mode Editor** berbasis ffmpeg untuk raw footage. Semua aturan keras remotion-storyteller tetap berlaku.
 
 ## Alur baku (baca dulu): `docs/alur-produksi.md`
-- Produksi Shorts = manifest `studio/projects/<slug>/manifest.json` → `reditor produksi <slug>` (olah tempo VO, transkrip ber-cache, render, mix standar, QC, SEO, bersih) → satu file `out/<slug>.mp4`. Dipantau/dikendalikan dari WebUI `reditor kantor`.
+- Produksi Shorts = manifest `studio/projects/<slug>/manifest.json` → `reditor produksi <slug>` (olah tempo VO, transkrip ber-cache, render, mix standar, QC, SEO, bersih) → satu file `out/<slug>.mp4`. Dipantau/dikendalikan dari WebUI `reditor kantor` (= `reditor web`, satu server: tab Pantau + tab Studio).
 - Komposisi baru dibangun di atas `studio/src/kit` (takarir, chip, adegan, grid); jangan menyalin ulang komponen itu.
 - Ikuti `referensi/active-style.json` (ritme `pacing`, takarir `caption`) dan brief channel `kantor/yt-channel-brief.md`. Perubahan visual tiap 1,5–2,5 dtk. **Tanpa watermark.**
 
@@ -26,7 +26,7 @@ plan.json      rencana shot Mode Shorts Beat (simpan untuk revisi)
 studio/        proyek Remotion (manifest.json, src/, scripts/sync_timeline.py, make_contact_sheet.sh, asset_cache.py)
 bin/reditor    CLI satu pintu (reditor help)
 kantor/        multi_tui.py (reditor multi), webui.py (reditor kantor :5173), yt_reference_learner.py (reditor belajar), youtube_channel.py (reditor channel), laporan.json
-naskah/        brief-produksi.md + claude-prompt.txt (+ prompt-gemini.txt siap salin)
+naskah/        brief-produksi.md + claude-prompt.txt + <slug>.txt (naskah VO per video)
 editor/lapor.py  tulis laporan agen ke kantor    editor/sfx_qc.sh  alat SFX (eq, jarak LU, mix+ducking, ukur, cek HP, fase)
 ```
 - File pendukung skill ada di `references/` (folder skill ini). Skrip & `theme.ts` SUDAH ada di proyek (`studio/scripts/`, `studio/src/theme.ts`) — jangan tulis ulang dari nol; edit seperlunya.
@@ -40,10 +40,9 @@ Untuk permintaan seputar channel (cari ide, niche, naskah, editing, VFX, sound d
 - Setelah tiap agen selesai: `reditor lapor <ide|niche|naskah|editor|vfx|sfx> "<ringkasan>" [--menunggu ...] [--mendesak ...] [--angka "Label=nilai"]` (+ `--status jalan|selesai|gagal`) supaya status, waktu, dan durasi tiap agen tampil di WebUI `reditor kantor`. Tanpa nominal uang/data pribadi.
 - Permintaan satu mesin saja (mis. "edit footage ini") tetap langsung ke mesinnya; agen lain tidak perlu dijalankan.
 
-### Mesin: Claude Code untuk semua agen, Gemini hanya lewat prompt salin
+### Mesin: Claude Code untuk semua agen
 - **Claude Code mengerjakan semua agen** (Kepala Divisi, Ide, Niche, Naskah, Editor, VFX, SFX), baik dipanggil langsung maupun lewat `reditor multi`. Hulu Ide → Niche → Naskah mengikuti `references/tim-agen.md` dan berhenti setelah naskah sampai pengguna merekam VO.
-- **Gemini tidak dijalankan dari terminal.** Jangan memasang/menjalankan Gemini CLI dan jangan meminta API key Gemini. Kalau pengguna ingin riset di Gemini, buatkan **prompt siap salin**: `reditor multi` → `/prompt` (satu file `naskah/prompt-gemini.txt` berisi PROMPT 1 · IDE, PROMPT 2 · NICHE, PROMPT 3 · NASKAH + BRIEF yang dipisah penanda ▼ SALIN / ▲ AKHIR, + salinan `Download/reditor-prompt-gemini.txt` di HP), atau tulis prompt serupa langsung di chat. Jawaban Gemini untuk prompt 3 ditempel balik dengan `/tempel` → `naskah/brief-produksi.md`.
-- **Brief dari Gemini adalah bahan, bukan fakta.** Sebelum produksi, Claude memeriksa ulang angka/klaim di brief terhadap sumbernya (Aturan Keras: Sumber Fakta); yang tidak terverifikasi tidak tampil sebagai fakta.
+- **Brief adalah bahan, bukan fakta.** Sebelum produksi, Claude memeriksa ulang angka/klaim di brief terhadap sumbernya (Aturan Keras: Sumber Fakta); yang tidak terverifikasi tidak tampil sebagai fakta.
 - Hilir Editor → VFX → SFX: `/produksi` membuka Claude Code interaktif dengan `naskah/claude-prompt.txt`; Claude bebas memakai seluruh tools dan aset proyek di bawah Aturan Keras, dan melapor `reditor lapor editor|vfx|sfx`.
 
 ### graphify sebelum mengubah kode

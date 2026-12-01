@@ -2,14 +2,14 @@
 
 Mengurus channel YouTube **Cetakinds** dari cari ide sampai mix suara. Enam agen bekerja berurutan seperti tim produksi di bawah satu **Kepala Divisi** yang memegang kemauan pengguna; tiap agen punya keluaran jelas dan menyerahkannya ke agen berikutnya. Status tiap agen dicatat ke `kantor/laporan.json` lewat `reditor lapor`.
 
-**Mesin:** semua agen dikerjakan **Claude Code**. Gemini tidak dijalankan dari terminal; bila pengguna mau riset di aplikasi Gemini, Claude/`reditor multi` membuatkan prompt siap salin (`/prompt`) dan jawabannya ditempel balik (`/tempel`) sebagai bahan yang tetap dicek ulang.
+**Mesin:** semua agen dikerjakan **Claude Code**.
 
 | Ruangan | Agen (kunci) | Tugas | Keluaran | Mesin/alat reditor |
 |---|---|---|---|---|
 | Riset | **Kepala Divisi** (`kepala`) | Terjemahkan kemauan pengguna jadi arahan, bagi tugas, cek serah terima | brief + arahan aktif, keputusan lanjut/ulang | `reditor lapor kepala --arahan`, `--lihat-arahan` |
-| Riset | **Ide** (`ide`) | Cari ide & tren | 5 ide + sumber, 1–2 lolos cek | WebSearch/WebFetch; opsional PROMPT 1 · IDE di `naskah/prompt-gemini.txt` |
-| Riset | **Niche** (`niche`) | Peta niche & pesaing | celah sudut, kata kunci, sudut terpilih | WebSearch/WebFetch; opsional PROMPT 2 · NICHE |
-| Naskah | **Naskah** (`naskah`) | Tulis naskah VO | `naskah/brief-produksi.md` + `naskah/claude-prompt.txt` | Claude; opsional PROMPT 3 · NASKAH + BRIEF + `/tempel`; aturan Fase 1 (Gaya Naskah Retensi), Tempo Voiceover |
+| Riset | **Ide** (`ide`) | Cari ide & tren | 5 ide + sumber, 1–2 lolos cek | WebSearch/WebFetch, `reditor yt cari` |
+| Riset | **Niche** (`niche`) | Peta niche & pesaing | celah sudut, kata kunci, sudut terpilih | WebSearch/WebFetch, `reditor yt cari`, `reditor belajar` |
+| Naskah | **Naskah** (`naskah`) | Tulis naskah VO | `naskah/brief-produksi.md` + `naskah/claude-prompt.txt` | Claude; aturan Fase 1 (Gaya Naskah Retensi), Tempo Voiceover |
 | Pasca Produksi | **Editor** (`editor`) | Potong & susun | `edit.json` / `plan.json` / `manifest.json` terkunci | `reditor edit`, `reditor shorts`, `reditor sync` |
 | Pasca Produksi | **VFX** (`vfx`) | Motion graphic & efek | storyboard, adegan Remotion, LUT/leak/grain, efek menempel subjek | `studio/`, `VFX/`, `reditor track` |
 | Pasca Produksi | **SFX** (`sfx`) | Sound design & mix | 10 tabel rancangan + mix terukur | `references/sfx-spesialis.md`, `reditor sfx` |
@@ -72,10 +72,8 @@ Jalankan `references/sfx-spesialis.md` langkah 01–10 berurutan, setelah pictur
 Dibuat otomatis oleh `reditor produksi`: `out/<slug>-seo.md` / `.json` (5 judul, thumbnail, hook, deskripsi + sumber bernomor + kredit stok, tag/hashtag). Tombol salin ada di WebUI.
 
 ## Alur `reditor multi` (satu terminal)
-2. Topik → pilih format/durasi → pilih pelaksana:
-   - **[1] Claude** (default): Claude Code terbuka membawa prompt hulu (Kepala Divisi → Ide → Niche → Naskah), menulis `naskah/brief-produksi.md` + `naskah/claude-prompt.txt`, melapor, lalu berhenti.
-   - **[2] Prompt Gemini**: tiga prompt dalam satu file `naskah/prompt-gemini.txt` (dipisah penanda ▼ SALIN / ▲ AKHIR), salinannya `Download/reditor-prompt-gemini.txt`; pengguna menjalankannya di aplikasi/web Gemini, lalu `/tempel` jawaban prompt 3 (format `===BRIEF-PRODUKSI===` … `===SELESAI===`).
+2. Topik → pilih format/durasi → Claude Code terbuka membawa prompt hulu (Kepala Divisi → Ide → Niche → Naskah), menulis `naskah/brief-produksi.md` + `naskah/claude-prompt.txt`, melapor, lalu berhenti.
 3. Naskah VO bersih tampil di layar → checkpoint aset (`VO/`, `raw-footage/`, `Musik/`, `VFX/`): `[Enter]` lanjut, `r` refresh, `b` baca brief, `m` menu.
 4. `claude "<isi claude-prompt.txt>"` interaktif penuh untuk Editor → VFX → SFX; `/exit` kembali ke menu.
 
-Claude yang menerima prompt produksi: baca `naskah/brief-produksi.md`, cek peta `graphify` sebelum mengubah kode, kerjakan Editor → VFX → SFX, lapor tiap agen. Fakta di brief (terutama yang berasal dari Gemini) diperiksa ulang terhadap sumbernya sebelum tampil di video; klaim "belum terverifikasi" tidak boleh tampil sebagai fakta.
+Claude yang menerima prompt produksi: baca `naskah/brief-produksi.md`, cek peta `graphify` sebelum mengubah kode, kerjakan Editor → VFX → SFX, lapor tiap agen. Fakta di brief diperiksa ulang terhadap sumbernya sebelum tampil di video; klaim "belum terverifikasi" tidak boleh tampil sebagai fakta.
