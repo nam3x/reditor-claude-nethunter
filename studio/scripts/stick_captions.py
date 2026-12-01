@@ -37,7 +37,7 @@ for sc in T["fullScenes"]:
     b = [norm(c) for c in cap]
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
     res = []
-    for op, i1, i2, j1, j2 in sm.get_opcodes():
+    for _op, i1, i2, j1, j2 in sm.get_opcodes():
         if j1 == j2:
             continue
         if i1 == i2:  # kata naskah tanpa padanan: tempel ke kata sebelumnya (durasi pendek)

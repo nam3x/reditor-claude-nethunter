@@ -118,7 +118,7 @@ def thumb_for(full):
     """Thumbnail JPEG 320 px (foto/video) di-cache di .reditor-web/thumbs; None bila gagal."""
     import hashlib
     st = os.stat(full)
-    key = hashlib.sha1(f"{full}|{st.st_mtime}|{st.st_size}".encode()).hexdigest()[:20]
+    key = hashlib.sha1(f"{full}|{st.st_mtime}|{st.st_size}".encode(), usedforsecurity=False).hexdigest()[:20]
     out = os.path.join(STATE, "thumbs", key + ".jpg")
     if os.path.exists(out):
         return out

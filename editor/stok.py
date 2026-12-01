@@ -36,14 +36,21 @@ def keys():
     return k
 
 
+def _https_only(url):
+    """Tolak skema selain https (mis. file://) sebelum urlopen."""
+    if urllib.parse.urlsplit(url).scheme != "https":
+        raise SystemExit(f"URL ditolak (hanya https): {url}")
+    return url
+
+
 def get_json(url, headers=None):
     os.makedirs(CACHE, exist_ok=True)
-    h = hashlib.sha1((url + json.dumps(headers or {}, sort_keys=True)).encode()).hexdigest()
+    h = hashlib.sha1((url + json.dumps(headers or {}, sort_keys=True)).encode(), usedforsecurity=False).hexdigest()
     cp = os.path.join(CACHE, h + ".json")
     if os.path.exists(cp) and time.time() - os.path.getmtime(cp) < 86400:
         return json.load(open(cp))
-    req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    req = urllib.request.Request(_https_only(url), headers={"User-Agent": UA, **(headers or {})})  # noqa: S310 — skema dicek _https_only
+    with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310  # nosec B310
         data = json.load(r)
     json.dump(data, open(cp, "w"))
     return data
@@ -189,8 +196,8 @@ def fetch(ident, foto=False, progress=True, maks=1080):
     if os.path.exists(dest):
         print(f"sudah ada: raw-footage/{meta['name']}")
     else:
-        req = urllib.request.Request(meta["url"], headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=60) as r, open(dest + ".part", "wb") as f:
+        req = urllib.request.Request(_https_only(meta["url"]), headers={"User-Agent": UA})  # noqa: S310 — skema dicek _https_only
+        with urllib.request.urlopen(req, timeout=60) as r, open(dest + ".part", "wb") as f:  # noqa: S310  # nosec B310
             total = int(r.headers.get("Content-Length") or 0)
             got, last = 0, 0
             while True:

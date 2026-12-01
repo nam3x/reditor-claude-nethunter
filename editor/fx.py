@@ -380,7 +380,7 @@ def make_matte(video, model="akurat", step_fps=8, outline_px=0, glow_px=0):
     import cv2
     st = os.stat(video)
     key = hashlib.sha1(json.dumps([os.path.abspath(video), st.st_size, int(st.st_mtime), model, step_fps,
-                                   outline_px, glow_px]).encode()).hexdigest()[:12]
+                                   outline_px, glow_px]).encode(), usedforsecurity=False).hexdigest()[:12]
     os.makedirs(WORK, exist_ok=True)
     outs = {"m": os.path.join(WORK, f"matte_{key}.mkv"),
             "o": os.path.join(WORK, f"matte_{key}_o.mkv") if outline_px else None,
@@ -410,7 +410,7 @@ def make_matte(video, model="akurat", step_fps=8, outline_px=0, glow_px=0):
     std = np.array([0.229, 0.224, 0.225], np.float32)
     samples = {}
     print(f"  matte ({model}): {len(idx)} sampel dari {N} frame …", flush=True)
-    for j, i in enumerate(idx):
+    for _j, i in enumerate(idx):
         x = cv2.resize(cv2.cvtColor(frames[i], cv2.COLOR_BGR2RGB), (320, 320)).astype(np.float32) / 255.0
         x = ((x - mean) / std).transpose(2, 0, 1)[None]
         o = sess.run(None, {iname: x})[0][0, 0]
@@ -450,7 +450,7 @@ def matte_pass(clip_path, effects, w, h, fps, total, preview=False):
     mfx = [e for e in (effects or []) if e.get("type") in MATTE_FX]
     if not mfx:
         return clip_path
-    key = hashlib.sha1(json.dumps([clip_path, mfx, w, h, fps]).encode()).hexdigest()[:12]
+    key = hashlib.sha1(json.dumps([clip_path, mfx, w, h, fps]).encode(), usedforsecurity=False).hexdigest()[:12]
     out = os.path.join(WORK, f"mfx_{key}.mp4")
     if os.path.exists(out):
         print("  [cache] efek matte")

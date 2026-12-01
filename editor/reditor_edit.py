@@ -232,7 +232,7 @@ def render_clip(i, c, edit, w, h, fps, preview):
     tr_next = float(c.get("_tail", 0))
     total = dur + tr_next  # ekor untuk overlap xfade berikutnya
     key = hashlib.sha1(json.dumps([c, edit.get("lut"), edit.get("lutStrength"), w, h, fps, total],
-                                  sort_keys=True).encode()).hexdigest()[:12]
+                                  sort_keys=True).encode(), usedforsecurity=False).hexdigest()[:12]
     out = os.path.join(WORK, f"clip_{i:03d}_{key}.mp4")
     if os.path.exists(out) and probe_duration(out) > 0.1:
         print(f"  [cache] klip {i+1}: {c['src']}")
@@ -458,7 +458,7 @@ def cmd_render(a):
 
     print("[2/3] Menyambung + transisi + takarir + grain/vignette")
     inputs, graph, last = [], [], None
-    for i, fpath in enumerate(files):
+    for _i, fpath in enumerate(files):
         inputs += ["-i", fpath]
     acc = float(edit["clips"][0].get("duration", 3))
     for i in range(len(files)):  # seragamkan timebase (concat -> 1/1000000, xfade butuh sama)

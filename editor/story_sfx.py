@@ -227,7 +227,7 @@ def cmd_cues(a):
     sfx, mute = [], []
     for sc in tl["fullScenes"]:
         bp, ws, s0, dur = sc.get("bp"), sc["wordTimings"], sc["startFrame"], sc["durationInFrames"]
-        at = lambda i, off=0: (s0 + (ws[i]["startFrame"] if i is not None and i < len(ws) else 0) + off) / FPS  # noqa: E731
+        at = lambda i, off=0, s0=s0, ws=ws: (s0 + (ws[i]["startFrame"] if i is not None and i < len(ws) else 0) + off) / FPS  # noqa: E731
         for name, wi, off, db in BP_CUES.get(bp, []):
             sfx.append({"file": f"VFX/sfx/{name}.wav", "t": round(at(wi, off), 3), "db": db})
         kr = sc.get("kr")

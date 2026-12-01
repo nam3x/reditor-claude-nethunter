@@ -51,3 +51,5 @@ naskah/*
 
 # antarmuka web lokal (token, sesi, riwayat chat)
 .reditor-web/
+.pytest_cache/
+.ruff_cache/

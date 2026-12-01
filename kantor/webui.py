@@ -10,7 +10,7 @@ Kendali (POST /api/aksi, butuh token): render proyek, matikan proses macet, bers
 pelajari referensi YouTube, aktifkan profil gaya. Log viewer: filter level, cari, auto-scroll, salin error.
 Lingkungan: REDITOR_WEBUI_PORT (5173), REDITOR_WEBUI_HOST (127.0.0.1; pakai 0.0.0.0 untuk dibuka dari perangkat lain).
 """
-import glob, json, os, re, secrets, shutil, signal, subprocess, sys, threading, time
+import glob, json, os, re, secrets, shutil, signal, subprocess, sys, tempfile, threading, time
 from http.server import ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -260,7 +260,7 @@ def bersih(mode):
         hapus.append(os.path.relpath(p, ROOT))
 
     for p in glob.glob(os.path.join(ROOT, "studio", "out", "*")) + glob.glob(os.path.join(WORK, "ref")) + glob.glob(os.path.join(OUT, "*.part.mp4")) \
-            + glob.glob(os.path.join(WORK, "*", "*.part.mp4")) + glob.glob("/tmp/shot_berita_profile"):
+            + glob.glob(os.path.join(WORK, "*", "*.part.mp4")) + glob.glob(os.path.join(tempfile.gettempdir(), "shot_berita_profile")):
         rm(p)
     if mode == "semua":
         for p in glob.glob(os.path.join(WORK, "cache")) + glob.glob(os.path.join(WORK, "*", "video.mp4")) + glob.glob(os.path.join(WORK, "*", "mix.wav")) \
@@ -425,7 +425,7 @@ def main():
 
     signal.signal(signal.SIGTERM, bye)
     signal.signal(signal.SIGINT, bye)
-    print(f"reditor kantor: http://{'127.0.0.1' if HOST in ('0.0.0.0', '') else HOST}:{PORT}/?t={TOKEN}", flush=True)
+    print(f"reditor kantor: http://{'127.0.0.1' if HOST in ('0.0.0.0', '') else HOST}:{PORT}/?t={TOKEN}", flush=True)  # noqa: S104  # nosec B104 — hanya perbandingan untuk tampilan URL
     srv.serve_forever()
 
 

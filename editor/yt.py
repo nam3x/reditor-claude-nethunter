@@ -40,8 +40,10 @@ def key():
 def get(ep, **q):
     q["key"] = key()
     url = API + ep + "?" + urllib.parse.urlencode(q)
+    if not url.startswith("https://"):
+        raise SystemExit("API YouTube harus https")
     try:
-        with urllib.request.urlopen(url, timeout=30) as r:
+        with urllib.request.urlopen(url, timeout=30) as r:  # noqa: S310  # nosec B310 — skema dicek di atas
             return json.load(r)
     except urllib.error.HTTPError as e:
         try:

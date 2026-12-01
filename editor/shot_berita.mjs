@@ -7,6 +7,8 @@
 // Hasil: <outdir>/<name>.png (lebar 1080 px; viewport ponsel SHOT_VW px, default 540, skala 1080/SHOT_VW). Tanpa unduhan aset, tanpa login.
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const [url, outdir, specPath] = process.argv.slice(2);
 if (!url || !outdir || !specPath) { console.error('pakai: shot_berita.mjs <url> <outdir> <spec.json>'); process.exit(2); }
@@ -15,7 +17,7 @@ mkdirSync(outdir, { recursive: true });
 const PORT = 9300 + Math.floor(Math.random() * 500);
 const BROWSER = process.env.REDITOR_BROWSER || '/usr/bin/chromium';
 const chrome = spawn(BROWSER, ['--headless=new', `--remote-debugging-port=${PORT}`, '--no-sandbox', '--disable-gpu',
-  '--hide-scrollbars', '--mute-audio', '--no-first-run', '--user-data-dir=/tmp/shot_berita_profile', 'about:blank'], { stdio: 'ignore' });
+  '--hide-scrollbars', '--mute-audio', '--no-first-run', '--user-data-dir=' + join(tmpdir(), 'shot_berita_profile'), 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function target() {

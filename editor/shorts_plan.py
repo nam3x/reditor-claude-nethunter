@@ -277,7 +277,7 @@ def per_frame(track_json, n_frames):
             j += 1
         s0 = ss[j]; s1 = ss[min(j + 1, len(ss) - 1)]
         u = 0 if s1["t"] == s0["t"] else min(1, max(0, (t - s0["t"]) / (s1["t"] - s0["t"])))
-        lerp = lambda k: s0[k] * (1 - u) + s1[k] * u  # noqa: E731
+        lerp = lambda k, s0=s0, s1=s1, u=u: s0[k] * (1 - u) + s1[k] * u  # noqa: E731
         face.append([round(lerp("cx") * 1080, 1), round(lerp("cy") * 1440, 1), round(lerp("w") / 2 * 1080, 1)])
         bb = s0.get("body") or [0.2, 0.1, 0.8, 1.0]
         body.append([round(bb[0] * 1080), round(bb[1] * 1440), round(bb[2] * 1080), round(bb[3] * 1440)])

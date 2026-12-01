@@ -1,5 +1,7 @@
 # reditor — Claude Code video editor untuk Kali NetHunter
 
+[![CI](https://github.com/nam3x/reditor-claude-nethunter/actions/workflows/ci.yml/badge.svg?branch=sistem-produksi)](https://github.com/nam3x/reditor-claude-nethunter/actions/workflows/ci.yml)
+
 Edit video **langsung dari HP** lewat terminal NetHunter: Claude Code + skill `reditor-nethunter`
 (turunan *remotion-storyteller*) + editor ffmpeg ringan + paket VFX bebas lisensi + peta kode graphify.
 
@@ -108,6 +110,14 @@ reditor sfx hp out/mix.wav && reditor sfx fase out/mix.wav
 Kredit: folder `kantor/` berawal dari template Kantor AI karya Maliki Saputra (@malikisaputra, lisensi nonkomersial —
 gratis untuk usaha sendiri, dilarang dijual; lihat `kantor/LICENSE`). Metode sound design dari panduan
 "Sepuluh Langkah Sound Design pake Claude" oleh Nadiv (@davenadiv_).
+
+## Pengembangan
+```bash
+pip install -r requirements-dev.txt && (cd studio && npm ci)
+ruff check . && pytest -q && (cd studio && npm run typecheck)
+```
+Panduan lengkap di [`CONTRIBUTING.md`](CONTRIBUTING.md), perubahan di [`CHANGELOG.md`](CHANGELOG.md),
+pelaporan celah keamanan di [`SECURITY.md`](SECURITY.md).
 
 ## Tips HP
 - Isi daya + matikan optimasi baterai untuk NetHunter Terminal saat render panjang.
