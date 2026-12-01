@@ -36,7 +36,7 @@ Gagal di tahap mana pun → pesan jelas, exit ≠ 0, proses anak (ffmpeg/node/ch
 
 ## Komposisi = kit + adegan
 `studio/src/kit/index.tsx` menyediakan: `WordCaption`, `SourceChip`, `GridBand`, `Scenes` (adegan back-to-back + flash/glitch), `useSp`, `sec`, `clamp`, `eOut`.
-Gaya tersedia: `GridKisah` (grid kisah nyata), `WaChat` (UI chat), `ArsipSepia` (arsip/sepia), `RetroPC` (retro 90-an), `BeritaGrid` (grid + screenshot berita asli via `editor/shot_berita.mjs`), `StickExplainer` (stickman 3D, alur `reditor stick`).
+Gaya tersedia: `GridKisah` (grid kisah nyata), `WaChat` (UI chat), `ArsipSepia` (arsip/sepia), `RetroPC` (retro 90-an), `StickExplainer` (stickman 3D, alur `reditor stick`).
 Video baru dengan gaya yang sudah ada: salin komposisi gaya itu ke file baru, ganti adegan & data `words`, daftarkan di `studio/src/Root.tsx`.
 
 ## Lokasi

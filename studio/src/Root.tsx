@@ -10,7 +10,6 @@ import { GridKisah, GRID_TOTAL } from './grid/GridKisah';
 import { WaChat, WA_TOTAL } from './wa/WaChat';
 import { ArsipSepia, ARSIP_TOTAL } from './arsip/ArsipSepia';
 import { RetroPC, RETRO_TOTAL } from './retro/RetroPC';
-import { BeritaGrid, BERITA_TOTAL } from './berita/BeritaGrid';
 
 loadFonts();
 
@@ -61,8 +60,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ArsipSepia" component={ArsipSepia} durationInFrames={Math.max(1, ARSIP_TOTAL)} fps={30} width={1080} height={1920} />
     {/* Retro komputer 90-an 9:16 (CRT, jendela OS lama generik, disket) */}
     <Composition id="RetroPC" component={RetroPC} durationInFrames={Math.max(1, RETRO_TOTAL)} fps={30} width={1080} height={1920} />
-    {/* Grid kisah nyata + screenshot berita asli 9:16 */}
-    <Composition id="BeritaGrid" component={BeritaGrid} durationInFrames={Math.max(1, BERITA_TOTAL)} fps={30} width={1080} height={1920} />
     {/* Mode Shorts Beat (video-editor-shorts): footage + musik, kartu 3:4, sinkron ketukan */}
     <Composition
       id="ShortsBeat"
