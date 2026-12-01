@@ -10,7 +10,8 @@ VFX/           light leak, flare, dust, grain, LUT .cube, transisi, SFX (prosedu
 editor/        editor ffmpeg (EDL JSON), transkripsi, generator VFX/LUT, beat/track/outline (Shorts Beat)
 studio/        proyek Remotion (Shorts 9:16, YouTube 16:9, highlight; takarir karaoke; sumber fakta)
 bin/reditor    CLI satu pintu
-kantor/        Kantor 3D Studio Cetakinds: 6 agen (Ide, Niche, Naskah, Editor, VFX, SFX) + laporan harian
+kantor/        reditor multi (Gemini + Claude satu terminal) + WebUI Process Monitor :5173 + laporan agen
+naskah/        brief-produksi.md & claude-prompt.txt hasil pra-produksi Gemini
 .claude/skills/reditor-nethunter/   skill Claude Code (aturan sutradara + referensi preset)
 docs/REKOMENDASI.md                 referensi kode lain yang lebih kuat + saran integrasi
 ```
@@ -58,16 +59,48 @@ reditor still ShortVertical 45         # cek 1 frame
 reditor render short                   # out: studio/out/short_9x16.mp4
 ```
 
-## Tim agen Studio Cetakinds + Kantor 3D
-Claude bekerja sebagai 6 agen berurutan untuk channel YouTube Cetakinds: **Ide → Niche → Naskah → Editor → VFX → SFX**
-(aturan: `.claude/skills/reditor-nethunter/references/tim-agen.md`). Setelah naskah selesai, Claude berhenti dan menunggu VO.
+## Multi-agent satu terminal: Gemini + Claude Code (`reditor multi`)
+Kepala Divisi + 6 agen Studio Cetakinds (aturan: `.claude/skills/reditor-nethunter/references/tim-agen.md`):
+
+| Tahap | Agen | Mesin |
+|---|---|---|
+| Hulu | Ide → Niche → Naskah (+ generator prompt) | **Gemini CLI**, Login with Google |
+| Hilir | Editor → VFX → SFX | **Claude Code**, interaktif penuh |
+
 ```bash
-claude
-> agen ide: cari 5 ide video minggu ini untuk Cetakinds
-reditor kantor            # dashboard 3D di http://localhost:5173 (buka di Chrome HP)
-reditor lapor --lihat     # laporan tiap agen (ditulis Claude lewat `reditor lapor <agen> "..."`)
-reditor kantor rekam out/kantor.mp4   # timelapse 30 dtk 1080x1920 (jalankan `reditor kantor` di terminal lain)
+reditor multi        # atau reditor-multi
+# 1) /login   -> pilih "Login with Google" (sekali saja; sesi tersimpan di ~/.gemini/)
+# 2) ketik topik video -> Gemini menulis naskah/brief-produksi.md + naskah/claude-prompt.txt, naskah VO tampil
+# 3) rekam VO ke VO/vo.mp3 -> [Enter] di checkpoint aset -> Claude Code terbuka membawa prompt produksi
+# 4) /exit di Claude -> kembali ke menu. Perintah lain: /baru /produksi /status /graph /webui /keluar
 ```
+
+### Login Gemini tanpa API key
+reditor **tidak memakai** `GEMINI_API_KEY`, `GOOGLE_API_KEY`, atau REST API key. Subproses `gemini` selalu dijalankan
+dengan dua variabel itu dihapus, jadi Gemini CLI memakai sesi **Login with Google (OAuth)** di `~/.gemini/oauth_creds.json`.
+- `/login` membuka `gemini` interaktif. Mode browser: link dibuka di Chrome HP; callback `http://localhost:<port>` sampai
+  ke Kali karena chroot NetHunter berbagi jaringan dengan Android. Kalau gagal, jawab `y` untuk **mode kode**
+  (`NO_BROWSER=true`): buka link di Chrome HP, izinkan, tempel kode otorisasi ke terminal.
+- reditor menyetel `~/.gemini/settings.json` → `security.auth.selectedType = "oauth-personal"` dan menandai folder repo
+  sebagai tepercaya, supaya `gemini -p` (mode tanpa layar) memakai OAuth dan tidak macet menunggu konfirmasi.
+- Pasang Gemini CLI: `npm install -g @google/gemini-cli` (otomatis di `install/nethunter-setup.sh`, butuh Node ≥ 20).
+
+### WebUI Process Monitor (`reditor kantor`)
+Server Python murni (tanpa dependensi, tanpa animasi) di `http://localhost:5173`, auto-refresh 2 detik:
+status aset (`naskah/brief-produksi.md`, jumlah file `VO/` `raw-footage/` `Musik/` `VFX/` `out/`), proses aktif
+(`claude`, `gemini`, `ffmpeg`, `node`, `remotion`, `whisper`, `python`, … dengan PID/%CPU/%RAM/durasi), pipeline
+Kepala Divisi + 6 agen dari `reditor lapor`, dan 30 baris terakhir `out/*.log`. JSON: `GET /api/status` atau
+`reditor kantor status`. Server bind `0.0.0.0` (bisa dibuka dari perangkat lain di WiFi yang sama);
+`REDITOR_WEBUI_HOST=127.0.0.1 reditor kantor` untuk membatasi ke HP ini saja.
+
+### graphify
+Peta kode `bin/`, `editor/`, `studio/`, `kantor/` (AST, offline, tanpa API key): `reditor graph` atau `/graph` di
+`reditor multi`. Claude wajib mengecek peta ini (`graphify explain`, `graphify path`) sebelum mengubah kode.
+
+### Bersih-bersih sisa instalasi lama
+`bash install/bersihkan-root.sh` menampilkan sisa Kantor 3D, artefak sementara, dan salinan repo reditor/template lama
+di `/root`; `--hapus` untuk menghapus (folder di luar proyek ditanya satu per satu, daftar dicatat di `out/`).
+
 **SFX Spesialis** mengikuti 10 langkah sound design (spotting → nada → lapisan → frekuensi → dinamika → SFX/Foley →
 ambience → kejelasan VO → cek HP → loudness/QC; `references/sfx-spesialis.md`), dibantu `reditor sfx`:
 ```bash
@@ -76,7 +109,7 @@ reditor sfx jarak VO/vo.mp3 out/musik_eq.wav          # musik >=18 LU di bawah V
 reditor sfx mix VO/vo.mp3 out/musik_eq.wav out/mix.wav
 reditor sfx hp out/mix.wav && reditor sfx fase out/mix.wav
 ```
-Kredit: Kantor 3D diturunkan dari template Kantor AI karya Maliki Saputra (@malikisaputra, lisensi nonkomersial —
+Kredit: folder `kantor/` berawal dari template Kantor AI karya Maliki Saputra (@malikisaputra, lisensi nonkomersial —
 gratis untuk usaha sendiri, dilarang dijual; lihat `kantor/LICENSE`). Metode sound design dari panduan
 "Sepuluh Langkah Sound Design pake Claude" oleh Nadiv (@davenadiv_).
 

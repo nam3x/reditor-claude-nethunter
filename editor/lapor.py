@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tulis laporan satu agen ke kantor/src/laporan.json (dashboard Kantor 3D Studio Cetakinds).
+"""Tulis laporan satu agen ke kantor/laporan.json (ditampilkan WebUI Process Monitor, `reditor kantor`).
 
 Contoh:
   reditor lapor naskah "Naskah 'Kok bisa es puter pakai garam' selesai, 2 sumber/angka." \
@@ -11,8 +11,8 @@ Kunci agen: kepala, ide, niche, naskah, editor, vfx, sfx.
 Arahan Kepala Divisi untuk semua agen (menggantikan arahan lama):
   reditor lapor kepala "Episode es puter, Shorts 60 dtk" --arahan "Gaya stick-figure" --arahan "Tanpa musik ber-lirik"
   reditor lapor --lihat-arahan    # tampilkan arahan aktif saja (dibaca tiap agen sebelum mulai)
-"menunggu" = butuh keputusan pengguna (tanda "!" + Mission Board); "mendesak" = meja berkedip.
-Jangan tulis nominal uang, nomor rekening, atau data pribadi (video kantor bisa dibagikan).
+"menunggu" = butuh keputusan pengguna ; "mendesak" = perlu segera.
+Jangan tulis nominal uang, nomor rekening, atau data pribadi (WebUI bisa dibuka dari jaringan lokal).
 """
 import argparse
 import json
@@ -21,7 +21,8 @@ import sys
 
 AGEN = ["kepala", "ide", "niche", "naskah", "editor", "vfx", "sfx"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FILE = os.path.join(ROOT, "kantor", "src", "laporan.json")
+FILE = os.path.join(ROOT, "kantor", "laporan.json")
+LAMA = os.path.join(ROOT, "kantor", "src", "laporan.json")  # lokasi versi Kantor 3D
 
 
 def main() -> int:
@@ -38,6 +39,9 @@ def main() -> int:
     a = ap.parse_args()
 
     data = {}
+    if not os.path.exists(FILE) and os.path.exists(LAMA):  # pindahkan laporan lama sekali saja
+        os.makedirs(os.path.dirname(FILE), exist_ok=True)
+        os.replace(LAMA, FILE)
     if os.path.exists(FILE):
         with open(FILE, encoding="utf-8") as f:
             data = json.load(f)
@@ -90,7 +94,7 @@ def main() -> int:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
     os.replace(tmp, FILE)
-    print(f"laporan {a.agen} diperbarui -> kantor/src/laporan.json")
+    print(f"laporan {a.agen} diperbarui -> kantor/laporan.json")
     return 0
 
 

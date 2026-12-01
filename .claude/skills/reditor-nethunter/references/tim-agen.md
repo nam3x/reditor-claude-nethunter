@@ -1,13 +1,15 @@
 # Tim Agen Studio Cetakinds (Kepala Divisi + 6 agen)
 
-Mengurus channel YouTube **Cetakinds** dari cari ide sampai mix suara. Enam agen bekerja berurutan seperti tim produksi di bawah satu **Kepala Divisi** yang memegang kemauan pengguna; tiap agen punya keluaran jelas dan menyerahkannya ke agen berikutnya. Status tiap agen tampil di **Kantor 3D** (`kantor/`) lewat `reditor lapor`.
+Mengurus channel YouTube **Cetakinds** dari cari ide sampai mix suara. Enam agen bekerja berurutan seperti tim produksi di bawah satu **Kepala Divisi** yang memegang kemauan pengguna; tiap agen punya keluaran jelas dan menyerahkannya ke agen berikutnya. Status tiap agen tampil di **WebUI Process Monitor** (`reditor kantor`, port 5173) lewat `reditor lapor`.
+
+**Mesin:** Ide, Niche, Naskah = **Gemini CLI** (Login with Google/OAuth di `~/.gemini/`, TANPA API key) lewat `reditor multi`; Editor, VFX, SFX = **Claude Code** (interaktif penuh, semua tools dan aset). Kepala Divisi = koordinator di kedua sisi (arahan dibaca Gemini lewat prompt dan Claude lewat `reditor lapor --lihat-arahan`).
 
 | Ruangan | Agen (kunci) | Tugas | Keluaran | Mesin/alat reditor |
 |---|---|---|---|---|
 | Riset | **Kepala Divisi** (`kepala`) | Terjemahkan kemauan pengguna jadi arahan, bagi tugas, cek serah terima | brief + arahan aktif, keputusan lanjut/ulang | `reditor lapor kepala --arahan`, `--lihat-arahan` |
-| Riset | **Ide** (`ide`) | Cari ide & tren | 5 ide + sumber, 1–2 lolos cek | WebSearch/WebFetch |
-| Riset | **Niche** (`niche`) | Peta niche & pesaing | celah sudut, kata kunci, sudut terpilih | WebSearch/WebFetch |
-| Naskah | **Naskah** (`naskah`) | Tulis naskah VO | naskah siap rekam + tabel klaim → sumber | Fase 1 (Gaya Naskah Retensi), Tempo Voiceover |
+| Riset | **Ide** (`ide`) | Cari ide & tren | 5 ide + sumber, 1–2 lolos cek | Gemini (`reditor multi`), atau WebSearch/WebFetch bila dikerjakan Claude |
+| Riset | **Niche** (`niche`) | Peta niche & pesaing | celah sudut, kata kunci, sudut terpilih | Gemini (`reditor multi`), atau WebSearch/WebFetch |
+| Naskah | **Naskah** (`naskah`) | Tulis naskah VO | `naskah/brief-produksi.md` + `naskah/claude-prompt.txt` | Gemini (`reditor multi`); aturan Fase 1 (Gaya Naskah Retensi), Tempo Voiceover |
 | Pasca Produksi | **Editor** (`editor`) | Potong & susun | `edit.json` / `plan.json` / `manifest.json` terkunci | `reditor edit`, `reditor shorts`, `reditor sync` |
 | Pasca Produksi | **VFX** (`vfx`) | Motion graphic & efek | storyboard, adegan Remotion, LUT/leak/grain, efek menempel subjek | `studio/`, `VFX/`, `reditor track` |
 | Pasca Produksi | **SFX** (`sfx`) | Sound design & mix | 10 tabel rancangan + mix terukur | `references/sfx-spesialis.md`, `reditor sfx` |
@@ -62,3 +64,12 @@ Jalankan `references/sfx-spesialis.md` langkah 01–10 berurutan, setelah pictur
 
 ## Paket unggah
 Setelah video final: judul + teks thumbnail (selaras janji naskah), deskripsi dengan sumber bernomor (`out/caption.txt`), tag/hashtag dari kata kunci Niche.
+
+## Alur `reditor multi` (satu terminal)
+1. WebUI monitor dinyalakan otomatis bila port 5173 belum hidup (`out/webui.log`).
+2. Gemini dicek: binary `gemini` + `~/.gemini/oauth_creds.json`. Belum login → `/login` (Login with Google lewat Chrome HP; callback `localhost` tembus karena chroot berbagi jaringan dengan Android, atau mode kode `NO_BROWSER=true`).
+3. Topik → `gemini -p` (env tanpa `GEMINI_API_KEY`/`GOOGLE_API_KEY`) sebagai Agen Ide, Niche, Naskah → `naskah/brief-produksi.md`, `naskah/claude-prompt.txt`, `reditor lapor ide|niche|naskah`, naskah VO bersih tampil di layar.
+4. Checkpoint aset: jumlah file `VO/`, `raw-footage/`, `Musik/`, `VFX/`; `[Enter]` lanjut, `r` refresh, `b` baca brief, `m` menu.
+5. `claude "<isi claude-prompt.txt>"` interaktif penuh di terminal yang sama; `/exit` kembali ke menu.
+
+Claude yang menerima prompt ini: baca `naskah/brief-produksi.md`, cek peta `graphify` sebelum mengubah kode, kerjakan Editor → VFX → SFX, lapor tiap agen. Fakta di brief tetap diperiksa ulang terhadap sumbernya sebelum tampil di video (Aturan Keras: Sumber Fakta); klaim berlabel "belum terverifikasi" tidak boleh tampil sebagai fakta.

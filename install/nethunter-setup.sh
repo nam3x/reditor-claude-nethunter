@@ -9,7 +9,7 @@
 #   REDITOR_SKIP_CLAUDE=1    lewati pemasangan Claude Code
 #   REDITOR_SKIP_CHROMIUM=1  lewati chromium apt (fallback browser Remotion)
 #   REDITOR_SKIP_MODELS=1    lewati unduhan model u2net (±176 MB)
-#   REDITOR_SKIP_KANTOR=1    lewati npm install dashboard kantor/
+#   REDITOR_SKIP_GEMINI=1    lewati pemasangan Gemini CLI (@google/gemini-cli)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 say()  { printf '\n\033[1;36m== %s\033[0m\n' "$*"; }
@@ -92,21 +92,25 @@ for f in inter poppins; do
 done
 cd "$ROOT"
 
-say "5b. Kantor 3D Studio Cetakinds (opsional, butuh Node 20.19+ atau 22.12+)"
-if [ "${REDITOR_SKIP_KANTOR:-0}" != "1" ]; then
-  if node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||(a===22&&b>=12)||(a===20&&b>=19)?0:1)'; then
-    (cd "$ROOT/kantor" && npm install --no-audit --no-fund) || warn "npm install kantor gagal (opsional)"
-  else
-    warn "Node $(node -v) terlalu lama untuk kantor/ (Vite 8). Lewati; pasang Node 22 bila ingin dashboard."
+say "5b. Gemini CLI (pra-produksi reditor multi; Login with Google, TANPA API key)"
+if [ "${REDITOR_SKIP_GEMINI:-0}" != "1" ]; then
+  if ! command -v gemini >/dev/null; then
+    npm install -g @google/gemini-cli || warn "npm install -g @google/gemini-cli gagal (cek Node >= 20 & jaringan)"
   fi
+  command -v gemini >/dev/null && echo "gemini $(env -u GEMINI_API_KEY -u GOOGLE_API_KEY gemini --version 2>/dev/null | head -n1)"
+  [ -s "$HOME/.gemini/oauth_creds.json" ] || warn "Gemini belum login Google: jalankan 'reditor multi' lalu /login (tanpa API key)"
 fi
 
 say "6. VFX prosedural (bila belum ada)"
 [ -f VFX/light-leaks/leak_warm_01.mp4 ] || bash editor/gen_vfx.sh VFX 4
 
 say "7. Perintah 'reditor' + graphify"
-chmod +x bin/reditor editor/*.sh editor/*.py studio/scripts/*.sh 2>/dev/null || true
+chmod +x bin/reditor bin/reditor-multi kantor/*.py editor/*.sh editor/*.py studio/scripts/*.sh 2>/dev/null || true
 $SUDO ln -sf "$ROOT/bin/reditor" /usr/local/bin/reditor
+$SUDO ln -sf "$ROOT/bin/reditor-multi" /usr/local/bin/reditor-multi
+# sisa dashboard Kantor 3D lama (React/Three.js/Vite) tidak dipakai lagi; laporan agen dipindah dulu
+[ -f "$ROOT/kantor/src/laporan.json" ] && [ ! -f "$ROOT/kantor/laporan.json" ] && mv "$ROOT/kantor/src/laporan.json" "$ROOT/kantor/laporan.json"
+rm -rf "$ROOT/kantor/node_modules" "$ROOT/kantor/dist" "$ROOT/kantor/src" "$ROOT/kantor/scripts" "$ROOT/kantor/tsconfig.tsbuildinfo" 2>/dev/null || true
 command -v graphify >/dev/null && graphify update "$ROOT" >/dev/null 2>&1 && echo "graphify-out/ dibuat" || true
 
 if [ "${REDITOR_SKIP_CLAUDE:-0}" != "1" ] && ! command -v claude >/dev/null; then
@@ -120,6 +124,7 @@ cat <<'EOF'
 
 Langkah berikut:
   1) Taruh file: raw-footage/  referensi/  VO/  Musik/  (VFX/ sudah terisi)
-  2) cd ~/reditor-claude-nethunter && claude      -> minta: "buat video dari raw footage + VO"
+  2) reditor multi    -> /login (Login with Google untuk Gemini), lalu tulis topik video
+     atau: cd ~/reditor-claude-nethunter && claude   -> minta: "buat video dari raw footage + VO"
      atau manual: reditor transcribe && reditor edit auto && reditor edit preview
 EOF

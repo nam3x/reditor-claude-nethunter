@@ -45,8 +45,11 @@ ALUR SHORTS BEAT (video-editor-shorts: footage + musik, sinkron ketukan, kartu 3
   reditor track [video|--all]    lacak wajah/badan -> tracks/*.json (motion control, cx)
   reditor models                 unduh model u2net_human_seg (±176 MB) + Haar ke editor/models/
 
-TIM AGEN & KANTOR 3D (Studio Cetakinds):
-  reditor kantor [dev|build|test|rekam out.mp4]   dashboard 6 agen di http://localhost:5173 (buka di browser HP)
+TIM AGEN, MULTI-AGENT & MONITOR (Studio Cetakinds):
+  reditor multi                  satu terminal: Gemini (Ide→Niche→Naskah, Login with Google tanpa API key)
+                                 lalu Claude Code (Editor→VFX→SFX). Perintah: /baru /login /produksi /status /graph /webui /keluar
+  reditor kantor                 WebUI Process Monitor di http://localhost:5173 (REDITOR_WEBUI_PORT, REDITOR_WEBUI_HOST)
+  reditor kantor status          cetak status JSON sekali (aset, proses, pipeline, log)
   reditor lapor <agen> "ringkasan" [--menunggu X] [--mendesak X] [--angka "Label=nilai"]   agen: kepala ide niche naskah editor vfx sfx
   reditor lapor kepala "ringkasan" --arahan X [--arahan Y]   Kepala Divisi memberi arahan ke semua agen
   reditor lapor --lihat-arahan   tampilkan arahan aktif (dibaca tiap agen sebelum mulai)
@@ -84,6 +87,22 @@ cmd_doctor() {
   grep -q ' subtitles ' <<<"$flt" && c_ok "  [ok] ffmpeg libass (takarir)" || c_warn "  [..] ffmpeg tanpa libass: takarir burn-in tidak tersedia"
   grep -q ' lut3d ' <<<"$flt" && c_ok "  [ok] ffmpeg lut3d" || c_warn "  [..] ffmpeg tanpa lut3d"
   need graphify && c_ok "  [ok] graphify" || c_warn "  [..] graphify belum terpasang (pip install --break-system-packages graphifyy)"
+  [ -f "$ROOT/graphify-out/graph.json" ] && c_ok "  [ok] peta graphify ada (graphify-out/)" || c_warn "  [..] peta graphify belum dibuat: reditor graph"
+  for f in kantor/webui.py kantor/multi_tui.py; do
+    if [ -f "$ROOT/$f" ] && python3 -m py_compile "$ROOT/$f" 2>/dev/null; then c_ok "  [ok] $f"; else c_err "  [!!] $f hilang/rusak"; bad=1; fi
+  done
+  if need gemini; then
+    c_ok "  [ok] gemini $(env -u GEMINI_API_KEY -u GOOGLE_API_KEY gemini --version 2>/dev/null | head -n1)"
+    if [ -s "$HOME/.gemini/oauth_creds.json" ] && grep -q '"refresh_token"\|"access_token"' "$HOME/.gemini/oauth_creds.json" 2>/dev/null; then
+      c_ok "  [ok] Gemini login Google (OAuth) tersimpan di ~/.gemini/"
+    else
+      c_warn "  [..] Gemini belum login Google: reditor multi -> /login (tanpa API key)"
+    fi
+  else
+    c_warn "  [..] gemini belum terpasang: npm install -g @google/gemini-cli"
+  fi
+  [ -n "${GEMINI_API_KEY:-}${GOOGLE_API_KEY:-}" ] && c_warn "  [..] GEMINI_API_KEY/GOOGLE_API_KEY ter-set di shell; reditor multi mengabaikannya (selalu login Google)"
+  need claude && c_ok "  [ok] claude (Claude Code)" || c_warn "  [..] Claude Code belum terpasang: npm install -g @anthropic-ai/claude-code"
   python3 -c 'import faster_whisper' 2>/dev/null && c_ok "  [ok] faster-whisper" || c_warn "  [..] faster-whisper belum ada (reditor transcribe akan gagal)"
   [ -d "$STUDIO/node_modules/remotion" ] && c_ok "  [ok] studio/node_modules" || c_warn "  [..] studio belum di-npm install (cd studio && npm install)"
   for b in /usr/bin/chromium /usr/bin/chromium-browser; do [ -x "$b" ] && c_ok "  [ok] chromium sistem: $b (fallback Remotion)"; done
@@ -201,16 +220,13 @@ case "${1:-help}" in
   vfx)        shift; bash "$ROOT/editor/gen_vfx.sh" "$ROOT/VFX" 4 "${1:-}" ;;
   graph)      need graphify || { c_err "graphify belum ada: pip install --break-system-packages graphifyy"; exit 1; }
               graphify update "$ROOT" ;;
-  kantor)     shift; need npm || { c_err "npm belum ada: reditor setup"; exit 1; }
-              cd "$ROOT/kantor"; [ -d node_modules ] || npm install --no-audit --no-fund
-              case "${1:-dev}" in
-                dev)   c_ok "Kantor 3D: buka http://localhost:5173 di browser HP (?timelapse=1 untuk satu hari dipercepat)"; npm run dev -- --host 127.0.0.1 ;;
-                build) npm run build ;;
-                test)  npm test ;;
-                rekam) shift; CHROME="${CHROME:-${REDITOR_BROWSER:-}}"; export CHROME; [ -n "$CHROME" ] || unset CHROME
-                       c_warn "jalankan 'reditor kantor dev' di terminal lain dulu"; npm run rekam -- "${1:-$ROOT/out/kantor.mp4}" "${@:2}" ;;
-                *) c_err "reditor kantor [dev|build|test|rekam out.mp4]"; exit 1 ;;
+  kantor)     shift
+              case "${1:-}" in
+                status) python3 "$ROOT/kantor/webui.py" --sekali ;;
+                ""|webui|dev) exec python3 "$ROOT/kantor/webui.py" ;;
+                *) c_err "reditor kantor [status]"; exit 1 ;;
               esac ;;
+  multi)      shift; exec "$ROOT/bin/reditor-multi" "$@" ;;
   lapor)      shift; python3 "$ROOT/editor/lapor.py" "$@" ;;
   sfx)        shift; bash "$ROOT/editor/sfx_qc.sh" "$@" ;;
   export)     cmd_export ;;

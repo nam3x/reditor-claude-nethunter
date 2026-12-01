@@ -1,6 +1,6 @@
 ---
 name: "reditor-nethunter"
-description: "Editor video + motion graphic storytelling di terminal Kali NetHunter (Android arm64): Shorts/Reels sinkron beat dari raw footage + musik (video-editor-shorts: goyang kamera seperlunya, motion control, efek menempel di wajah/badan, kartu 3:4 modern clean), Remotion storyteller (Shorts 9:16, YouTube 16:9, hybrid highlight, takarir karaoke per kata, preset stickman/Cetakinds, sumber fakta di video) DIGABUNG editor ffmpeg ringan untuk raw footage (cut, transisi, LUT, VFX light leak/grain/dust, ducking musik, loudnorm). Juga tim 6 agen Studio Cetakinds (Ide, Niche, Naskah, Editor, VFX, SFX spesialis sound design 10 langkah) dengan dashboard Kantor 3D. Pakai saat pengguna minta edit video, olah raw footage, motion graphic, takarir karaoke, VFX, sound design/SFX, cari ide/niche/naskah YouTube, mengurus channel Cetakinds, atau menyebut reditor/NetHunter/HP."
+description: "Editor video + motion graphic storytelling di terminal Kali NetHunter (Android arm64): Shorts/Reels sinkron beat dari raw footage + musik (video-editor-shorts: goyang kamera seperlunya, motion control, efek menempel di wajah/badan, kartu 3:4 modern clean), Remotion storyteller (Shorts 9:16, YouTube 16:9, hybrid highlight, takarir karaoke per kata, preset stickman/Cetakinds, sumber fakta di video) DIGABUNG editor ffmpeg ringan untuk raw footage (cut, transisi, LUT, VFX light leak/grain/dust, ducking musik, loudnorm). Juga tim 6 agen Studio Cetakinds (Ide, Niche, Naskah, Editor, VFX, SFX spesialis sound design 10 langkah) ; hulu Ide→Niche→Naskah dikerjakan Gemini CLI (Login with Google, tanpa API key) lewat `reditor multi`, hilir Editor→VFX→SFX dikerjakan Claude Code; WebUI Process Monitor `reditor kantor`. Pakai saat pengguna minta edit video, olah raw footage, motion graphic, takarir karaoke, VFX, sound design/SFX, cari ide/niche/naskah YouTube, mengurus channel Cetakinds, atau menyebut reditor/NetHunter/HP."
 ---
 
 # reditor-nethunter — Director, Editor & Production Skill (Kali NetHunter)
@@ -20,7 +20,8 @@ analisis/      grid footage, beats.json, contact sheet shot (dibuat otomatis)
 plan.json      rencana shot Mode Shorts Beat (simpan untuk revisi)
 studio/        proyek Remotion (manifest.json, src/, scripts/sync_timeline.py, make_contact_sheet.sh, asset_cache.py)
 bin/reditor    CLI satu pintu (reditor help)
-kantor/        Kantor 3D Studio Cetakinds (React + Three.js): 6 agen, laporan di kantor/src/laporan.json
+kantor/        multi_tui.py (reditor multi: Gemini + Claude satu terminal), webui.py (monitor proses :5173), laporan.json
+naskah/        brief-produksi.md + claude-prompt.txt dari Gemini (pra-produksi)
 editor/lapor.py  tulis laporan agen ke kantor    editor/sfx_qc.sh  alat SFX (eq, jarak LU, mix+ducking, ukur, cek HP, fase)
 ```
 - File pendukung skill ada di `references/` (folder skill ini). Skrip & `theme.ts` SUDAH ada di proyek (`studio/scripts/`, `studio/src/theme.ts`) — jangan tulis ulang dari nol; edit seperlunya.
@@ -29,8 +30,17 @@ editor/lapor.py  tulis laporan agen ke kantor    editor/sfx_qc.sh  alat SFX (eq,
 ## Tim Agen Studio Cetakinds (mengurus channel YouTube)
 Untuk permintaan seputar channel (cari ide, niche, naskah, editing, VFX, sound design), Claude bekerja sebagai tim 6 agen berurutan: **Ide → Niche → Naskah → Editor → VFX → SFX**. WAJIB baca `references/tim-agen.md` saat permintaan menyentuh lebih dari satu agen atau menyebut ide/niche/channel, dan `references/sfx-spesialis.md` sebelum mengerjakan musik/SFX/mix (agen SFX, 10 langkah: spotting, nada, lapisan, frekuensi, dinamika, SFX/Foley, ambience, kejelasan VO, cek HP, loudness+QC).
 - Setelah naskah voiceover selesai, BERHENTI dan tunggu VO pengguna (tanpa storyboard, kode, SFX, render).
-- Setelah tiap agen selesai: `reditor lapor <ide|niche|naskah|editor|vfx|sfx> "<ringkasan>" [--menunggu ...] [--mendesak ...] [--angka "Label=nilai"]` supaya Kantor 3D (`reditor kantor`) ikut berubah. Tanpa nominal uang/data pribadi.
+- Setelah tiap agen selesai: `reditor lapor <ide|niche|naskah|editor|vfx|sfx> "<ringkasan>" [--menunggu ...] [--mendesak ...] [--angka "Label=nilai"]` supaya WebUI Process Monitor (`reditor kantor`, port 5173) ikut berubah. Tanpa nominal uang/data pribadi.
 - Permintaan satu mesin saja (mis. "edit footage ini") tetap langsung ke mesinnya; agen lain tidak perlu dijalankan.
+
+### Pembagian mesin: Gemini (hulu) dan Claude Code (hilir)
+- **Hulu — Ide → Niche → Naskah: Gemini CLI** (`@google/gemini-cli`), dijalankan `reditor multi`. Autentikasi WAJIB **Login with Google (OAuth)** yang tersimpan di `~/.gemini/` (`/login` di `reditor multi`). Jangan pernah meminta, menyetel, atau memakai `GEMINI_API_KEY`/`GOOGLE_API_KEY` maupun REST API key; subproses `gemini` selalu dijalankan dengan dua variabel itu dihapus. Gemini menulis `naskah/brief-produksi.md` + `naskah/claude-prompt.txt` dan melapor `ide`/`niche`/`naskah`.
+- **Hilir — Editor → VFX → SFX: Claude Code**, dibuka interaktif oleh `reditor multi` (`/produksi`) dengan isi `naskah/claude-prompt.txt`. Claude bebas memakai seluruh tools dan aset proyek (membaca `naskah/`, `VO/`, `raw-footage/`, `Musik/`, `VFX/`, memilih Editor FFmpeg / Shorts Beat / Remotion `studio/`) tetap di bawah Aturan Keras, dan melapor lewat `reditor lapor editor|vfx|sfx`.
+- Bila Claude dipanggil langsung tanpa brief Gemini (mis. pengguna minta ide di Claude), Claude boleh mengerjakan hulu sendiri mengikuti `references/tim-agen.md`.
+- Naskah dari Gemini tetap tunduk pada aturan berhenti setelah naskah: produksi baru jalan setelah pengguna merekam VO dan menekan Enter di checkpoint aset.
+
+### graphify sebelum mengubah kode
+Sebelum mengubah kode/komponen di `bin/`, `editor/`, `studio/`, atau `kantor/`: baca `graphify-out/GRAPH_REPORT.md` atau jalankan `graphify explain "<simbol>"` / `graphify path "A" "B"`; peta belum ada atau usang → `reditor graph` dulu. Setelah menambah/menghapus/mengganti nama file atau fungsi, jalankan `reditor graph` lagi (detail: bagian "Peta Kode Proyek dengan graphify").
 
 ## Memilih Mesin: Mode Editor vs Mode Remotion (putuskan sendiri, sebut ke pengguna)
 | Kondisi | Mesin |
@@ -140,10 +150,10 @@ Skill boleh menambahkan musik latar dan efek suara (SFX) sesuai kebutuhan adegan
 - Di akhir proyek laporkan singkat: berapa aset diambil dari cache (HIT) dan berapa yang baru dirender lalu disimpan.
 
 ## Peta Kode Proyek dengan graphify (hemat token)
-Pakai graphify untuk memetakan kode proyek Remotion (komponen, import, pemanggilan, `theme.ts`) sebagai knowledge graph, supaya saat menulis, merevisi, atau melanjutkan proyek Claude cukup menanyai graph alih-alih membaca ulang banyak file.
+Pakai graphify untuk memetakan kode proyek (CLI `bin/`, skrip `editor/`, Remotion `studio/`, aplikasi `kantor/`: komponen, import, pemanggilan, `theme.ts`) sebagai knowledge graph, supaya saat menulis, merevisi, atau melanjutkan proyek Claude cukup menanyai graph alih-alih membaca ulang banyak file.
 
 - **Pasang:** sudah dipasang oleh `install/nethunter-setup.sh`. Cek dengan `command -v graphify`; jika belum ada: `pip install --break-system-packages -q graphifyy` (nama paket PyPI pakai dua huruf y; CLI-nya tetap `graphify`), atau `pipx install graphifyy`. Jika tetap gagal, lanjutkan tanpa graphify dan jangan berhenti.
-- **Bangun/perbarui peta:** `reditor graph` (= `graphify update <root repo>`), memetakan `studio/` dan `editor/` sekaligus. Mode ini hanya mengekstrak kode lewat AST, tanpa LLM dan tanpa API key; hasilnya di `graphify-out/` (`graph.json`, `GRAPH_REPORT.md`, `graph.html`). Jalankan setelah kerangka komponen pertama selesai ditulis di Fase 2, lalu ulangi setelah setiap perubahan kode yang menambah, menghapus, atau mengganti nama komponen. Setelah refaktor yang menghapus file, tambahkan `--force`.
+- **Bangun/perbarui peta:** `reditor graph` (= `graphify update <root repo>`), memetakan `bin/`, `editor/`, `studio/`, dan `kantor/` sekaligus. Mode ini hanya mengekstrak kode lewat AST, tanpa LLM dan tanpa API key; hasilnya di `graphify-out/` (`graph.json`, `GRAPH_REPORT.md`, `graph.html`). Jalankan setelah kerangka komponen pertama selesai ditulis di Fase 2, lalu ulangi setelah setiap perubahan kode yang menambah, menghapus, atau mengganti nama komponen. Setelah refaktor yang menghapus file, tambahkan `--force`.
 - **Pakai sebelum membuka file:**
   - `GRAPH_REPORT.md` dibaca sekali untuk gambaran struktur.
   - `graphify explain "NamaKomponen"` untuk melihat siapa yang mengimpor/memanggil komponen itu sebelum mengubahnya (mis. `KaraokeCaption`, `SourceChip`, `StoryScene`).

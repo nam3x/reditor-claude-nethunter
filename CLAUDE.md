@@ -15,10 +15,15 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
 - Permintaan channel (ide, niche, naskah, editing, VFX, SFX) → `references/tim-agen.md`; musik/SFX/mix → `references/sfx-spesialis.md`.
 - Setelah naskah voiceover selesai: berhenti, tunggu VO pengguna.
 - **Kepala Divisi** (`kepala`) memegang kemauan pengguna: menerjemahkannya jadi arahan (`reditor lapor kepala ... --arahan ...`), membagi tugas, dan memeriksa tiap serah terima. Tiap agen membaca `reditor lapor --lihat-arahan` sebelum mulai.
-- Selesai tiap agen: `reditor lapor <kepala|ide|niche|naskah|editor|vfx|sfx> "ringkasan" ...` (dashboard `kantor/`, jangan ubah kode kantor kecuali diminta).
-- `kantor/` adalah proyek Vite terpisah (aturan di `kantor/AGENTS.md`); kredit & lisensi Maliki Saputra wajib dipertahankan.
+- Selesai tiap agen: `reditor lapor <kepala|ide|niche|naskah|editor|vfx|sfx> "ringkasan" ...` (tampil di WebUI `reditor kantor`).
+- **Gemini = hulu (Ide → Niche → Naskah)** lewat `reditor multi`, autentikasi **Login with Google (OAuth, `~/.gemini/`) tanpa API key**:
+  jangan meminta/menyetel `GEMINI_API_KEY`, `GOOGLE_API_KEY`, atau REST API key. **Claude Code = hilir (Editor → VFX → SFX)**
+  dengan kebebasan penuh atas tools dan aset proyek (tetap di bawah Aturan Keras), melapor `reditor lapor editor|vfx|sfx`.
+- Prompt dari `reditor multi` merujuk `naskah/brief-produksi.md`; fakta di dalamnya tetap dicek ulang ke sumber sebelum tampil di video.
+- `kantor/` = Python stdlib: `multi_tui.py` (terminal multi-agent) dan `webui.py` (monitor proses :5173, tanpa animasi). `kantor/LICENSE` (kredit Maliki Saputra) wajib dipertahankan.
 
 ## Peta kode (graphify)
+- WAJIB sebelum mengubah kode/komponen di `bin/`, `editor/`, `studio/`, atau `kantor/`: cek peta graphify; belum ada/usang → `reditor graph`.
 - Sebelum membaca banyak file, baca `graphify-out/GRAPH_REPORT.md` atau jalankan `graphify explain "NamaKomponen"` /
   `graphify path "A" "B"`. Perbarui setelah menambah/menghapus/mengganti nama komponen: `reditor graph`
   (tambahkan `--force` lewat `graphify update . --force` setelah refaktor yang menghapus file).

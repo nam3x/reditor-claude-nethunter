@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# reditor-multi — terminal multi-agent satu layar: Gemini (Login with Google, tanpa API key) + Claude Code
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+unset GEMINI_API_KEY GOOGLE_API_KEY
+exec python3 "$ROOT/kantor/multi_tui.py" "$@"
