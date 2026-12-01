@@ -28,12 +28,12 @@ PORT = int(os.environ.get("REDITOR_WEBUI_PORT", "5173"))
 HOST = os.environ.get("REDITOR_WEBUI_HOST", "0.0.0.0")
 
 FOLDER_ASET = ["VO", "raw-footage", "Musik", "VFX", "out"]
-PROSES_DIPANTAU = ("claude", "gemini", "ffmpeg", "ffprobe", "node", "remotion", "whisper", "reditor", "python")
+PROSES_DIPANTAU = ("claude", "ffmpeg", "ffprobe", "node", "remotion", "whisper", "reditor", "python")
 AGEN = [
     ("kepala", "Kepala Divisi", "koordinator"),
-    ("ide", "Ide", "Gemini"),
-    ("niche", "Niche", "Gemini"),
-    ("naskah", "Naskah", "Gemini"),
+    ("ide", "Ide", "Claude / prompt Gemini"),
+    ("niche", "Niche", "Claude / prompt Gemini"),
+    ("naskah", "Naskah", "Claude / prompt Gemini"),
     ("editor", "Editor", "Claude Code"),
     ("vfx", "VFX", "Claude Code"),
     ("sfx", "SFX", "Claude Code"),

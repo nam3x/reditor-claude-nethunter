@@ -16,11 +16,10 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
 - Setelah naskah voiceover selesai: berhenti, tunggu VO pengguna.
 - **Kepala Divisi** (`kepala`) memegang kemauan pengguna: menerjemahkannya jadi arahan (`reditor lapor kepala ... --arahan ...`), membagi tugas, dan memeriksa tiap serah terima. Tiap agen membaca `reditor lapor --lihat-arahan` sebelum mulai.
 - Selesai tiap agen: `reditor lapor <kepala|ide|niche|naskah|editor|vfx|sfx> "ringkasan" ...` (tampil di WebUI `reditor kantor`).
-- **Gemini = hulu (Ide → Niche → Naskah)** lewat `reditor multi`, autentikasi **Login with Google (OAuth, `~/.gemini/`) tanpa API key**:
-  jangan meminta/menyetel `GEMINI_API_KEY`, `GOOGLE_API_KEY`, atau REST API key. **Claude Code = hilir (Editor → VFX → SFX)**
-  dengan kebebasan penuh atas tools dan aset proyek (tetap di bawah Aturan Keras), melapor `reditor lapor editor|vfx|sfx`.
-- Prompt dari `reditor multi` merujuk `naskah/brief-produksi.md`; fakta di dalamnya tetap dicek ulang ke sumber sebelum tampil di video.
-- `kantor/` = Python stdlib: `multi_tui.py` (terminal multi-agent) dan `webui.py` (monitor proses :5173, tanpa animasi). `kantor/LICENSE` (kredit Maliki Saputra) wajib dipertahankan.
+- **Claude Code mengerjakan semua agen.** Gemini tidak dijalankan dari terminal (jangan pasang Gemini CLI, jangan minta API key).
+  Untuk riset di aplikasi Gemini, buatkan prompt siap salin (`reditor multi` → `/prompt`); jawabannya masuk lewat `/tempel`.
+- `naskah/brief-produksi.md` (dari Claude atau tempelan Gemini) adalah bahan: fakta di dalamnya dicek ulang ke sumber sebelum tampil di video.
+- `kantor/` = Python stdlib: `multi_tui.py` (terminal `reditor multi`) dan `webui.py` (monitor proses :5173, tanpa animasi). `kantor/LICENSE` (kredit Maliki Saputra) wajib dipertahankan.
 
 - Antarmuka web lokal: `reditor web` (`web/server.py` stdlib + `web/index.html`, port 8787, token di `.reditor-web/token`);
   beda dengan WebUI Process Monitor `reditor kantor` di port 5173.

@@ -1,6 +1,6 @@
 ---
 name: "reditor-nethunter"
-description: "Editor video + motion graphic storytelling di terminal Kali NetHunter (Android arm64): Shorts/Reels sinkron beat dari raw footage + musik (video-editor-shorts: goyang kamera seperlunya, motion control, efek menempel di wajah/badan, kartu 3:4 modern clean), Remotion storyteller (Shorts 9:16, YouTube 16:9, hybrid highlight, takarir karaoke per kata, preset stickman/Cetakinds, sumber fakta di video) DIGABUNG editor ffmpeg ringan untuk raw footage (cut, transisi, LUT, VFX light leak/grain/dust, ducking musik, loudnorm). Juga tim 6 agen Studio Cetakinds (Ide, Niche, Naskah, Editor, VFX, SFX spesialis sound design 10 langkah) ; hulu Ide→Niche→Naskah dikerjakan Gemini CLI (Login with Google, tanpa API key) lewat `reditor multi`, hilir Editor→VFX→SFX dikerjakan Claude Code; WebUI Process Monitor `reditor kantor`. Pakai saat pengguna minta edit video, olah raw footage, motion graphic, takarir karaoke, VFX, sound design/SFX, cari ide/niche/naskah YouTube, mengurus channel Cetakinds, atau menyebut reditor/NetHunter/HP."
+description: "Editor video + motion graphic storytelling di terminal Kali NetHunter (Android arm64): Shorts/Reels sinkron beat dari raw footage + musik (video-editor-shorts: goyang kamera seperlunya, motion control, efek menempel di wajah/badan, kartu 3:4 modern clean), Remotion storyteller (Shorts 9:16, YouTube 16:9, hybrid highlight, takarir karaoke per kata, preset stickman/Cetakinds, sumber fakta di video) DIGABUNG editor ffmpeg ringan untuk raw footage (cut, transisi, LUT, VFX light leak/grain/dust, ducking musik, loudnorm). Juga tim 6 agen Studio Cetakinds (Ide, Niche, Naskah, Editor, VFX, SFX spesialis sound design 10 langkah) ; semua agen dikerjakan Claude Code (`reditor multi`), dengan pembuat prompt Gemini siap salin untuk riset ide/niche/naskah; WebUI Process Monitor `reditor kantor`. Pakai saat pengguna minta edit video, olah raw footage, motion graphic, takarir karaoke, VFX, sound design/SFX, cari ide/niche/naskah YouTube, mengurus channel Cetakinds, atau menyebut reditor/NetHunter/HP."
 ---
 
 # reditor-nethunter — Director, Editor & Production Skill (Kali NetHunter)
@@ -20,8 +20,8 @@ analisis/      grid footage, beats.json, contact sheet shot (dibuat otomatis)
 plan.json      rencana shot Mode Shorts Beat (simpan untuk revisi)
 studio/        proyek Remotion (manifest.json, src/, scripts/sync_timeline.py, make_contact_sheet.sh, asset_cache.py)
 bin/reditor    CLI satu pintu (reditor help)
-kantor/        multi_tui.py (reditor multi: Gemini + Claude satu terminal), webui.py (monitor proses :5173), laporan.json
-naskah/        brief-produksi.md + claude-prompt.txt dari Gemini (pra-produksi)
+kantor/        multi_tui.py (reditor multi: Claude + prompt Gemini siap salin), webui.py (monitor proses :5173), laporan.json
+naskah/        brief-produksi.md + claude-prompt.txt (+ prompt-gemini/ siap salin)
 editor/lapor.py  tulis laporan agen ke kantor    editor/sfx_qc.sh  alat SFX (eq, jarak LU, mix+ducking, ukur, cek HP, fase)
 ```
 - File pendukung skill ada di `references/` (folder skill ini). Skrip & `theme.ts` SUDAH ada di proyek (`studio/scripts/`, `studio/src/theme.ts`) — jangan tulis ulang dari nol; edit seperlunya.
@@ -35,11 +35,11 @@ Untuk permintaan seputar channel (cari ide, niche, naskah, editing, VFX, sound d
 - Setelah tiap agen selesai: `reditor lapor <ide|niche|naskah|editor|vfx|sfx> "<ringkasan>" [--menunggu ...] [--mendesak ...] [--angka "Label=nilai"]` supaya WebUI Process Monitor (`reditor kantor`, port 5173) ikut berubah. Tanpa nominal uang/data pribadi.
 - Permintaan satu mesin saja (mis. "edit footage ini") tetap langsung ke mesinnya; agen lain tidak perlu dijalankan.
 
-### Pembagian mesin: Gemini (hulu) dan Claude Code (hilir)
-- **Hulu — Ide → Niche → Naskah: Gemini CLI** (`@google/gemini-cli`), dijalankan `reditor multi`. Autentikasi WAJIB **Login with Google (OAuth)** yang tersimpan di `~/.gemini/` (`/login` di `reditor multi`). Jangan pernah meminta, menyetel, atau memakai `GEMINI_API_KEY`/`GOOGLE_API_KEY` maupun REST API key; subproses `gemini` selalu dijalankan dengan dua variabel itu dihapus. Gemini menulis `naskah/brief-produksi.md` + `naskah/claude-prompt.txt` dan melapor `ide`/`niche`/`naskah`.
-- **Hilir — Editor → VFX → SFX: Claude Code**, dibuka interaktif oleh `reditor multi` (`/produksi`) dengan isi `naskah/claude-prompt.txt`. Claude bebas memakai seluruh tools dan aset proyek (membaca `naskah/`, `VO/`, `raw-footage/`, `Musik/`, `VFX/`, memilih Editor FFmpeg / Shorts Beat / Remotion `studio/`) tetap di bawah Aturan Keras, dan melapor lewat `reditor lapor editor|vfx|sfx`.
-- Bila Claude dipanggil langsung tanpa brief Gemini (mis. pengguna minta ide di Claude), Claude boleh mengerjakan hulu sendiri mengikuti `references/tim-agen.md`.
-- Naskah dari Gemini tetap tunduk pada aturan berhenti setelah naskah: produksi baru jalan setelah pengguna merekam VO dan menekan Enter di checkpoint aset.
+### Mesin: Claude Code untuk semua agen, Gemini hanya lewat prompt salin
+- **Claude Code mengerjakan semua agen** (Kepala Divisi, Ide, Niche, Naskah, Editor, VFX, SFX), baik dipanggil langsung maupun lewat `reditor multi`. Hulu Ide → Niche → Naskah mengikuti `references/tim-agen.md` dan berhenti setelah naskah sampai pengguna merekam VO.
+- **Gemini tidak dijalankan dari terminal.** Jangan memasang/menjalankan Gemini CLI dan jangan meminta API key Gemini. Kalau pengguna ingin riset di Gemini, buatkan **prompt siap salin**: `reditor multi` → `/prompt` (menulis `naskah/prompt-gemini/1-ide.txt`, `2-niche.txt`, `3-naskah-brief.txt` + salinan di `Download/reditor-prompt/` HP), atau tulis prompt serupa langsung di chat. Jawaban Gemini untuk prompt 3 ditempel balik dengan `/tempel` → `naskah/brief-produksi.md`.
+- **Brief dari Gemini adalah bahan, bukan fakta.** Sebelum produksi, Claude memeriksa ulang angka/klaim di brief terhadap sumbernya (Aturan Keras: Sumber Fakta); yang tidak terverifikasi tidak tampil sebagai fakta.
+- Hilir Editor → VFX → SFX: `/produksi` membuka Claude Code interaktif dengan `naskah/claude-prompt.txt`; Claude bebas memakai seluruh tools dan aset proyek di bawah Aturan Keras, dan melapor `reditor lapor editor|vfx|sfx`.
 
 ### graphify sebelum mengubah kode
 Sebelum mengubah kode/komponen di `bin/`, `editor/`, `studio/`, atau `kantor/`: baca `graphify-out/GRAPH_REPORT.md` atau jalankan `graphify explain "<simbol>"` / `graphify path "A" "B"`; peta belum ada atau usang → `reditor graph` dulu. Setelah menambah/menghapus/mengganti nama file atau fungsi, jalankan `reditor graph` lagi (detail: bagian "Peta Kode Proyek dengan graphify").

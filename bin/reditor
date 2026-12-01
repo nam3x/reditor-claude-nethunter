@@ -60,8 +60,9 @@ ALUR SHORTS BEAT (video-editor-shorts: footage + musik, sinkron ketukan, kartu 3
   reditor models                 unduh model u2net_human_seg (±176 MB) + Haar ke editor/models/
 
 TIM AGEN, MULTI-AGENT & MONITOR (Studio Cetakinds):
-  reditor multi                  satu terminal: Gemini (Ide→Niche→Naskah, Login with Google tanpa API key)
-                                 lalu Claude Code (Editor→VFX→SFX). Perintah: /baru /login /produksi /status /graph /webui /keluar
+  reditor multi                  satu terminal: Claude Code mengerjakan semua agen; /prompt membuat prompt Gemini
+                                 siap salin (Ide, Niche, Naskah), /tempel memasukkan jawabannya. Perintah lain:
+                                 /baru /produksi /status /graph /webui /keluar
   reditor kantor                 WebUI Process Monitor di http://localhost:5173 (REDITOR_WEBUI_PORT, REDITOR_WEBUI_HOST)
   reditor kantor status          cetak status JSON sekali (aset, proses, pipeline, log)
   reditor lapor <agen> "ringkasan" [--menunggu X] [--mendesak X] [--angka "Label=nilai"]   agen: kepala ide niche naskah editor vfx sfx
@@ -108,17 +109,6 @@ cmd_doctor() {
   for f in kantor/webui.py kantor/multi_tui.py; do
     if [ -f "$ROOT/$f" ] && python3 -m py_compile "$ROOT/$f" 2>/dev/null; then c_ok "  [ok] $f"; else c_err "  [!!] $f hilang/rusak"; bad=1; fi
   done
-  if need gemini; then
-    c_ok "  [ok] gemini $(env -u GEMINI_API_KEY -u GOOGLE_API_KEY gemini --version 2>/dev/null | head -n1)"
-    if [ -s "$HOME/.gemini/oauth_creds.json" ] && grep -q '"refresh_token"\|"access_token"' "$HOME/.gemini/oauth_creds.json" 2>/dev/null; then
-      c_ok "  [ok] Gemini login Google (OAuth) tersimpan di ~/.gemini/"
-    else
-      c_warn "  [..] Gemini belum login Google: reditor multi -> /login (tanpa API key)"
-    fi
-  else
-    c_warn "  [..] gemini belum terpasang: npm install -g @google/gemini-cli"
-  fi
-  [ -n "${GEMINI_API_KEY:-}${GOOGLE_API_KEY:-}" ] && c_warn "  [..] GEMINI_API_KEY/GOOGLE_API_KEY ter-set di shell; reditor multi mengabaikannya (selalu login Google)"
   need claude && c_ok "  [ok] claude (Claude Code)" || c_warn "  [..] Claude Code belum terpasang: npm install -g @anthropic-ai/claude-code"
   python3 -c 'import faster_whisper' 2>/dev/null && c_ok "  [ok] faster-whisper" || c_warn "  [..] faster-whisper belum ada (reditor transcribe akan gagal)"
   [ -d "$STUDIO/node_modules/remotion" ] && c_ok "  [ok] studio/node_modules" || c_warn "  [..] studio belum di-npm install (cd studio && npm install)"

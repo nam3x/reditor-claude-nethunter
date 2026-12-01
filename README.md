@@ -10,8 +10,8 @@ VFX/           light leak, flare, dust, grain, LUT .cube, transisi, SFX (prosedu
 editor/        editor ffmpeg (EDL JSON), transkripsi, generator VFX/LUT, beat/track/outline (Shorts Beat)
 studio/        proyek Remotion (Shorts 9:16, YouTube 16:9, highlight; takarir karaoke; sumber fakta)
 bin/reditor    CLI satu pintu
-kantor/        reditor multi (Gemini + Claude satu terminal) + WebUI Process Monitor :5173 + laporan agen
-naskah/        brief-produksi.md & claude-prompt.txt hasil pra-produksi Gemini
+kantor/        reditor multi (Claude + prompt Gemini siap salin) + WebUI Process Monitor :5173 + laporan agen
+naskah/        brief-produksi.md, claude-prompt.txt, prompt-gemini/ (pra-produksi)
 .claude/skills/reditor-nethunter/   skill Claude Code (aturan sutradara + referensi preset)
 docs/REKOMENDASI.md                 referensi kode lain yang lebih kuat + saran integrasi
 ```
@@ -59,36 +59,37 @@ reditor still ShortVertical 45         # cek 1 frame
 reditor render short                   # out: studio/out/short_9x16.mp4
 ```
 
-## Multi-agent satu terminal: Gemini + Claude Code (`reditor multi`)
-Kepala Divisi + 6 agen Studio Cetakinds (aturan: `.claude/skills/reditor-nethunter/references/tim-agen.md`):
-
-| Tahap | Agen | Mesin |
-|---|---|---|
-| Hulu | Ide → Niche → Naskah (+ generator prompt) | **Gemini CLI**, Login with Google |
-| Hilir | Editor → VFX → SFX | **Claude Code**, interaktif penuh |
+## Satu terminal untuk channel: `reditor multi`
+Kepala Divisi + 6 agen Studio Cetakinds, **semuanya dikerjakan Claude Code** (aturan:
+`.claude/skills/reditor-nethunter/references/tim-agen.md`). Gemini tidak dijalankan dari terminal; reditor hanya
+membuatkan prompt siap salin bila Anda ingin riset di aplikasi Gemini.
 
 ```bash
 reditor multi        # atau reditor-multi
-# 1) /login   -> pilih "Login with Google" (sekali saja; sesi tersimpan di ~/.gemini/)
-# 2) ketik topik video -> Gemini menulis naskah/brief-produksi.md + naskah/claude-prompt.txt, naskah VO tampil
-# 3) rekam VO ke VO/vo.mp3 -> [Enter] di checkpoint aset -> Claude Code terbuka membawa prompt produksi
-# 4) /exit di Claude -> kembali ke menu. Perintah lain: /baru /produksi /status /graph /webui /keluar
+# ketik topik -> pilih format & durasi -> pilih:
+#   [1] Claude      : Claude Code riset + tulis naskah/brief-produksi.md, lalu berhenti menunggu VO
+#   [2] Prompt Gemini: tiga prompt siap salin -> jalankan di aplikasi Gemini -> /tempel jawaban prompt 3
+# rekam VO ke VO/vo.mp3 -> [Enter] di checkpoint aset -> Claude Code produksi Editor -> VFX -> SFX
+# perintah lain: /prompt /tempel /produksi /status /graph /webui /keluar
 ```
 
-### Login Gemini tanpa API key
-reditor **tidak memakai** `GEMINI_API_KEY`, `GOOGLE_API_KEY`, atau REST API key. Subproses `gemini` selalu dijalankan
-dengan dua variabel itu dihapus, jadi Gemini CLI memakai sesi **Login with Google (OAuth)** di `~/.gemini/oauth_creds.json`.
-- `/login` membuka `gemini` interaktif. Mode browser: link dibuka di Chrome HP; callback `http://localhost:<port>` sampai
-  ke Kali karena chroot NetHunter berbagi jaringan dengan Android. Kalau gagal, jawab `y` untuk **mode kode**
-  (`NO_BROWSER=true`): buka link di Chrome HP, izinkan, tempel kode otorisasi ke terminal.
-- reditor menyetel `~/.gemini/settings.json` → `security.auth.selectedType = "oauth-personal"` dan menandai folder repo
-  sebagai tepercaya, supaya `gemini -p` (mode tanpa layar) memakai OAuth dan tidak macet menunggu konfirmasi.
-- Pasang Gemini CLI: `npm install -g @google/gemini-cli` (otomatis di `install/nethunter-setup.sh`, butuh Node ≥ 20).
+### Prompt Gemini siap salin (`/prompt`)
+Tiga file ditulis ke `naskah/prompt-gemini/` dan disalin ke **Download/reditor-prompt/** di HP (buka File Manager →
+salin isi → tempel di aplikasi Gemini, aktifkan pencarian web bila ada):
+
+| File | Isi |
+|---|---|
+| `1-ide.txt` | 5 ide video bersumber + 1–2 terkuat |
+| `2-niche.txt` | bedah video pesaing, celah, kata kunci, sudut terpilih |
+| `3-naskah-brief.txt` | brief lengkap + naskah VO dengan penanda `===BRIEF-PRODUKSI===` … `===SELESAI===` |
+
+Jawaban prompt 3 ditempel dengan `/tempel` (akhiri dengan baris `===SELESAI===` atau Ctrl+D) → `naskah/brief-produksi.md`
++ `naskah/claude-prompt.txt` + laporan agen. Fakta dari Gemini tetap dicek ulang Claude sebelum tampil di video.
 
 ### WebUI Process Monitor (`reditor kantor`)
 Server Python murni (tanpa dependensi, tanpa animasi) di `http://localhost:5173`, auto-refresh 2 detik:
 status aset (`naskah/brief-produksi.md`, jumlah file `VO/` `raw-footage/` `Musik/` `VFX/` `out/`), proses aktif
-(`claude`, `gemini`, `ffmpeg`, `node`, `remotion`, `whisper`, `python`, … dengan PID/%CPU/%RAM/durasi), pipeline
+(`claude`, `ffmpeg`, `node`, `remotion`, `whisper`, `python`, … dengan PID/%CPU/%RAM/durasi), pipeline
 Kepala Divisi + 6 agen dari `reditor lapor`, dan 30 baris terakhir `out/*.log`. JSON: `GET /api/status` atau
 `reditor kantor status`. Server bind `0.0.0.0` (bisa dibuka dari perangkat lain di WiFi yang sama);
 `REDITOR_WEBUI_HOST=127.0.0.1 reditor kantor` untuk membatasi ke HP ini saja.

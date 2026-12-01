@@ -42,7 +42,7 @@ kantor/channel.json
 kantor/src/
 kantor/node_modules/
 
-# hasil pra-produksi Gemini (naskah pribadi)
+# hasil pra-produksi (naskah & prompt pribadi)
 naskah/*
 !naskah/README.md
 

@@ -9,7 +9,6 @@
 #   REDITOR_SKIP_CLAUDE=1    lewati pemasangan Claude Code
 #   REDITOR_SKIP_CHROMIUM=1  lewati chromium apt (fallback browser Remotion)
 #   REDITOR_SKIP_MODELS=1    lewati unduhan model u2net (±176 MB)
-#   REDITOR_SKIP_GEMINI=1    lewati pemasangan Gemini CLI (@google/gemini-cli)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 say()  { printf '\n\033[1;36m== %s\033[0m\n' "$*"; }
@@ -92,15 +91,6 @@ for f in inter poppins; do
 done
 cd "$ROOT"
 
-say "5b. Gemini CLI (pra-produksi reditor multi; Login with Google, TANPA API key)"
-if [ "${REDITOR_SKIP_GEMINI:-0}" != "1" ]; then
-  if ! command -v gemini >/dev/null; then
-    npm install -g @google/gemini-cli || warn "npm install -g @google/gemini-cli gagal (cek Node >= 20 & jaringan)"
-  fi
-  command -v gemini >/dev/null && echo "gemini $(env -u GEMINI_API_KEY -u GOOGLE_API_KEY gemini --version 2>/dev/null | head -n1)"
-  [ -s "$HOME/.gemini/oauth_creds.json" ] || warn "Gemini belum login Google: jalankan 'reditor multi' lalu /login (tanpa API key)"
-fi
-
 say "6. VFX prosedural (bila belum ada)"
 [ -f VFX/light-leaks/leak_warm_01.mp4 ] || bash editor/gen_vfx.sh VFX 4
 
@@ -124,7 +114,7 @@ cat <<'EOF'
 
 Langkah berikut:
   1) Taruh file: raw-footage/  referensi/  VO/  Musik/  (VFX/ sudah terisi)
-  2) reditor multi    -> /login (Login with Google untuk Gemini), lalu tulis topik video
+  2) reditor multi    -> tulis topik video (Claude mengerjakan, atau /prompt untuk prompt Gemini siap salin)
      atau: cd ~/reditor-claude-nethunter && claude   -> minta: "buat video dari raw footage + VO"
      atau manual: reditor transcribe && reditor edit auto && reditor edit preview
 EOF

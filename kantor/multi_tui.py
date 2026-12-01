@@ -1,25 +1,23 @@
 #!/usr/bin/env python3
-"""reditor multi — terminal multi-agent satu layar (Python stdlib, ringan untuk NetHunter arm64).
+"""reditor multi — terminal satu layar untuk channel Cetakinds (Python stdlib, ringan untuk NetHunter arm64).
 
-Hulu  (Ide -> Niche -> Naskah + generator prompt): Gemini CLI, login akun Google (OAuth), TANPA API key.
-Hilir (Editor -> VFX -> SFX): Claude Code interaktif penuh di terminal yang sama.
+Mesin utama: Claude Code (semua agen: Kepala Divisi, Ide, Niche, Naskah, Editor, VFX, SFX).
+Gemini TIDAK dijalankan dari sini. Untuk riset ide/niche/naskah, reditor bisa membuatkan prompt siap salin
+ke aplikasi/web Gemini; jawabannya bisa ditempel balik dengan /tempel.
 
 Perintah di menu:
-  <topik>      langsung tulis topik untuk pra-produksi Gemini
-  /baru        pra-produksi baru (tanya topik, format, durasi)
-  /login       login akun Google untuk Gemini CLI (Login with Google)
-  /produksi    lempar naskah/claude-prompt.txt ke Claude Code
+  <topik>      pra-produksi topik itu (pilih: Claude mengerjakan, atau buat prompt Gemini)
+  /baru        sama, tanya topik dulu
+  /prompt      buat prompt Gemini saja (Ide, Niche, Naskah+brief) -> naskah/prompt-gemini/ + Download HP
+  /tempel      tempel jawaban Gemini -> naskah/brief-produksi.md + naskah/claude-prompt.txt
+  /produksi    buka Claude Code dengan naskah/claude-prompt.txt (Editor -> VFX -> SFX)
   /status      jumlah aset + laporan agen
   /graph       perbarui peta kode graphify
   /webui       nyalakan/cek WebUI Process Monitor (port 5173)
   /keluar      keluar
-
-Gemini SELALU dijalankan dengan GEMINI_API_KEY dan GOOGLE_API_KEY dihapus dari environment, sehingga
-memakai sesi Login with Google yang tersimpan di ~/.gemini/.
 """
 from __future__ import annotations
 
-import json
 import os
 import shutil
 import socket
@@ -30,13 +28,13 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REDITOR = os.path.join(ROOT, "bin", "reditor")
 NASKAH_DIR = os.path.join(ROOT, "naskah")
+PROMPT_DIR = os.path.join(NASKAH_DIR, "prompt-gemini")
 BRIEF = os.path.join(NASKAH_DIR, "brief-produksi.md")
 CPROMPT = os.path.join(NASKAH_DIR, "claude-prompt.txt")
 OUT_DIR = os.path.join(ROOT, "out")
 PORT = int(os.environ.get("REDITOR_WEBUI_PORT", "5173"))
-GEMINI_DIR = os.path.expanduser("~/.gemini")
-GEMINI_TIMEOUT = int(os.environ.get("REDITOR_GEMINI_TIMEOUT", "900"))
 FOLDER_ASET = ["VO", "raw-footage", "Musik", "VFX"]
+DOWNLOAD_HP = os.environ.get("REDITOR_DOWNLOAD_DIR") or next((d for d in ("/sdcard/Download", "/storage/emulated/0/Download") if os.path.isdir(d)), None)
 
 TTY = sys.stdout.isatty()
 def warna(kode: str, s: str) -> str:
@@ -46,127 +44,6 @@ info = lambda s: print(warna("36", s))
 peringatan = lambda s: print(warna("33", s))
 galat = lambda s: print(warna("31", s), file=sys.stderr)
 emas = lambda s: warna("38;5;179", s)
-
-
-# ---------------------------------------------------------------- Gemini (OAuth, tanpa API key)
-def env_gemini() -> dict:
-    env = dict(os.environ)
-    env.pop("GEMINI_API_KEY", None)
-    env.pop("GOOGLE_API_KEY", None)
-    return env
-
-
-def status_gemini() -> tuple[bool, str]:
-    """(siap, keterangan). Siap = binary gemini ada + kredensial OAuth tersimpan."""
-    if not shutil.which("gemini"):
-        return False, "binary 'gemini' belum ada (npm install -g @google/gemini-cli, atau: reditor setup)"
-    creds = os.path.join(GEMINI_DIR, "oauth_creds.json")
-    try:
-        with open(creds, encoding="utf-8") as f:
-            data = json.load(f)
-    except FileNotFoundError:
-        return False, "belum login Google (tidak ada ~/.gemini/oauth_creds.json) -> /login"
-    except (OSError, ValueError):
-        return False, "~/.gemini/oauth_creds.json rusak -> /login ulang"
-    if not (data.get("refresh_token") or data.get("access_token")):
-        return False, "kredensial OAuth kosong -> /login ulang"
-    akun = ""
-    try:
-        with open(os.path.join(GEMINI_DIR, "google_accounts.json"), encoding="utf-8") as f:
-            akun = json.load(f).get("active") or ""
-    except (OSError, ValueError):
-        pass
-    return True, f"login Google aktif{(' (' + akun + ')') if akun else ''}"
-
-
-def pastikan_setelan_oauth() -> None:
-    """Mode headless (`gemini -p`) hanya memakai OAuth bila tipe auth tersimpan = oauth-personal,
-    dan bisa macet menunggu konfirmasi 'trust folder'. Setel keduanya tanpa menyentuh setelan lain."""
-    os.makedirs(GEMINI_DIR, exist_ok=True)
-    sp = os.path.join(GEMINI_DIR, "settings.json")
-    try:
-        with open(sp, encoding="utf-8") as f:
-            s = json.load(f)
-    except (OSError, ValueError):
-        s = {}
-    berubah = False
-    sec = s.setdefault("security", {})
-    auth = sec.setdefault("auth", {})
-    if auth.get("selectedType") != "oauth-personal":
-        auth["selectedType"] = "oauth-personal"
-        berubah = True
-    if s.get("selectedAuthType") not in (None, "oauth-personal"):  # format setelan lama
-        s["selectedAuthType"] = "oauth-personal"
-        berubah = True
-    if berubah:
-        with open(sp, "w", encoding="utf-8") as f:
-            json.dump(s, f, indent=2)
-    tp = os.path.join(GEMINI_DIR, "trustedFolders.json")
-    try:
-        with open(tp, encoding="utf-8") as f:
-            t = json.load(f)
-    except (OSError, ValueError):
-        t = {}
-    if t.get(ROOT) != "TRUST_FOLDER":
-        t[ROOT] = "TRUST_FOLDER"
-        with open(tp, "w", encoding="utf-8") as f:
-            json.dump(t, f, indent=2)
-
-
-def login_gemini() -> bool:
-    if not shutil.which("gemini"):
-        galat("binary 'gemini' belum ada. Pasang: npm install -g @google/gemini-cli  (atau jalankan: reditor setup)")
-        return False
-    print()
-    info("== Login with Google untuk Gemini CLI (tanpa API key) ==")
-    print("Di layar Gemini pilih  'Login with Google'.")
-    print("  1) Mode browser  : Chrome HP terbuka / buka link yang muncul. Callback ke http://localhost:<port>")
-    print("                     tetap sampai ke Kali karena chroot NetHunter berbagi jaringan dengan Android.")
-    print("  2) Mode kode     : bila callback gagal, Gemini menampilkan link; buka di Chrome HP, izinkan,")
-    print("                     lalu tempel kode otorisasi ke terminal ini (NO_BROWSER=true).")
-    print("Setelah login berhasil, ketik /quit di Gemini untuk kembali ke reditor multi.")
-    pilih = input(emas("Pakai mode kode (NO_BROWSER)? [y/N] ")).strip().lower()
-    env = env_gemini()
-    if pilih == "y":
-        env["NO_BROWSER"] = "true"
-    pastikan_setelan_oauth()
-    try:
-        subprocess.run(["gemini"], cwd=ROOT, env=env)
-    except KeyboardInterrupt:
-        pass
-    siap, ket = status_gemini()
-    (ok if siap else peringatan)(f"Gemini: {ket}")
-    if siap:
-        pastikan_setelan_oauth()
-    return siap
-
-
-def jalankan_gemini(prompt: str, log_path: str) -> str | None:
-    pastikan_setelan_oauth()
-    env = env_gemini()
-    info(f"Gemini bekerja (Ide -> Niche -> Naskah). Maks {GEMINI_TIMEOUT // 60} menit. Log: {os.path.relpath(log_path, ROOT)}")
-    t0 = time.time()
-    try:
-        r = subprocess.run(
-            ["gemini", "-p", prompt], cwd=ROOT, env=env,
-            capture_output=True, text=True, timeout=GEMINI_TIMEOUT, stdin=subprocess.DEVNULL,
-        )
-    except subprocess.TimeoutExpired:
-        galat("Gemini melewati batas waktu. Coba lagi, atau naikkan REDITOR_GEMINI_TIMEOUT.")
-        return None
-    except KeyboardInterrupt:
-        peringatan("Dibatalkan.")
-        return None
-    with open(log_path, "w", encoding="utf-8") as f:
-        f.write(f"# gemini -p  ({time.time() - t0:.0f} dtk, exit {r.returncode})\n## STDERR\n{r.stderr}\n## STDOUT\n{r.stdout}\n")
-    if r.returncode != 0:
-        galat(f"Gemini gagal (exit {r.returncode}). Cuplikan:")
-        print((r.stderr or r.stdout).strip()[-1200:])
-        low = (r.stderr + r.stdout).lower()
-        if any(k in low for k in ("auth", "login", "credential", "unauthenticated", "401", "403")):
-            peringatan("Sepertinya sesi login Google habis/tidak valid -> jalankan /login")
-        return None
-    return r.stdout
 
 
 # ---------------------------------------------------------------- utilitas
@@ -244,119 +121,220 @@ def naskah_bersih(brief: str) -> str:
     return "\n".join(out).strip()
 
 
-# ---------------------------------------------------------------- pra-produksi (Gemini)
-PROMPT_GEMINI = """Kamu adalah Agen Ide, Agen Niche, dan Agen Naskah di Studio Cetakinds, tim yang mengurus
-channel YouTube berbahasa Indonesia "Cetakinds" (gaya: ekonomi & teknologi di balik barang sehari-hari,
-percetakan, penjelasan "kok bisa"). Tugasmu pra-produksi untuk topik berikut.
+# ---------------------------------------------------------------- isi prompt
+ATURAN_UMUM = """ATURAN:
+- Cari fakta dan tren pakai pencarian web. Jangan mengarang angka, tanggal, nama, views, atau tren.
+  Tiap klaim fakta diberi sumber (judul + URL) yang benar-benar kamu buka. Tidak ketemu sumber -> tulis "belum terverifikasi".
+- Bahasa Indonesia sehari-hari. Channel: "Cetakinds" (ekonomi & teknologi di balik barang sehari-hari,
+  percetakan, penjelasan "kok bisa"). Gaya visual: modern clean, putih + emas #E8C27A, font Inter."""
 
-TOPIK: {topik}
+PROMPT_IDE = """Kamu Agen Ide channel YouTube berbahasa Indonesia "Cetakinds".
+TEMA/ARAH: {tema}
+FORMAT: {rasio} ({jenis}), durasi ±{durasi} detik
+{arahan}
+{aturan}
+
+TUGAS: cari 5 ide video dari berita terbaru, pertanyaan "kenapa / kok bisa / apakah benar", momen kalender,
+dan topik serupa yang sedang ramai di YouTube Indonesia. Saring: bisa dijelaskan dengan fakta bersumber,
+punya momen "ternyata" (paradoks/twist), cocok dengan gaya Cetakinds.
+
+KELUARAN: tabel 5 baris (judul kerja | hook 1 kalimat | sumber | kenapa sekarang), lalu tandai 1-2 ide terkuat
+beserta alasannya."""
+
+PROMPT_NICHE = """Kamu Agen Niche channel YouTube berbahasa Indonesia "Cetakinds".
+IDE/TOPIK: {tema}
+FORMAT: {rasio} ({jenis}), durasi ±{durasi} detik
+{arahan}
+{aturan}
+
+TUGAS: cari 5-10 video pesaing (YouTube/Shorts/TikTok) tentang topik ini yang benar-benar kamu temukan.
+Catat pola judul, sudut yang sudah jenuh, dan celah (sudut lokal Indonesia, perbandingan, pertanyaan yang belum dijawab).
+
+KELUARAN: daftar video pesaing (judul, channel, link), ringkasan celah, target audiens, 1 kata kunci utama +
+3-6 turunan, dan 2-3 sudut video yang disarankan (pilih satu yang terkuat)."""
+
+PROMPT_NASKAH = """Kamu Agen Ide, Niche, dan Naskah channel YouTube berbahasa Indonesia "Cetakinds".
+TOPIK: {tema}
 FORMAT: {rasio} ({jenis})
 DURASI TARGET: {durasi} detik
-ARAHAN KEPALA DIVISI (mengikat):
 {arahan}
+{aturan}
+- Naskah voiceover: kalimat pendek, kata kunci utama terucap di 15 detik pertama, anggaran kata ±{kata} kata
+  (durasi x 2,9). Akhiri dengan: "Pencet tombol ikuti buat tambah wawasan bareng Cetakinds."
+- Bagian "Naskah Voiceover" hanya berisi kalimat yang dibaca (tanpa arahan, tanpa label).
 
-ATURAN:
-- Cari fakta dan tren pakai pencarian web. Jangan mengarang angka, tanggal, nama, atau tren. Tiap klaim fakta
-  diberi sumber (judul + URL) yang benar-benar kamu buka. Kalau tidak menemukan sumber, tulis "belum terverifikasi".
-- Naskah voiceover: kalimat pendek, bahasa sehari-hari, kata kunci utama terucap di 15 detik pertama,
-  anggaran kata = durasi x 2,9. Akhiri dengan: "Pencet tombol ikuti buat tambah wawasan bareng Cetakinds."
-- Naskah voiceover bersih hanya berisi kalimat yang dibaca (tanpa arahan, tanpa label).
-- JANGAN membuat atau mengubah file apa pun. Cukup keluarkan teks dengan format persis di bawah.
-
-FORMAT KELUARAN (wajib, pakai penanda persis):
+Tulis jawaban PERSIS dengan penanda di bawah (jawaban ini akan saya tempel ke program):
 ===BRIEF-PRODUKSI===
 # <Judul video>
 ## Format
-<rasio, durasi, jenis (Shorts/YouTube)>
+<rasio, durasi, Shorts/YouTube>
 ## Validasi Niche & Target Audiens
-<siapa penonton, celah dibanding video pesaing yang kamu temukan, 1 kata kunci utama + 3-6 turunan>
+<penonton, celah dibanding pesaing yang kamu temukan, kata kunci utama + turunan>
 ## Naskah Voiceover
-<naskah bersih siap rekam ke VO/vo.mp3>
+<naskah bersih siap rekam>
 ## Shotlist
 <tabel: detik mulai-selesai | kalimat VO | visual>
 ## Arahan Visual/VFX/SFX
-<gaya visual (modern clean, putih + emas #E8C27A, font Inter), efek, transisi, titik SFX penting, mood musik>
+<gaya visual, efek, transisi, titik SFX penting, mood musik>
 ## Sumber
 <daftar bernomor: judul — URL>
-===CLAUDE-PROMPT===
-<prompt produksi lengkap untuk Claude Code berbahasa Indonesia: minta Claude membaca naskah/brief-produksi.md,
-memakai skill reditor-nethunter, tim agen (Editor -> VFX -> SFX, references/tim-agen.md dan
-references/sfx-spesialis.md), memakai graphify (reditor graph / graphify explain) sebelum mengubah kode,
-memilih mesin terbaik (Editor FFmpeg, Shorts Beat, atau Remotion studio/), memakai VO di VO/, dan melapor dengan
-reditor lapor editor/vfx/sfx. Sertakan ringkasan judul, format, durasi, shotlist singkat, dan arahan visual.>
 ===LAPORAN===
-ide: <1 kalimat: ide yang dipilih dan kenapa>
-niche: <1 kalimat: celah niche dan target audiens>
-naskah: <1 kalimat: naskah selesai, jumlah kata, jumlah sumber>
-===SELESAI===
-"""
+ide: <1 kalimat ide yang dipilih dan alasannya>
+niche: <1 kalimat celah niche dan target audiens>
+naskah: <1 kalimat: jumlah kata dan jumlah sumber>
+===SELESAI==="""
+
+PROMPT_CLAUDE_HULU = """Jalankan Studio Cetakinds tahap hulu (Kepala Divisi -> Ide -> Niche -> Naskah) mengikuti
+.claude/skills/reditor-nethunter/references/tim-agen.md untuk:
+TOPIK: {tema}
+FORMAT: {rasio} ({jenis}), durasi ±{durasi} detik.
+Riset bersumber (jangan mengarang data). Tulis naskah/brief-produksi.md dengan bagian: judul, Format,
+Validasi Niche & Target Audiens, Naskah Voiceover (bersih, siap rekam ke VO/vo.mp3), Shotlist, Arahan Visual/VFX/SFX,
+Sumber. Tulis juga naskah/claude-prompt.txt berisi prompt produksi Editor -> VFX -> SFX. Laporkan
+reditor lapor ide/niche/naskah. Setelah naskah selesai BERHENTI dan tunggu saya merekam voiceover
+(jangan storyboard, kode, SFX, atau render)."""
+
+CLAUDE_PROMPT_DEFAULT = ("Produksi video Cetakinds dari naskah/brief-produksi.md ({rasio}, durasi {durasi}). "
+    "Pakai skill reditor-nethunter dan tim agen Editor -> VFX -> SFX (references/tim-agen.md, references/sfx-spesialis.md). "
+    "Cek peta graphify sebelum mengubah kode, pilih mesin terbaik (Editor FFmpeg, Shorts Beat, atau Remotion studio/), "
+    "pakai VO di VO/, periksa ulang fakta di brief terhadap sumbernya, dan laporkan tiap agen dengan reditor lapor editor/vfx/sfx.")
 
 
-def pra_produksi(topik: str | None = None) -> None:
-    siap, ket = status_gemini()
-    if not siap:
-        peringatan(f"Gemini belum siap: {ket}")
-        if shutil.which("gemini") and input(emas("Login Google sekarang? [Y/n] ")).strip().lower() != "n":
-            if not login_gemini():
-                return
-        else:
-            return
-    if not topik:
-        topik = input(emas("Topik video: ")).strip()
-        if not topik:
-            return
+def tanya_format() -> tuple[str, str, int]:
     r = input(emas("Format [1] Shorts 9:16  [2] YouTube 16:9  (Enter=1): ")).strip()
     rasio, jenis = ("16:9", "YouTube") if r == "2" else ("9:16", "Shorts")
     d = input(emas("Durasi detik (Enter=60): ")).strip()
-    durasi = int(d) if d.isdigit() else 60
-    arahan = arahan_kepala() or "(belum ada arahan; ikuti aturan di atas)"
+    return rasio, jenis, (int(d) if d.isdigit() else 60)
 
+
+def blok_arahan() -> str:
+    a = arahan_kepala()
+    return f"ARAHAN (mengikat):\n{a}" if a and not a.startswith("(belum") else ""
+
+
+# ---------------------------------------------------------------- prompt Gemini (salin manual)
+def buat_prompt_gemini(tema: str | None = None, fmt: tuple[str, str, int] | None = None) -> None:
+    if tema is None:
+        tema = input(emas("Topik/tema (Enter = ide umum Cetakinds): ")).strip()
+    tema = tema or "bebas, sesuai gaya Cetakinds (ekonomi & teknologi di balik barang sehari-hari)"
+    rasio, jenis, durasi = fmt or tanya_format()
+    v = dict(tema=tema, rasio=rasio, jenis=jenis, durasi=durasi, kata=round(durasi * 2.9),
+             arahan=blok_arahan(), aturan=ATURAN_UMUM)
+    isi = {
+        "1-ide.txt": PROMPT_IDE.format(**v),
+        "2-niche.txt": PROMPT_NICHE.format(**v),
+        "3-naskah-brief.txt": PROMPT_NASKAH.format(**v),
+    }
+    os.makedirs(PROMPT_DIR, exist_ok=True)
+    tujuan = [PROMPT_DIR]
+    if DOWNLOAD_HP:
+        hp = os.path.join(DOWNLOAD_HP, "reditor-prompt")
+        try:
+            os.makedirs(hp, exist_ok=True)
+            tujuan.append(hp)
+        except OSError:
+            pass
+    for d in tujuan:
+        for nama, teks in isi.items():
+            with open(os.path.join(d, nama), "w", encoding="utf-8") as f:
+                f.write(teks.strip() + "\n")
+    print()
+    info("=" * 60)
+    info(" PROMPT GEMINI — salin ke aplikasi/web Gemini (aktifkan pencarian bila ada)")
+    info("=" * 60)
+    print(isi["3-naskah-brief.txt"])
+    info("=" * 60)
+    ok("Tersimpan: naskah/prompt-gemini/1-ide.txt, 2-niche.txt, 3-naskah-brief.txt")
+    if len(tujuan) > 1:
+        ok("Salinan untuk HP: Download/reditor-prompt/ (buka di File Manager -> salin -> tempel di Gemini)")
+    print("Urutan: 1-ide (pilih ide) -> 2-niche (pilih sudut) -> 3-naskah-brief. Prompt 3 sudah cukup kalau topik sudah jelas.")
+    print("Jawaban prompt 3 bisa ditempel balik dengan /tempel.")
+    lapor("ide", f"Prompt Gemini dibuat: {tema[:60]}", "--menunggu", "Tempel jawaban Gemini (/tempel)", "--mendesak", "")
+
+
+def tempel_jawaban() -> None:
+    print()
+    info("Tempel jawaban Gemini (prompt 3-naskah-brief). Akhiri dengan baris ===SELESAI=== atau Ctrl+D.")
+    baris = []
+    while True:
+        try:
+            ln = input()
+        except EOFError:
+            break
+        if ln.strip() == "===SELESAI===":
+            break
+        baris.append(ln)
+    teks = "\n".join(baris).strip()
+    if not teks:
+        peringatan("Tidak ada teks yang ditempel.")
+        return
+    brief = ambil_bagian(teks, "BRIEF-PRODUKSI") or teks
+    lap = ambil_bagian(teks, "LAPORAN")
     os.makedirs(NASKAH_DIR, exist_ok=True)
-    os.makedirs(OUT_DIR, exist_ok=True)
-    lapor("ide", f"Gemini sedang riset ide: {topik}", "--menunggu", "", "--mendesak", "")
-    hasil = jalankan_gemini(
-        PROMPT_GEMINI.format(topik=topik, rasio=rasio, jenis=jenis, durasi=durasi, arahan=arahan),
-        os.path.join(OUT_DIR, "gemini.log"),
-    )
-    if not hasil:
-        lapor("ide", f"Pra-produksi gagal untuk: {topik}", "--mendesak", "Cek out/gemini.log lalu ulangi /baru")
-        return
-    brief = ambil_bagian(hasil, "BRIEF-PRODUKSI")
-    cprompt = ambil_bagian(hasil, "CLAUDE-PROMPT")
-    lap = ambil_bagian(hasil, "LAPORAN")
-    if not brief:
-        galat("Keluaran Gemini tidak memuat penanda ===BRIEF-PRODUKSI===. Teks mentah disimpan di out/gemini.log.")
-        return
-    if not cprompt:
-        cprompt = (f"Produksi video Cetakinds dari naskah/brief-produksi.md (format {rasio}, ±{durasi} dtk). "
-                   "Pakai skill reditor-nethunter dan tim agen Editor -> VFX -> SFX (references/tim-agen.md, "
-                   "references/sfx-spesialis.md). Jalankan graphify sebelum mengubah kode, pilih mesin terbaik, "
-                   "pakai VO di VO/, dan laporkan tiap agen dengan reditor lapor editor/vfx/sfx.")
     with open(BRIEF, "w", encoding="utf-8") as f:
         f.write(brief + "\n")
+    rasio = "16:9" if "16:9" in brief else "9:16"
     with open(CPROMPT, "w", encoding="utf-8") as f:
-        f.write(cprompt + "\n")
-    ok(f"Tersimpan: naskah/brief-produksi.md, naskah/claude-prompt.txt")
-
+        f.write(CLAUDE_PROMPT_DEFAULT.format(rasio=rasio, durasi="sesuai brief") + "\n")
+    ok("Tersimpan: naskah/brief-produksi.md, naskah/claude-prompt.txt")
     ringkas = {}
     for ln in lap.splitlines():
         if ":" in ln:
             k, v = ln.split(":", 1)
             ringkas[k.strip().lower()] = v.strip()
-    bersih = ("--menunggu", "", "--mendesak", "")  # hapus butir lama
-    lapor("ide", ringkas.get("ide") or f"Ide dipilih: {topik}", *bersih)
+    bersih = ("--menunggu", "", "--mendesak", "")
+    lapor("ide", ringkas.get("ide") or "Ide dari Gemini ditempel ke brief", *bersih)
     lapor("niche", ringkas.get("niche") or "Validasi niche ada di brief", *bersih)
-    lapor("naskah", ringkas.get("naskah") or "Naskah voiceover selesai", "--menunggu", "", "--mendesak", "Rekam voiceover ke VO/vo.mp3")
-    for agen in ("editor", "vfx", "sfx"):
-        lapor(agen, "Menunggu VO lalu produksi Claude Code", "--menunggu", "", "--mendesak", "")
+    lapor("naskah", ringkas.get("naskah") or "Naskah voiceover dari Gemini", "--menunggu", "", "--mendesak", "Rekam voiceover ke VO/vo.mp3")
+    tampil_naskah_vo()
+    checkpoint()
 
+
+def tampil_naskah_vo() -> None:
+    if not os.path.isfile(BRIEF):
+        return
+    with open(BRIEF, encoding="utf-8") as f:
+        brief = f.read()
     print()
     info("=" * 60)
     info(" NASKAH VOICEOVER (siap rekam -> simpan sebagai VO/vo.mp3)")
     info("=" * 60)
     print(naskah_bersih(brief) or "(bagian 'Naskah Voiceover' tidak ditemukan; tekan b untuk baca brief)")
     info("=" * 60)
-    checkpoint()
+
+
+# ---------------------------------------------------------------- pra-produksi: pilih Claude atau prompt Gemini
+def pra_produksi(topik: str | None = None) -> None:
+    if not topik:
+        topik = input(emas("Topik video: ")).strip()
+        if not topik:
+            return
+    fmt = tanya_format()
+    m = input(emas("Dikerjakan oleh [1] Claude (riset + naskah)  [2] buat prompt Gemini saja  (Enter=1): ")).strip()
+    if m == "2":
+        buat_prompt_gemini(topik, fmt)
+        if input(emas("Sudah dapat jawaban Gemini dan mau tempel sekarang? [y/N] ")).strip().lower() == "y":
+            tempel_jawaban()
+        return
+    if not shutil.which("claude"):
+        galat("Claude Code belum terpasang (npm install -g @anthropic-ai/claude-code).")
+        return
+    rasio, jenis, durasi = fmt
+    pastikan_webui(diam=True)
+    lapor("ide", f"Claude mulai riset: {topik[:60]}", "--menunggu", "", "--mendesak", "")
+    info("Membuka Claude Code untuk Ide -> Niche -> Naskah. Claude berhenti setelah naskah; ketik /exit untuk kembali.")
+    try:
+        subprocess.run(["claude", PROMPT_CLAUDE_HULU.format(tema=topik, rasio=rasio, jenis=jenis, durasi=durasi)], cwd=ROOT)
+    except KeyboardInterrupt:
+        pass
+    if os.path.isfile(BRIEF):
+        if not os.path.isfile(CPROMPT):
+            with open(CPROMPT, "w", encoding="utf-8") as f:
+                f.write(CLAUDE_PROMPT_DEFAULT.format(rasio=rasio, durasi=f"±{durasi} dtk") + "\n")
+        tampil_naskah_vo()
+        checkpoint()
+    else:
+        peringatan("naskah/brief-produksi.md belum ada. Lanjutkan dengan /baru atau minta Claude menulisnya.")
 
 
 # ---------------------------------------------------------------- checkpoint & produksi (Claude)
@@ -390,13 +368,12 @@ def baca_brief() -> None:
     if not os.path.isfile(BRIEF):
         peringatan("Belum ada naskah/brief-produksi.md — jalankan /baru")
         return
-    with open(BRIEF, encoding="utf-8") as f:
-        isi = f.read()
     pager = shutil.which("less")
     if pager and TTY:
         subprocess.run([pager, "-R", BRIEF])
     else:
-        print(isi)
+        with open(BRIEF, encoding="utf-8") as f:
+            print(f.read())
 
 
 def produksi() -> None:
@@ -420,11 +397,10 @@ def produksi() -> None:
 
 # ---------------------------------------------------------------- menu
 def status_cmd() -> None:
-    siap, ket = status_gemini()
-    (ok if siap else peringatan)(f"Gemini     : {ket}")
     (ok if shutil.which("claude") else peringatan)(f"Claude Code: {'ada' if shutil.which('claude') else 'belum terpasang'}")
     (ok if port_hidup(PORT) else peringatan)(f"WebUI      : {'aktif' if port_hidup(PORT) else 'mati'} (port {PORT})")
-    print(f"Brief      : {'ada' if os.path.isfile(BRIEF) else 'belum ada'}   Prompt Claude: {'ada' if os.path.isfile(CPROMPT) else 'belum ada'}")
+    print(f"Brief      : {'ada' if os.path.isfile(BRIEF) else 'belum ada'}   Prompt Claude: {'ada' if os.path.isfile(CPROMPT) else 'belum ada'}"
+          f"   Prompt Gemini: {'ada' if os.path.isdir(PROMPT_DIR) else 'belum ada'}")
     tampil_aset()
     subprocess.run([sys.executable, os.path.join(ROOT, "editor", "lapor.py"), "--lihat"], cwd=ROOT)
 
@@ -436,18 +412,15 @@ def graph_cmd() -> None:
     subprocess.run(["graphify", "update", ROOT], cwd=ROOT)
 
 
-BANTUAN = """Perintah: <topik> | /baru | /login | /produksi | /status | /graph | /webui | /keluar"""
+BANTUAN = "Perintah: <topik> | /baru | /prompt | /tempel | /produksi | /status | /graph | /webui | /keluar"
 
 
 def main() -> int:
     os.chdir(ROOT)
-    print(emas("reditor multi") + " — Gemini (Ide→Niche→Naskah) + Claude Code (Editor→VFX→SFX)")
+    print(emas("reditor multi") + " — Claude Code (semua agen) + prompt Gemini siap salin")
     pastikan_webui()
-    siap, ket = status_gemini()
-    (ok if siap else peringatan)(f"Gemini: {ket}")
-    if not siap and shutil.which("gemini") and TTY:
-        if input(emas("Login Google untuk Gemini sekarang? [Y/n] ")).strip().lower() != "n":
-            login_gemini()
+    if not shutil.which("claude"):
+        peringatan("Claude Code belum terpasang: npm install -g @anthropic-ai/claude-code")
     print(BANTUAN)
     while True:
         try:
@@ -462,8 +435,10 @@ def main() -> int:
             return 0
         elif low == "/baru":
             pra_produksi()
-        elif low == "/login":
-            login_gemini()
+        elif low == "/prompt":
+            buat_prompt_gemini()
+        elif low == "/tempel":
+            tempel_jawaban()
         elif low == "/produksi":
             produksi()
         elif low == "/status":
