@@ -5,5 +5,5 @@ Pillow>=10.0
 # Opsional — transkripsi VO per kata:
 faster-whisper>=1.0
 # Opsional — lacak wajah/badan & outline (Mode Shorts Beat):
-opencv-python-headless>=4.8
+opencv-python-headless>=5.1.0.95
 onnxruntime>=1.16
