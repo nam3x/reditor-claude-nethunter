@@ -109,8 +109,6 @@ def pipeline():
 def produksi():
     out = []
     for f in sorted(glob.glob(os.path.join(WORK, "status", "*.json"))):
-        if os.path.basename(f) == "belajar.json":   # status belajar referensi tampil di kartu Referensi, bukan produksi
-            continue
         d = jload(f, {}) or {}
         d["nama"] = os.path.basename(f)[:-5]
         pid = d.get("pid")
@@ -171,7 +169,7 @@ def hasil():
 def gaya():
     act = jload(os.path.join(ROOT, "referensi", "active-style.json"), {}) or {}
     prof = sorted(os.path.basename(f)[:-5] for f in glob.glob(os.path.join(ROOT, "referensi", "learned-styles", "*.json")))
-    bel = jload(os.path.join(WORK, "status", "belajar.json"))
+    bel = jload(os.path.join(WORK, "belajar-status.json"))
     return {"aktif": act.get("slug"), "ringkas": act.get("ringkas"), "pacing": act.get("pacing"), "profil": prof, "belajar": bel}
 
 
@@ -565,8 +563,8 @@ async function loadLog(){if(!val('lf'))return;try{LOG=await (await fetch('/api/l
 function renderLog(){const lv=val('lv'),q=val('lq').toLowerCase(),L=LOG.filter(l=>(lv=='ALL'||l.lvl==lv)&&(!q||l.t.toLowerCase().includes(q)));$('log').innerHTML=L.length?L.map(l=>`<div class="${l.lvl=='ERROR'?'e':l.lvl=='WARN'?'w':''}">${esc(l.t)}</div>`).join(''):'<span style="opacity:.6">(log kosong)</span>';if(chk('as'))$('log').scrollTop=1e9}
 function copyErr(){cp(LOG.filter(l=>l.lvl=='ERROR').map(l=>l.t).join('\n')||'(tidak ada error)')}
 function conn(t,c){$('ctx').textContent=t;$('cdot').className='dot '+c}
-function connect(){const es=new EventSource('/api/stream');es.onmessage=e=>{S=JSON.parse(e.data);conn('live','ok');draw()};es.onerror=()=>{conn('terputus, mencoba lagi…','bad');es.close();setTimeout(connect,3000)}}
-fetch('/api/status').then(r=>r.json()).then(j=>{if(!S){S=j;draw()}}).catch(()=>{});connect();setInterval(loadLog,4000);</script></body></html>"""
+function connect(){const es=new EventSource('/api/stream');es.onmessage=e=>{S=JSON.parse(e.data);conn('live','ok');draw()};es.onerror=()=>{conn('terputus, mencoba lagi…','bad');es.close();if(!S)fetch('/api/status').then(r=>r.json()).then(j=>{if(!S){S=j;draw()}}).catch(()=>{});setTimeout(connect,3000)}}
+connect();setInterval(loadLog,4000);</script></body></html>"""
 
 if __name__ == "__main__":
     main()

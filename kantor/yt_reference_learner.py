@@ -27,7 +27,7 @@ REF = os.path.join(ROOT, "referensi")
 STY = os.path.join(REF, "learned-styles")
 ACTIVE = os.path.join(REF, "active-style.json")
 TMP = os.path.join(ROOT, ".reditor-work", "ref")
-STATUS = os.path.join(ROOT, ".reditor-work", "status", "belajar.json")
+STATUS = os.path.join(ROOT, ".reditor-work", "belajar-status.json")  # di luar status/ agar tidak bentrok dengan slug produksi
 
 
 def log(m):

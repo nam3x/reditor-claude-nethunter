@@ -22,7 +22,7 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospac
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
 header h1{font-size:17px;margin:0;letter-spacing:.3px}
 header h1 b{color:var(--acc)}
-.seg{display:inline-flex;position:static;flex-direction:row;width:auto;height:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px}
 .seg a{padding:5px 14px;border-radius:7px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
 .seg a.on{background:var(--acc);color:#1b1405}
 #busy{font-size:12px;color:var(--muted);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -115,7 +115,7 @@ pre.log{background:#05080c;color:#cfd8e3;border-radius:10px;padding:10px;max-hei
 <body>
 <header>
   <h1><b>r</b>editor · Kantor</h1>
-  <nav class="seg"><a href="/">Pantau</a><a href="/studio" class="on">Studio</a></nav>
+  <div class="seg"><a href="/">Pantau</a><a href="/studio" class="on">Studio</a></div>
   <div id="busy"></div>
   <button class="ghost" id="refresh" title="Muat ulang">⟳</button>
 </header>
