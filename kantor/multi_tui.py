@@ -8,7 +8,7 @@ ke aplikasi/web Gemini; jawabannya bisa ditempel balik dengan /tempel.
 Perintah di menu:
   <topik>      pra-produksi topik itu (pilih: Claude mengerjakan, atau buat prompt Gemini)
   /baru        sama, tanya topik dulu
-  /prompt      buat prompt Gemini saja (Ide, Niche, Naskah+brief) -> naskah/prompt-gemini/ + Download HP
+  /prompt      buat prompt Gemini saja: Ide, Niche, Naskah+brief dalam SATU file (naskah/prompt-gemini.txt + Download HP)
   /tempel      tempel jawaban Gemini -> naskah/brief-produksi.md + naskah/claude-prompt.txt
   /produksi    buka Claude Code dengan naskah/claude-prompt.txt (Editor -> VFX -> SFX)
   /status      jumlah aset + laporan agen
@@ -28,7 +28,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REDITOR = os.path.join(ROOT, "bin", "reditor")
 NASKAH_DIR = os.path.join(ROOT, "naskah")
-PROMPT_DIR = os.path.join(NASKAH_DIR, "prompt-gemini")
+PROMPT_FILE = os.path.join(NASKAH_DIR, "prompt-gemini.txt")
 BRIEF = os.path.join(NASKAH_DIR, "brief-produksi.md")
 CPROMPT = os.path.join(NASKAH_DIR, "claude-prompt.txt")
 OUT_DIR = os.path.join(ROOT, "out")
@@ -220,41 +220,48 @@ def buat_prompt_gemini(tema: str | None = None, fmt: tuple[str, str, int] | None
     rasio, jenis, durasi = fmt or tanya_format()
     v = dict(tema=tema, rasio=rasio, jenis=jenis, durasi=durasi, kata=round(durasi * 2.9),
              arahan=blok_arahan(), aturan=ATURAN_UMUM)
-    isi = {
-        "1-ide.txt": PROMPT_IDE.format(**v),
-        "2-niche.txt": PROMPT_NICHE.format(**v),
-        "3-naskah-brief.txt": PROMPT_NASKAH.format(**v),
-    }
-    os.makedirs(PROMPT_DIR, exist_ok=True)
-    tujuan = [PROMPT_DIR]
+    bagian = [
+        ("1", "IDE", "cari 5 ide video, pilih 1-2 terkuat", PROMPT_IDE.format(**v)),
+        ("2", "NICHE", "bedah pesaing & pilih sudut (isi ide terpilih dari prompt 1 bila perlu)", PROMPT_NICHE.format(**v)),
+        ("3", "NASKAH + BRIEF", "jawabannya ditempel balik ke reditor dengan /tempel", PROMPT_NASKAH.format(**v)),
+    ]
+    garis = "=" * 56
+    teks = [
+        "PROMPT GEMINI — Studio Cetakinds",
+        f"Topik: {tema} | {rasio} {jenis} | ±{durasi} detik",
+        "Cara pakai: salin isi SATU prompt (teks di antara baris ▼ SALIN dan ▲ AKHIR, tanpa garisnya),",
+        "tempel ke Gemini, tunggu jawabannya, lalu lanjut prompt berikutnya. Prompt 3 sudah cukup kalau topik sudah jelas.",
+        "",
+    ]
+    for no, nama, ket, isi in bagian:
+        teks += [garis, f"▼▼▼ SALIN PROMPT {no} · {nama} ▼▼▼  ({ket})", garis, isi.strip(), garis,
+                 f"▲▲▲ AKHIR PROMPT {no} · {nama} ▲▲▲", garis, ""]
+    isi_file = "\n".join(teks)
+
+    os.makedirs(NASKAH_DIR, exist_ok=True)
+    tujuan = [PROMPT_FILE]
     if DOWNLOAD_HP:
-        hp = os.path.join(DOWNLOAD_HP, "reditor-prompt")
+        tujuan.append(os.path.join(DOWNLOAD_HP, "reditor-prompt-gemini.txt"))
+    tersimpan = []
+    for t in tujuan:
         try:
-            os.makedirs(hp, exist_ok=True)
-            tujuan.append(hp)
+            with open(t, "w", encoding="utf-8") as f:
+                f.write(isi_file)
+            tersimpan.append(t)
         except OSError:
             pass
-    for d in tujuan:
-        for nama, teks in isi.items():
-            with open(os.path.join(d, nama), "w", encoding="utf-8") as f:
-                f.write(teks.strip() + "\n")
     print()
-    info("=" * 60)
-    info(" PROMPT GEMINI — salin ke aplikasi/web Gemini (aktifkan pencarian bila ada)")
-    info("=" * 60)
-    print(isi["3-naskah-brief.txt"])
-    info("=" * 60)
-    ok("Tersimpan: naskah/prompt-gemini/1-ide.txt, 2-niche.txt, 3-naskah-brief.txt")
-    if len(tujuan) > 1:
-        ok("Salinan untuk HP: Download/reditor-prompt/ (buka di File Manager -> salin -> tempel di Gemini)")
-    print("Urutan: 1-ide (pilih ide) -> 2-niche (pilih sudut) -> 3-naskah-brief. Prompt 3 sudah cukup kalau topik sudah jelas.")
-    print("Jawaban prompt 3 bisa ditempel balik dengan /tempel.")
+    print(isi_file)
+    ok("Tersimpan: naskah/prompt-gemini.txt (3 prompt dalam satu file, dipisah penanda SALIN/AKHIR)")
+    if len(tersimpan) > 1:
+        ok("Salinan untuk HP: Download/reditor-prompt-gemini.txt (buka di File Manager -> salin per prompt -> tempel di Gemini)")
+    print("Jawaban prompt 3 ditempel balik dengan /tempel.")
     lapor("ide", f"Prompt Gemini dibuat: {tema[:60]}", "--menunggu", "Tempel jawaban Gemini (/tempel)", "--mendesak", "")
 
 
 def tempel_jawaban() -> None:
     print()
-    info("Tempel jawaban Gemini (prompt 3-naskah-brief). Akhiri dengan baris ===SELESAI=== atau Ctrl+D.")
+    info("Tempel jawaban Gemini untuk PROMPT 3 · NASKAH + BRIEF. Akhiri dengan baris ===SELESAI=== atau Ctrl+D.")
     baris = []
     while True:
         try:
@@ -400,7 +407,7 @@ def status_cmd() -> None:
     (ok if shutil.which("claude") else peringatan)(f"Claude Code: {'ada' if shutil.which('claude') else 'belum terpasang'}")
     (ok if port_hidup(PORT) else peringatan)(f"WebUI      : {'aktif' if port_hidup(PORT) else 'mati'} (port {PORT})")
     print(f"Brief      : {'ada' if os.path.isfile(BRIEF) else 'belum ada'}   Prompt Claude: {'ada' if os.path.isfile(CPROMPT) else 'belum ada'}"
-          f"   Prompt Gemini: {'ada' if os.path.isdir(PROMPT_DIR) else 'belum ada'}")
+          f"   Prompt Gemini: {'ada' if os.path.isfile(PROMPT_FILE) else 'belum ada'}")
     tampil_aset()
     subprocess.run([sys.executable, os.path.join(ROOT, "editor", "lapor.py"), "--lihat"], cwd=ROOT)
 

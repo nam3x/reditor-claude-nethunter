@@ -11,7 +11,7 @@ editor/        editor ffmpeg (EDL JSON), transkripsi, generator VFX/LUT, beat/tr
 studio/        proyek Remotion (Shorts 9:16, YouTube 16:9, highlight; takarir karaoke; sumber fakta)
 bin/reditor    CLI satu pintu
 kantor/        reditor multi (Claude + prompt Gemini siap salin) + WebUI Process Monitor :5173 + laporan agen
-naskah/        brief-produksi.md, claude-prompt.txt, prompt-gemini/ (pra-produksi)
+naskah/        brief-produksi.md, claude-prompt.txt, prompt-gemini.txt (pra-produksi)
 .claude/skills/reditor-nethunter/   skill Claude Code (aturan sutradara + referensi preset)
 docs/REKOMENDASI.md                 referensi kode lain yang lebih kuat + saran integrasi
 ```
@@ -74,14 +74,15 @@ reditor multi        # atau reditor-multi
 ```
 
 ### Prompt Gemini siap salin (`/prompt`)
-Tiga file ditulis ke `naskah/prompt-gemini/` dan disalin ke **Download/reditor-prompt/** di HP (buka File Manager →
-salin isi → tempel di aplikasi Gemini, aktifkan pencarian web bila ada):
+Satu file `naskah/prompt-gemini.txt` (salinannya **Download/reditor-prompt-gemini.txt** di HP) berisi tiga prompt
+terpisah. Salin isi satu prompt (teks di antara `▼▼▼ SALIN PROMPT n` dan `▲▲▲ AKHIR PROMPT n`), tempel di aplikasi
+Gemini (aktifkan pencarian web bila ada), lalu lanjut ke prompt berikutnya:
 
-| File | Isi |
+| Bagian | Isi |
 |---|---|
-| `1-ide.txt` | 5 ide video bersumber + 1–2 terkuat |
-| `2-niche.txt` | bedah video pesaing, celah, kata kunci, sudut terpilih |
-| `3-naskah-brief.txt` | brief lengkap + naskah VO dengan penanda `===BRIEF-PRODUKSI===` … `===SELESAI===` |
+| PROMPT 1 · IDE | 5 ide video bersumber + 1–2 terkuat |
+| PROMPT 2 · NICHE | bedah video pesaing, celah, kata kunci, sudut terpilih |
+| PROMPT 3 · NASKAH + BRIEF | brief lengkap + naskah VO dengan penanda `===BRIEF-PRODUKSI===` … `===SELESAI===` |
 
 Jawaban prompt 3 ditempel dengan `/tempel` (akhiri dengan baris `===SELESAI===` atau Ctrl+D) → `naskah/brief-produksi.md`
 + `naskah/claude-prompt.txt` + laporan agen. Fakta dari Gemini tetap dicek ulang Claude sebelum tampil di video.

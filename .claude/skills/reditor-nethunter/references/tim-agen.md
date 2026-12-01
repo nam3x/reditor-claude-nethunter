@@ -7,9 +7,9 @@ Mengurus channel YouTube **Cetakinds** dari cari ide sampai mix suara. Enam agen
 | Ruangan | Agen (kunci) | Tugas | Keluaran | Mesin/alat reditor |
 |---|---|---|---|---|
 | Riset | **Kepala Divisi** (`kepala`) | Terjemahkan kemauan pengguna jadi arahan, bagi tugas, cek serah terima | brief + arahan aktif, keputusan lanjut/ulang | `reditor lapor kepala --arahan`, `--lihat-arahan` |
-| Riset | **Ide** (`ide`) | Cari ide & tren | 5 ide + sumber, 1–2 lolos cek | WebSearch/WebFetch; opsional prompt Gemini `naskah/prompt-gemini/1-ide.txt` |
-| Riset | **Niche** (`niche`) | Peta niche & pesaing | celah sudut, kata kunci, sudut terpilih | WebSearch/WebFetch; opsional prompt Gemini `2-niche.txt` |
-| Naskah | **Naskah** (`naskah`) | Tulis naskah VO | `naskah/brief-produksi.md` + `naskah/claude-prompt.txt` | Claude; opsional prompt Gemini `3-naskah-brief.txt` + `/tempel`; aturan Fase 1 (Gaya Naskah Retensi), Tempo Voiceover |
+| Riset | **Ide** (`ide`) | Cari ide & tren | 5 ide + sumber, 1–2 lolos cek | WebSearch/WebFetch; opsional PROMPT 1 · IDE di `naskah/prompt-gemini.txt` |
+| Riset | **Niche** (`niche`) | Peta niche & pesaing | celah sudut, kata kunci, sudut terpilih | WebSearch/WebFetch; opsional PROMPT 2 · NICHE |
+| Naskah | **Naskah** (`naskah`) | Tulis naskah VO | `naskah/brief-produksi.md` + `naskah/claude-prompt.txt` | Claude; opsional PROMPT 3 · NASKAH + BRIEF + `/tempel`; aturan Fase 1 (Gaya Naskah Retensi), Tempo Voiceover |
 | Pasca Produksi | **Editor** (`editor`) | Potong & susun | `edit.json` / `plan.json` / `manifest.json` terkunci | `reditor edit`, `reditor shorts`, `reditor sync` |
 | Pasca Produksi | **VFX** (`vfx`) | Motion graphic & efek | storyboard, adegan Remotion, LUT/leak/grain, efek menempel subjek | `studio/`, `VFX/`, `reditor track` |
 | Pasca Produksi | **SFX** (`sfx`) | Sound design & mix | 10 tabel rancangan + mix terukur | `references/sfx-spesialis.md`, `reditor sfx` |
@@ -69,7 +69,7 @@ Setelah video final: judul + teks thumbnail (selaras janji naskah), deskripsi de
 1. WebUI monitor dinyalakan otomatis bila port 5173 belum hidup (`out/webui.log`).
 2. Topik → pilih format/durasi → pilih pelaksana:
    - **[1] Claude** (default): Claude Code terbuka membawa prompt hulu (Kepala Divisi → Ide → Niche → Naskah), menulis `naskah/brief-produksi.md` + `naskah/claude-prompt.txt`, melapor, lalu berhenti.
-   - **[2] Prompt Gemini**: tiga prompt siap salin di `naskah/prompt-gemini/` dan `Download/reditor-prompt/`; pengguna menjalankannya di aplikasi/web Gemini, lalu `/tempel` jawaban prompt 3 (format `===BRIEF-PRODUKSI===` … `===SELESAI===`).
+   - **[2] Prompt Gemini**: tiga prompt dalam satu file `naskah/prompt-gemini.txt` (dipisah penanda ▼ SALIN / ▲ AKHIR), salinannya `Download/reditor-prompt-gemini.txt`; pengguna menjalankannya di aplikasi/web Gemini, lalu `/tempel` jawaban prompt 3 (format `===BRIEF-PRODUKSI===` … `===SELESAI===`).
 3. Naskah VO bersih tampil di layar → checkpoint aset (`VO/`, `raw-footage/`, `Musik/`, `VFX/`): `[Enter]` lanjut, `r` refresh, `b` baca brief, `m` menu.
 4. `claude "<isi claude-prompt.txt>"` interaktif penuh untuk Editor → VFX → SFX; `/exit` kembali ke menu.
 
