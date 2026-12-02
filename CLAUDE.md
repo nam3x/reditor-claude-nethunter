@@ -40,6 +40,10 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
   dipakai lewat `edit.json` (`effects`, `transition`, `texts`). Katalog `reditor fx list`, uji `reditor fx coba`.
   Referensi: `.claude/skills/reditor-nethunter/references/efek-capcut.md`.
 
+- Gaya animasi 2D/2,5D/3D/rute (`editor/gaya`, `reditor gaya list|bench|rekomendasi|coba|proyek`): tiap bagian naskah dirender
+  dengan mesin termurah yang cocok, dirakit di composition `GayaKombinasi` (kolom manifest `gaya`). Rekomendasi diperiksa
+  terhadap isi naskah; kombinasi hanya bila memang perlu. Panduan: `editor/gaya/README.md`.
+
 - Footage stok: `reditor stok cari|ambil|kredit` (`editor/stok.py`, Pixabay/Pexels API, kunci di `~/.config/reditor/keys`).
   Pengguna yang memilih klip; Claude hanya mencarikan/mengunduh pilihan pengguna. Kredit tercatat di
   `raw-footage/.kredit.json` → masukkan `reditor stok kredit` ke caption.txt bila footage stok dipakai.

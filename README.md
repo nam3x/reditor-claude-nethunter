@@ -77,7 +77,7 @@ Alur lengkap: [`docs/alur-produksi.md`](docs/alur-produksi.md).
 ```bash
 reditor produksi video-01 --galeri      # VO -> out/video-01.mp4 + -seo.md + -qc.json (cache, QC, bersih otomatis)
 reditor kantor                          # SATU WebUI http://127.0.0.1:5173/?t=<token>: tab Pantau + tab Studio (unggah, chat Claude)
-reditor belajar "<link/playlist/channel/topik>" --aktifkan   # profil gaya -> referensi/learned-styles/
+reditor belajar "<link/playlist/channel/topik>" --aktifkan --skill   # profil gaya + skill animasi -> referensi/learned-styles/
 reditor channel sync                    # data channel -> kantor/yt-channel-data.json + brief agen
 ```
 

@@ -1,0 +1,11 @@
+{
+  "name": "reditor-gaya",
+  "private": true,
+  "description": "Mesin render gaya animasi (editor/gaya). Dipasang oleh `reditor gaya siapkan`. node_modules tidak di-commit.",
+  "type": "module",
+  "dependencies": {
+    "gsap": "3.12.5",
+    "playwright-core": "1.49.1",
+    "three": "0.169.0"
+  }
+}

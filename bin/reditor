@@ -26,8 +26,12 @@ PRODUKSI SATU PINTU (disarankan; alur lengkap di docs/alur-produksi.md):
                                  (olah tempo VO, transkrip ber-cache, render, mix VO/musik standar, QC, bersih otomatis)
   reditor kantor  (= reditor web)  SATU WebUI http://127.0.0.1:5173: tab Pantau (render, proses, QC, pratinjau, SEO, log)
                                  + tab Studio (unggah bahan, chat Claude, edit file, job). reditor kantor stop|status
-  reditor belajar "<link|topik>" [--maks 3] [--aktifkan]   pelajari gaya video/playlist/channel/topik YouTube
+  reditor belajar "<link|topik>" [--maks 3] [--aktifkan] [--skill]   pelajari gaya (ritme + animasi) video/playlist/channel/topik YouTube;
+                                                  --skill: Claude menulis skill gaya animasi referensi/learned-styles/<slug>-animasi.md
   reditor belajar --daftar | --aktif <slug>       daftar / pilih profil gaya di referensi/learned-styles/
+  reditor gaya list|siapkan|bench                 pustaka gaya animasi 2D/2,5D/3D/rute (editor/gaya) + ukur biaya CPU
+  reditor gaya rekomendasi <slug|naskah>          gaya per kalimat naskah, perlu kombinasi atau tidak, perkiraan waktu render
+  reditor gaya coba <gaya> [spec.json] [--snap t] render satu gaya; `gaya proyek <slug> kartun-3d|kartun-cerah` = adegan-kode
   reditor channel sync | laporan  data & analisis channel Cetakinds -> kantor/yt-channel-data.json + yt-channel-brief.md
 
 ALUR CEPAT (editor ffmpeg, tanpa browser — paling ringan di HP):
@@ -115,6 +119,7 @@ cmd_doctor() {
     if [ -f "$ROOT/$f" ] && python3 -m py_compile "$ROOT/$f" 2>/dev/null; then c_ok "  [ok] $f"; else c_err "  [!!] $f hilang/rusak"; bad=1; fi
   done
   need yt-dlp && c_ok "  [ok] yt-dlp (reditor belajar)" || c_warn "  [..] yt-dlp belum ada: pip install --break-system-packages yt-dlp"
+  [ -d "$ROOT/editor/gaya/node_modules/playwright-core" ] && c_ok "  [ok] mesin gaya animasi (reditor gaya)" || c_warn "  [..] mesin gaya belum dipasang: reditor gaya siapkan"
   need claude && c_ok "  [ok] claude (Claude Code)" || c_warn "  [..] Claude Code belum terpasang: npm install -g @anthropic-ai/claude-code"
   python3 -c 'import faster_whisper' 2>/dev/null && c_ok "  [ok] faster-whisper" || c_warn "  [..] faster-whisper belum ada (reditor transcribe akan gagal)"
   [ -d "$STUDIO/node_modules/remotion" ] && c_ok "  [ok] studio/node_modules" || c_warn "  [..] studio belum di-npm install (cd studio && npm install)"
@@ -253,6 +258,7 @@ case "${1:-help}" in
               esac ;;
   produksi)   shift; exec python3 "$ROOT/editor/produksi.py" "$@" ;;
   belajar)    shift; exec python3 "$ROOT/kantor/yt_reference_learner.py" "$@" ;;
+  gaya)       shift; exec python3 "$ROOT/editor/gaya/gaya.py" "$@" ;;
   channel)    shift; exec python3 "$ROOT/kantor/youtube_channel.py" "$@" ;;
   multi)      shift; exec "$ROOT/bin/reditor-multi" "$@" ;;
   lapor)      shift; python3 "$ROOT/editor/lapor.py" "$@" ;;

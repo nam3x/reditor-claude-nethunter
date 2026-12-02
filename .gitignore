@@ -34,6 +34,7 @@ tracks/
 # hasil analisis & rencana shorts
 analisis/
 plan.json
+!studio/src/gaya/plan.json
 
 # kantor: laporan agen berubah tiap kerja (jangan bikin working tree kotor)
 kantor/laporan.json

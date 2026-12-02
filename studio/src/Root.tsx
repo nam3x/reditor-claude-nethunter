@@ -10,6 +10,7 @@ import { GridKisah, GRID_TOTAL } from './grid/GridKisah';
 import { WaChat, WA_TOTAL } from './wa/WaChat';
 import { ArsipSepia, ARSIP_TOTAL } from './arsip/ArsipSepia';
 import { RetroPC, RETRO_TOTAL } from './retro/RetroPC';
+import { GayaKombinasi, GAYA_TOTAL } from './gaya/GayaKombinasi';
 
 loadFonts();
 
@@ -58,6 +59,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WaChat" component={WaChat} durationInFrames={Math.max(1, WA_TOTAL)} fps={30} width={1080} height={1920} />
     {/* Arsip sejarah / sepia 9:16 (kertas tua, cap tinta, mesin tik & telegraf) */}
     <Composition id="ArsipSepia" component={ArsipSepia} durationInFrames={Math.max(1, ARSIP_TOTAL)} fps={30} width={1080} height={1920} />
+    {/* Gabungan gaya animasi editor/gaya per bagian naskah (`reditor gaya rekomendasi`, manifest "gaya") */}
+    <Composition id="GayaKombinasi" component={GayaKombinasi} durationInFrames={GAYA_TOTAL} fps={30} width={1080} height={1920} />
     {/* Retro komputer 90-an 9:16 (CRT, jendela OS lama generik, disket) */}
     <Composition id="RetroPC" component={RetroPC} durationInFrames={Math.max(1, RETRO_TOTAL)} fps={30} width={1080} height={1920} />
     {/* Mode Shorts Beat (video-editor-shorts): footage + musik, kartu 3:4, sinkron ketukan */}

@@ -5,7 +5,9 @@ Proyek = studio/projects/<slug>/manifest.json (lihat studio/projects/README.md).
   1 vo        cek tempo; < tempoMin -> editor/vo_olah.py (jeda dipendekkan + tempo, maks 1,35x). File asli tidak ditimpa.
   2 transkrip editor/transcribe.py (cache hash audio)
   3 kata      editor/align_naskah.py -> data kata komposisi (manifest "words")
-  4 gaya      referensi/active-style.json -> studio/src/kit/style.json
+  4 gaya      referensi/active-style.json -> studio/src/kit/style.json (caption, pacing, hook, anim)
+  4b segmen   manifest "gaya" (komposisi GayaKombinasi) -> editor/gaya/gaya.py bangun: tiap bagian naskah dirender dengan
+              mesin gayanya (2D / 2,5D / 3D / rute), cache per segmen -> studio/public/gaya/<slug>/ + studio/src/gaya/plan.json
   5 render    Remotion --muted, concurrency otomatis (RAM/CPU), cache hash src+aset+data
   6 mix       editor/mix_audio.py (VO jernih, musik carving + ducking, -14 LUFS / -1 dBTP)
   7 mux       out/<slug>.mp4 (satu file kanonik) + cek drift A/V
@@ -18,6 +20,8 @@ import argparse, glob, hashlib, json, os, re, shutil, signal, subprocess, sys, t
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 STUDIO = os.path.join(ROOT, "studio")
+# bawaan kit untuk gaya animasi (sama dengan studio/src/kit/style.json); dipakai bila profil aktif tidak punya blok `anim`
+ANIM_DEFAULT = {"energy": "sedang", "captionIn": {"damping": 13, "stiffness": 260, "fromScale": 0.72}, "transition": {"kind": "flash"}}
 WORK = os.path.join(ROOT, ".reditor-work")
 OUT = os.path.join(ROOT, "out")
 STATUS = os.path.join(WORK, "status")
@@ -274,6 +278,8 @@ def run_stages(M, W, cache, cache_p, a):
         for k in ("caption", "pacing", "hook"):
             if isinstance(S.get(k), dict):
                 ks[k].update({kk: vv for kk, vv in S[k].items() if kk in ks[k]})
+        # gaya animasi: profil lama tanpa blok `anim` kembali ke bawaan kit
+        ks["anim"] = {**ANIM_DEFAULT, **{k: v for k, v in (S.get("anim") or {}).items() if k in ANIM_DEFAULT}}
         ks["slug"] = S.get("slug", ks["slug"])
         if json.dumps(ks, sort_keys=True) != json.dumps(json.load(open(kit)), sort_keys=True):
             json.dump(ks, open(kit, "w"), indent=1, ensure_ascii=False)
@@ -281,9 +287,31 @@ def run_stages(M, W, cache, cache_p, a):
     if a.sampai == "kata":
         return
 
+    # 4b segmen gaya animasi (komposisi GayaKombinasi): tiap bagian naskah dirender dengan mesinnya sendiri (ber-cache per segmen)
+    extra_keys = []
+    if M.get("gaya"):
+        if M["composition"] != "GayaKombinasi":
+            die("kolom 'gaya' hanya untuk composition GayaKombinasi")
+        if os.path.normpath(M["words"]) != os.path.normpath("studio/src/gaya/words.json"):
+            die("GayaKombinasi butuh words = studio/src/gaya/words.json")
+        status(stage="gaya", progress=14)
+
+        def gprog(line):
+            m = re.search(r"job(\d+) frame (\d+)/(\d+) (\d+)ms", line)
+            if m:
+                j, f, n = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                status(stage="gaya", job=j, frame=f, frames=n)
+                if f == n or f % max(15, n // 10 // 15 * 15) == 0:
+                    log(f"gaya job {j}: {f}/{n} frame ({m.group(4)} ms/frame)")
+            if line.startswith("[gaya]") or "[gagal]" in line or "[pageerror]" in line:
+                log(line.strip(), "WARN" if "gagal" in line or "error" in line else "INFO")
+        sh([sys.executable, os.path.join(ROOT, "editor", "gaya", "gaya.py"), "bangun", SLUG], progress=gprog)
+        extra_keys = sorted(glob.glob(os.path.join(STUDIO, "public", "gaya", SLUG, "*.key")))
+
     # 5 render (muted)
     vid = os.path.join(W, "video.mp4")
-    rkey = sha([os.path.join(STUDIO, "src")] + [os.path.join(ROOT, p) for p in M.get("aset", [])], M["composition"] + os.environ.get("REDITOR_CRF", "18"))
+    rkey = sha([os.path.join(STUDIO, "src")] + [os.path.join(ROOT, p) for p in M.get("aset", [])] + extra_keys,
+               M["composition"] + os.environ.get("REDITOR_CRF", "18"))
     if cache.get("render") == rkey and os.path.exists(vid):
         log("render: cache cocok, dilewati")
     else:

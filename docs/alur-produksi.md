@@ -5,7 +5,7 @@ Semua langkah berat sudah otomatis dan ber-cache; tugas manusia/agen ada di kolo
 
 | # | Tahap | Siapa | Perintah / file | Hasil |
 |---|---|---|---|---|
-| 0 | Data channel & gaya referensi | Claude | `reditor channel sync` · `reditor belajar "<link/topik>" --aktifkan` | `kantor/yt-channel-brief.md`, `referensi/active-style.json` |
+| 0 | Data channel & gaya referensi | Claude | `reditor channel sync` · `reditor belajar "<link/topik>" --aktifkan --skill` | `kantor/yt-channel-brief.md`, `referensi/active-style.json`, `referensi/learned-styles/<slug>-animasi.md` |
 | 1 | Ide → niche → naskah (+ tabel klaim→sumber) | Claude (agen ide/niche/naskah) | `references/tim-agen.md`; naskah di `naskah/<slug>.txt` (format "TEKS VO") | naskah + 5 judul + konsep thumbnail + evaluasi hook di manifest `seo` |
 | 2 | Rekam VO | **Pengguna** | taruh di `VO/` | `VO/<file>` (asli tidak pernah ditimpa) |
 | 3 | Gaya animasi | **Pengguna memilih** (Claude menawarkan 3–4, tanpa memilih sendiri) | — | `style` di manifest, komposisi di `studio/src/<gaya>/` memakai `studio/src/kit` |

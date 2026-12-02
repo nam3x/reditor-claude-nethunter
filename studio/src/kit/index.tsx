@@ -13,6 +13,59 @@ export const STYLE = styleJson as {
   caption: { wordsPerScreen: number; uppercase: boolean; fontSize: number; stroke: number; highlight: string };
   pacing: { targetCutSec: number; maxStaticSec: number };
   hook: { maxSec: number };
+  /** Gaya animasi dari `reditor belajar` (referensi aktif). Tanpa blok ini dipakai nilai bawaan di bawah. */
+  anim?: {
+    energy: 'tenang' | 'sedang' | 'energik';
+    captionIn: { damping: number; stiffness: number; fromScale: number };
+    transition: { kind: 'flash' | 'fade' | 'cut' | 'whip' };
+  };
+};
+
+export const ANIM = {
+  energy: STYLE.anim?.energy ?? 'sedang',
+  captionIn: { damping: 13, stiffness: 260, fromScale: 0.72, ...STYLE.anim?.captionIn },
+  transition: { kind: 'flash' as 'flash' | 'fade' | 'cut' | 'whip', ...STYLE.anim?.transition },
+};
+
+/** Goyang kamera deterministik (hanya bergantung frame, aman dirender dari frame mana pun).
+ *  Pakai saat benturan: `transform: translate(${x}px, ${y}px) rotate(${r}deg)`. Meluruh dalam `dur` frame. */
+export const shake = (frame: number, at: number, amp = 18, dur = 9) => {
+  const k = frame - at;
+  if (k < 0 || k >= dur) return { x: 0, y: 0, r: 0 };
+  const d = 1 - k / dur;
+  return { x: Math.sin(k * 2.9 + 1) * amp * d, y: Math.cos(k * 3.7) * amp * 0.7 * d, r: Math.sin(k * 2.3) * 1.2 * d };
+};
+
+/** Benturan = kilat + gelombang lingkaran di titik (x, y). Pasangkan dengan `shake` di layer yang dibentur. */
+export const Impact: React.FC<{ at: number; x?: number; y?: number; color?: string; flash?: number }> = ({ at, x = 540, y = 960, color = '#fff', flash = 0.55 }) => {
+  const f = useCurrentFrame();
+  const k = f - at;
+  if (k < 0 || k > 14) return null;
+  const o = interpolate(k, [0, 1, 5], [0, flash, 0], clamp);
+  const r = interpolate(k, [0, 14], [40, 520], { ...clamp, easing: eOut });
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none' }}>
+      <AbsoluteFill style={{ background: color, opacity: o }} />
+      <div style={{ position: 'absolute', left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: '50%',
+        border: `${Math.max(2, 14 - k)}px solid ${color}`, opacity: interpolate(k, [0, 14], [0.9, 0], clamp) }} />
+    </AbsoluteFill>
+  );
+};
+
+const WHIP = 6; // setengah durasi whip (frame): 6 keluar + 6 masuk = 0,4 dtk
+
+/** Geser & blur adegan saat whip: adegan lama melesat ke kiri, adegan baru masuk dari kanan. */
+const whipStyle = (f: number, a: number, b: number, hasPrev: boolean, hasNext: boolean): React.CSSProperties => {
+  let dx = 0;
+  let blur = 0;
+  if (hasNext && f > b - WHIP) {
+    const p = Easing.in(Easing.cubic)(Math.min(1, (f - (b - WHIP)) / WHIP));
+    dx = -p * 420; blur = p * 26;
+  } else if (hasPrev && f < a + WHIP) {
+    const p = 1 - Easing.out(Easing.cubic)(Math.min(1, (f - a) / WHIP));
+    dx = p * 420; blur = p * 26;
+  }
+  return dx ? { transform: `translateX(${dx.toFixed(1)}px)`, filter: `blur(${blur.toFixed(1)}px)` } : {};
 };
 
 export const FONT = 'Inter, sans-serif';
@@ -46,7 +99,8 @@ export const WordCaption: React.FC<{
   const clean = (t: string) => t.replace(/[.,:?!"]+$/g, '').replace(/^"/, '');
   const text = group.map((w) => clean(w.w)).join(' ');
   const shown = STYLE.caption.uppercase ? text.toUpperCase() : text;
-  const sp = spring({ frame: f - W[idx].s, fps, config: { damping: 13, stiffness: 260 } });
+  const ci = ANIM.captionIn;
+  const sp = spring({ frame: f - W[idx].s, fps, config: { damping: Math.max(10, ci.damping), stiffness: ci.stiffness } });
   const base = STYLE.caption.fontSize;
   const size = shown.length > 10 ? Math.round(base * 0.83) : base;
   const split = rgbSplit ? interpolate(f - W[idx].s, [0, 6], [8, 3], clamp) : 0;
@@ -54,7 +108,7 @@ export const WordCaption: React.FC<{
     <div style={{
       position: 'absolute', top, left: 50, width: 980, textAlign: 'center', fontFamily: FONT, fontWeight: 800,
       fontSize: size, color, WebkitTextStroke: `${STYLE.caption.stroke}px ${strokeColor}`, paintOrder: 'stroke fill',
-      transform: `scale(${interpolate(sp, [0, 1], [0.72, 1])})`, lineHeight: 1.1,
+      transform: `scale(${interpolate(sp, [0, 1], [ci.fromScale, 1])})`, lineHeight: 1.1,
       textShadow: rgbSplit ? `${split}px 0 0 rgba(255,0,80,0.75), ${-split}px 0 0 rgba(0,220,255,0.75)` : shadow,
     }}>
       {group.map((w, i) => (
@@ -110,20 +164,28 @@ export const GridBand: React.FC<{ y0: number; h: number }> = ({ y0, h }) => {
 /** Adegan: rentang detik [a, b) + elemen. `glitch` dipakai komposisi yang punya transisi glitch. */
 export type Scene = { a: number; b: number; el: (durFrames: number) => React.ReactNode; glitch?: boolean };
 
-/** Memasang adegan back-to-back + flash tipis di tiap pergantian (kecuali yang ditandai glitch). */
+/** Memasang adegan back-to-back + transisi di tiap pergantian (kecuali yang ditandai glitch).
+ *  Jenis transisi ikut ANIM.transition.kind: flash (kilat tipis), fade (redup gelap singkat), cut (potong langsung),
+ *  whip (geser cepat + blur gerak 0,4 dtk). */
 export const Scenes: React.FC<{ scenes: Scene[]; flash?: string; flashOpacity?: number; glitch?: (at: number) => React.ReactNode }> = ({ scenes, flash = '#fff', flashOpacity = 0.32, glitch }) => {
   const f = useCurrentFrame();
   return (
     <>
       {scenes.map((s, i) => (
         <Sequence key={i} from={sec(s.a)} durationInFrames={Math.max(1, sec(s.b) - sec(s.a))} layout="none">
-          <AbsoluteFill>{s.el(sec(s.b) - sec(s.a))}</AbsoluteFill>
+          <AbsoluteFill style={ANIM.transition.kind === 'whip'
+            ? whipStyle(f, sec(s.a), sec(s.b), i > 0 && !s.glitch, i < scenes.length - 1 && !scenes[i + 1].glitch) : undefined}>{s.el(sec(s.b) - sec(s.a))}</AbsoluteFill>
         </Sequence>
       ))}
       {scenes.slice(1).map((s, i) => {
         if (s.glitch && glitch) return <React.Fragment key={i}>{glitch(sec(s.a))}</React.Fragment>;
-        const o = interpolate(f, [sec(s.a) - 1, sec(s.a), sec(s.a) + 4], [0, flashOpacity, 0], clamp);
-        return o > 0 ? <AbsoluteFill key={i} style={{ background: flash, opacity: o }} /> : null;
+        const kind = ANIM.transition.kind;
+        if (kind === 'cut' || kind === 'whip') return null;
+        const at = sec(s.a);
+        const o = kind === 'fade'
+          ? interpolate(f, [at - 5, at, at + 6], [0, 0.85, 0], clamp)
+          : interpolate(f, [at - 1, at, at + 4], [0, flashOpacity, 0], clamp);
+        return o > 0 ? <AbsoluteFill key={i} style={{ background: kind === 'fade' ? '#000' : flash, opacity: o }} /> : null;
       })}
     </>
   );

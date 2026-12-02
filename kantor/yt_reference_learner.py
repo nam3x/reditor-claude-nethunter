@@ -11,7 +11,11 @@ Yang diukur per video (file sementara di .reditor-work/ref/, SELALU dihapus sete
   ritme    : potongan gambar (ffmpeg scdet), rata-rata & p90 durasi shot, potongan per 10 dtk
   tipografi: pita tinggi layar yang paling sering berisi teks (kepadatan tepi kontras tinggi), kecerahan & warna dominan, rasio layar
   audio    : loudness, jeda bicara (silencedetect), kata/dtk, ada tidaknya musik saat jeda bicara
-Hasil: referensi/learned-styles/<slug>.md (dibaca manusia & agen) + <slug>.json (parameter).
+  animasi  : jenis transisi tiap potongan (cut / flash / fade, dari 10 fps), energi gerak di dalam shot, porsi frame diam,
+             porsi latar datar (motion graphic vs footage), palet dominan, lembar frame (ikhtisar + hook 0-3 dtk)
+Hasil: referensi/learned-styles/<slug>.md (dibaca manusia & agen) + <slug>.json (parameter)
+       + <slug>/lembar-*.jpg (frame kecil untuk dianalisis, tidak di-commit)
+       + <slug>-animasi.md (skill gaya animasi; ditulis Claude dari lembar frame bila --skill, `claude -p` hanya boleh Read).
 --aktifkan menulis referensi/active-style.json -> `reditor produksi` menyalinnya ke studio/src/kit/style.json.
 Profil adalah POLA (angka & struktur), bukan salinan: jangan meniru teks, aset, atau desain kanal lain.
 """
@@ -84,7 +88,7 @@ def rank(ids, maks):
 
 
 # ------------------------------------------------------------------ analisis satu video
-def analyze(v):
+def analyze(v, lembar=None):
     d = os.path.join(TMP, v["id"])
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
@@ -108,6 +112,12 @@ def analyze(v):
             res.update(audio_text(words, None))
             return res
         res.update(visual(vid))
+        try:
+            res["animasi"] = motion(vid, [float(c) for c in res.pop("_cuts", [])])
+        except Exception as e:  # analisis tambahan: jangan gagalkan profil
+            res["catatan"].append(f"analisis animasi gagal: {e}"[:160])
+        if lembar:
+            res["lembar"] = sheets(vid, lembar, v["id"], res.get("dianalisis_dtk") or 0)
         res.update(audio_text(words, vid))
         return res
     finally:
@@ -142,7 +152,7 @@ def visual(vid):
     raw = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-v", "error", "-i", vid, "-vf", f"fps=1,scale={W2}:{H2}", "-f", "rawvideo",
                           "-pix_fmt", "rgb24", "-"], capture_output=True, timeout=600).stdout
     fr = np.frombuffer(raw, np.uint8)
-    bands, bright, sat = [0.0] * 10, None, None
+    bands, bright, sat, pal, flat = [0.0] * 10, None, None, [], None
     if fr.size >= W2 * H2 * 3:
         k = fr.size // (W2 * H2 * 3)
         F = fr[: k * W2 * H2 * 3].reshape(k, H2, W2, 3).astype(np.float32)
@@ -153,6 +163,7 @@ def visual(vid):
         bright = round(float(g.mean()), 1)
         mx, mn = F.max(axis=3), F.min(axis=3)
         sat = round(float(((mx - mn) / (mx + 1e-6)).mean()) * 100, 1)
+        pal, flat = palette(F)
     top_band = max(range(10), key=lambda i: bands[i]) if any(bands) else None
     return {"rasio": "9:16" if h > w else "16:9", "resolusi_sumber": f"{w}x{h}", "dianalisis_dtk": round(dur, 1),
             "potongan": len(cuts), "shot_rata_dtk": round(statistics.mean(shots), 2) if shots else None,
@@ -160,7 +171,90 @@ def visual(vid):
             "potongan_per_10dtk": round(len(cuts) / dur * 10, 1) if dur else None,
             "potongan_3dtk_awal": sum(1 for c in cuts if c <= 3.0),
             "pita_teks_%": bands, "pita_teks_dominan": None if top_band is None else f"{top_band * 10}-{top_band * 10 + 10}% tinggi layar",
-            "kecerahan": bright, "saturasi_%": sat}
+            "kecerahan": bright, "saturasi_%": sat, "palet": pal, "latar_datar_%": flat, "_cuts": cuts}
+
+
+def palette(F, k=5):
+    """Warna dominan (kuantisasi 4 bit/kanal) + porsi frame berlatar datar (satu warna >= 35% layar)."""
+    import numpy as np
+    q = (F.astype(np.uint8) >> 4).astype(np.int32)
+    code = (q[..., 0] << 8) | (q[..., 1] << 4) | q[..., 2]
+    flat = round(float(np.mean([np.bincount(c.ravel(), minlength=4096).max() / c.size >= 0.35 for c in code])) * 100, 1)
+    cnt = np.bincount(code.ravel(), minlength=4096)
+    out = []
+    for c in np.argsort(cnt)[::-1]:
+        if cnt[c] / code.size < 0.01 or len(out) >= k:
+            break
+        rgb = (((c >> 8) & 15) * 16 + 8, ((c >> 4) & 15) * 16 + 8, (c & 15) * 16 + 8)
+        if all(sum(abs(a - b) for a, b in zip(rgb, o[1])) > 60 for o in out):   # buang warna yang nyaris sama
+            out.append(("#%02X%02X%02X" % rgb, rgb))
+    return [h for h, _ in out], flat
+
+
+def classify_cuts(d, b, cuts, fps=10):
+    """d[j] = beda rata-rata frame j vs j-1, b[j] = kecerahan frame j (0-255). Kembalikan jenis tiap potongan."""
+    kinds = []
+    n_ = len(b)
+    for c in cuts:
+        i = int(round(c * fps))
+        if i < 4 or i + 4 >= n_:
+            continue
+        lo, hi = i - 4, i + 4
+        win = b[i - 2:i + 3]
+        edge = max(b[lo], b[hi])
+        if max(win) > edge + 35:
+            kinds.append("flash")
+            continue
+        if min(win) < min(b[lo], b[hi]) - 35:
+            kinds.append("dip")
+            continue
+        seg = d[i - 5:i + 6]
+        peak = max(seg) if len(seg) else 0
+        busy = sum(1 for x in seg if x > 0.35 * peak) if peak > 0 else 0
+        kinds.append("fade" if busy >= 4 else "cut")
+    return kinds
+
+
+def motion(vid, cuts, fps=10):
+    """Energi gerak di dalam shot & jenis transisi, dari grayscale 64 px pada 10 fps."""
+    import numpy as np
+    W3 = 64
+    pr = json.loads(run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "json", vid]).stdout)
+    w, h = pr["streams"][0]["width"], pr["streams"][0]["height"]
+    H3 = max(2, int(W3 * h / w) // 2 * 2)
+    raw = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-v", "error", "-i", vid, "-vf", f"fps={fps},scale={W3}:{H3}", "-f", "rawvideo",
+                          "-pix_fmt", "gray", "-"], capture_output=True, timeout=600).stdout
+    k = len(raw) // (W3 * H3)
+    if k < 10:
+        return {}
+    g = np.frombuffer(raw[: k * W3 * H3], np.uint8).reshape(k, H3, W3).astype(np.float32)
+    b = g.mean(axis=(1, 2)).tolist()
+    d = [0.0] + np.abs(np.diff(g, axis=0)).mean(axis=(1, 2)).tolist()
+    near = set()
+    for c in cuts:
+        i = int(round(c * fps))
+        near.update(range(i - 3, i + 4))
+    inside = [d[j] for j in range(1, k) if j not in near]
+    kinds = classify_cuts(d, b, cuts, fps)
+    tot = max(1, len(kinds))
+    return {"transisi": {x: round(kinds.count(x) / tot * 100) for x in ("cut", "flash", "dip", "fade")} if kinds else {},
+            "gerak_median": round(float(np.median(inside)), 2) if inside else None,
+            "gerak_p90": round(float(np.percentile(inside, 90)), 2) if inside else None,
+            "frame_diam_%": round(sum(1 for x in inside if x < 1.0) / max(1, len(inside)) * 100, 1)}
+
+
+def sheets(vid, outdir, vid_id, dur):
+    """Lembar frame kecil: ikhtisar 24 frame merata + hook 0-3 dtk (4 fps). Hanya untuk dianalisis, tidak di-commit."""
+    os.makedirs(outdir, exist_ok=True)
+    out = []
+    jobs = [(f"lembar-{vid_id}-ikhtisar.jpg", ["-vf", f"fps={24 / max(dur, 1):.4f},scale=180:-2,tile=6x4:padding=4"]),
+            (f"lembar-{vid_id}-hook.jpg", ["-t", "3", "-vf", "fps=4,scale=180:-2,tile=6x2:padding=4"])]
+    for name, args in jobs:
+        p = os.path.join(outdir, name)
+        run(["ffmpeg", "-hide_banner", "-nostdin", "-v", "error", "-y", "-i", vid] + args + ["-frames:v", "1", "-q:v", "4", p], 300)
+        if os.path.exists(p):
+            out.append(os.path.relpath(p, ROOT))
+    return out
 
 
 def audio_text(words, vid):
@@ -218,7 +312,47 @@ def profile(src, vids, rows):
     P["pacing"] = {"targetCutSec": round(tgt, 2), "maxStaticSec": round(min(2.5, max(1.8, (p90 or tgt * 1.3))), 2),
                    "catatan": "dibatasi ke aturan studio 1,5-2,5 dtk" if (shot or 0) > 2.5 or (p90 or 0) > 2.5 else ""}
     P["hook"] = {"maxSec": 3}
+    P["anim"], P["ringkas"]["animasi"] = anim_params(rows, P["ringkas"].get("potongan_per_10dtk"))
+    P["lembar"] = [x for r in rows for x in r.get("lembar", [])]
     return P
+
+
+# Gaya animasi -> parameter kit (studio/src/kit). Dibatasi ke rentang aman; palet TIDAK diterapkan (desain tetap milik Cetakinds).
+CAPTION_IN = {"tenang": {"damping": 18, "stiffness": 160, "fromScale": 0.88},
+              "sedang": {"damping": 13, "stiffness": 260, "fromScale": 0.72},
+              "energik": {"damping": 12, "stiffness": 320, "fromScale": 0.6}}
+
+
+def anim_params(rows, cps):
+    A = [r["animasi"] for r in rows if r.get("animasi")]
+    tr = {}
+    for a in A:
+        for kk, vv in (a.get("transisi") or {}).items():
+            tr[kk] = tr.get(kk, 0) + vv
+    tr = {kk: round(vv / max(1, len(A))) for kk, vv in tr.items()}
+    gm = [a["gerak_median"] for a in A if a.get("gerak_median") is not None]
+    gerak = statistics.median(gm) if gm else None
+    flats = [r["latar_datar_%"] for r in rows if r.get("latar_datar_%") is not None]
+    flat = statistics.median(flats) if flats else None
+    cps = cps or 0
+    if cps >= 5 or (gerak or 0) >= 6:
+        energi = "energik"
+    elif cps < 2.5 and (gerak if gerak is not None else 3) < 2:
+        energi = "tenang"
+    else:
+        energi = "sedang"
+    top = max(tr, key=tr.get) if tr else "flash"
+    kind = {"flash": "flash", "dip": "fade", "fade": "fade", "cut": "cut"}[top]
+    pal = []
+    for r in rows:
+        for c in r.get("palet") or []:
+            if c not in pal:
+                pal.append(c)
+    ringkas = {"energi": energi, "gerak_median": gerak, "transisi_%": tr, "latar_datar_%": flat,
+               "jenis": None if flat is None else ("motion graphic / latar datar" if flat >= 40 else "footage / live action"),
+               "palet_referensi": pal[:8]}
+    anim = {"energy": energi, "captionIn": CAPTION_IN[energi], "transition": {"kind": kind}}
+    return anim, ringkas
 
 
 def write_md(slug, P, path):
@@ -229,7 +363,17 @@ def write_md(slug, P, path):
           f"- Rasio layar: {r['rasio']}",
           f"- Ritme: shot rata-rata {r['shot_rata_dtk']} dtk (p90 {r['shot_p90_dtk']} dtk), {r['potongan_per_10dtk']} potongan per 10 dtk, {r['potongan_3dtk_awal']} potongan di 3 dtk pertama",
           f"- Bicara: {r['kata_per_dtk']} kata/dtk; loudness {r['loudness_LUFS']} LUFS; musik latar: {', '.join(r['musik_latar']) or 'tidak terukur'}",
-          f"- Teks paling sering di pita {r['pita_teks']}", "", "## Hook 0-3 dtk (subtitle, bahan pola, JANGAN disalin)"]
+          f"- Teks paling sering di pita {r['pita_teks']}"]
+    an = r.get("animasi") or {}
+    if an:
+        L += ["", "## Gaya animasi (terukur)",
+              f"- Energi: {an['energi']} (gerak median {an['gerak_median']}); jenis: {an['jenis'] or '?'} (latar datar {an['latar_datar_%']}%)",
+              "- Transisi: " + (", ".join(f"{kk} {vv}%" for kk, vv in an["transisi_%"].items() if vv) or "tidak terukur"),
+              f"- Palet referensi (info saja, tidak diterapkan): {' '.join(an['palet_referensi']) or '-'}",
+              f"- Dipakai kit: takarir masuk {P['anim']['captionIn']}, transisi adegan '{P['anim']['transition']['kind']}'"]
+        if P.get("lembar"):
+            L += ["- Lembar frame: " + ", ".join(P["lembar"])]
+    L += ["", "## Hook 0-3 dtk (subtitle, bahan pola, JANGAN disalin)"]
     L += [f"- {d.get('hook_0_3dtk') or '(tanpa subtitle)'}" for d in P["detail"]]
     L += ["", "## Dipakai pipeline (referensi/active-style.json bila diaktifkan)",
           f"- pacing.targetCutSec = {P['pacing']['targetCutSec']} dtk, pacing.maxStaticSec = {P['pacing']['maxStaticSec']} dtk (dicek QC `reditor produksi`)",
@@ -247,9 +391,58 @@ def activate(slug):
         sys.exit(f"profil tidak ada: {p}")
     P = json.load(open(p))
     act = {"slug": slug, "caption": P["caption"], "pacing": P["pacing"], "hook": P["hook"], "ringkas": P["ringkas"], "aktif_sejak": time.strftime("%Y-%m-%d %H:%M")}
+    if P.get("anim"):
+        act["anim"] = P["anim"]
+    skill = os.path.join(STY, slug + "-animasi.md")
+    if os.path.exists(skill):
+        act["skill_animasi"] = os.path.relpath(skill, ROOT)
     json.dump(act, open(ACTIVE + ".tmp", "w"), indent=1, ensure_ascii=False)
     os.replace(ACTIVE + ".tmp", ACTIVE)
     log(f"gaya aktif -> {slug}")
+
+
+SKILL_PROMPT = """Kamu adalah agen VFX/Editor Studio Cetakinds. Pelajari GAYA ANIMASI dari video referensi lewat lembar frame berikut
+(baca tiap gambar dengan tool Read): {lembar}
+Data terukur (JSON): {data}
+
+Tulis skill gaya animasi dalam Markdown berbahasa Indonesia untuk dipakai agen saat membuat komposisi Remotion di studio/src/kit.
+Judul '# Skill animasi: {slug}'. Bagian wajib:
+1. Ringkasan gaya (3 kalimat).
+2. Tipografi & takarir: bobot, kapital, posisi, cara teks masuk/keluar (pop, slide, ketik, mask), penekanan kata.
+3. Gerak kamera & elemen: zoom/pan/shake, parallax, easing (spring/linear), durasi tipikal dalam frame @30 fps.
+4. Transisi antar-adegan: jenis dan kapan dipakai.
+5. Komposisi & latar: footage/ilustrasi/latar datar, layer, ikon/stiker, kepadatan.
+6. Resep Remotion: 4-8 butir konkret (komponen kit yang dipakai: WordCaption, Scenes, useSp, SourceChip; nilai spring/interpolate).
+7. Larangan: jangan menyalin teks, logo, karakter, aset, atau palet merek referensi; palet & desain tetap milik Cetakinds; tanpa watermark.
+Hanya yang terlihat di frame atau data; tandai dugaan dengan '(dugaan)'. Keluarkan HANYA isi Markdown, tanpa pembuka/penutup."""
+
+
+def write_skill(slug, P):
+    """Minta Claude Code (claude -p, hanya tool Read) menulis <slug>-animasi.md dari lembar frame + data terukur."""
+    claude = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
+    if not P.get("lembar"):
+        log("skill animasi dilewati: tidak ada lembar frame (video tidak terunduh)")
+        return None
+    if not os.path.exists(claude):
+        log("skill animasi dilewati: perintah claude tidak ditemukan")
+        return None
+    data = {"ringkas": P["ringkas"], "anim": P.get("anim"), "video": [v["judul"] for v in P["video"]]}
+    prompt = SKILL_PROMPT.format(lembar=", ".join(P["lembar"]), data=json.dumps(data, ensure_ascii=False), slug=slug)
+    log("menulis skill animasi (Claude membaca lembar frame)")
+    try:
+        p = subprocess.run([claude, "-p", prompt, "--output-format", "text", "--allowedTools", "Read"], cwd=ROOT,
+                           capture_output=True, text=True, timeout=900, stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        log("skill animasi gagal: batas waktu habis")
+        return None
+    txt = p.stdout.strip()
+    if p.returncode != 0 or not txt.startswith("#"):
+        log("skill animasi gagal: " + (p.stderr.strip() or txt)[-200:])
+        return None
+    path = os.path.join(STY, slug + "-animasi.md")
+    open(path, "w").write(txt + "\n")
+    log(f"skill animasi -> {os.path.relpath(path, ROOT)}")
+    return path
 
 
 def main():
@@ -258,6 +451,7 @@ def main():
     ap.add_argument("--maks", type=int, default=3)
     ap.add_argument("--nama")
     ap.add_argument("--aktifkan", action="store_true")
+    ap.add_argument("--skill", action="store_true", help="minta Claude menulis <slug>-animasi.md (skill gaya animasi) dari lembar frame")
     ap.add_argument("--aktif")
     ap.add_argument("--daftar", action="store_true")
     ap.add_argument("--out-md", help="tulis md ke path ini (mis. referensi/cetakinds-base-style.md)")
@@ -277,19 +471,26 @@ def main():
         sys.exit("yt-dlp belum terpasang: pip install --break-system-packages yt-dlp")
     src, vids = resolve_input(a.sumber.strip(), max(1, a.maks))
     log(f"{src}: {len(vids)} video dipelajari")
+    slug = a.nama or slugify(src.split(" ", 1)[1] if " " in src else src)
+    lembar = os.path.join(STY, slug)
+    shutil.rmtree(lembar, ignore_errors=True)
     rows = []
     for i, v in enumerate(vids, 1):
         log(f"({i}/{len(vids)}) {v['judul'][:60]}")
         try:
-            rows.append(analyze(v))
+            rows.append(analyze(v, lembar))
         except subprocess.TimeoutExpired:
             rows.append({"id": v["id"], "judul": v["judul"], "catatan": ["batas waktu habis"]})
-    slug = a.nama or slugify(src.split(" ", 1)[1] if " " in src else src)
     P = profile(src, vids, rows)
     json.dump(P, open(os.path.join(STY, slug + ".json"), "w"), indent=1, ensure_ascii=False)
     md = a.out_md or os.path.join(STY, slug + ".md")
     write_md(slug, P, os.path.join(ROOT, md) if not os.path.isabs(md) else md)
     log(f"profil -> referensi/learned-styles/{slug}.json + {os.path.relpath(md if os.path.isabs(md) else os.path.join(ROOT, md), ROOT)}")
+    old_skill = os.path.join(STY, slug + "-animasi.md")
+    if a.skill:
+        if os.path.exists(old_skill):
+            os.remove(old_skill)   # skill lama dari profil sebelumnya tidak boleh menempel ke data baru
+        write_skill(slug, P)
     if a.aktifkan or not os.path.exists(ACTIVE):
         activate(slug)
     shutil.rmtree(TMP, ignore_errors=True)

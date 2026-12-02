@@ -36,7 +36,9 @@ Mengelola keenam agen sesuai kemauan pengguna. Tidak mengerjakan tugas agen lain
 ## Bahan wajib semua agen
 - `kantor/yt-channel-brief.md` (perbarui: `reditor channel sync`): pola judul/format yang menang vs kalah di channel sendiri, jadwal.
 - `referensi/active-style.json` + profilnya di `referensi/learned-styles/` (`reditor belajar ...`): ritme potongan, struktur hook. Tiru pola, bukan isi.
+- Skill gaya animasi (`reditor belajar "<link>" --skill --aktifkan` → `referensi/learned-styles/<slug>-animasi.md`, ditunjuk `skill_animasi` di active-style): wajib dibaca Editor & VFX sebelum menyusun adegan. Tiru cara gerak (masuk teks, easing, transisi, kepadatan), bukan teks/logo/karakter/palet referensi.
 - Alur & aturan produksi: `docs/alur-produksi.md`.
+- Pilihan gaya animasi per segmen: `reditor gaya rekomendasi <slug>` (draf kata kunci) → Editor/VFX memeriksa isi naskah, memutuskan satu gaya atau kombinasi, dan mencatat alasan + estimasi render di laporan.
 
 ## Agen 1 · Ide
 1. Beberapa pencarian berbeda dalam satu giliran: berita terbaru, pertanyaan "kenapa / kok bisa / apakah benar", momen kalender, topik serupa di YouTube Indonesia.

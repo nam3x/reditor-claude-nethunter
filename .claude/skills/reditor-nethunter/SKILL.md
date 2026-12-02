@@ -10,7 +10,12 @@ Skill ini adalah turunan `remotion-storyteller` yang disesuaikan untuk berjalan 
 ## Alur baku (baca dulu): `docs/alur-produksi.md`
 - Produksi Shorts = manifest `studio/projects/<slug>/manifest.json` → `reditor produksi <slug>` (olah tempo VO, transkrip ber-cache, render, mix standar, QC, SEO, bersih) → satu file `out/<slug>.mp4`. Dipantau/dikendalikan dari WebUI `reditor kantor` (= `reditor web`, satu server: tab Pantau + tab Studio).
 - Komposisi baru dibangun di atas `studio/src/kit` (takarir, chip, adegan, grid); jangan menyalin ulang komponen itu.
-- Ikuti `referensi/active-style.json` (ritme `pacing`, takarir `caption`) dan brief channel `kantor/yt-channel-brief.md`. Perubahan visual tiap 1,5–2,5 dtk. **Tanpa watermark.**
+- **Memilih gaya animasi** (`editor/gaya/README.md`): jalankan `reditor gaya rekomendasi <slug>` setelah naskah final, lalu PERIKSA
+  hasilnya terhadap isi naskah, kalimat demi kalimat. Satu gaya bila isinya satu jenis; kombinasi (maks 3) hanya bila isi memang
+  berpindah jenis (angka → `garis-grafik`, lokasi → `peta-rute`, komponen gadget → `urai-lapisan`, uji fisik → `kartun-3d`) dan
+  segmennya ≥ 3 dtk. Sampaikan ke pengguna: gaya per segmen + alasan + perkiraan waktu render (dari `gaya bench`), lalu tunggu
+  persetujuan sebelum menulis adegan. Kombinasi dirakit lewat composition `GayaKombinasi` + kolom manifest `gaya`.
+- Ikuti `referensi/active-style.json` (ritme `pacing`, takarir `caption`, gaya animasi `anim`; bila ada `skill_animasi`, baca file skill itu sebelum membuat/mengubah komposisi) dan brief channel `kantor/yt-channel-brief.md`. Perubahan visual tiap 1,5–2,5 dtk. **Tanpa watermark.**
 
 ## Peta Proyek (baca dulu, jangan cari ulang)
 ```

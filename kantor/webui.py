@@ -170,7 +170,8 @@ def gaya():
     act = jload(os.path.join(ROOT, "referensi", "active-style.json"), {}) or {}
     prof = sorted(os.path.basename(f)[:-5] for f in glob.glob(os.path.join(ROOT, "referensi", "learned-styles", "*.json")))
     bel = jload(os.path.join(WORK, "belajar-status.json"))
-    return {"aktif": act.get("slug"), "ringkas": act.get("ringkas"), "pacing": act.get("pacing"), "profil": prof, "belajar": bel}
+    return {"aktif": act.get("slug"), "ringkas": act.get("ringkas"), "pacing": act.get("pacing"), "anim": act.get("anim"),
+            "skill": act.get("skill_animasi"), "profil": prof, "belajar": bel}
 
 
 def channel():
@@ -294,6 +295,8 @@ def aksi(d):
             cmd += ["--nama", re.sub(r"[^\w-]", "", d["nama"])]
         if d.get("aktifkan"):
             cmd.append("--aktifkan")
+        if d.get("skill"):
+            cmd.append("--skill")
         return spawn("belajar", cmd)
     if a == "aktifkan":
         p = subprocess.run([py, "kantor/yt_reference_learner.py", "--aktif", re.sub(r"[^\w-]", "", d.get("slug", ""))], cwd=ROOT, capture_output=True, text=True)
@@ -506,7 +509,7 @@ td.cmd{max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 <section class="card"><h2>Referensi YouTube</h2><div id="gaya"></div>
 <div class="row"><input type="text" id="src" class="grow" placeholder="link video / shorts / playlist / channel, atau kata kunci"></div>
 <div class="row"><input type="text" id="nm" class="grow" placeholder="nama profil (opsional)"><label class="ck">maks <select id="mx"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></label>
-<label class="ck"><input type="checkbox" id="akt" checked> aktifkan</label><button class="pri" onclick="act({aksi:'belajar',sumber:val('src'),nama:val('nm'),maks:val('mx'),aktifkan:chk('akt')})">Pelajari</button></div>
+<label class="ck"><input type="checkbox" id="akt" checked> aktifkan</label><label class="ck" title="Claude membaca lembar frame lalu menulis skill gaya animasi"><input type="checkbox" id="skl" checked> skill animasi</label><button class="pri" onclick="act({aksi:'belajar',sumber:val('src'),nama:val('nm'),maks:val('mx'),aktifkan:chk('akt'),skill:chk('skl')})">Pelajari</button></div>
 <div class="row"><select id="prof" class="grow"></select><button onclick="act({aksi:'aktifkan',slug:val('prof')})">Jadikan aktif</button></div></section>
 <section class="card"><h2>Channel</h2><div id="ch"></div><div class="row"><button onclick="act({aksi:'sync'})">⟳ Sinkron channel YouTube</button></div></section>
 <section class="card"><h2>Kesiapan aset</h2><div id="aset"></div></section>
@@ -539,7 +542,7 @@ return `<div class="agent"><i class="dot ${d}"></i><div><span class="nm">${esc(p
 ${p.ringkasan?`<div class="sum">${esc(p.ringkasan)}</div>`:''}${(p.arahan||[]).map(m=>`<div class="note dir">➜ ${esc(m)}</div>`).join('')}${(p.menunggu||[]).map(m=>`<div class="note">⏳ ${esc(m)}</div>`).join('')}</div>`}).join('');
 $('pcount').textContent=S.proses.length?`${S.proses.length} proses`:'';
 $('proc').innerHTML=S.proses.length?'<tr><th>PID</th><th>nama</th><th class="num">CPU%</th><th class="num">RAM MB</th><th>uptime</th><th>perintah</th><th></th></tr>'+S.proses.map(p=>`<tr><td class="mono">${p.pid}</td><td><span class="badge">${esc(p.nama)}</span></td><td class="num">${p.cpu}</td><td class="num">${p.ram_mb}</td><td>${dur(p.uptime)}</td><td class="cmd mono" title="${esc(p.cmd)}">${esc(p.cmd)}</td><td><button class="sm danger" onclick="if(confirm('Matikan PID ${p.pid}?'))act({aksi:'kill',pid:${p.pid}})">stop</button></td></tr>`).join(''):'<tr><td class="empty">Tidak ada proses produksi berjalan.</td></tr>';
-const g=S.gaya;$('gaya').innerHTML=`<div>Gaya aktif: <span class="badge ok">${esc(g.aktif||'bawaan')}</span></div>${g.pacing?`<div class="muted" style="margin-top:4px">shot target ${g.pacing.targetCutSec} dtk · diam maks ${g.pacing.maxStaticSec} dtk</div>`:''}${g.belajar?`<div class="muted" style="margin-top:4px">${esc(g.belajar.pesan)} (${ago(g.belajar.waktu)})</div>`:''}`;opts('prof',g.profil,true);
+const g=S.gaya;$('gaya').innerHTML=`<div>Gaya aktif: <span class="badge ok">${esc(g.aktif||'bawaan')}</span></div>${g.pacing?`<div class="muted" style="margin-top:4px">shot target ${g.pacing.targetCutSec} dtk · diam maks ${g.pacing.maxStaticSec} dtk</div>`:''}${g.anim?`<div class="muted" style="margin-top:4px">animasi ${esc(g.anim.energy)} · transisi ${esc(g.anim.transition.kind)}${g.skill?` · skill <code>${esc(g.skill)}</code>`:''}</div>`:''}${g.belajar?`<div class="muted" style="margin-top:4px">${esc(g.belajar.pesan)} (${ago(g.belajar.waktu)})</div>`:''}`;opts('prof',g.profil,true);
 const c=S.channel;$('ch').innerHTML=c?`<div><b>${esc(c.nama)}</b> <span class="muted">· data ${esc(c.diambil)}</span></div><div class="metrics"><div class="metric"><small>Subscriber</small><b>${f(c.subscriber)}</b></div><div class="metric"><small>Video</small><b>${f(c.video)}</b></div><div class="metric"><small>Median views Shorts</small><b>${f(c.short.median_views)}</b></div><div class="metric"><small>Unggah terakhir</small><b>${f(c.jadwal)}</b></div></div>`:'<div class="empty">Belum disinkron.</div>';
 const A=S.aset;$('aset').innerHTML=['VO','VO/olahan','raw-footage','Musik'].map(k=>`<div class="grp"><h3>${k} <span class="badge">${A[k].length}</span></h3>${A[k].length?A[k].map(x=>`<div class="fl"><i class="dot ${x.ok?'ok':'bad'}"></i><span class="n" title="${esc(x.file)}">${esc(x.file)}</span><span class="s">${f(x.durasi,' dtk')}${x.video?' · '+esc(x.video):''}${x.audio?' · '+esc(x.audio):''} · ${x.mb} MB</span></div>`).join(''):'<div class="empty" style="padding:0">kosong</div>'}</div>`).join('')+
 `<div class="grp"><h3>Proyek <span class="badge">${A.proyek.length}</span></h3>${A.proyek.map(p=>`<div class="fl"><span class="n"><b>${esc(p.slug)}</b> <span class="muted">${esc(p.komposisi)}</span></span><span class="badge ${p.vo_ada?'ok':'e'}">VO ${p.vo_ada?'✓':'✗'}</span><span class="badge ${p.naskah_ada?'ok':'e'}">naskah ${p.naskah_ada?'✓':'✗'}</span></div>`).join('')||'<div class="empty" style="padding:0">belum ada</div>'}</div>`;
