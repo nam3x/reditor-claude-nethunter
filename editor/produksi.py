@@ -469,6 +469,14 @@ def tahap_lanjut(M, W, cache, save, a, vo_use, tr, tp, dur, data):
     qc["lulus"] = {**AQ.get("lulus", {}), "resolusi_1080x1920": qc["resolusi"] in ("1080x1920", "1920x1080"),
                    "bt709": vs.get("color_space") == "bt709", "drift_<0.1": drift < 0.1,
                    f"tidak_diam_> {pacing['maxStaticSec']}s": not ritme["rentangDiam"]}
+    # QC tulisan adegan kartun-3d (gaya.py cek-teks, ditulis saat `bangun` sebelum render): hanya bila adegan memakai
+    # tulisan indonesia.js; proyek lama tanpa tulisan bertanda tidak dinilai
+    tq = os.path.join(ROOT, ".reditor-work", "teks-qc", f"{SLUG}.json")
+    if any(s.get("gaya") == "kartun-3d" for s in (M.get("gaya") or {}).get("segmen", [])) and os.path.exists(tq):
+        TQ = json.load(open(tq))
+        if TQ.get("dipakai"):
+            qc["teksAdegan"] = TQ
+            qc["lulus"]["teks_adegan_terbaca"] = bool(TQ.get("lulus"))
     json.dump(qc, open(os.path.join(OUT, f"{SLUG}-qc.json"), "w"), indent=1, ensure_ascii=False)
 
     # 9 SEO

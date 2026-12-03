@@ -10,6 +10,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
   bak berpelat, meja + kursi plastik, galon, bendera merah putih, rumah kampung, ruko, tiang listrik, kaos bertulisan,
   batik) + latar `lokasi()` (proyek/kampung/jalan) dan `dressing()` yang memilih set dari kata kunci naskah.
   Aturan: minimal 2 detail bertulisan yang nyambung dengan naskah per shot (`referensi/stickman-cetakinds.md`).
+- `reditor gaya cek-teks`: QC keterbacaan tulisan adegan kartun-3d tanpa render (beberapa detik). Tiap tulisan
+  diproyeksikan ke layar 1080x1920 dan diuji raycast: tertutup tokoh/benda, terpotong bingkai, huruf < 22 px, zona teks
+  layar. Jalan otomatis sebelum render segmen; hasilnya kunci `teks_adegan_terbaca` di `qc.json`. `papanMenu()`, opsi
+  `rambu(..., { tinggi })`, tulisan latar (ruko) yang boleh tertutup. Set bawaan `dressing()` disetel sampai lulus.
 - CI GitHub Actions: ruff, pytest, typecheck studio, ShellCheck.
 - Tes unit (`tests/`): penyelarasan naskah, deteksi beat, validasi URL, uji asap sintaks & JSON.
 - `requirements.txt`, `requirements-dev.txt`, `pyproject.toml` (konfigurasi ruff/pytest), Dependabot.

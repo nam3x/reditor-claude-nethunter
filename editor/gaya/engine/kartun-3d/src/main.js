@@ -131,17 +131,70 @@ function petaWaktu(t) {
 }
 const DURATION = PW ? PW.vo[PW.vo.length - 1] : SH.DURATION;
 window.DURATION = DURATION;
-window.renderAt = (tVO) => {
+// siapkan adegan di detik VO tVO (animasi + kamera) tanpa menggambar; dipakai renderAt dan cekTeks
+function siapkan(tVO) {
   const t = petaWaktu(tVO);
   let idx = SHOTS.findIndex(s => t >= s.start && t < s.end);
   if (idx < 0) idx = SHOTS.length - 1;
   const def = SHOTS[idx];
   const shot = getShot(idx);
-  const lt = t - def.start;
-  const r = shot.update(lt, t) || {};
+  const r = shot.update(t - def.start, t) || {};
   const cam = shot.camera;
   cam.aspect = W / H; cam.updateProjectionMatrix();
   shot.scene.userData.sky.position.copy(cam.position);
+  return { t, idx, shot, r, cam };
+}
+
+// QC keterbacaan tulisan di adegan (indonesia.js tandai()): untuk tiap mesh bertulisan hitung bagian yang di dalam bingkai,
+// bagian yang benar-benar terlihat (raycast dari kamera; objek tembus pandang tipis tidak dihitung menutupi), tinggi huruf
+// dalam px pada keluaran 1080x1920, posisi vertikal di layar, dan apakah mukanya menghadap kamera. Tanpa menggambar.
+const _ray = new THREE.Raycaster();
+const _v = new THREE.Vector3(), _c = new THREE.Vector3(), _u = new THREE.Vector3(), _n = new THREE.Vector3();
+const tampak = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+window.cekTeks = (tVO) => {
+  const { idx, shot, cam } = siapkan(tVO);
+  const scene = shot.scene;
+  scene.updateMatrixWorld(true); cam.updateMatrixWorld(true);
+  const teks = [], penutup = [];
+  scene.traverse((o) => {
+    if (!o.isMesh || o === scene.userData.sky || !tampak(o)) return;
+    if (o.userData.teks) teks.push(o);
+    const m = Array.isArray(o.material) ? o.material[0] : o.material;
+    if (m && m.transparent && (m.opacity ?? 1) < 0.6) return;   // kaca/galon/air tidak menutup tulisan
+    if (m && m.isShadowMaterial) return;
+    penutup.push(o);
+  });
+  const OUT_H = 1920, OUT_W = 1080;
+  const hasil = teks.map((m) => {
+    const T = m.userData.teks;
+    let diBingkai = 0, terlihat = 0;
+    for (const p of T.titik) {
+      _v.set(p[0], p[1], p[2]).applyMatrix4(m.matrixWorld);
+      const d = _v.distanceTo(cam.position);
+      const q = _v.clone().project(cam);
+      if (Math.abs(q.x) > 1 || Math.abs(q.y) > 1 || q.z < -1 || q.z > 1) continue;
+      diBingkai++;
+      _ray.set(cam.position, _v.clone().sub(cam.position).normalize()); _ray.far = d - 0.01;
+      const hit = _ray.intersectObjects(penutup, false).find((h) => h.object !== m && h.distance < d - 0.02);
+      if (!hit) terlihat++;
+    }
+    const n = T.titik.length;
+    _c.set(0, 0, 0); for (const p of T.titik) _c.x += p[0] / n, _c.y += p[1] / n, _c.z += p[2] / n;
+    _c.applyMatrix4(m.matrixWorld);
+    _n.set(...T.normal).transformDirection(m.matrixWorld);
+    const menghadap = _n.dot(cam.position.clone().sub(_c)) > 0;
+    // arah atas muka tulisan; panjang = tinggi huruf x skala dunia (transformDirection menormalkan, jadi skala dikalikan sendiri)
+    _u.set(0, 1, 0).transformDirection(m.matrixWorld).multiplyScalar(T.hurufM * m.getWorldScale(new THREE.Vector3()).y).add(_c);
+    const a = _c.clone().project(cam), b = _u.clone().project(cam);
+    const hurufPx = Math.hypot((b.x - a.x) * OUT_W / 2, (b.y - a.y) * OUT_H / 2);
+    return { label: T.label, wajib: T.wajib, latar: !!T.latar, diBingkai: diBingkai / n, terlihat: menghadap ? terlihat / n : 0,
+             hurufPx: Math.round(hurufPx * 10) / 10, yPx: Math.round((1 - a.y) / 2 * OUT_H), menghadap };
+  });
+  return { t: tVO, shot: idx, teks: hasil };
+};
+
+window.renderAt = (tVO) => {
+  const { t, idx, shot, r, cam } = siapkan(tVO);
   renderPass.scene = bokeh.scene = shot.scene;
   renderPass.camera = bokeh.camera = cam;
   const dof = r.dof || { focus: 3, aperture: 0, maxblur: 0 };

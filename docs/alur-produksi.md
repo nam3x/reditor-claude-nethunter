@@ -20,7 +20,9 @@ Semua langkah berat sudah otomatis dan ber-cache; tugas manusia/agen ada di kolo
 4. **Render**: Remotion `--muted`, concurrency otomatis dari RAM/CPU (`REDITOR_CONCURRENCY` untuk memaksa), cache hash `studio/src` + aset. Progres (frame, %, ETA) → WebUI.
 5. **Mix**: `editor/mix_audio.py` — standar di `references/audio-mix.md` (VO jernih, musik carving + ducking halus, −14 LUFS / −1 dBTP).
 6. **Mux**: satu file `out/<slug>.mp4` (+faststart, BT.709), cek drift A/V < 0,1 dtk.
-7. **QC**: loudness & keseimbangan VO/musik, resolusi, tag warna, ritme visual (selisih frame 0,5 dtk di area konten `qcRoi`, ambang relatif gerak dasar: jeda diam terlama ≤ `maxStaticSec`, daftar rentang diam dicatat).
+7. **QC**: loudness & keseimbangan VO/musik, resolusi, tag warna, ritme visual (selisih frame 0,5 dtk di area konten `qcRoi`, ambang relatif gerak dasar: jeda diam terlama ≤ `maxStaticSec`, daftar rentang diam dicatat). Adegan kartun-3d yang memakai tulisan `indonesia.js`: `teks_adegan_terbaca` (hasil
+   `reditor gaya cek-teks`, dijalankan otomatis sebelum render segmen; tiap shot ≥ 2 tulisan terbaca, tidak ada tulisan wajib
+   yang tertutup/terpotong/terlalu kecil).
 8. **SEO**: `out/<slug>-seo.json` + `.md` (5 judul, thumbnail, hook 3 dtk, deskripsi, tag, sumber, kredit stok).
 9. **Bersih**: file antara dihapus; cache render/transkrip disimpan di `.reditor-work/` (hapus dengan `reditor clean --semua`).
 Gagal di tahap mana pun → pesan jelas, exit ≠ 0, proses anak (ffmpeg/node/chromium) dimatikan seluruh grupnya; dua produksi slug yang sama tidak bisa berjalan bersamaan.

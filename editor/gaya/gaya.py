@@ -8,6 +8,7 @@
   reditor gaya proyek <slug> <kartun-3d|kartun-cerah> salin mesin adegan-kode ke studio/projects/<slug>/<gaya>/ untuk ditulis
   reditor gaya coba <id> [spec.json] [--snap 1.5,3]   render satu gaya (spek bawaan bila tanpa file) -> out/gaya-<id>.mp4
   reditor gaya bangun <slug>                          (dipanggil `reditor produksi`) render semua segmen manifest "gaya"
+  reditor gaya cek-teks <slug> | --proyek <dir>       QC keterbacaan tulisan adegan kartun-3d tanpa merender (detik)
 
 Sumber gaya: github.com/artemnovitckii/claude-animation-skills (MIT, lihat LICENSE-claude-animation-skills.txt).
 Nama gaya dibuat generik; yang ditiru pola gerak, bukan karakter/merek pihak lain.
@@ -672,9 +673,133 @@ def cmd_proyek(a):
 
 
 # ------------------------------------------------------------------ bangun (untuk produksi)
-def cmd_bangun(a):
-    """Render semua segmen manifest "gaya" -> studio/public/gaya/<slug>/NN.mp4 + studio/src/gaya/plan.json."""
-    mp = os.path.join(STUDIO, "projects", a.slug, "manifest.json")
+# ------------------------------------------------------------------ QC keterbacaan tulisan (kartun-3d + indonesia.js)
+TEKS_HURUF_MIN = 22      # px tinggi huruf kapital minimum pada 1080x1920 (≈1,1% tinggi layar: masih terbaca di HP)
+TEKS_TERLIHAT_MIN = 0.9  # bagian permukaan tulisan yang harus tampak (tidak tertutup / di luar bingkai)
+TEKS_PER_SHOT = 2        # aturan stickman-cetakinds.md: minimal 2 tulisan terbaca per shot
+TEKS_ZONA_ATAS = 640     # px: sepertiga atas = zona kartu/teks layar Remotion
+TEKS_QC_DIR = os.path.join(ROOT, ".reditor-work", "teks-qc")
+
+
+def nilai_teks(sampel, langkah=0.5, huruf_min=TEKS_HURUF_MIN, per_shot=TEKS_PER_SHOT, kecuali=()):
+    """Sampel window.cekTeks (cek_teks.mjs) -> laporan {dipakai, lulus, shot:[...], masalah:[...], peringatan:[...]}.
+    Tulisan 'terbaca' di satu sampel bila terlihat >= 90% dan huruf >= huruf_min px. Satu tulisan dihitung terbaca di
+    shot bila terbaca selama >= min(1 dtk, setengah durasi shot). Gagal: shot dengan < per_shot tulisan wajib terbaca,
+    atau tulisan wajib yang tampil tapi tidak pernah terbaca (tertutup / terlalu kecil). Tulisan latar (latar=True, mis.
+    papan ruko) ikut dihitung bila terbaca, tapi tidak dianggap masalah bila tertutup."""
+    if not any(s["teks"] for s in sampel):
+        return {"dipakai": False, "lulus": True, "shot": [], "masalah": [], "peringatan": []}
+    shots = {}
+    for s in sampel:
+        d = shots.setdefault(s["shot"], {"sampel": 0, "label": {}})
+        d["sampel"] += 1
+        for x in s["teks"]:
+            L = d["label"].setdefault(x["label"], {"wajib": x.get("wajib", True), "latar": x.get("latar", False), "tampil": 0, "terbaca": 0, "tertutup": 0,
+                                                   "kecil": 0, "sebagian": 0, "zonaAtas": 0, "hurufMaks": 0.0})
+            if x["diBingkai"] < 0.5 or not x["menghadap"]:
+                continue
+            L["tampil"] += 1
+            L["hurufMaks"] = max(L["hurufMaks"], x["hurufPx"])
+            if x["terlihat"] < 0.5:
+                L["tertutup"] += 1
+            elif x["hurufPx"] < huruf_min:
+                L["kecil"] += 1
+            elif x["terlihat"] < TEKS_TERLIHAT_MIN:
+                L["sebagian"] += 1
+            if x["terlihat"] >= TEKS_TERLIHAT_MIN and x["hurufPx"] >= huruf_min:
+                L["terbaca"] += 1
+            if x["yPx"] < TEKS_ZONA_ATAS:
+                L["zonaAtas"] += 1
+    laporan, masalah, peringatan = [], [], []
+    for idx in sorted(shots):
+        d = shots[idx]
+        butuh = max(1, round(min(1.0, d["sampel"] * langkah / 2) / langkah))
+        terbaca = sorted(k for k, L in d["label"].items() if L["wajib"] and L["terbaca"] >= butuh)
+        bebas = idx in kecuali
+        laporan.append({"shot": idx, "detik": round(d["sampel"] * langkah, 2), "terbaca": terbaca, "bebas": bebas,
+                        "lulus": bebas or len(terbaca) >= per_shot})
+        if not bebas and len(terbaca) < per_shot:
+            masalah.append(f"shot {idx}: hanya {len(terbaca)} tulisan terbaca (minimal {per_shot})")
+        for k, L in sorted(d["label"].items()):
+            if not L["wajib"] or L["latar"] or L["tampil"] < 2:   # latar (ruko) boleh tertutup benda di depannya
+                continue
+            if L["terbaca"] < butuh:
+                sebab = max(("tertutup", "kecil", "sebagian"), key=lambda c: L[c])
+                pct = round(100 * L[sebab] / L["tampil"])
+                masalah.append(f"shot {idx}: '{k}' " + {
+                    "tertutup": f"tertutup objek lain ({pct}% waktu tampil)",
+                    "kecil": f"hurufnya terlalu kecil (maks {L['hurufMaks']:.1f} px < {huruf_min} px)",
+                    "sebagian": f"hanya sebagian terlihat: terpotong bingkai atau tertutup sebagian ({pct}% waktu tampil)"}[sebab])
+            elif L["tertutup"] / L["tampil"] >= 0.3:
+                peringatan.append(f"shot {idx}: '{k}' sering tertutup ({round(100 * L['tertutup'] / L['tampil'])}% waktu tampil)")
+            if L["zonaAtas"] / L["tampil"] >= 0.5:
+                peringatan.append(f"shot {idx}: '{k}' di sepertiga atas layar, bisa tertimpa teks layar")
+    return {"dipakai": True, "lulus": not masalah, "shot": laporan, "masalah": masalah, "peringatan": peringatan}
+
+
+def cek_teks(proj, t0=0.0, dur=0.0, langkah=0.5):
+    """Jalankan cek_teks.mjs pada salinan mesin kartun-3d di `proj` -> daftar sampel (tanpa render; beberapa detik)."""
+    need_deps()
+    work = os.path.join(WORK, "cek-teks-" + sha(proj, time.time())[:8])
+    prepare_engine("kartun-3d", proj, work)
+    try:
+        r = subprocess.run(["node", os.path.join(HERE, "cek_teks.mjs"), work, str(t0), str(dur), str(langkah)],
+                           cwd=HERE, capture_output=True, text=True, timeout=900)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    if r.returncode != 0:
+        raise RuntimeError("cek-teks gagal: " + (r.stderr or r.stdout)[-400:])
+    out = json.loads(r.stdout.strip().splitlines()[-1])
+    for e in out.get("error") or []:
+        log(f"[cek-teks] pageerror: {e}")
+    return out["sampel"]
+
+
+def qc_teks(slug, pairs, M, langkah=0.5):
+    """QC tulisan semua segmen kartun-3d -> .reditor-work/teks-qc/<slug>.json (dibaca QC produksi). Kembalikan laporan."""
+    q = M.get("qcTeks") or {}
+    sampel = []
+    for seg, _ in pairs:
+        if seg["gaya"] != "kartun-3d" or not seg.get("proyek"):
+            continue
+        sampel += cek_teks(os.path.join(ROOT, seg["proyek"]), seg.get("t0", 0), seg["dur"], langkah)
+    rep_ = nilai_teks(sampel, langkah, q.get("hurufMin", TEKS_HURUF_MIN), q.get("perShot", TEKS_PER_SHOT), tuple(q.get("kecualiShot", ())))
+    os.makedirs(TEKS_QC_DIR, exist_ok=True)
+    json.dump(rep_, open(os.path.join(TEKS_QC_DIR, f"{slug}.json"), "w"), indent=1, ensure_ascii=False)
+    return rep_
+
+
+def lapor_teks(rep_):
+    if not rep_["dipakai"]:
+        log("cek-teks: adegan tidak memakai tulisan indonesia.js, dilewati")
+        return
+    for sh in rep_["shot"]:
+        log(f"cek-teks shot {sh['shot']} ({sh['detik']} dtk): {len(sh['terbaca'])} terbaca" + (" [bebas]" if sh["bebas"] else "")
+            + (": " + ", ".join(sh["terbaca"]) if sh["terbaca"] else ""))
+    for m in rep_["masalah"]:
+        log(f"PERINGATAN cek-teks: {m}")
+    for m in rep_["peringatan"]:
+        log(f"catatan cek-teks: {m}")
+    log("cek-teks: " + ("LULUS" if rep_["lulus"] else f"GAGAL ({len(rep_['masalah'])} masalah) — perbaiki posisi kamera/properti sebelum render panjang"))
+
+
+def cmd_cek_teks(a):
+    if a.proyek:
+        rep_ = nilai_teks(cek_teks(os.path.join(ROOT, a.proyek), a.mulai, a.durasi or 0.0, a.langkah), a.langkah)
+    else:
+        a.slug or sys.exit("pakai: reditor gaya cek-teks <slug>  atau  --proyek studio/projects/<slug>/kartun-3d")
+        M, pairs, _, _ = rencana_segmen(a.slug)
+        rep_ = qc_teks(a.slug, pairs, M, a.langkah)
+    lapor_teks(rep_)
+    if a.json:
+        print(json.dumps(rep_, ensure_ascii=False, indent=1))
+    sys.exit(0 if rep_["lulus"] else 1)
+
+
+def rencana_segmen(slug):
+    """Manifest "gaya" -> (M, [(seg, out)], plan, waktu) dengan waktu tiap segmen dari data kata (dipakai bangun & cek-teks).
+    waktu = {"total": dtk, "sents": kalimat, "times": [(awal, akhir), ...]}."""
+    mp = os.path.join(STUDIO, "projects", slug, "manifest.json")
     M = json.load(open(mp))
     G = M.get("gaya") or sys.exit("manifest tidak punya kolom 'gaya'")
     wj = os.path.join(ROOT, M["words"])
@@ -687,9 +812,9 @@ def cmd_bangun(a):
     if not real:
         sys.exit("data kata belum sesuai naskah: jalankan dulu `reditor produksi <slug> --sampai kata`")
     total = json.load(open(wj))["total"] / FPS
-    pub = os.path.join(STUDIO, "public", "gaya", a.slug)
+    pub = os.path.join(STUDIO, "public", "gaya", slug)
     os.makedirs(pub, exist_ok=True)
-    plan, pairs, t_all = [], [], time.time()
+    plan, pairs = [], []
     for i, s in enumerate(G["segmen"]):
         k0, k1 = s["kalimat"]
         if not (1 <= k0 <= k1 <= len(sents)):
@@ -710,7 +835,22 @@ def cmd_bangun(a):
         name = f"{i + 1:02d}-{s['gaya']}.mp4"
         log(f"segmen {i + 1}/{len(G['segmen'])} {s['gaya']} {start:.2f}-{end:.2f} dtk")
         pairs.append((seg, os.path.join(pub, name)))
-        plan.append({"a": round(start, 3), "b": round(end, 3), "src": f"gaya/{a.slug}/{name}", "gaya": s["gaya"], "zoom": s.get("zoom", True)})
+        plan.append({"a": round(start, 3), "b": round(end, 3), "src": f"gaya/{slug}/{name}", "gaya": s["gaya"], "zoom": s.get("zoom", True)})
+    return M, pairs, plan, {"total": total, "sents": sents, "times": times}
+
+
+def cmd_bangun(a):
+    """Render semua segmen manifest "gaya" -> studio/public/gaya/<slug>/NN.mp4 + studio/src/gaya/plan.json."""
+    t_all = time.time()
+    M, pairs, plan, waktu = rencana_segmen(a.slug)
+    G, total, sents, times = M["gaya"], waktu["total"], waktu["sents"], waktu["times"]
+    pub = os.path.join(STUDIO, "public", "gaya", a.slug)
+    # QC tulisan adegan SEBELUM render panjang: tanpa render, beberapa detik
+    if any(seg["gaya"] == "kartun-3d" for seg, _ in pairs):
+        try:
+            lapor_teks(qc_teks(a.slug, pairs, M))
+        except (RuntimeError, ValueError, subprocess.TimeoutExpired) as e:
+            log(f"PERINGATAN cek-teks tidak jalan: {str(e)[-200:]}")
 
     def prog(line):
         if line.startswith(("frame", "siap", "[gagal]", "[pageerror]")):
@@ -749,9 +889,11 @@ def main():
     c = sp.add_parser("coba"); c.add_argument("id"); c.add_argument("spec", nargs="?"); c.add_argument("--snap"); c.add_argument("--durasi", type=float)
     c.add_argument("--proyek"); c.add_argument("--mulai", type=float, default=0.0); c.add_argument("--draf", action="store_true")
     g = sp.add_parser("bangun"); g.add_argument("slug")
+    k = sp.add_parser("cek-teks"); k.add_argument("slug", nargs="?"); k.add_argument("--proyek"); k.add_argument("--mulai", type=float, default=0.0)
+    k.add_argument("--durasi", type=float, default=0.0); k.add_argument("--langkah", type=float, default=0.5); k.add_argument("--json", action="store_true")
     a = ap.parse_args()
     {"list": cmd_list, "siapkan": cmd_siapkan, "bench": cmd_bench, "rekomendasi": cmd_rekomendasi, "proyek": cmd_proyek,
-     "coba": cmd_coba, "bangun": cmd_bangun}[a.cmd](a)
+     "coba": cmd_coba, "bangun": cmd_bangun, "cek-teks": cmd_cek_teks}[a.cmd](a)
 
 
 if __name__ == "__main__":

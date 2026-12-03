@@ -12,6 +12,8 @@ reditor gaya list                       # katalog + ms/frame terukur
 reditor gaya rekomendasi <slug>         # gaya per kalimat naskah, perlu kombinasi atau tidak, perkiraan waktu render
 reditor gaya coba urai-lapisan --snap 3.8
 reditor gaya proyek <slug> kartun-3d    # salin mesin adegan-kode untuk ditulis adegannya
+reditor gaya cek-teks <slug>            # QC tulisan adegan kartun-3d (tertutup/terpotong/kecil) tanpa render, beberapa detik
+reditor gaya cek-teks --proyek studio/projects/<slug>/kartun-3d   # sama, langsung pada folder adegan saat menulis shot
 reditor produksi <slug>                 # composition GayaKombinasi + kolom "gaya" -> render per segmen + rakit + mix + QC
 ```
 

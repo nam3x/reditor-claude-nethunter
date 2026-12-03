@@ -33,8 +33,15 @@ naskah** di tiap shot (selain tokoh), plus 1–2 barang sehari-hari. Tulisan di 
   tiang listrik; jalan = aspal bermarka, trotoar, deretan ruko berpapan nama).
 - Set otomatis: `dressing(scene, kalimatNaskah, { latar: true, nama, kegiatan })` memilih lokasi dari kata kunci
   (`KATA_LOKASI`) dan memasang properti yang tertata untuk bingkai 9:16 (tokoh di x −0,6..0,6, z 0..0,8). Geser bila
-  kamera/tokoh berbeda; periksa contact sheet bahwa tulisan **tidak tertutup kepala tokoh** dan tidak jatuh di luar bingkai.
-- Properti: `papanProyek({ kegiatan, lokasi, pelaksana, waktu })`, `rambu('helm'|'listrik'|'kerja'|'stop'|'aman', teks)`,
+  kamera/tokoh berbeda. Set bawaan lulus QC dengan dua tokoh di tengah: papan proyek & rambu dinaikkan di atas bahu
+  tokoh, papan menu di antara dua tokoh.
+- **QC otomatis** `reditor gaya cek-teks --proyek studio/projects/<slug>/kartun-3d` (beberapa detik, tanpa render; juga
+  jalan otomatis sebelum render di `reditor produksi` → `qc.json` kunci `teks_adegan_terbaca`). Tulisan dianggap terbaca
+  bila ≥ 90% permukaannya tampak (raycast dari kamera, termasuk tertutup kepala tokoh) dan tinggi huruf pesan utama
+  ≥ 22 px pada 1080×1920, selama ≥ 1 dtk (atau ½ durasi shot pendek). Tiap shot ≥ 2 tulisan terbaca; tulisan wajib yang
+  tampil tapi tidak pernah terbaca = gagal. Shot tanpa tulisan (mis. CTA): manifest `"qcTeks": {"kecualiShot": [7]}`.
+  Tulis/geser properti, jalankan cek-teks, ulangi sampai LULUS, **baru** render penuh.
+- Properti: `papanProyek({ kegiatan, lokasi, pelaksana, waktu, y0 })`, `rambu('helm'|'listrik'|'kerja'|'stop'|'aman', teks, { tinggi })`, `papanMenu(baris)`,
   `spanduk(teks)`, `warung({ nama, sub })`, `motor({ nomor })` (pelat hitam), `mobilBak({ pintu })`, `meja()`,
   `kursiPlastik()`, `galon()`, `bendera()` (panggil `.update(t)` agar berkibar), `rumah()`, `ruko(nama)`, `tiangListrik()`.
 - Pakaian tanpa mengubah bentuk tokoh: `kaosTulisan(st, 'K3 AMAN')` (sablon di dada), `batik(st)` (motif parang).

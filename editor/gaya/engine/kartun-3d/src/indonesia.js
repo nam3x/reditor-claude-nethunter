@@ -36,14 +36,21 @@ function fit(g, text, maxW, size, weight = 800) {
   return s + 2;
 }
 
+// ukuran huruf pesan utama (baris terbesar, px kanvas) di kanvas terakhir -> tinggi huruf di dunia untuk QC keterbacaan.
+// QC menilai pesan utama (mis. "SEDANG ADA PROYEK"), bukan baris rincian kecil di bawahnya.
+let _maxPx = 0;
+const catatPx = (s) => { _maxPx = Math.max(_maxPx, s); };
+
 // tekstur kanvas: draw(g, w, h) menggambar isi; mipmap + anisotropi supaya tulisan tajam saat miring/jauh
 function kanvas(w, h, draw, { transparan = false } = {}) {
+  _maxPx = 0;
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d');
   if (!transparan) { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); }
   g.textAlign = 'center'; g.textBaseline = 'middle';
   draw(g, w, h);
   const t = new THREE.CanvasTexture(c);
+  t.userData.hurufPx = _maxPx;
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true;
   t.minFilter = THREE.LinearMipmapLinearFilter;
   return t;
@@ -55,7 +62,7 @@ function tulisBaris(g, rows, x0, y0, w, h, warna = '#111111', pad = 0.06) {
   let y = y0;
   for (const [text, rel = 1, col, wt = 800] of rows) {
     const rh = h * rel / total;
-    const s = fit(g, text, w * (1 - 2 * pad), rh * 0.72, wt);
+    const s = fit(g, text, w * (1 - 2 * pad), rh * 0.72, wt); catatPx(s);
     g.font = `${wt} ${s}px ${FONT}, sans-serif`; g.fillStyle = col || warna;
     g.fillText(text, x0 + w / 2, y + rh / 2 + s * 0.04);
     y += rh;
@@ -67,16 +74,28 @@ function matTeks(tex, { emissive = 0.18 } = {}) {
   return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: emissive });
 }
 
+// Tandai mesh bertulisan untuk QC keterbacaan (main.js cekTeks): titik permukaan tulisan (lokal mesh), normal muka,
+// tinggi huruf kapital pesan utama di dunia (baris terbesar di kanvas). wajib:false = detail kecil (pelat) yang tidak
+// dihitung ke aturan "minimal 2 tulisan terbaca per shot". latar:true = tulisan latar belakang (ruko): dihitung bila
+// terbaca, tapi tidak dianggap masalah bila tertutup benda di depannya.
+function tandai(mesh, label, tex, w, h, { z = 0, cy = 0, wajib = true, latar = false, titik } = {}) {
+  const hurufM = tex.userData.hurufPx > 0 ? tex.userData.hurufPx / tex.image.height * h * 0.7 : h * 0.3;
+  const pts = titik || [];
+  if (!titik) for (const fy of [-0.35, 0, 0.35]) for (const fx of [-0.42, -0.21, 0, 0.21, 0.42]) pts.push([fx * w, cy + fy * h, z]);
+  mesh.userData.teks = { label, hurufM, titik: pts, normal: [0, 0, 1], wajib, latar };
+  return mesh;
+}
+
 function bayang(o) { o.traverse((c) => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } }); return o; }
 
 // papan datar bertekstur di atas dua tiang. tex = tekstur muka; lebar w, tinggi h (meter), tinggi bawah papan y0
-function papanTiang(tex, w, h, { y0 = 0.9, tiang = 0x7a5a3a, tebal = 0.04, warnaBelakang = 0xdedad2 } = {}) {
+function papanTiang(tex, w, h, { y0 = 0.9, tiang = 0x7a5a3a, tebal = 0.04, warnaBelakang = 0xdedad2, label = 'papan' } = {}) {
   const grp = new THREE.Group();
   const back = new THREE.MeshStandardMaterial({ color: warnaBelakang, roughness: 0.8 });
   const muka = matTeks(tex);
   // urutan material BoxGeometry: +x, -x, +y, -y, +z (muka), -z
   const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, tebal), [back, back, back, back, muka, back]);
-  b.position.y = y0 + h / 2; grp.add(b);
+  b.position.y = y0 + h / 2; grp.add(b); tandai(b, label, tex, w, h, { z: tebal / 2 + 0.002 });
   const tm = new THREE.MeshStandardMaterial({ color: tiang, roughness: 0.8 });
   for (const s of [-1, 1]) { const p = box(0.07, y0 + h + 0.05, 0.07, tm); p.position.set(s * (w / 2 - 0.12), (y0 + h + 0.05) / 2, -tebal / 2 - 0.035); grp.add(p); }
   return bayang(grp);
@@ -103,18 +122,18 @@ export function papanProyek({
       g.textAlign = 'left'; g.fillStyle = '#5a5f6a';
       g.font = `800 ${Math.round(rh * 0.34)}px ${FONT}, sans-serif`; g.fillText(k, W * 0.05, y + rh / 2);
       g.fillStyle = '#111111';
-      const s = fit(g, ': ' + v, W * 0.62, rh * 0.42); g.font = `800 ${s}px ${FONT}, sans-serif`; g.fillText(': ' + v, W * 0.33, y + rh / 2);
+      const s = fit(g, ': ' + v, W * 0.62, rh * 0.42); catatPx(Math.min(s, Math.round(rh * 0.34))); g.font = `800 ${s}px ${FONT}, sans-serif`; g.fillText(': ' + v, W * 0.33, y + rh / 2);
       if (i) { g.fillStyle = '#d6d9de'; g.fillRect(W * 0.04, y, W * 0.92, 3); }
     });
     g.textAlign = 'center';
     g.strokeStyle = '#1f4fa8'; g.lineWidth = 18; g.strokeRect(9, 9, W - 18, H - 18);
   });
-  return papanTiang(tex, w, h, { y0, tiang: 0x9aa3ad });
+  return papanTiang(tex, w, h, { y0, tiang: 0x9aa3ad, label: 'papan proyek: ' + judul });
 }
 
 // Rambu K3 berdiri (tiang besi + papan). jenis: 'helm' (wajib, biru bulat), 'listrik' (awas, segitiga kuning),
 // 'kerja' (hati-hati ada pekerjaan, kuning), 'stop' (dilarang masuk, merah), 'aman' (hijau, mis. TITIK KUMPUL)
-export function rambu(jenis = 'helm', teks) {
+export function rambu(jenis = 'helm', teks, { tinggi = 1.35 } = {}) {   // tinggi = pusat papan (m)
   const D = {
     helm: { teks: 'WAJIB PAKAI HELM', bg: '#1f5fbf', fg: '#ffffff' },
     listrik: { teks: 'AWAS BAHAYA LISTRIK', bg: css(PALET.kuning), fg: '#111111' },
@@ -151,8 +170,8 @@ export function rambu(jenis = 'helm', teks) {
   const muka = matTeks(tex);
   const back = new THREE.MeshStandardMaterial({ color: 0xc9ccd0, metalness: 0.6, roughness: 0.4 });
   const b = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.6, 0.015), [back, back, back, back, muka, back]);
-  b.position.y = 1.35; grp.add(b);
-  const p = cyl(0.022, 1.65, mats().pipe, 10); p.position.set(0, 0.825, -0.02); grp.add(p);
+  b.position.y = tinggi; grp.add(b); tandai(b, 'rambu: ' + label, tex, 0.48, 0.6, { z: 0.0095 });
+  const p = cyl(0.022, tinggi + 0.3, mats().pipe, 10); p.position.set(0, (tinggi + 0.3) / 2, -0.02); grp.add(p);
   const kaki = cyl(0.13, 0.05, new THREE.MeshStandardMaterial({ color: 0x2d2f36, roughness: 0.7 }), 20); kaki.position.y = 0.025; grp.add(kaki);
   return bayang(grp);
 }
@@ -171,7 +190,7 @@ export function spanduk(teks = 'UTAMAKAN KESELAMATAN KERJA', { w = 3.0, h = 0.6,
   for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.sin((pos.getX(i) / w) * Math.PI * 3) * 0.025);
   geo.computeVertexNormals();
   const kain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.15 }));
-  kain.position.y = y0 + h / 2; grp.add(kain);
+  kain.position.y = y0 + h / 2; grp.add(kain); tandai(kain, 'spanduk: ' + teks.replace('\n', ' '), tex, w, h, { z: 0.03 });
   const bambu = new THREE.MeshStandardMaterial({ color: 0xc8a458, roughness: 0.7 });
   for (const s of [-1, 1]) { const p = cyl(0.03, y0 + h + 0.3, bambu, 10); p.position.set(s * (w / 2 + 0.04), (y0 + h + 0.3) / 2, 0); grp.add(p); }
   return bayang(grp);
@@ -221,7 +240,7 @@ export function warung({ nama = 'WARUNG CETAKINDS', sub = 'KOPI • MIE • GORE
     tulisBaris(g, [[nama, 1.5, '#111111'], [sub, 0.8, '#b0261c']], 0, h * 0.04, w, h * 0.8);
   });
   const pn = new THREE.Mesh(new THREE.BoxGeometry(W + 0.1, 0.55, 0.05), [kayu, kayu, kayu, kayu, matTeks(texNama, { emissive: 0.25 }), kayu]);
-  pn.position.set(0, H + 0.45, D / 2 + 0.05); grp.add(pn);
+  pn.position.set(0, H + 0.45, D / 2 + 0.05); grp.add(pn); tandai(pn, 'warung: ' + nama, texNama, W + 0.1, 0.55, { z: 0.027 });
   // meja etalase depan + kaca + gorengan
   const meja = box(W - 0.1, 0.85, 0.45, kayu); meja.position.set(0, 0.425, D / 2 - 0.25); grp.add(meja);
   const kaca = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.32, 0.36), new THREE.MeshPhysicalMaterial({ color: 0xeaf6ff, roughness: 0.05, transmission: 0, transparent: true, opacity: 0.35, metalness: 0 }));
@@ -253,6 +272,16 @@ export function warung({ nama = 'WARUNG CETAKINDS', sub = 'KOPI • MIE • GORE
   const bk = box(1.8, 0.05, 0.3, kayu); bk.position.set(0, 0.45, D / 2 + 0.55); grp.add(bk);
   for (const x of [-0.8, 0.8]) for (const z of [-0.1, 0.1]) { const l = box(0.05, 0.45, 0.05, kayu); l.position.set(x, 0.225, D / 2 + 0.55 + z); grp.add(l); }
   return bayang(grp);
+}
+
+// papan menu berdiri (papan tulis hitam berkaki) khas warung
+export function papanMenu(baris = ['MENU HARI INI', 'KOPI HITAM 5RB', 'ES TEH 4RB', 'MIE REBUS 8RB']) {
+  const tex = kanvas(800, 1000, (g, W, H) => {
+    g.fillStyle = '#20262b'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#a8763e'; g.lineWidth = 36; g.strokeRect(18, 18, W - 36, H - 36);
+    tulisBaris(g, baris.map((t, i) => [t, i ? 1 : 1.2, i ? '#f4f1e6' : css(PALET.kuning)]), 40, 60, W - 80, H - 120, '#f4f1e6');
+  });
+  return papanTiang(tex, 0.62, 0.78, { y0: 0.55, tiang: 0x8a5a33, warnaBelakang: 0x8a5a33, label: 'menu: ' + baris[0] });
 }
 
 // ---------------------------------------------------------------- barang sehari-hari
@@ -308,7 +337,8 @@ function pelat(nomor) {
     g.strokeStyle = '#ffffff'; g.lineWidth = 8; g.strokeRect(10, 10, W - 20, H - 20);
     tulisBaris(g, [[nomor, 1, '#ffffff']], 0, 8, W, H - 16);
   });
-  return new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.062), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5 }));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.062), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5 }));
+  return tandai(m, 'pelat: ' + nomor, tex, 0.2, 0.062, { z: 0.002, wajib: false });
 }
 
 function roda(r = 0.22, lebar = 0.08) {
@@ -365,7 +395,7 @@ export function mobilBak({ warna = 0xf4f4f0, nomor = 'B 9876 CKD', pintu = 'CETA
   if (pintu) for (const s of [-1, 1]) {
     const tex = kanvas(800, 240, (g, W, H) => tulisBaris(g, [[pintu, 1, '#1f4fa8']], 0, 0, W, H), { transparan: true });
     const t = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.19), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2 }));
-    t.position.set(s * 0.756, 0.85, 1.0); t.rotation.y = s * Math.PI / 2; grp.add(t);
+    t.position.set(s * 0.756, 0.85, 1.0); t.rotation.y = s * Math.PI / 2; grp.add(t); tandai(t, 'mobil: ' + pintu, tex, 0.62, 0.19, { z: 0.002, wajib: false });
   }
   if (bawaan) {   // muatan: karung semen + pipa
     const kr = new THREE.MeshStandardMaterial({ color: 0xd9c9a3, roughness: 0.9 });
@@ -383,6 +413,9 @@ export function kaosTulisan(st, teks = 'CETAKINDS', { warna = '#ffffff', y = 0.0
   const geo = new THREE.CylinderGeometry(0.152, 0.152, tinggi, 24, 1, true, -busur / 2, busur);
   const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
   m.scale.set(1.12, 1, 0.76); m.position.y = y; m.renderOrder = 2;
+  const titik = [];
+  for (const fy of [-0.3, 0.3]) for (const a of [-0.45, -0.22, 0, 0.22, 0.45]) titik.push([Math.sin(a) * 0.153, fy * tinggi, Math.cos(a) * 0.153]);
+  tandai(m, 'kaos: ' + teks, tex, 0.152 * busur, tinggi, { titik });
   st.j.chest.add(m);
   return m;
 }
@@ -467,7 +500,7 @@ export function ruko(nama = 'TOKO BANGUNAN', { warna = 0xe9e4da, papan = '#1f4fa
   const rolling = box(w - 0.5, 2.2, 0.05, new THREE.MeshStandardMaterial({ color: 0xb8bec4, metalness: 0.5, roughness: 0.4 })); rolling.position.set(0, 1.1, 1.51); grp.add(rolling);
   const tex = kanvas(1400, 420, (g, W, H) => { g.fillStyle = papan; g.fillRect(0, 0, W, H); tulisBaris(g, nama.split('\n').map((t) => [t, 1, fg]), 0, 0, W, H); });
   const p = new THREE.Mesh(new THREE.BoxGeometry(w - 0.2, 0.66, 0.06), [null, null, null, null, matTeks(tex, { emissive: 0.25 }), null].map((m) => m || new THREE.MeshStandardMaterial({ color: 0x333333 })));
-  p.position.set(0, 2.65, 1.55); grp.add(p);
+  p.position.set(0, 2.65, 1.55); grp.add(p); tandai(p, 'ruko: ' + nama.replace('\n', ' '), tex, w - 0.2, 0.66, { z: 0.032, latar: true });
   const jn = box(w - 0.8, 0.8, 0.05, new THREE.MeshStandardMaterial({ color: 0x2c3e50, roughness: 0.2 })); jn.position.set(0, 3.5, 1.51); grp.add(jn);
   return bayang(grp);
 }
@@ -486,7 +519,7 @@ export function lokasi(scene, jenis = 'proyek', opt = {}) {
     for (let x = -14; x < 14; x += 0.8) { const k = box(0.4, 0.16, 0.12, (Math.round(x / 0.4) % 2) ? kerb : kerbP); k.position.set(x, 0.08, -4.32); scene.add(k); }
     const nama = opt.ruko || ['APOTEK\nSEHAT', 'TOKO\nBANGUNAN', 'BENGKEL\nMOTOR', 'WARTEG\nBAHARI'];
     const warna = ['#1d9a52', '#1f4fa8', '#d8262b', '#f08a24'];
-    nama.forEach((n, i) => { const r = ruko(n, { papan: warna[i % 4] }); r.position.set((i - (nama.length - 1) / 2) * 2.4, 0, -7.5); scene.add(r); });
+    nama.forEach((n, i) => { const r = ruko(n, { papan: warna[i % 4] }); r.position.set((i - (nama.length - 1) / 2) * 2.4 + 0.2, 0, -7.5); scene.add(r); });
     const tl = tiangListrik(); tl.position.set(-1.8, 0, -4.6); scene.add(tl);
   } else {   // kampung
     langit(scene); tanahDatar(scene, 0xc2ab86);
@@ -526,19 +559,18 @@ export function dressing(scene, lokasiAtauTeks, { nama, kegiatan, latar = false 
   const pasang = (o, x, z, ry = 0, sk = 1) => { o.position.set(x, 0, z); o.rotation.y = ry; o.scale.setScalar(sk); scene.add(o); return o; };
   const out = [];
   if (lok === 'proyek') {
-    out.push(pasang(papanProyek(kegiatan ? { kegiatan } : {}), 1.15, -1.1, -0.5, 0.62));
-    out.push(pasang(rambu('helm'), -1.12, -0.5, 0.3));
-    out.push(pasang(rambu('kerja'), -1.4, -2.6, 0.3));
-    out.push(pasang(spanduk('UTAMAKAN KESELAMATAN KERJA', { w: 2.6, h: 0.5, y0: 1.95 }), 0.2, -3.6));
+    out.push(pasang(papanProyek({ ...(kegiatan ? { kegiatan } : {}), y0: 1.75 }), 0.05, -2.4, 0, 0.85));   // di atas kepala tokoh
+    out.push(pasang(rambu('helm', null, { tinggi: 1.65 }), -1.0, -1.6, 0.35, 1.4));   // papan di atas bahu tokoh
   } else if (lok === 'warung') {
     out.push(pasang(warung(nama ? { nama } : {}), 0.1, -2.5));
     out.push(pasang(meja(), -1.15, -0.55, 0.5, 0.9));
+    out.push(pasang(papanMenu(), 0.05, -1.6, 0, 1.2));   // di antara dua tokoh
     out.push(pasang(motor(), 1.3, -0.7, -0.8));
     out.push(pasang(bendera(), -1.55, -3.6));
   } else if (lok === 'jalan') {
     out.push(pasang(motor({ warna: 0x1f5fbf, nomor: 'D 4521 CKD' }), -1.15, -1.7, Math.PI / 2 + 0.5));
-    out.push(pasang(mobilBak(), 1.9, -3.2, -Math.PI / 2, 0.9));
-    out.push(pasang(rambu('kerja', 'HATI-HATI DI JALAN'), 1.05, -0.4, -0.3));
+    out.push(pasang(mobilBak(), 1.0, -3.6, -Math.PI / 2, 0.9));
+    out.push(pasang(rambu('kerja', 'HATI-HATI DI JALAN', { tinggi: 1.65 }), 1.0, -1.6, -0.35, 1.4));
   }
   return out;
 }
