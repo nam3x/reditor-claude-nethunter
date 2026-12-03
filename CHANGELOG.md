@@ -4,6 +4,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
 ## [Belum dirilis]
 ### Ditambahkan
+- `/diskusi [n] <topik>` di duet: Groq (penantang, cari web) dan Claude (editor channel) berdiskusi bergantian,
+  pengguna boleh menyela; penutup + ide terpilih ke `naskah/diskusi/`, pelajaran ke `kantor/pelajaran-duet.md`.
 - `reditor duet`: briefing Claude selalu jalan sebelum riset Groq (baca data channel + gaya + arahan Kepala Divisi,
   tulis brief riset); cadangan: data channel mentah bila kuota Claude habis. Brief tersimpan di file riset.
 - Jalur cadangan `reditor cadangan` (folder `cadangan/`): chat terminal Groq GPT-OSS 120B saat kuota Claude habis,

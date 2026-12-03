@@ -37,6 +37,10 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
      izin/AskUserQuestion: tulis pilihan bernomor (dibalas lewat `/claude ...`). Hasil Claude di `naskah/riset/<slug>.claude.md`.
      Prompt berawalan "MODE BRIEFING duet reditor" = tulis brief riset saja (baca data channel/gaya/arahan, tanpa web,
      tanpa ubah file, tanpa naskah), format label tebal yang diminta. Briefing gagal/kuota → Groq dapat data channel mentah.
+     `/diskusi [n] <topik>`: Groq (penantang, cari web) ↔ Claude bergantian n ronde. Prompt berawalan "MODE DISKUSI duet reditor"
+     = kamu editor channel: timbang dengan data channel + `kantor/pelajaran-duet.md`, tunjuk klaim lemah, maks 120 kata,
+     hanya baca file; "— PENUTUP" = tulis label tebal yang diminta (butir **Pelajaran:** masuk ke `kantor/pelajaran-duet.md`).
+     Hasil di `naskah/diskusi/` = belum diverifikasi.
      Claude tidak memanggil Groq sendiri.
 - `naskah/brief-produksi.md` adalah bahan: fakta di dalamnya dicek ulang ke sumber sebelum tampil di video.
 - `kantor/` = Python stdlib: `multi_tui.py` (terminal `reditor multi`), `webui.py` (pantau & kendali `reditor kantor`, port 5173,

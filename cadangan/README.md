@@ -73,6 +73,7 @@ alatnya tampil. Bila kuota Claude habis, Groq otomatis melanjutkan sebagai draf 
 |---|---|
 | `/claude <teks>` | langsung ke Claude tanpa riset (mis. menjawab pilihan bernomor Claude, "lanjutkan") |
 | `/groq <teks>` | tanya Groq saja |
+| `/diskusi [n] <topik>` | Groq & Claude berdiskusi n ronde (bawaan 3), lihat bagian "Diskusi" |
 | `/langsung on\|off` | matikan/nyalakan jeda |
 | `/agen <kunci>` | ganti agen (`-` = umum) |
 | `/baru` | sesi Claude baru |
@@ -82,3 +83,20 @@ alatnya tampil. Bila kuota Claude habis, Groq otomatis melanjutkan sebagai draf 
 - `--mode` = permission mode Claude (bawaan `auto`, sama dengan WebUI Studio). Render/ubah banyak file lebih aman lewat
   `reditor riset kirim <slug>` (Claude interaktif).
 - Hasil: riset `naskah/riset/<slug>.md`, prompt `.prompt.txt`, jawaban Claude `.claude.md`.
+
+## Diskusi Groq × Claude (`/diskusi` di dalam duet)
+```
+/diskusi kenapa harga kertas naik        # 3 ronde
+/diskusi 5 ide konten kemasan UMKM       # 5 ronde (maks 8)
+```
+- **Groq = pemburu tren & penantang**: cari data web terbaru, usul ide berani, menyanggah; tiap klaim wajib ber-URL.
+- **Claude = editor channel**: menimbang dengan data channel (hanya baca file), menunjuk klaim lemah/sudut jenuh,
+  menajamkan sudut. Tiap giliran ±120 kata.
+- Di tiap jeda: **Enter** lanjut, **ketik** untuk menyela (masuk ke obrolan sebagai suara Anda), **/stop** tutup.
+- Penutup Claude: kesimpulan, 1–3 ide terpilih, yang perlu dicek, pelajaran → lalu bisa langsung kirim nomor ide ke Claude
+  (agen Ide/Niche/Naskah). Kuota habis di tengah → diskusi berhenti, penutup ditulis Groq berlabel [CADANGAN].
+- Hasil lengkap: `naskah/diskusi/<slug>.md` (belum diverifikasi).
+- **"Saling belajar"**: model tidak benar-benar belajar; butir *Pelajaran* dari penutup Claude ditambahkan ke
+  `kantor/pelajaran-duet.md` (dipangkas otomatis ±6000 karakter, boleh Anda sunting) dan dibaca ulang di diskusi,
+  briefing, dan riset berikutnya.
+- Biaya: n ronde = n panggilan Claude + 1 penutup.

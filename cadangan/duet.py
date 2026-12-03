@@ -11,6 +11,7 @@ Tiap pesan Anda:
   4. Kuota Claude habis -> Groq melanjutkan sebagai draf, berlabel [CADANGAN GROQ] -> naskah/cadangan/
 
 Perintah di dalam duet:
+  /diskusi [n] <topik>  Groq & Claude berdiskusi n ronde (bawaan 3), Anda boleh menyela; lihat diskusi.py
   /claude <teks>    langsung ke Claude tanpa riset Groq (mis. "lanjutkan", jawab pilihan bernomor Claude)
   /groq <teks>      tanya Groq saja (tanpa riset web, tanpa Claude)
   /langsung on|off  matikan/nyalakan jeda sebelum kirim ke Claude
@@ -31,6 +32,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import groq_cadangan as gc  # noqa: E402
+import diskusi as dk  # noqa: E402
 import groq_riset as gr  # noqa: E402
 
 c = gc._c
@@ -52,6 +54,8 @@ BANTUAN = """Cara pakai duet:
                      cocok untuk: "ide video soal harga kertas", "naskah 60 dtk kenapa tinta mahal"
   /claude <teks>     ngobrol LANGSUNG dengan Claude (tanpa riset), mis. diskusi ide channel, jawab pilihan bernomor
   /groq <teks>       ngobrol dengan Groq saja
+  /diskusi [n] <topik>  Groq (penantang, cari web) dan Claude (editor channel) berdiskusi n ronde (bawaan 3);
+                     Enter=lanjut, ketik=menyela, /stop. Hasil naskah/diskusi/, pelajaran ke kantor/pelajaran-duet.md
   /langsung on|off   tanpa/dengan jeda sebelum kirim ke Claude
   /agen <kunci>      kepala ide niche naskah editor vfx sfx   ( - = umum )
   /baru              sesi Claude baru          /keluar   selesai"""
@@ -143,7 +147,7 @@ topik di bawah. Tugasmu HANYA menulis brief riset untuk Groq, berdasarkan data c
 jangan tulis naskah, jangan bertanya balik (tulis asumsi di brief bila perlu).
 
 Baca seperlunya (lewati yang tidak ada): kantor/yt-channel-brief.md, referensi/active-style.json dan profil yang ditunjuknya,
-referensi/cetakinds-base-style.md. Arahan Kepala Divisi aktif:
+referensi/cetakinds-base-style.md, kantor/pelajaran-duet.md (pelajaran diskusi sebelumnya). Arahan Kepala Divisi aktif:
 {arahan}
 
 Topik/perintah pengguna: {perintah}
@@ -158,7 +162,7 @@ Tulis brief maksimal 220 kata, pakai label tebal persis ini (tanpa judul #):
 **Hindari:** sudut jenuh, klaim yang sering keliru, larangan dari arahan
 Jawab HANYA brief-nya."""
 KONTEKS_FILE = [("kantor/yt-channel-brief.md", 3500), ("referensi/active-style.json", 1500),
-                ("referensi/cetakinds-base-style.md", 1500)]
+                ("referensi/cetakinds-base-style.md", 1500), ("kantor/pelajaran-duet.md", 2000)]
 
 
 def arahan_kepala():
@@ -301,7 +305,7 @@ def main(argv=None):
     if not os.path.exists(CLAUDE_BIN):
         print(c(33, "Perintah `claude` tidak ditemukan: duet hanya bisa riset (Groq) + cadangan."))
     print(c(90, f"[DUET] briefing Claude → Groq {st['model']} → Claude ({st['mode']}) · jeda {'mati' if st['langsung'] else 'nyala'} · "
-                "/claude /groq /langsung /agen /baru /keluar"))
+                "/diskusi /claude /groq /langsung /agen /baru /keluar · help"))
     while True:
         try:
             masuk = input(c(96, "\nKamu > ")).strip()
@@ -332,6 +336,8 @@ def main(argv=None):
         elif cmd == "/claude":
             if arg:
                 kirim_claude(kunci, st, arg)
+        elif cmd == "/diskusi":
+            dk.diskusi(kunci, st, arg, jalankan_claude, kirim_claude)
         elif cmd == "/groq":
             if arg:
                 print(c(92, "Groq > "), end="", flush=True)

@@ -246,3 +246,65 @@ def test_brief_masuk_ke_groq_dan_file(tmp_path, monkeypatch):
     md = open(r["md"]).read()
     assert "## Brief riset (Claude)" in md and "### Judul nakal" in md and "\n## Judul nakal" not in md
     assert gr.bagian(r["konten"], "Ringkasan")  # struktur jawaban Groq tetap terbaca
+
+
+# --- /diskusi ----------------------------------------------------------------
+import diskusi as dk  # noqa: E402
+
+PENUTUP = """**Kesimpulan:** Sudut pulp kuat.
+**Ide terpilih:**
+1. Kenapa kertas mahal — rantai pulp
+**Perlu dicek:** angka 12%
+**Pelajaran:**
+- Sudut rantai pasok menang
+- Groq pakai angka tanpa URL"""
+
+
+def test_ambil_label():
+    assert dk.ambil_label(PENUTUP, "Perlu dicek") == "angka 12%"
+    assert dk.ambil_label(PENUTUP, "Ide terpilih").startswith("1. Kenapa")
+
+
+def test_pelajaran_ditambah_dan_dipangkas(tmp_path, monkeypatch):
+    monkeypatch.setattr(dk, "PELAJARAN", str(tmp_path / "p.md"))
+    assert dk.simpan_pelajaran("kertas", PENUTUP) == 2
+    assert dk.simpan_pelajaran("tinta", PENUTUP.replace("rantai pasok", "harga tinta")) == 2
+    isi = (tmp_path / "p.md").read_text()
+    assert isi.count("# Pelajaran bersama") == 1 and "· kertas" in isi and "· tinta" in isi
+    monkeypatch.setattr(dk, "PELAJARAN_MAKS", 120)
+    dk.simpan_pelajaran("baru", PENUTUP)
+    isi = (tmp_path / "p.md").read_text()
+    assert "· baru" in isi and "· kertas" not in isi and isi.startswith("# Pelajaran bersama")
+    assert dk.simpan_pelajaran("kosong", "**Pelajaran:** tidak ada butir") == 0
+
+
+def _siapkan_diskusi(tmp_path, monkeypatch, masukan):
+    monkeypatch.setattr(dk, "DISKUSI_DIR", str(tmp_path / "d"))
+    monkeypatch.setattr(dk, "PELAJARAN", str(tmp_path / "p.md"))
+    monkeypatch.setattr(dk.gr, "groq_web", lambda *a, **k: ("Ide: rantai pulp [sumber: https://x.id/a]", [], {}, True))
+    jawaban = iter(masukan)
+    monkeypatch.setattr("builtins.input", lambda *_: next(jawaban))
+
+
+def test_diskusi_lengkap(tmp_path, monkeypatch):
+    _siapkan_diskusi(tmp_path, monkeypatch, ["Fokus ke UMKM", ""])
+    panggilan = []
+
+    def claude(prompt, mode, ekstra, label, tampil):
+        panggilan.append(prompt)
+        return ("ok", PENUTUP) if "PENUTUP" in prompt else ("ok", "Angka 12% perlu sumber resmi.")
+    dk.diskusi("k", {"model": "m", "effort": "low", "agen": None}, "2 harga kertas", claude, lambda *a: None)
+    assert len(panggilan) == 3 and "--allowedTools" in dk.ALAT_BACA
+    assert "PENGGUNA: Fokus ke UMKM" in panggilan[1]  # selaan pengguna sampai ke Claude
+    md = (tmp_path / "d" / "harga-kertas.md").read_text()
+    assert md.count("## Groq") == 2 and "## Pengguna" in md and "## Penutup (Claude)" in md
+    assert "· harga kertas" in (tmp_path / "p.md").read_text()
+
+
+def test_diskusi_kuota_penutup_groq(tmp_path, monkeypatch):
+    _siapkan_diskusi(tmp_path, monkeypatch, [])
+    dk.diskusi("k", {"model": "m", "effort": "low", "agen": None}, "harga kertas",
+               lambda *a: ("kuota", "usage limit reached"), lambda *a: None)
+    md = (tmp_path / "d" / "harga-kertas.md").read_text()
+    assert "## Penutup (CADANGAN Groq)" in md
+    assert not (tmp_path / "p.md").exists()  # pelajaran hanya dari penutup Claude
