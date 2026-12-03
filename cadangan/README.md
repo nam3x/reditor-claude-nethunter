@@ -1,6 +1,10 @@
-# cadangan/ — jalur cadangan Groq (GPT-OSS 120B)
+# cadangan/ — Groq (GPT-OSS 120B): cadangan + periset
 
-Dipakai **hanya saat kuota Claude habis**. Terpisah total dari jalur Claude: tidak mengubah WebUI/Studio
+Dua alat, kunci API sama:
+- `reditor cadangan` — chat saat kuota Claude habis (di bawah).
+- `reditor riset` — Groq riset web dan menulis prompt, Claude yang mengeksekusi (bagian "Periset untuk Claude").
+
+`reditor cadangan` dipakai **hanya saat kuota Claude habis**. Terpisah total dari jalur Claude: tidak mengubah WebUI/Studio
 (`claude -p`), `reditor multi`, maupun laporan kantor. Hanya Python standar, tanpa `pip install`.
 
 ## Pasang kunci (sekali)
@@ -32,3 +36,22 @@ Di dalam chat: `/reset`, `/simpan`, `/model <id>`, `/effort low|medium|high`, `/
 - Klaim faktual ditandai `[perlu cek sumber]`; wajib dicek ulang (oleh Claude atau manual) sebelum tampil di video.
 - Aturan tim tetap: setelah naskah VO selesai, berhenti dan tunggu VO.
 - Saat Claude kembali tersedia, lanjutkan dari file di `naskah/cadangan/`.
+
+## Periset untuk Claude (`reditor riset`)
+Groq memakai **browser search** bawaannya (berjalan di server Groq, tanpa kunci tambahan) untuk riset web, lalu menulis
+prompt. Riset web jadi tidak memakan kuota Claude.
+
+```bash
+reditor riset "ide video soal harga kertas naik" --agen ide
+#  -> naskah/riset/ide-video-soal-harga-kertas-naik.md        temuan + URL sumber (BELUM DIVERIFIKASI)
+#  -> naskah/riset/ide-video-soal-harga-kertas-naik.prompt.txt prompt untuk Claude
+# baca dulu file .md-nya, lalu:
+reditor riset kirim ide-video-soal-harga-kertas-naik           # buka Claude Code dengan prompt itu
+reditor riset kirim ide-video-soal-harga-kertas-naik --cetak   # cetak saja, untuk ditempel ke WebUI Studio
+reditor riset daftar
+```
+
+- Claude tetap **membuka URL sumber dan mencocokkan** tiap fakta sebelum dipakai (aturan Sumber Fakta), tapi tidak riset dari nol.
+- Prompt Groq hanya arahan/usulan; kemauan Anda, Aturan Keras skill, dan arahan Kepala Divisi tetap menang.
+- `--effort low` (bawaan) disarankan Groq untuk browser search; naikkan ke `medium` bila hasil tipis.
+- Ada jeda baca dari Anda di antara Groq dan Claude (sengaja tidak otomatis penuh) supaya salah riset tidak langsung jadi naskah.
