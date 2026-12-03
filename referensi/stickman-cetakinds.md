@@ -25,6 +25,22 @@ Font teks layar: Inter 800/600 (digambar Remotion, bukan di adegan 3D).
 - `site(scene, { dark, crane })`: langit gradien biru siang, tanah pasir, bayangan lembut; `dark` untuk momen tegang.
 - Bloom tipis (≈0,35), DOF hanya di close-up, kamera `cam/place` bergerak pelan dan sinematik.
 
+## Detail Indonesia (wajib, `indonesia.js`)
+Tiap lokasi harus terasa Indonesia dan bisa dipahami tanpa narasi: **minimal 2 detail bertulisan yang nyambung dengan
+naskah** di tiap shot (selain tokoh), plus 1–2 barang sehari-hari. Tulisan di dunia adegan boleh menyebut Cetakinds
+(disetujui pengguna 2026-12-03), mis. "CV CETAKINDS" di papan proyek atau "WARUNG CETAKINDS"; ini bukan watermark.
+- Latar: `lokasi(scene, 'proyek'|'kampung'|'jalan')` (proyek = `site()`; kampung = rumah bergenteng, pohon pisang,
+  tiang listrik; jalan = aspal bermarka, trotoar, deretan ruko berpapan nama).
+- Set otomatis: `dressing(scene, kalimatNaskah, { latar: true, nama, kegiatan })` memilih lokasi dari kata kunci
+  (`KATA_LOKASI`) dan memasang properti yang tertata untuk bingkai 9:16 (tokoh di x −0,6..0,6, z 0..0,8). Geser bila
+  kamera/tokoh berbeda; periksa contact sheet bahwa tulisan **tidak tertutup kepala tokoh** dan tidak jatuh di luar bingkai.
+- Properti: `papanProyek({ kegiatan, lokasi, pelaksana, waktu })`, `rambu('helm'|'listrik'|'kerja'|'stop'|'aman', teks)`,
+  `spanduk(teks)`, `warung({ nama, sub })`, `motor({ nomor })` (pelat hitam), `mobilBak({ pintu })`, `meja()`,
+  `kursiPlastik()`, `galon()`, `bendera()` (panggil `.update(t)` agar berkibar), `rumah()`, `ruko(nama)`, `tiangListrik()`.
+- Pakaian tanpa mengubah bentuk tokoh: `kaosTulisan(st, 'K3 AMAN')` (sablon di dada), `batik(st)` (motif parang).
+- Isi tulisan ikut naskah: istilah dari kalimat VO (mis. "WAJIB PAKAI HELM" saat membahas helm). Huruf kapital pendek
+  (≤ 4 kata per baris) supaya terbaca di HP; font Inter Tight 800 dimuat `fontPapan()` sebelum render.
+
 ## Bahasa gerak
 1. Tunjukkan kesalahan → momen celaka dengan **slow-mo** (≈0,6×) → kilat putih singkat → **"ulang" versi aman**.
 2. Tanda versi aman: `ring(scene, 0x3ddc84)` cincin hijau; versi salah: merah `#FF4A3A`.

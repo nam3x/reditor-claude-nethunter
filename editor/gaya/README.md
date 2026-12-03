@@ -27,7 +27,7 @@ reditor produksi <slug>                 # composition GayaKombinasi + kolom "gay
 | `urai-lapisan` | 2,5D | sisipan | three.js | isi/komponen gadget (model HP sudah ada) |
 | `voxel` | 3D | sisipan* | three.js | proses membangun/menyusun dengan satu payoff |
 | `low-poly` | 3D | sisipan* | three.js | kisah nyata sedih/aneh: hewan, sejarah, legenda |
-| `kartun-3d` | 3D | pembawa* | three.js (renderAt) | **stickman Cetakinds 3D** (gaya baku, `referensi/stickman-cetakinds.md`): "bagaimana kalau" fisik, K3, benturan, pecah, tembus |
+| `kartun-3d` | 3D | pembawa* | three.js (renderAt) | **stickman Cetakinds 3D** (gaya baku, `referensi/stickman-cetakinds.md`): "bagaimana kalau" fisik, K3, benturan, pecah, tembus. Detail Indonesia (papan proyek, rambu K3, warung, motor berpelat, ruko) di `engine/kartun-3d/src/indonesia.js` |
 | `kartun-cerah` | 2D | pembawa* | kanvas (renderFrame) | explainer bertokoh, "kok bisa" sehari-hari |
 | `remotion-kit` | 2D | — | Remotion | seluruh video gaya Cetakinds yang sudah ada (tidak dicampur) |
 

@@ -7,6 +7,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import * as SH from './shots.js';
+import { fontPapan } from './indonesia.js';
 const { SHOTS, CAPTIONS, FADES } = SH;
 
 // HD: ukuran mengikuti viewport (renderer reditor = 1080x1920); pratinjau manual tetap 720x1280
@@ -165,7 +166,7 @@ window.renderAt = (tVO) => {
 
 // interactive preview: ?t=12.3 for a still, otherwise realtime playback
 const qs = new URLSearchParams(location.search);
-window.ready = document.fonts.ready.then(() => true);
+window.ready = Promise.all([document.fonts.ready, fontPapan()]).then(() => true);   // font papan (tulisan di adegan) wajib siap sebelum adegan dibangun
 if (qs.has('t')) window.ready.then(() => window.renderAt(parseFloat(qs.get('t'))));
 else if (!qs.has('render')) {
   const audio = new Audio('./audio.m4a');

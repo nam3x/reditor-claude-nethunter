@@ -6,6 +6,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 ### Dihapus
 - Jalur Groq (`cadangan/`, `reditor cadangan|riset|duet`): semua agen dikerjakan Claude Code.
 ### Ditambahkan
+- kartun-3d: modul detail Indonesia `indonesia.js` (papan nama proyek, rambu K3, spanduk, warung bernama, motor & mobil
+  bak berpelat, meja + kursi plastik, galon, bendera merah putih, rumah kampung, ruko, tiang listrik, kaos bertulisan,
+  batik) + latar `lokasi()` (proyek/kampung/jalan) dan `dressing()` yang memilih set dari kata kunci naskah.
+  Aturan: minimal 2 detail bertulisan yang nyambung dengan naskah per shot (`referensi/stickman-cetakinds.md`).
 - CI GitHub Actions: ruff, pytest, typecheck studio, ShellCheck.
 - Tes unit (`tests/`): penyelarasan naskah, deteksi beat, validasi URL, uji asap sintaks & JSON.
 - `requirements.txt`, `requirements-dev.txt`, `pyproject.toml` (konfigurasi ruff/pytest), Dependabot.
