@@ -45,6 +45,16 @@ KUOTA = ("usage limit", "limit reached", "rate limit", "rate_limit", "quota", "c
          "overloaded", "5-hour limit", "weekly limit", "limit will reset")
 
 
+BANTUAN = """Cara pakai duet:
+  <perintah biasa>   Groq riset web + susun prompt -> Anda pilih [1] kirim ke Claude ...
+                     cocok untuk: "ide video soal harga kertas", "naskah 60 dtk kenapa tinta mahal"
+  /claude <teks>     ngobrol LANGSUNG dengan Claude (tanpa riset), mis. diskusi ide channel, jawab pilihan bernomor
+  /groq <teks>       ngobrol dengan Groq saja
+  /langsung on|off   tanpa/dengan jeda sebelum kirim ke Claude
+  /agen <kunci>      kepala ide niche naskah editor vfx sfx   ( - = umum )
+  /baru              sesi Claude baru          /keluar   selesai"""
+
+
 def kena_kuota(teks):
     t = (teks or "").lower()
     return any(k in t for k in KUOTA)
@@ -238,8 +248,11 @@ def main(argv=None):
             continue
         cmd, _, arg = masuk.partition(" ")
         arg = arg.strip()
-        if cmd in ("/keluar", "/exit"):
+        if cmd in ("/keluar", "/exit", "keluar", "exit"):
             break
+        if cmd.lower() in ("help", "/help", "bantuan", "/bantuan", "?"):
+            print(BANTUAN)
+            continue
         if cmd == "/baru":
             tulis_sesi("")
             print(c(90, "Sesi Claude baru dimulai pada pesan berikutnya."))
@@ -261,7 +274,7 @@ def main(argv=None):
                 gc.tanya(kunci, [{"role": "system", "content": gc.system_prompt(st["agen"])},
                                  {"role": "user", "content": arg}], st["model"], "medium")
         elif cmd.startswith("/"):
-            print(c(90, "Perintah: /claude /groq /langsung on|off /agen <kunci> /baru /keluar"))
+            print(BANTUAN)
         else:
             putaran(kunci, st, masuk)
 
