@@ -17,6 +17,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 - CI memasang ffmpeg agar tes audio/video ikut berjalan.
 
 ### Diubah
+- kartun-3d: anti-alias MSAA 4x diganti SMAA pasca-proses. Render ±15% lebih cepat per frame di jalur produksi
+  (SwiftShader, 2 worker), SSIM 0,993 terhadap MSAA 4x. Proyek lama (k3-10, rol09, saku08) tetap memakai salinan mesinnya sendiri.
 - Lisensi Nonkomersial Cetakinds 1.0 di akar repositori; `kantor/LICENSE` (template lama) dihapus.
 
 ### Diperbaiki

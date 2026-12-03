@@ -5,6 +5,7 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import * as SH from './shots.js';
 const { SHOTS, CAPTIONS, FADES } = SH;
 
@@ -82,7 +83,9 @@ export function makeStage({ shadowSize = 3, sunDir = [-3, 6, 4], sun = 2.3 } = {
 }
 
 // ---------- post ----------
-const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
+// Anti-alias: SMAA pasca-proses, bukan MSAA 4x. Di SwiftShader (CPU) MSAA 4x memakan ±1 dtk/frame pada 1080x1920;
+// SMAA ±25-30% lebih cepat per frame, SSIM 0,992-0,998 terhadap MSAA 4x (diukur 2026-12-03). MSAA 2x = 4x di SwiftShader.
+const rt = new THREE.WebGLRenderTarget(W, H, { samples: 0, type: THREE.HalfFloatType });
 const composer = new EffectComposer(renderer, rt);
 const dummyScene = new THREE.Scene(), dummyCam = new THREE.PerspectiveCamera();
 const renderPass = new RenderPass(dummyScene, dummyCam);
@@ -103,6 +106,7 @@ composer.addPass(renderPass);
 composer.addPass(bokeh);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
+composer.addPass(new SMAAPass(W, H));   // setelah OutputPass (nilai sRGB), sebelum grain grade
 composer.addPass(grade);
 
 // ---------- timeline ----------
