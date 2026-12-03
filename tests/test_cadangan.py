@@ -112,3 +112,48 @@ def test_riset_ujung_ke_ujung_tanpa_jaringan(tmp_path, monkeypatch, capsys):
     assert "Agen Ide: buat 5 ide" in (tmp_path / "kertas.prompt.txt").read_text()
     gr.main(["kirim", "kertas", "--cetak"])
     assert "naskah/riset/kertas.md" not in capsys.readouterr().err
+
+
+# --- reditor duet ----------------------------------------------------------
+import stat  # noqa: E402
+
+import duet  # noqa: E402
+
+
+def test_deteksi_kuota():
+    assert duet.kena_kuota("Claude AI usage limit reached|1764750000")
+    assert duet.kena_kuota("5-hour limit reached ∙ resets 3pm")
+    assert not duet.kena_kuota("Naskah selesai, tunggu VO.")
+
+
+def _claude_palsu(tmp_path, monkeypatch, baris, kode=0):
+    f = tmp_path / "claude"
+    isi = "\n".join(baris)
+    f.write_text(f"#!/bin/sh\ncat <<'JSON'\n{isi}\nJSON\nexit {kode}\n")
+    f.chmod(f.stat().st_mode | stat.S_IEXEC)
+    monkeypatch.setattr(duet, "CLAUDE_BIN", str(f))
+    monkeypatch.setattr(duet, "SESSION_FILE", str(tmp_path / "sesi"))
+
+
+def test_claude_ok_dan_sesi_tersimpan(tmp_path, monkeypatch):
+    _claude_palsu(tmp_path, monkeypatch, [
+        '{"type":"system","subtype":"init","session_id":"s-123"}',
+        '{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":"naskah/riset/x.md"}}]}}',
+        '{"type":"assistant","message":{"content":[{"type":"text","text":"Naskah selesai."}]}}',
+        '{"type":"result","subtype":"success","is_error":false,"duration_ms":4000,"result":"Naskah selesai.","session_id":"s-123"}',
+    ])
+    assert duet.jalankan_claude("tes", "auto") == ("ok", "Naskah selesai.")
+    assert duet.baca_sesi() == "s-123"
+
+
+def test_claude_kuota_habis(tmp_path, monkeypatch):
+    _claude_palsu(tmp_path, monkeypatch, [
+        '{"type":"result","subtype":"success","is_error":true,"result":"Claude AI usage limit reached|1764750000"}',
+    ], kode=1)
+    status, _ = duet.jalankan_claude("tes", "auto")
+    assert status == "kuota"
+
+
+def test_claude_tidak_terpasang(tmp_path, monkeypatch):
+    monkeypatch.setattr(duet, "CLAUDE_BIN", str(tmp_path / "tidak-ada"))
+    assert duet.jalankan_claude("tes", "auto")[0] == "gagal"
