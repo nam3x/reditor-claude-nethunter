@@ -103,25 +103,69 @@ def bungkus_prompt(prompt_groq, rel_riset, agen):
     )
 
 
-def panggil_groq(kunci, perintah, agen, model, effort):
+# Urutan percobaan: (1) wajib cari web, (2) model boleh memilih, (3) tanpa alat. GPT-OSS di Groq kadang gagal
+# memformat panggilan browser_search ("Parsing failed") atau tidak mau mencari untuk pesan obrolan
+# ("Tool choice is required ..."): dua galat 400 itu diulang dengan langkah berikutnya, bukan dihentikan.
+PERCOBAAN = [
+    {"tools": [{"type": "browser_search"}], "tool_choice": "required"},
+    {"tools": [{"type": "browser_search"}], "tool_choice": "auto"},
+    {"tools": [{"type": "browser_search"}], "tool_choice": "auto"},
+    {},
+]
+GALAT_ULANG = ("parsing failed", "failed_generation", "did not call a tool", "tool choice is required",
+               "tool_use_failed", "output_parse_failed")
+
+
+def _pesan_galat(e):
+    try:
+        isi = e.read().decode("utf-8", "ignore")
+    except Exception:
+        isi = ""
+    try:
+        err = json.loads(isi).get("error", {})
+        return f"{err.get('message', '')} {err.get('code', '')}".strip(), isi
+    except ValueError:
+        return isi[:300], isi
+
+
+def panggil_groq(kunci, perintah, agen, model, effort, catat=print):
     konteks = f"\nAgen tim yang akan mengerjakan: {gc.AGEN[agen]}." if agen else ""
-    body = {
+    dasar = {
         "model": model,
         "messages": [{"role": "system", "content": INSTRUKSI + konteks},
                      {"role": "user", "content": perintah}],
-        "tools": [{"type": "browser_search"}],
-        "tool_choice": "required",
         "reasoning_effort": effort,
         "max_completion_tokens": 8192,
         "stream": False,
     }
-    try:
-        with urllib.request.urlopen(gc._request(kunci, "/chat/completions", body), timeout=300) as r:  # noqa: S310
-            data = json.load(r)
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
-        raise SystemExit(gc._c(31, f"[riset] {gc._galat(e)}")) from None
-    msg = (data.get("choices") or [{}])[0].get("message") or {}
-    return msg.get("content") or "", msg.get("executed_tools") or [], data.get("usage") or {}
+    pesan_akhir = ""
+    for i, variasi in enumerate(PERCOBAAN):
+        body = dict(dasar, **variasi)
+        if not variasi:  # tanpa web: jangan pura-pura punya sumber
+            body["messages"] = [dict(body["messages"][0], content=body["messages"][0]["content"]
+                                     + "\nCATATAN: pencarian web gagal kali ini. Tulis semua klaim faktual di 'Belum pasti'."),
+                                body["messages"][1]]
+        try:
+            with urllib.request.urlopen(gc._request(kunci, "/chat/completions", body), timeout=300) as r:  # noqa: S310
+                data = json.load(r)
+        except urllib.error.HTTPError as e:
+            pesan, _ = _pesan_galat(e)
+            pesan_akhir = f"HTTP {e.code} {pesan}"
+            if e.code == 400 and any(k in pesan.lower() for k in GALAT_ULANG) and i < len(PERCOBAAN) - 1:
+                langkah = "tanpa pencarian web" if not PERCOBAAN[i + 1] else "mencoba lagi"
+                catat(gc._c(33, f"[riset] Groq: {pesan.split('.')[0]} — {langkah}…"))
+                continue
+            raise SystemExit(gc._c(31, f"[riset] {pesan_akhir}")) from None
+        except (urllib.error.URLError, TimeoutError) as e:
+            raise SystemExit(gc._c(31, f"[riset] {gc._galat(e)}")) from None
+        msg = (data.get("choices") or [{}])[0].get("message") or {}
+        konten = msg.get("content") or ""
+        if konten.strip():
+            if not variasi:
+                konten = "> ⚠ Pencarian web gagal: semua klaim di bawah BELUM BERSUMBER.\n\n" + konten
+            return konten, msg.get("executed_tools") or [], data.get("usage") or {}
+        pesan_akhir = "jawaban kosong"
+    raise SystemExit(gc._c(31, f"[riset] Groq gagal setelah {len(PERCOBAAN)} percobaan: {pesan_akhir}"))
 
 
 def buat_riset(kunci, perintah, agen=None, model=gc.MODEL, effort="low", slug=None, paksa=False):

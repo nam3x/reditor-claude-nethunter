@@ -1,3 +1,4 @@
+import json
 import os
 import sys
 
@@ -157,3 +158,58 @@ def test_claude_kuota_habis(tmp_path, monkeypatch):
 def test_claude_tidak_terpasang(tmp_path, monkeypatch):
     monkeypatch.setattr(duet, "CLAUDE_BIN", str(tmp_path / "tidak-ada"))
     assert duet.jalankan_claude("tes", "auto")[0] == "gagal"
+
+
+# --- ketahanan galat Groq --------------------------------------------------
+import io  # noqa: E402
+import urllib.error  # noqa: E402
+
+
+class _Resp(io.BytesIO):
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _galat400(pesan):
+    body = json.dumps({"error": {"message": pesan, "code": "tool_use_failed"}}).encode()
+    return urllib.error.HTTPError("u", 400, "Bad Request", {}, io.BytesIO(body))
+
+
+def _urlopen_berurutan(monkeypatch, hasil):
+    dikirim = []
+
+    def palsu(req, timeout=None):
+        dikirim.append(json.loads(req.data))
+        h = hasil.pop(0)
+        if isinstance(h, Exception):
+            raise h
+        return _Resp(json.dumps(h).encode())
+    monkeypatch.setattr(gr.urllib.request, "urlopen", palsu)
+    return dikirim
+
+
+OK = {"choices": [{"message": {"content": CONTOH, "executed_tools": []}}]}
+
+
+def test_parsing_failed_diulang_lalu_berhasil(monkeypatch):
+    dikirim = _urlopen_berurutan(monkeypatch, [
+        _galat400("Parsing failed. The model generated output that could not be parsed."),
+        _galat400("Tool choice is required, but model did not call a tool"), OK])
+    konten, _, _ = gr.panggil_groq("k", "help", None, "m", "low", catat=lambda *_: None)
+    assert "Harga kertas" in konten
+    assert [d.get("tool_choice") for d in dikirim] == ["required", "auto", "auto"]
+
+
+def test_semua_gagal_jatuh_ke_tanpa_web(monkeypatch):
+    dikirim = _urlopen_berurutan(monkeypatch, [_galat400("Parsing failed.") for _ in range(3)] + [OK])
+    konten, _, _ = gr.panggil_groq("k", "x", None, "m", "low", catat=lambda *_: None)
+    assert "tools" not in dikirim[-1] and "BELUM BERSUMBER" in konten
+
+
+def test_galat_lain_langsung_berhenti(monkeypatch):
+    _urlopen_berurutan(monkeypatch, [urllib.error.HTTPError("u", 401, "x", {}, io.BytesIO(b'{"error":{"message":"Invalid API Key"}}'))])
+    with pytest.raises(SystemExit):
+        gr.panggil_groq("k", "x", None, "m", "low", catat=lambda *_: None)
