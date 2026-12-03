@@ -122,3 +122,22 @@ Pembagian kerja: **Claude** menulis (naskah, kode Remotion, adegan baru, perbaik
 - Render/produksi jalan di latar; log di `.reditor-work/op/`, cek dengan `/op cek log ...`.
 - Minta yang butuh berpikir (naskah, kode, adegan baru) → Groq menjawab "Ini tugas Claude: /claude ...".
 - Tetap bisa dipakai saat kuota Claude habis.
+
+## Hemat kuota Claude & meteran pemakaian
+Duet sengaja dibuat hemat:
+- **Briefing** jalan di konteks kosong (tidak memuat riwayat sesi utama yang makin panjang) dengan **model ringan**
+  (`--claude-ringan`, bawaan `haiku`; kalau tidak tersedia otomatis pakai model bawaan). Brief tersimpan di file riset,
+  jadi Claude eksekutor tetap tahu isinya.
+- **Diskusi** memakai sesi Claude sendiri per topik + model ringan, jadi tidak membebani sesi utama.
+- **Eksekusi** (pekerjaan sungguhan) memakai sesi utama + model bawaan, supaya kualitas tetap.
+- `/op` dan `/groq` tidak memakai kuota Claude sama sekali.
+
+Meteran:
+```
+/pemakaian                 # di duet: ringkasan sesi ini + saran hemat (juga tampil otomatis saat /keluar)
+reditor pemakaian --hari 7 # rekap seminggu
+```
+Isinya per jenis (briefing, eksekusi, diskusi, penutup, riset, op, chat): jumlah panggilan, token masuk/cache/keluar,
+durasi, porsi token Claude, dan saran, misalnya "sesi utama sudah besar, ketik /baru" atau "diskusi 2 ronde cukup".
+Model ringan bisa diganti: `reditor duet --claude-ringan sonnet`, atau `--claude-ringan ''` untuk selalu model bawaan
+(juga lewat env `REDITOR_CLAUDE_RINGAN`).

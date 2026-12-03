@@ -113,8 +113,8 @@ def _galat(e):
     return f"koneksi gagal: {getattr(e, 'reason', e)}"
 
 
-def parse_sse(baris_iter):
-    """Hasilkan potongan teks dari stream SSE chat completions."""
+def parse_sse(baris_iter, usage=None):
+    """Hasilkan potongan teks dari stream SSE chat completions. usage (dict) diisi bila server melaporkannya."""
     for raw in baris_iter:
         ln = raw.decode("utf-8", "ignore").strip() if isinstance(raw, bytes) else raw.strip()
         if not ln.startswith("data:"):
@@ -123,22 +123,26 @@ def parse_sse(baris_iter):
         if data == "[DONE]":
             return
         try:
-            choices = json.loads(data).get("choices") or [{}]
+            obj = json.loads(data)
         except json.JSONDecodeError:
             continue
+        u = obj.get("usage") or (obj.get("x_groq") or {}).get("usage")
+        if usage is not None and u:
+            usage.update(u)
+        choices = obj.get("choices") or [{}]
         teks = (choices[0].get("delta") or {}).get("content")
         if teks:
             yield teks
 
 
-def tanya(kunci, pesan, model, effort, tampil=True):
+def tanya(kunci, pesan, model, effort, tampil=True, jenis="chat"):
     body = {"model": model, "messages": pesan, "stream": True, "max_completion_tokens": 8192}
     if "gpt-oss" in model:
         body["reasoning_effort"] = effort
-    jawab = []
+    jawab, usage, mulai = [], {}, time.time()
     try:
         with urllib.request.urlopen(_request(kunci, "/chat/completions", body), timeout=180) as r:  # noqa: S310
-            for t in parse_sse(r):
+            for t in parse_sse(r, usage):
                 jawab.append(t)
                 if tampil:
                     print(t, end="", flush=True)
@@ -147,6 +151,11 @@ def tanya(kunci, pesan, model, effort, tampil=True):
         return None
     if tampil:
         print()
+    try:
+        import pemakaian as pm
+        pm.catat(pm.dari_groq(jenis, usage, time.time() - mulai))
+    except ImportError:
+        pass
     return "".join(jawab)
 
 

@@ -25,6 +25,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import groq_cadangan as gc  # noqa: E402
+import pemakaian as pm  # noqa: E402
 
 RISET_DIR = os.path.join(gc.ROOT, "naskah", "riset")  # naskah/* sudah di-.gitignore
 URL_RE = re.compile(r"https?://[^\s<>\"'\)\]】|,]+")
@@ -128,12 +129,12 @@ def _pesan_galat(e):
         return isi[:300], isi
 
 
-def groq_web(kunci, pesan, model, effort, catat=print, wajib=True, catatan_tanpa_web=""):
+def groq_web(kunci, pesan, model, effort, catat=print, wajib=True, catatan_tanpa_web="", jenis="riset"):
     """Panggil Groq dengan browser_search + fallback berurutan. Kembalikan (konten, alat, usage, pakai_web)."""
     dasar = {"model": model, "messages": pesan, "reasoning_effort": effort, "max_completion_tokens": 8192,
              "stream": False}
     urutan = PERCOBAAN if wajib else PERCOBAAN[1:]
-    pesan_akhir = ""
+    pesan_akhir, mulai = "", time.time()
     for i, variasi in enumerate(urutan):
         body = dict(dasar, **variasi)
         if not variasi and catatan_tanpa_web:  # tanpa web: jangan pura-pura punya sumber
@@ -154,6 +155,7 @@ def groq_web(kunci, pesan, model, effort, catat=print, wajib=True, catatan_tanpa
         msg = (data.get("choices") or [{}])[0].get("message") or {}
         konten = CITE_RE.sub("", msg.get("content") or "").strip()
         if konten:
+            pm.catat(pm.dari_groq(jenis, data.get("usage"), time.time() - mulai))
             return konten, msg.get("executed_tools") or [], data.get("usage") or {}, bool(variasi)
         pesan_akhir = "jawaban kosong"
     raise SystemExit(gc._c(31, f"[groq] gagal setelah {len(urutan)} percobaan: {pesan_akhir}"))

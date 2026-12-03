@@ -6,6 +6,13 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cadangan"))
 import groq_cadangan as g  # noqa: E402
+import pemakaian as pm  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _meter_sementara(tmp_path, monkeypatch):
+    """Jangan menulis ke .reditor-work/pemakaian.jsonl yang asli selama tes."""
+    monkeypatch.setattr(pm, "METER", pm.Meter(str(tmp_path / "pemakaian.jsonl")))
 
 
 def test_parse_sse_gabung_potongan():
@@ -290,7 +297,7 @@ def test_diskusi_lengkap(tmp_path, monkeypatch):
     _siapkan_diskusi(tmp_path, monkeypatch, ["Fokus ke UMKM", ""])
     panggilan = []
 
-    def claude(prompt, mode, ekstra, label, tampil):
+    def claude(prompt, mode, ekstra, label, tampil, **k):
         panggilan.append(prompt)
         return ("ok", PENUTUP) if "PENUTUP" in prompt else ("ok", "Angka 12% perlu sumber resmi.")
     dk.diskusi("k", {"model": "m", "effort": "low", "agen": None}, "2 harga kertas", claude, lambda *a: None)
@@ -304,7 +311,7 @@ def test_diskusi_lengkap(tmp_path, monkeypatch):
 def test_diskusi_kuota_penutup_groq(tmp_path, monkeypatch):
     _siapkan_diskusi(tmp_path, monkeypatch, [])
     dk.diskusi("k", {"model": "m", "effort": "low", "agen": None}, "harga kertas",
-               lambda *a: ("kuota", "usage limit reached"), lambda *a: None)
+               lambda *a, **k: ("kuota", "usage limit reached"), lambda *a: None)
     md = (tmp_path / "d" / "harga-kertas.md").read_text()
     assert "## Penutup (CADANGAN Groq)" in md
     assert not (tmp_path / "p.md").exists()  # pelajaran hanya dari penutup Claude
@@ -387,3 +394,53 @@ def test_aksi_pengubah_butuh_konfirmasi(tmp_path, monkeypatch):
     op, _ = _op(tmp_path, monkeypatch, ["n"])
     monkeypatch.setattr(og.subprocess, "run", lambda *a, **k: pytest.fail("tidak boleh jalan tanpa y"))
     assert "DITOLAK" in op.jalankan_reditor(["stick", "build", "hp128"])
+
+
+
+# --- pemakaian & hemat -----------------------------------------------------
+def test_meter_claude_dan_groq(tmp_path):
+    m = pm.Meter(str(tmp_path / "p.jsonl"))
+    m.catat(pm.dari_claude("briefing", {"duration_ms": 3000, "usage": {"input_tokens": 1200, "cache_read_input_tokens": 300,
+                                                                      "output_tokens": 200}}, "ok"))
+    m.catat(pm.dari_claude("eksekusi", {"duration_ms": 9000, "usage": {"input_tokens": 70000, "output_tokens": 900},
+                                        "total_cost_usd": 0.21}, "ok"))
+    m.catat(pm.dari_groq("riset", {"prompt_tokens": 900, "completion_tokens": 400}, 2.0))
+    r = m.ringkasan()
+    assert "claude/eksekusi" in r and "groq/riset" in r and "Claude 2× · Groq 1×" in r and "$0.210" in r
+    assert "/baru" in r  # sesi utama besar -> saran
+    assert len((tmp_path / "p.jsonl").read_text().splitlines()) == 3
+
+
+def test_briefing_pakai_sesi_baru_dan_model_ringan(tmp_path, monkeypatch):
+    log = tmp_path / "argv"
+    f = tmp_path / "claude"
+    f.write_text(f'#!/bin/sh\necho "$@" > {log}\n'
+                 'echo \'{"type":"result","subtype":"success","is_error":false,"result":"**Tujuan:** x",'
+                 '"usage":{"input_tokens":500,"output_tokens":50}}\'\n')
+    f.chmod(0o755)
+    monkeypatch.setattr(duet, "CLAUDE_BIN", str(f))
+    monkeypatch.setattr(duet, "SESSION_FILE", str(tmp_path / "sesi"))
+    duet.tulis_sesi("sesi-utama-besar")
+    brief, asal = duet.briefing({"agen": None, "ringan": "haiku"}, "kertas")
+    argv = log.read_text()
+    assert asal == "Claude" and "--model haiku" in argv and "--resume" not in argv
+    assert duet.baca_sesi() == "sesi-utama-besar"  # sesi utama tidak tersentuh
+    assert pm.METER.sesi[-1]["jenis"] == "briefing" and pm.METER.sesi[-1]["masuk"] == 500
+
+
+def test_model_ringan_gagal_diulang_model_bawaan(tmp_path, monkeypatch):
+    f = tmp_path / "claude"
+    f.write_text('#!/bin/sh\ncase "$*" in *--model*) echo "invalid model" >&2; exit 1;; esac\n'
+                 'echo \'{"type":"result","subtype":"success","is_error":false,"result":"ok"}\'\n')
+    f.chmod(0o755)
+    monkeypatch.setattr(duet, "CLAUDE_BIN", str(f))
+    monkeypatch.setattr(duet, "SESSION_FILE", str(tmp_path / "sesi"))
+    assert duet.jalankan_claude("x", "default", sesi="baru", model="haiku") == ("ok", "ok")
+
+
+def test_usage_dari_stream_groq():
+    u = {}
+    baris = [b'data: {"choices":[{"delta":{"content":"hai"}}]}',
+             b'data: {"choices":[{"delta":{}}],"x_groq":{"usage":{"prompt_tokens":10,"completion_tokens":3}}}',
+             b"data: [DONE]"]
+    assert "".join(g.parse_sse(baris, u)) == "hai" and u["completion_tokens"] == 3

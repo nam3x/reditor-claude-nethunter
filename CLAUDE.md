@@ -35,6 +35,9 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
   3. `reditor duet`: satu terminal, **briefing Claude (selalu)** → Groq riset sesuai brief → jeda pengguna → Claude (`claude -p`, sesi `.reditor-work/duet_session`);
      kuota Claude habis → Groq lanjut sebagai draf berlabel [CADANGAN GROQ]. Di mode ini pengguna tidak bisa menjawab prompt
      izin/AskUserQuestion: tulis pilihan bernomor (dibalas lewat `/claude ...`). Hasil Claude di `naskah/riset/<slug>.claude.md`.
+     Hemat kuota: briefing jalan di konteks kosong (tanpa `--resume` sesi utama) dengan model ringan (`--claude-ringan`, bawaan
+     haiku; gagal → model bawaan); diskusi memakai sesi sendiri per topik (`.reditor-work/diskusi_sesi/`); eksekusi memakai sesi
+     utama + model bawaan. Pemakaian tiap panggilan dicatat ke `.reditor-work/pemakaian.jsonl` (`/pemakaian`, `reditor pemakaian`).
      Prompt berawalan "MODE BRIEFING duet reditor" = tulis brief riset saja (baca data channel/gaya/arahan, tanpa web,
      tanpa ubah file, tanpa naskah), format label tebal yang diminta. Briefing gagal/kuota → Groq dapat data channel mentah.
      `/diskusi [n] <topik>`: Groq (penantang, cari web) ↔ Claude bergantian n ronde. Prompt berawalan "MODE DISKUSI duet reditor"

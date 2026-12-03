@@ -110,7 +110,8 @@ def giliran_groq(kunci, st, topik, riwayat):
     print(c(92, "\nGroq ›"), end=" ", flush=True)
     konten, _, _, web = gr.groq_web(kunci, [{"role": "system", "content": sistem}, {"role": "user", "content": isi}],
                                     st["model"], st["effort"], wajib=False,
-                                    catatan_tanpa_web="Pencarian web gagal: tandai semua klaim faktual [belum pasti].")
+                                    catatan_tanpa_web="Pencarian web gagal: tandai semua klaim faktual [belum pasti].",
+                                    jenis="diskusi")
     print(konten + ("" if web else c(33, "\n  (tanpa pencarian web)")))
     return konten
 
@@ -132,6 +133,8 @@ def diskusi(kunci, st, argumen, jalankan_claude, kirim_claude):
         path = os.path.join(DISKUSI_DIR, f"{slug}-{time.strftime('%H%M%S')}.md")
     print(c(90, f"[DISKUSI] {ronde} ronde · Groq (penantang) ↔ Claude (editor) · Enter=lanjut, ketik=menyela, /stop"))
 
+    # sesi Claude khusus diskusi ini: tidak membebani sesi duet utama, dan ronde berikutnya tidak mengulang konteks
+    sesi_file = os.path.join(gc.ROOT, ".reditor-work", "diskusi_sesi", f"{os.path.basename(path)[:-3]}.sesi")
     riwayat, kuota = [], False
     for r in range(1, ronde + 1):
         print(c(90, f"\n— ronde {r}/{ronde} —"))
@@ -142,7 +145,8 @@ def diskusi(kunci, st, argumen, jalankan_claude, kirim_claude):
             break
         tulis_file(path, topik, riwayat)
         prompt = CLAUDE_GILIRAN.format(topik=topik, riwayat=teks_riwayat(riwayat, terakhir=2))
-        status, teks = jalankan_claude(prompt, "default", ALAT_BACA, "Claude ›", True)
+        status, teks = jalankan_claude(prompt, "default", ALAT_BACA, "Claude ›", True, jenis="diskusi",
+                                       sesi=sesi_file, model=st.get("ringan"))
         if status == "kuota":
             kuota = True
             print(c(33, "[DISKUSI] Kuota Claude habis — diskusi dihentikan, penutup oleh Groq."))
@@ -164,7 +168,8 @@ def diskusi(kunci, st, argumen, jalankan_claude, kirim_claude):
     penutup, oleh = None, "Claude"
     if not kuota:
         prompt = CLAUDE_PENUTUP.format(topik=topik, riwayat=teks_riwayat(riwayat, terakhir=3))
-        status, teks = jalankan_claude(prompt, "default", ALAT_BACA, "\n▸ Claude menulis penutup…", False)
+        status, teks = jalankan_claude(prompt, "default", ALAT_BACA, "\n▸ Claude menulis penutup…", False,
+                                       jenis="penutup", sesi=sesi_file, model=st.get("ringan"))
         if status == "ok":
             penutup = teks
         else:

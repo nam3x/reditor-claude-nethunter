@@ -30,6 +30,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import groq_cadangan as gc  # noqa: E402
 import groq_riset as gr  # noqa: E402
+import pemakaian as pm  # noqa: E402
 
 c = gc._c
 ROOT = gc.ROOT
@@ -270,8 +271,11 @@ class Operator:
                 "reasoning_effort": "low", "max_completion_tokens": 4096}
         for coba in range(2):
             try:
+                mulai = time.time()
                 with urllib.request.urlopen(gc._request(self.kunci, "/chat/completions", body), timeout=120) as r:  # noqa: S310
-                    return (json.load(r).get("choices") or [{}])[0].get("message") or {}
+                    data = json.load(r)
+                pm.catat(pm.dari_groq("op", data.get("usage"), time.time() - mulai))
+                return (data.get("choices") or [{}])[0].get("message") or {}
             except urllib.error.HTTPError as e:
                 galat, _ = gr._pesan_galat(e)
                 if e.code == 400 and any(k in galat.lower() for k in gr.GALAT_ULANG) and coba == 0:

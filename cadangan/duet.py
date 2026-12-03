@@ -36,6 +36,7 @@ import groq_cadangan as gc  # noqa: E402
 import diskusi as dk  # noqa: E402
 import groq_riset as gr  # noqa: E402
 import operator_groq as og  # noqa: E402
+import pemakaian as pm  # noqa: E402
 
 c = gc._c
 CLAUDE_BIN = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
@@ -62,7 +63,8 @@ BANTUAN = """Cara pakai duet:
                      Enter=lanjut, ketik=menyela, /stop. Hasil naskah/diskusi/, pelajaran ke kantor/pelajaran-duet.md
   /langsung on|off   tanpa/dengan jeda sebelum kirim ke Claude
   /agen <kunci>      kepala ide niche naskah editor vfx sfx   ( - = umum )
-  /baru              sesi Claude baru          /keluar   selesai"""
+  /pemakaian         ringkasan pemakaian Claude & Groq sesi ini (+ saran hemat); rekap: reditor pemakaian
+  /baru              sesi Claude baru          /keluar   selesai (ringkasan pemakaian tampil otomatis)"""
 
 
 def kena_kuota(teks):
@@ -78,27 +80,48 @@ def ringkas_tool(name, inp):
     return name
 
 
-def baca_sesi():
+def baca_sesi(path=None):
     try:
-        with open(SESSION_FILE, encoding="utf-8") as f:
+        with open(path or SESSION_FILE, encoding="utf-8") as f:
             return f.read().strip() or None
     except OSError:
         return None
 
 
-def tulis_sesi(sid):
-    os.makedirs(os.path.dirname(SESSION_FILE), exist_ok=True)
-    with open(SESSION_FILE, "w", encoding="utf-8") as f:
+def tulis_sesi(sid, path=None):
+    path = path or SESSION_FILE
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
         f.write(sid or "")
 
 
-def jalankan_claude(prompt, mode, ekstra=(), label="▸ Claude bekerja…", tampil_teks=True):
-    """Jalankan claude -p (stream-json), tampilkan progres. Kembalikan (status, teks) status: ok|kuota|gagal."""
+MODEL_RINGAN = os.environ.get("REDITOR_CLAUDE_RINGAN", "haiku")  # briefing & diskusi; "" = model bawaan
+
+
+def jalankan_claude(prompt, mode, ekstra=(), label="▸ Claude bekerja…", tampil_teks=True, jenis="eksekusi",
+                    sesi=None, model=None):
+    """Jalankan claude -p (stream-json). Kembalikan (status, teks), status ok|kuota|gagal.
+
+    sesi: None = sesi duet utama (berlanjut); "baru" = konteks kosong, tidak disimpan (murah);
+          path file = sesi terpisah (mis. satu diskusi). model: alias Claude Code (haiku/sonnet/opus) atau None.
+    Model ringan gagal (mis. tidak tersedia) -> diulang sekali dengan model bawaan.
+    """
+    hasil_ = _jalankan_claude(prompt, mode, ekstra, label, tampil_teks, jenis, sesi, model)
+    if hasil_[0] == "gagal" and model and "dihentikan" not in hasil_[1]:
+        print(c(33, f"  model '{model}' gagal, diulang dengan model bawaan…"))
+        hasil_ = _jalankan_claude(prompt, mode, ekstra, label, tampil_teks, jenis, sesi, None)
+    return hasil_
+
+
+def _jalankan_claude(prompt, mode, ekstra, label, tampil_teks, jenis, sesi, model):
     if not os.path.exists(CLAUDE_BIN):
         return "gagal", "perintah `claude` tidak ditemukan (pasang Claude Code dulu)"
     argv = [CLAUDE_BIN, "-p", prompt, "--output-format", "stream-json", "--verbose",
             "--permission-mode", mode, "--append-system-prompt", CLAUDE_SYS, *ekstra]
-    sid = baca_sesi()
+    if model:
+        argv += ["--model", model]
+    file_sesi = None if sesi == "baru" else (sesi or SESSION_FILE)
+    sid = baca_sesi(file_sesi) if file_sesi else None
     if sid:
         argv += ["--resume", sid]
     teks, hasil, galat = [], None, False
@@ -115,8 +138,8 @@ def jalankan_claude(prompt, mode, ekstra=(), label="▸ Claude bekerja…", tamp
             except ValueError:
                 continue
             t = m.get("type")
-            if m.get("session_id") and t in ("system", "result"):
-                tulis_sesi(m["session_id"])
+            if file_sesi and m.get("session_id") and t in ("system", "result"):
+                tulis_sesi(m["session_id"], file_sesi)
             if t == "assistant":
                 for blok in (m.get("message") or {}).get("content") or []:
                     if blok.get("type") == "text" and blok.get("text", "").strip():
@@ -136,11 +159,15 @@ def jalankan_claude(prompt, mode, ekstra=(), label="▸ Claude bekerja…", tamp
     kode = proc.wait()
     pesan = ((hasil or {}).get("result") or "") + "\n" + err
     if kena_kuota(pesan) and (galat or kode != 0 or hasil is None):
+        pm.catat(pm.dari_claude(jenis, hasil, "kuota"))
         return "kuota", pesan.strip()
     if hasil is None or galat or kode != 0:
+        pm.catat(pm.dari_claude(jenis, hasil, "gagal"))
         return "gagal", (pesan.strip() or f"claude keluar dengan kode {kode}")[-800:]
-    dur = (hasil.get("duration_ms") or 0) / 1000
-    print(c(90, f"  ✓ Claude selesai {dur:.0f} dtk"))
+    e = pm.dari_claude(jenis, hasil, "ok")
+    pm.catat(e)
+    token = f" · {e['masuk'] + e['cache']:,} masuk / {e['keluar']:,} keluar" if e["masuk"] or e["keluar"] else ""
+    print(c(90, f"  ✓ Claude selesai {e['dtk']:.0f} dtk{token}"))
     return "ok", (hasil.get("result") or "").strip() or "\n\n".join(teks)
 
 
@@ -195,7 +222,7 @@ def briefing(st, perintah):
     """Claude menulis brief riset (selalu jalan). Kembalikan (brief, asal). Gagal/kuota -> data channel mentah."""
     prompt = BRIEF_PROMPT.format(arahan=arahan_kepala(), perintah=perintah, agen=gc.AGEN.get(st["agen"], "belum ditentukan"))
     status, teks = jalankan_claude(prompt, "default", BRIEF_ALAT, "▸ Briefing: Claude menyusun brief riset untuk Groq…",
-                                   tampil_teks=False)
+                                   tampil_teks=False, jenis="briefing", sesi="baru", model=st.get("ringan"))
     if status == "ok" and teks.strip():
         print(c(96, "\nBrief dari Claude:") + f"\n{teks.strip()}")
         return teks.strip(), "Claude"
@@ -301,16 +328,19 @@ def main(argv=None):
     ap.add_argument("--model", default=gc.MODEL)
     ap.add_argument("--effort", choices=["low", "medium", "high"], default="low", help="effort riset Groq")
     ap.add_argument("--baru", action="store_true", help="mulai sesi Claude baru")
+    ap.add_argument("--claude-ringan", default=MODEL_RINGAN, metavar="MODEL",
+                    help="model Claude untuk briefing & diskusi (bawaan haiku; '' = model bawaan). Eksekusi tetap model bawaan")
     a = ap.parse_args(argv)
 
     kunci = gc.baca_kunci()
     if a.baru:
         tulis_sesi("")
-    st = {"agen": a.agen, "langsung": a.langsung, "mode": a.mode, "model": a.model, "effort": a.effort}
+    st = {"agen": a.agen, "langsung": a.langsung, "mode": a.mode, "model": a.model, "effort": a.effort,
+          "ringan": a.claude_ringan or None}
     if not os.path.exists(CLAUDE_BIN):
         print(c(33, "Perintah `claude` tidak ditemukan: duet hanya bisa riset (Groq) + cadangan."))
     print(c(90, f"[DUET] briefing Claude → Groq {st['model']} → Claude ({st['mode']}) · jeda {'mati' if st['langsung'] else 'nyala'} · "
-                "/op /diskusi /claude /groq /langsung /agen /baru /keluar · help"))
+                "/op /diskusi /claude /groq /pemakaian /baru /keluar · help"))
     while True:
         try:
             masuk = input(c(96, "\nKamu > ")).strip()
@@ -323,6 +353,9 @@ def main(argv=None):
         arg = arg.strip()
         if cmd in ("/keluar", "/exit", "keluar", "exit"):
             break
+        if cmd in ("/pemakaian", "/hemat"):
+            print(pm.METER.ringkasan())
+            continue
         if cmd.lower() in ("help", "/help", "bantuan", "/bantuan", "?"):
             print(BANTUAN)
             continue
@@ -360,6 +393,8 @@ def main(argv=None):
             print(BANTUAN)
         else:
             putaran(kunci, st, masuk)
+    if pm.METER.sesi:
+        print(pm.METER.ringkasan())
 
 
 if __name__ == "__main__":
