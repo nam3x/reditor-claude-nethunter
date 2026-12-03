@@ -26,7 +26,9 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
 - **Kepala Divisi** (`kepala`) memegang kemauan pengguna: menerjemahkannya jadi arahan (`reditor lapor kepala ... --arahan ...`), membagi tugas, dan memeriksa tiap serah terima. Tiap agen membaca `reditor lapor --lihat-arahan` sebelum mulai.
 - Selesai tiap agen: `reditor lapor <kepala|ide|niche|naskah|editor|vfx|sfx> "ringkasan" --status jalan|selesai|gagal`
   (tersimpan di `kantor/laporan.json`, tampil di WebUI `reditor kantor`).
-- **Claude Code mengerjakan semua agen** (riset, naskah, produksi). Tidak ada integrasi model lain.
+- **Claude Code mengerjakan semua agen** (riset, naskah, produksi). Satu-satunya model lain: jalur **cadangan** Groq
+  (`reditor cadangan`, folder `cadangan/`) yang dipakai pengguna sendiri saat kuota Claude habis. Jangan menyambungkannya ke
+  WebUI/Studio, `reditor multi`, atau alur agen Claude. Hasilnya ada di `naskah/cadangan/`: anggap draf, cek ulang semua fakta.
 - `naskah/brief-produksi.md` adalah bahan: fakta di dalamnya dicek ulang ke sumber sebelum tampil di video.
 - `kantor/` = Python stdlib: `multi_tui.py` (terminal `reditor multi`), `webui.py` (pantau & kendali `reditor kantor`, port 5173,
   token di `.reditor-work/webui.token`), `yt_reference_learner.py`, `youtube_channel.py`.
