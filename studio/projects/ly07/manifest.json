@@ -1,0 +1,407 @@
+{
+  "slug": "ly07",
+  "judulKerja": "Kok Layar HP Ngadat Kena Gerimis, Tapi Bisa Dipencet Pakai Sosis?",
+  "vo": "VO/ly07.mp3",
+  "naskah": "naskah/ly07.txt",
+  "voProcessing": {
+    "auto": true,
+    "tempoMin": 2.6,
+    "tempoMaks": 1.35
+  },
+  "sources": [
+    {
+      "short": "The Register",
+      "year": "2010",
+      "full": "Rik Myslewski, \"Frosty fanbois navigate iPhone with sausage\", The Register, 12 Feb 2010",
+      "url": "https://www.theregister.com/2010/02/12/korean_sausage_stylus",
+      "claim": "Musim dingin 2010, pengguna iPhone di Korea Selatan memakai sosis (Max, CJ) sebagai stylus; penjualan naik 39% (mengutip laporan Korea)",
+      "scenes": [
+        "korea",
+        "penjualan"
+      ]
+    },
+    {
+      "short": "TED-Ed",
+      "year": "2022",
+      "full": "Charles Wallace & Sajan Saini, \"Why a sausage can do what your gloves cannot\", TED-Ed, Juli 2022",
+      "url": "https://www.ted.com/talks/charles_wallace_and_sajan_saini_why_a_sausage_can_do_what_your_gloves_cannot",
+      "claim": "Kisah sosis Korea Selatan 2010 (sumber kedua untuk peristiwanya)",
+      "scenes": [
+        "korea"
+      ]
+    },
+    {
+      "short": "AIP Inside Science",
+      "year": "2016",
+      "full": "Karin Heineman, \"Why Does Water Confuse My Touch Screen?\", Inside Science (AIP), 16 Mar 2016",
+      "url": "https://www.aip.org/inside-science/why-does-water-confuse-my-touch-screen",
+      "claim": "Sentuhan jari memindahkan muatan listrik kecil dan layar mencatat titik itu; air menghantarkan listrik seperti jari sehingga tetes air/hujan terbaca sebagai sentuhan",
+      "scenes": [
+        "cara-kerja",
+        "tetes"
+      ]
+    },
+    {
+      "short": "Popular Science",
+      "year": "2015",
+      "full": "Daniel Engber, \"Why Does A Drop Of Water Confuse My Touchscreen?\", Popular Science, 30 Nov 2015",
+      "url": "https://www.popsci.com/why-does-drop-water-confuse-my-touchscreen/",
+      "claim": "Tubuh sebagian besar air yang konduktif; tetes hujan memberi jalur muatan lain; self-capacitance mengukur muatan ke tanah dan tetes air tidak terhubung ke tanah sehingga lebih mudah diabaikan",
+      "scenes": [
+        "tubuh-air",
+        "tetes",
+        "cara-kedua"
+      ]
+    }
+  ],
+  "seo": {
+    "judul": [
+      "Kok Layar HP Ngadat Kena Gerimis, Tapi Mau Sama Sosis?",
+      "Layar HP Pencet Sendiri Pas Hujan? Bukan Rusak!",
+      "HP Bisa Dipencet Sosis, Tapi Kalah Sama Setetes Hujan",
+      "Kenapa Layar HP Gerak Sendiri Kena Air Hujan?",
+      "Setetes Hujan Bikin Layar HP-mu Bingung, Ini Sebabnya"
+    ],
+    "thumbnail": {
+      "konsep": "Close-up jari basah di layar HP penuh tetes hujan, satu sosis menempel di layar; 3 titik sentuh merah di tetes air",
+      "teks": [
+        "JARI PALSU?"
+      ]
+    },
+    "hook3dtk": {
+      "kalimat": "Layar HP-mu bisa dipencet pakai sosis, tapi ngadat kena gerimis.",
+      "evaluasi": "Paradoks dinyatakan sebagai fakta di 10 kata pertama (sosis bisa, gerimis bikin ngadat) + visual bergerak di frame 0: tetes hujan jatuh ke layar dan memunculkan titik sentuh. Taruhan jelas dan relatable saat puncak musim hujan; loop (kenapa sosis bisa) baru dijawab di kalimat terakhir."
+    },
+    "deskripsi": "Kenapa layar HP ngadat atau pencet sendiri saat kena air hujan?\nLayar sentuh HP membaca listrik di jarimu, dan setetes hujan juga menghantarkan listrik.\n\nDi video ini: kisah sosis Korea Selatan 2010, cara kerja layar sentuh, dan kenapa tiap tetes air dihitung sebagai jari tambahan.",
+    "tags": [
+      "layar hp kena air",
+      "layar hp pencet sendiri",
+      "ghost touch",
+      "layar sentuh",
+      "layar hp error saat hujan",
+      "touchscreen kapasitif",
+      "hp kena hujan",
+      "sosis layar hp",
+      "kenapa layar hp gerak sendiri",
+      "fakta teknologi",
+      "kok bisa",
+      "cetakinds"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#faktateknologi",
+      "#kokbisa",
+      "#layarhp",
+      "#cetakinds"
+    ]
+  },
+  "composition": "GayaKombinasi",
+  "words": "studio/src/gaya/words.json",
+  "musik": "Musik/bed_procedural_clean.mp3",
+  "style": {
+    "name": "Stick-figure kartun cerah + sisipan urai-lapisan",
+    "confirmed": true,
+    "palette": [
+      "#221c22",
+      "#ffe9a8",
+      "#46546e",
+      "#e0392f",
+      "#ffd23a"
+    ],
+    "struktur": "Hook paradoks 0-4 -> Korea 2010 4-11,5 -> dip 'tapi' hujan 11,5-17 -> salah kira 17-22 -> mekanisme 22-34 -> masalah tetes 34-42 -> cara kedua 42-49 -> payoff 49-55 -> CTA"
+  },
+  "gaya": {
+    "segmen": [
+      {
+        "kalimat": [
+          1,
+          11
+        ],
+        "gaya": "kartun-cerah",
+        "proyek": "studio/projects/ly07/kartun-cerah"
+      },
+      {
+        "kalimat": [
+          12,
+          12
+        ],
+        "gaya": "urai-lapisan",
+        "spec": {
+          "title": "Layar HP",
+          "subtitle": "Lapisan layar sentuh",
+          "labels": [
+            [
+              "Kaca",
+              "yang kamu sentuh"
+            ],
+            [
+              "Sensor sentuh",
+              "jaring listrik tipis"
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ]
+          ],
+          "time": "9:41",
+          "date": "Rabu 2 Desember",
+          "accent": "#4FC3F7"
+        }
+      },
+      {
+        "kalimat": [
+          13,
+          21
+        ],
+        "gaya": "kartun-cerah",
+        "proyek": "studio/projects/ly07/kartun-cerah"
+      }
+    ],
+    "chip": [
+      {
+        "text": "Sumber: The Register (2010) · TED-Ed",
+        "a": 4.04,
+        "b": 11.5
+      },
+      {
+        "text": "Sumber: AIP Inside Science (2016)",
+        "a": 23.96,
+        "b": 31.9
+      },
+      {
+        "text": "Sumber: Popular Science (2015)",
+        "a": 31.96,
+        "b": 34.8
+      },
+      {
+        "text": "Sumber: AIP Inside Science (2016)",
+        "a": 34.82,
+        "b": 42.25
+      },
+      {
+        "text": "Sumber: Popular Science (2015)",
+        "a": 42.3,
+        "b": 49.2
+      }
+    ],
+    "captionTop": 1300
+  },
+  "sfx": [
+    {
+      "t": 0.92,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -18,
+      "nama": "SFX_Sosis_Tap1"
+    },
+    {
+      "t": 1.54,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -18,
+      "nama": "SFX_Sosis_Tap2"
+    },
+    {
+      "t": 2.56,
+      "file": "VFX/sfx/plung.wav",
+      "gain": -19,
+      "nama": "SFX_Tetes_Layar1"
+    },
+    {
+      "t": 2.94,
+      "file": "VFX/sfx/plung.wav",
+      "gain": -20,
+      "nama": "SFX_Tetes_Layar2"
+    },
+    {
+      "t": 3.14,
+      "file": "VFX/sfx/click.wav",
+      "gain": -18,
+      "nama": "SFX_Layar_Ngadat"
+    },
+    {
+      "t": 4.0,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -20,
+      "nama": "SFX_Whip_KeKorea"
+    },
+    {
+      "t": 4.32,
+      "file": "VFX/sfx/stamp.wav",
+      "gain": -15,
+      "nama": "SFX_Cap_2010"
+    },
+    {
+      "t": 7.45,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -17,
+      "nama": "SFX_Layar_Nyala_Sosis"
+    },
+    {
+      "t": 10.75,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -16,
+      "nama": "SFX_Angka_39"
+    },
+    {
+      "t": 11.54,
+      "file": "VFX/sfx/impact_low.wav",
+      "gain": -15,
+      "nama": "SFX_Dip_Tapi"
+    },
+    {
+      "t": 13.05,
+      "file": "VFX/sfx/impact_low.wav",
+      "gain": -14,
+      "nama": "SFX_Petir_Hujan"
+    },
+    {
+      "t": 16.24,
+      "file": "VFX/sfx/click.wav",
+      "gain": -18,
+      "nama": "SFX_Pencet_Sendiri"
+    },
+    {
+      "t": 18.34,
+      "file": "VFX/sfx/stamp.wav",
+      "gain": -17,
+      "nama": "SFX_Silang_Rusak"
+    },
+    {
+      "t": 21.32,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -16,
+      "nama": "SFX_Centang_BaikBaik"
+    },
+    {
+      "t": 22.36,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Zoom_CaraKerja"
+    },
+    {
+      "t": 25.08,
+      "file": "VFX/sfx/click.wav",
+      "gain": -18,
+      "nama": "SFX_Listrik_Jari"
+    },
+    {
+      "t": 26.3,
+      "file": "VFX/sfx/stamp.wav",
+      "gain": -17,
+      "nama": "SFX_Silang_Tekanan"
+    },
+    {
+      "t": 26.75,
+      "file": "VFX/sfx/swish.wav",
+      "gain": -19,
+      "nama": "SFX_Transisi_UraiLapisan"
+    },
+    {
+      "t": 31.9,
+      "file": "VFX/sfx/swish.wav",
+      "gain": -19,
+      "nama": "SFX_Transisi_KeTubuh"
+    },
+    {
+      "t": 33.74,
+      "file": "VFX/sfx/click.wav",
+      "gain": -18,
+      "nama": "SFX_Listrik_Tubuh"
+    },
+    {
+      "t": 36.48,
+      "file": "VFX/sfx/impact_low.wav",
+      "gain": -17,
+      "nama": "SFX_Tetes_Listrik"
+    },
+    {
+      "t": 37.8,
+      "file": "VFX/sfx/plung.wav",
+      "gain": -20,
+      "nama": "SFX_Jari_Palsu1"
+    },
+    {
+      "t": 38.36,
+      "file": "VFX/sfx/plung.wav",
+      "gain": -20,
+      "nama": "SFX_Jari_Palsu3"
+    },
+    {
+      "t": 38.92,
+      "file": "VFX/sfx/plung.wav",
+      "gain": -20,
+      "nama": "SFX_Jari_Palsu5"
+    },
+    {
+      "t": 41.4,
+      "file": "VFX/sfx/stamp.wav",
+      "gain": -14,
+      "nama": "SFX_Cap_Palsu"
+    },
+    {
+      "t": 43.08,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -17,
+      "nama": "SFX_Cara_Kedua"
+    },
+    {
+      "t": 44.52,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Arus_KeTanah"
+    },
+    {
+      "t": 46.64,
+      "file": "VFX/sfx/stamp.wav",
+      "gain": -17,
+      "nama": "SFX_Silang_TakTerhubung"
+    },
+    {
+      "t": 50.16,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -17,
+      "nama": "SFX_Centang_BukanTakut"
+    },
+    {
+      "t": 52.5,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -17,
+      "nama": "SFX_Jari"
+    },
+    {
+      "t": 53.4,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -17,
+      "nama": "SFX_Gerimis"
+    },
+    {
+      "t": 54.66,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -17,
+      "nama": "SFX_Sosis"
+    },
+    {
+      "t": 56.3,
+      "file": "VFX/sfx/click.wav",
+      "gain": -14,
+      "nama": "SFX_Tombol_Ikuti"
+    },
+    {
+      "t": 57.4,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -16,
+      "nama": "SFX_Cetakinds"
+    }
+  ]
+}

@@ -15,7 +15,7 @@ def naskah_words(text):
         if 'CATATAN LOOP' in text:
             text = text.split('CATATAN LOOP', 1)[0]
     lines = [l for l in text.splitlines() if l.strip() and not l.lstrip().startswith('[') and not l.startswith('---')]
-    return ' '.join(lines).split()
+    return ' '.join(lines).replace('*', '').split()  # '*' = penanda tekanan baca di naskah, bukan kata
 
 
 def align(naskah_text, transcript, fps=30, tail=0.25):

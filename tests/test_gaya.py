@@ -102,3 +102,13 @@ def test_katalog_lengkap_dan_berkas_ada():
         if K["mesin"] in ("renderAt", "frame"):
             assert os.path.isdir(os.path.join(G.HERE, "engine", K["engine"])), gid
     assert len([k for k in G.KATALOG if k != "remotion-kit"]) == 10
+
+
+def test_cta_window_kalimat_ajakan_terakhir():
+    words = "Halo semua. Ini isinya. Pencet tombol ikuti buat tambah wawasan.".split()
+    sents = G.sentences(words)
+    times = [(0.0, 1.0), (1.0, 3.0), (3.0, 6.0)]
+    assert G.cta_window(None, sents, times, 6.4) == {"a": 3.0, "b": 6.4}
+    assert G.cta_window(2, sents, times, 6.4) == {"a": 1.0, "b": 6.4}
+    assert G.cta_window(False, sents, times, 6.4) is None
+    assert G.cta_window(None, sents[:2], times[:2], 3.0) is None

@@ -21,7 +21,15 @@ import numpy as np
 SR = 48000
 VO_CHAIN = "highpass=f=80,equalizer=f=3000:t=q:w=0.8:g=2.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5"
 MUSIC_EQ = "highpass=f=40,equalizer=f=2450:t=o:w=1.4:g=-4"
-DUCK = "sidechaincompress=threshold=0.0398:ratio=4:attack=20:release=300:knee=4:makeup=1"
+DUCK_RATIO = 4
+DUCK_MAX_RATIO = 10
+
+
+def duck(ratio=DUCK_RATIO):
+    return f"sidechaincompress=threshold=0.0398:ratio={ratio:g}:attack=20:release=300:knee=4:makeup=1"
+
+
+DUCK = duck()
 TARGET = {"speech_gap_min": 11.0, "band_gap_min": 20.0, "gap_below_min": 4.0, "gap_below_max": 8.0, "I": -14.0, "TP": -1.0}
 
 
@@ -133,9 +141,10 @@ def main():
         ff("-stream_loop", "-1", "-i", a.music, "-af", f"{MUSIC_EQ},aformat=sample_rates=48000:channel_layouts=stereo", "-t", f"{D}", mus)
         L_m = loud(mus)["I"]
         gain = (L_vo["I"] - 6.0) - L_m            # mulai: musik (sebelum duck) 6 LU di bawah VO
-        for it in range(5):
+        ratio = DUCK_RATIO
+        for it in range(6):
             ff("-i", mus, "-i", vo, "-filter_complex",
-               f"[0:a]volume={gain:.2f}dB,afade=t=in:d=0.6,afade=t=out:st={fade_out:.2f}:d=0.8[m];[m][1:a]{DUCK}[d]",
+               f"[0:a]volume={gain:.2f}dB,afade=t=in:d=0.6,afade=t=out:st={fade_out:.2f}:d=0.8[m];[m][1:a]{duck(ratio)}[d]",
                "-map", "[d]", "-t", f"{D}", mus_d)
             m_x = pcm_bytes(mus_d); m_b = pcm_bytes(mus_d, band=True)
             n = min(len(vo_db), len(win_db(m_x)))
@@ -160,6 +169,13 @@ def main():
                                "vo_minus_music_pita_1_4kHz_saat_bicara_db": round(band_gap, 1),
                                "musik_saat_jeda_di_bawah_level_bicara_db": None if gap_below is None else round(gap_below, 1),
                                "kedalaman_ducking_db": None if duck_depth is None else round(duck_depth, 1)}
+            report["chain"]["duck"] = duck(ratio)
+            # VO sudah mentok di depan tapi musik masih terlalu pelan di jeda: perdalam ducking (bukan naikkan musik saat bicara)
+            if (abs(step) < 0.5 and room < 0.5 and gap_below is not None and gap_below > TARGET["gap_below_max"]
+                    and ratio < DUCK_MAX_RATIO):
+                ratio = min(DUCK_MAX_RATIO, ratio + 2)
+                gain += 1.0
+                continue
             if abs(step) < 0.5:
                 break
             gain += step

@@ -1,9 +1,57 @@
 {
  "_catatan": "Ditulis `reditor produksi` (editor/gaya/gaya.py bangun). Jangan diedit manual.",
- "slug": "",
+ "slug": "rol09",
  "fps": 30,
- "total": 90,
- "segments": [],
- "chips": [],
- "captionTop": 1300
+ "total": 1881,
+ "segments": [
+  {
+   "a": 0.0,
+   "b": 24.367,
+   "src": "gaya/rol09/01-kartun-cerah.mp4",
+   "gaya": "kartun-cerah",
+   "zoom": true
+  },
+  {
+   "a": 24.367,
+   "b": 33.233,
+   "src": "gaya/rol09/02-kartun-3d.mp4",
+   "gaya": "kartun-3d",
+   "zoom": true
+  },
+  {
+   "a": 33.233,
+   "b": 62.7,
+   "src": "gaya/rol09/03-kartun-cerah.mp4",
+   "gaya": "kartun-cerah",
+   "zoom": true
+  }
+ ],
+ "chips": [
+  {
+   "text": "Sumber: OSHA (studi kasus pembersihan rol)",
+   "a": 16.07,
+   "b": 22.1
+  },
+  {
+   "text": "Sumber: OSHA (Nip Points)",
+   "a": 24.37,
+   "b": 36.1
+  },
+  {
+   "text": "Sumber: HSE UK (2024)",
+   "a": 36.17,
+   "b": 49.4
+  },
+  {
+   "text": "Sumber: OSHA (lockout/tagout)",
+   "a": 49.53,
+   "b": 54.9
+  }
+ ],
+ "captionTop": 1300,
+ "cta": {
+  "a": 60.033,
+  "b": 62.7
+ },
+ "disclaimer": "Tokoh ilustrasi"
 }

@@ -1,0 +1,380 @@
+{
+ "naskah": "naskah/ly07.txt",
+ "waktu_dari": "perkiraan 2.7 kata/dtk",
+ "gaya_utama": "kartun-cerah",
+ "kombinasi": true,
+ "segmen": [
+  {
+   "gaya": "kartun-cerah",
+   "a": 0.0,
+   "b": 14.074,
+   "kalimat": [
+    1,
+    4
+   ],
+   "teks": "Layar HP-mu bisa dipencet pakai sosis, tapi ngadat kena gerimis. Tahun dua ribu sepuluh, pengguna iPhone di Korea Selatan beneran pakai sosis saat musim dingin. Penjualan sosisnya sampai naik tiga puluh sembilan persen. *Tapi di sini, musuhnya hujan.",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "gaya": "peta-rute",
+   "a": 14.074,
+   "b": 17.778,
+   "kalimat": [
+    5,
+    5
+   ],
+   "teks": "Kamu buka peta di bawah gerimis, layarnya malah pencet sendiri.",
+   "alasan": "kata kunci peta"
+  },
+  {
+   "gaya": "kartun-cerah",
+   "a": 17.778,
+   "b": 27.778,
+   "kalimat": [
+    6,
+    11
+   ],
+   "teks": "Pasti kamu mikir layarnya rusak kena air. Masuk akal, kan? *Tunggu. Layarnya baik-baik saja. Nah, begini cara kerjanya. Layar sentuh HP membaca listrik di jarimu, bukan tekanannya.",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "gaya": "urai-lapisan",
+   "a": 27.778,
+   "b": 32.963,
+   "kalimat": [
+    12,
+    12
+   ],
+   "teks": "Saat jarimu menyentuh kaca, sedikit listrik pindah ke jari, dan layar mencatat titik itu.",
+   "alasan": "kata kunci layar, kaca"
+  },
+  {
+   "gaya": "kartun-cerah",
+   "a": 32.963,
+   "b": 58.519,
+   "kalimat": [
+    13,
+    21
+   ],
+   "teks": "Tubuh kita kebanyakan air, dan air menghantarkan listrik. *Masalahnya, setetes hujan juga menghantarkan listrik. Jadi tiap tetes dihitung sebagai jari tambahan. Satu tetes, satu sentuhan palsu. Insinyur punya cara kedua: mengukur listrik ke tanah tempat kamu berdiri. Tetes hujan tidak terhubung ke tanah, jadi lebih gampang diabaikan. Jadi HP-mu bukan takut air. Dia cuma susah membedakan jarimu, setetes gerimis, dan sosis. Pencet tombol ikuti buat tambah wawasan bareng Cetakinds.",
+   "alasan": "ikut gaya utama"
+  }
+ ],
+ "estimasi_render_dtk": 318,
+ "rinci": [
+  {
+   "gaya": "kartun-cerah",
+   "frame": 422,
+   "ms_frame": 147,
+   "worker": 4,
+   "dtk": 63
+  },
+  {
+   "gaya": "peta-rute",
+   "frame": 111,
+   "ms_frame": 401,
+   "worker": 2,
+   "dtk": 49
+  },
+  {
+   "gaya": "kartun-cerah",
+   "frame": 300,
+   "ms_frame": 147,
+   "worker": 4,
+   "dtk": 45
+  },
+  {
+   "gaya": "urai-lapisan",
+   "frame": 126,
+   "ms_frame": 214,
+   "worker": 4,
+   "dtk": 44
+  },
+  {
+   "gaya": "kartun-cerah",
+   "frame": 766,
+   "ms_frame": 147,
+   "worker": 4,
+   "dtk": 114
+  }
+ ],
+ "estimasi_satu_gaya_dtk": 261,
+ "kalimat": [
+  {
+   "teks": "Layar HP-mu bisa dipencet pakai sosis, tapi ngadat kena gerimis.",
+   "a": 0.0,
+   "b": 3.704,
+   "skor": {
+    "urai-lapisan": 1
+   },
+   "kata": {
+    "urai-lapisan": [
+     "layar"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Tahun dua ribu sepuluh, pengguna iPhone di Korea Selatan beneran pakai sosis saat musim dingin.",
+   "a": 3.704,
+   "b": 9.259,
+   "skor": {
+    "garis-grafik": 1
+   },
+   "kata": {
+    "garis-grafik": [
+     "ribu"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Penjualan sosisnya sampai naik tiga puluh sembilan persen.",
+   "a": 9.259,
+   "b": 12.222,
+   "skor": {
+    "garis-grafik": 3
+   },
+   "kata": {
+    "garis-grafik": [
+     "persen",
+     "naik"
+    ]
+   },
+   "gaya": "garis-grafik",
+   "alasan": "kata kunci persen, naik"
+  },
+  {
+   "teks": "*Tapi di sini, musuhnya hujan.",
+   "a": 12.222,
+   "b": 14.074,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Kamu buka peta di bawah gerimis, layarnya malah pencet sendiri.",
+   "a": 14.074,
+   "b": 17.778,
+   "skor": {
+    "peta-rute": 2,
+    "urai-lapisan": 1,
+    "kartun-cerah": 1
+   },
+   "kata": {
+    "peta-rute": [
+     "peta"
+    ],
+    "urai-lapisan": [
+     "layar"
+    ],
+    "kartun-cerah": [
+     "kamu"
+    ]
+   },
+   "gaya": "peta-rute",
+   "alasan": "kata kunci peta"
+  },
+  {
+   "teks": "Pasti kamu mikir layarnya rusak kena air.",
+   "a": 17.778,
+   "b": 20.37,
+   "skor": {
+    "urai-lapisan": 1,
+    "kartun-cerah": 1
+   },
+   "kata": {
+    "urai-lapisan": [
+     "layar"
+    ],
+    "kartun-cerah": [
+     "kamu"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Masuk akal, kan?",
+   "a": 20.37,
+   "b": 21.481,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "*Tunggu.",
+   "a": 21.481,
+   "b": 21.852,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Layarnya baik-baik saja.",
+   "a": 21.852,
+   "b": 22.963,
+   "skor": {
+    "urai-lapisan": 1
+   },
+   "kata": {
+    "urai-lapisan": [
+     "layar"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Nah, begini cara kerjanya.",
+   "a": 22.963,
+   "b": 24.444,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Layar sentuh HP membaca listrik di jarimu, bukan tekanannya.",
+   "a": 24.444,
+   "b": 27.778,
+   "skor": {
+    "urai-lapisan": 1,
+    "kartun-3d": 1
+   },
+   "kata": {
+    "urai-lapisan": [
+     "layar"
+    ],
+    "kartun-3d": [
+     "tekanan"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Saat jarimu menyentuh kaca, sedikit listrik pindah ke jari, dan layar mencatat titik itu.",
+   "a": 27.778,
+   "b": 32.963,
+   "skor": {
+    "urai-lapisan": 2
+   },
+   "kata": {
+    "urai-lapisan": [
+     "layar",
+     "kaca"
+    ]
+   },
+   "gaya": "urai-lapisan",
+   "alasan": "kata kunci layar, kaca"
+  },
+  {
+   "teks": "Tubuh kita kebanyakan air, dan air menghantarkan listrik.",
+   "a": 32.963,
+   "b": 35.926,
+   "skor": {
+    "kartun-cerah": 1
+   },
+   "kata": {
+    "kartun-cerah": [
+     "kita"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "*Masalahnya, setetes hujan juga menghantarkan listrik.",
+   "a": 35.926,
+   "b": 38.148,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Jadi tiap tetes dihitung sebagai jari tambahan.",
+   "a": 38.148,
+   "b": 40.741,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Satu tetes, satu sentuhan palsu.",
+   "a": 40.741,
+   "b": 42.593,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Insinyur punya cara kedua: mengukur listrik ke tanah tempat kamu berdiri.",
+   "a": 42.593,
+   "b": 46.667,
+   "skor": {
+    "kartun-cerah": 1
+   },
+   "kata": {
+    "kartun-cerah": [
+     "kamu"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Tetes hujan tidak terhubung ke tanah, jadi lebih gampang diabaikan.",
+   "a": 46.667,
+   "b": 50.37,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Jadi HP-mu bukan takut air.",
+   "a": 50.37,
+   "b": 52.222,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Dia cuma susah membedakan jarimu, setetes gerimis, dan sosis.",
+   "a": 52.222,
+   "b": 55.556,
+   "skor": {
+    "kartun-cerah": 1
+   },
+   "kata": {
+    "kartun-cerah": [
+     "dia"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Pencet tombol ikuti buat tambah wawasan bareng Cetakinds.",
+   "a": 55.556,
+   "b": 58.519,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  }
+ ],
+ "catatan": [
+  "kartun-cerah: templatnya satu adegan contoh -> adegan baru ditulis per topik"
+ ]
+}

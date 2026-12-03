@@ -84,7 +84,7 @@ KATALOG = {
                  "kata": ["kisah", "setia", "menunggu", "bertahun", "legenda", "anjing", "kucing", "hewan", "sedih", "zaman dulu", "konon"],
                  "spec": {"lines": ["ia menunggu tiap hari", "hampir 10 tahun"], "sign": "SHIBUYA", "prev": "EBISU", "next": "HARAJUKU", "snow": True}},
     "kartun-3d": {"kuat": ["benturan", "peluru", "menghantam", "tembus", "zirah", "meledak", "retak", "remuk", "penyok"], "peran": "pembawa", "nama": "Kartun 3D (uji fisik)", "dimensi": "3d", "mesin": "renderAt", "engine": "kartun-3d", "durasi": None, "ms": 2400, "skala": 1, "kode": True,
-                  "lebar": 720, "tinggi": 1280,
+                  "lebar": 1080, "tinggi": 1920,
                   "deskripsi": "orang kartun & properti 3D prosedural, slow-mo benturan, percikan, riak merah, DOF + bloom",
                   "cocok": "pertanyaan 'bagaimana kalau' yang fisik: benturan, jatuh, pecah, tembus, tahan tekanan",
                   "kata": ["benturan", "peluru", "menembak", "ditembak", "jatuh", "pecah", "retak", "meledak", "hancur", "tabrak", "pukul",
@@ -364,6 +364,20 @@ def sentences(words):
             out.append((a, i + 1, " ".join(words[a:i + 1])))
             a = i + 1
     return out
+
+
+CTA_RE = re.compile(r"\b(ikuti|follow|subscribe|langganan)\b", re.I)
+
+
+def cta_window(opt, sents, times, total):
+    """Rentang (dtk) kartu CTA tempat logo tampil: kolom `gaya.cta` = false | nomor kalimat; bawaan = kalimat
+    terakhir yang berisi ajakan ikuti/subscribe. Logo hanya di CTA (aturan proyek: tanpa watermark)."""
+    if opt is False:
+        return None
+    k = opt if isinstance(opt, int) else next((i + 1 for i in range(len(sents) - 1, -1, -1) if CTA_RE.search(sents[i][2])), None)
+    if not k or not 1 <= k <= len(sents):
+        return None
+    return {"a": round(times[k - 1][0], 3), "b": round(total, 3)}
 
 
 def sentence_times(words_json, sents, nwords):
@@ -686,7 +700,8 @@ def cmd_bangun(a):
         if not any(f == u or f.startswith(u + ".") for u in used):
             os.remove(os.path.join(pub, f))
     P = {"_catatan": "Ditulis `reditor produksi` (editor/gaya/gaya.py bangun). Jangan diedit manual.", "slug": a.slug,
-         "fps": FPS, "total": round(total * FPS), "segments": plan, "chips": M["gaya"].get("chip", []), "captionTop": M["gaya"].get("captionTop", 1300)}
+         "fps": FPS, "total": round(total * FPS), "segments": plan, "chips": M["gaya"].get("chip", []), "captionTop": M["gaya"].get("captionTop", 1300),
+         "cta": cta_window(G.get("cta"), sents, times, total), "disclaimer": M.get("disclaimer") or ""}
     pj = os.path.join(STUDIO, "src", "gaya", "plan.json")
     new = json.dumps(P, indent=1, ensure_ascii=False)
     if not os.path.exists(pj) or open(pj).read() != new:
