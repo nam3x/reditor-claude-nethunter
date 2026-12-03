@@ -7,7 +7,9 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { SHOTS, CAPTIONS, DURATION, FADES } from './shots.js';
 
-const W = 720, H = 1280;
+// HD: ukuran mengikuti viewport (renderer reditor = 1080x1920); pratinjau manual tetap 720x1280
+const W = window.innerWidth >= 1000 ? 1080 : 720, H = Math.round(W * 16 / 9);
+document.getElementById('stage').style.cssText = `width:${W}px;height:${H}px`;
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(1);
 renderer.setSize(W, H);
@@ -69,7 +71,7 @@ export function makeStage({ shadowSize = 3, sunDir = [-3, 6, 4], sun = 2.3 } = {
   const hemi = new THREE.HemisphereLight(0xcfe4ff, 0x7f93ad, 0.75); scene.add(hemi);
   const key = new THREE.DirectionalLight(0xfff3e6, sun);
   key.position.set(...sunDir); key.castShadow = true;
-  key.shadow.mapSize.set(1536, 1536);
+  key.shadow.mapSize.set(W > 720 ? 2048 : 1536, W > 720 ? 2048 : 1536);
   const c = key.shadow.camera; c.left = c.bottom = -shadowSize; c.right = c.top = shadowSize; c.near = 0.5; c.far = 30;
   key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 4;
   scene.add(key, key.target);
@@ -93,7 +95,7 @@ const grade = new ShaderPass({
     void main(){ vec4 c = texture2D(tDiffuse, vUv);
       vec2 q = vUv - 0.5; q.x *= 0.5625;
       c.rgb *= 1.0 - uVig * smoothstep(0.18, 0.62, length(q));
-      c.rgb += (h(vUv*1280.0) - 0.5) * 0.018;
+      c.rgb += (h(vUv*1920.0) - 0.5) * 0.018;
       gl_FragColor = c; }`,
 });
 composer.addPass(renderPass);

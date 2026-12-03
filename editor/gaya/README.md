@@ -91,3 +91,7 @@ Semua angka diukur di HP ini (8 core arm64, tanpa GPU) dengan `reditor gaya benc
 ```
 Segmen bersambung tanpa celah (kalimat 1-based dari naskah). Waktu diambil dari data kata produksi; adegan pembawa
 (`kartun-3d`, `kartun-cerah`) memakai detik VO global, jadi satu proyek adegan dipakai oleh beberapa segmen.
+
+**Logo CTA.** Logo `studio/public/brand/logo.png` tampil otomatis di kartu CTA (kalimat terakhir berisi "ikuti/subscribe"),
+dari awal kalimat itu sampai video selesai, dan tidak tampil di bagian lain (tanpa watermark). Atur lewat `gaya.cta`:
+`false` = tanpa logo, angka = nomor kalimat CTA.

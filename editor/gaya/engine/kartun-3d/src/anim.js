@@ -24,7 +24,7 @@ export function kf(t, keys, ease = smooth) {
 export const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 export function cam(fov = 35) {
-  const c = new THREE.PerspectiveCamera(fov, 720 / 1280, 0.005, 300);
+  const c = new THREE.PerspectiveCamera(fov, 9 / 16, 0.005, 300);
   return c;
 }
 export function place(c, pos, look, roll = 0) {

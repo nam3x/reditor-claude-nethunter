@@ -1,0 +1,325 @@
+{
+ "naskah": "naskah/saku08.txt",
+ "waktu_dari": "perkiraan 2.7 kata/dtk",
+ "gaya_utama": "kartun-cerah",
+ "kombinasi": true,
+ "segmen": [
+  {
+   "gaya": "kartun-cerah",
+   "a": 0.0,
+   "b": 34.074,
+   "kalimat": [
+    1,
+    12
+   ],
+   "teks": "Dimas menaruh HP di saku belakang, lalu duduk. Terdengar bunyi krek kecil. Waktu dikeluarkan, HP-nya sedikit melengkung. Kok bisa? HP kan keras. *Tapi tahun dua ribu empat belas, kejadian seperti ini bikin heboh. Apple mengumumkan, dalam enam hari pertama, sembilan pelanggan datang membawa iPhone enam Plus yang bengkok. Lalu Consumer Reports mengujinya. HP ditopang di dua ujung, lalu ditekan di tengah. iPhone enam mulai melengkung di tujuh puluh pon, kira-kira tiga puluh dua kilogram. *Nah, Apple sendiri punya ujian khusus: uji duduk. Artinya, duduk di atas HP memang termasuk beban yang diuji.",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "gaya": "urai-lapisan",
+   "a": 34.074,
+   "b": 41.852,
+   "kalimat": [
+    13,
+    14
+   ],
+   "teks": "Kalau tekanannya terus naik, layarnya bahkan bisa lepas dari rangka. Kaca HP seperti Gorilla Glass diperkuat lapisan luar yang saling menekan.",
+   "alasan": "kata kunci layar, rangka; 7.8 dtk -> 2 spek (satu animasi per <= 6.2 dtk)"
+  },
+  {
+   "gaya": "kartun-3d",
+   "a": 41.852,
+   "b": 45.556,
+   "kalimat": [
+    15,
+    15
+   ],
+   "teks": "*Tapi kalau retakan kecil tembus ke lapisan dalam, kacanya pecah.",
+   "alasan": "kata kunci tembus, pecah"
+  },
+  {
+   "gaya": "kartun-cerah",
+   "a": 45.556,
+   "b": 57.037,
+   "kalimat": [
+    16,
+    19
+   ],
+   "teks": "Kabar baiknya, Apple bilang HP bengkok karena pemakaian normal itu sangat jarang. Jadi HP-mu tidak lemah. Dia cuma tidak dirancang jadi bantal duduk. Pencet tombol ikuti buat tambah wawasan bareng Cetakinds.",
+   "alasan": "ikut gaya utama"
+  }
+ ],
+ "estimasi_render_dtk": 495,
+ "rinci": [
+  {
+   "gaya": "kartun-cerah",
+   "frame": 1022,
+   "ms_frame": 147,
+   "worker": 4,
+   "dtk": 151
+  },
+  {
+   "gaya": "urai-lapisan",
+   "frame": 233,
+   "ms_frame": 214,
+   "worker": 4,
+   "dtk": 85
+  },
+  {
+   "gaya": "kartun-3d",
+   "frame": 111,
+   "ms_frame": 1783,
+   "worker": 4,
+   "dtk": 205
+  },
+  {
+   "gaya": "kartun-cerah",
+   "frame": 344,
+   "ms_frame": 147,
+   "worker": 4,
+   "dtk": 52
+  }
+ ],
+ "estimasi_satu_gaya_dtk": 254,
+ "kalimat": [
+  {
+   "teks": "Dimas menaruh HP di saku belakang, lalu duduk.",
+   "a": 0.0,
+   "b": 2.963,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Terdengar bunyi krek kecil.",
+   "a": 2.963,
+   "b": 4.444,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Waktu dikeluarkan, HP-nya sedikit melengkung.",
+   "a": 4.444,
+   "b": 6.296,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Kok bisa?",
+   "a": 6.296,
+   "b": 7.037,
+   "skor": {
+    "kartun-cerah": 1
+   },
+   "kata": {
+    "kartun-cerah": [
+     "kok bisa"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "HP kan keras.",
+   "a": 7.037,
+   "b": 8.148,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "*Tapi tahun dua ribu empat belas, kejadian seperti ini bikin heboh.",
+   "a": 8.148,
+   "b": 12.222,
+   "skor": {
+    "garis-grafik": 1
+   },
+   "kata": {
+    "garis-grafik": [
+     "ribu"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Apple mengumumkan, dalam enam hari pertama, sembilan pelanggan datang membawa iPhone enam Plus yang bengkok.",
+   "a": 12.222,
+   "b": 17.778,
+   "skor": {
+    "kartun-3d": 1
+   },
+   "kata": {
+    "kartun-3d": [
+     "bengkok"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Lalu Consumer Reports mengujinya.",
+   "a": 17.778,
+   "b": 19.259,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "HP ditopang di dua ujung, lalu ditekan di tengah.",
+   "a": 19.259,
+   "b": 22.593,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "iPhone enam mulai melengkung di tujuh puluh pon, kira-kira tiga puluh dua kilogram.",
+   "a": 22.593,
+   "b": 27.407,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "*Nah, Apple sendiri punya ujian khusus: uji duduk.",
+   "a": 27.407,
+   "b": 30.37,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Artinya, duduk di atas HP memang termasuk beban yang diuji.",
+   "a": 30.37,
+   "b": 34.074,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Kalau tekanannya terus naik, layarnya bahkan bisa lepas dari rangka.",
+   "a": 34.074,
+   "b": 37.778,
+   "skor": {
+    "garis-grafik": 1,
+    "urai-lapisan": 2,
+    "kartun-3d": 1
+   },
+   "kata": {
+    "garis-grafik": [
+     "naik"
+    ],
+    "urai-lapisan": [
+     "layar",
+     "rangka"
+    ],
+    "kartun-3d": [
+     "tekanan"
+    ]
+   },
+   "gaya": "urai-lapisan",
+   "alasan": "kata kunci layar, rangka"
+  },
+  {
+   "teks": "Kaca HP seperti Gorilla Glass diperkuat lapisan luar yang saling menekan.",
+   "a": 37.778,
+   "b": 41.852,
+   "skor": {
+    "urai-lapisan": 2
+   },
+   "kata": {
+    "urai-lapisan": [
+     "lapisan",
+     "kaca"
+    ]
+   },
+   "gaya": "urai-lapisan",
+   "alasan": "kata kunci lapisan, kaca"
+  },
+  {
+   "teks": "*Tapi kalau retakan kecil tembus ke lapisan dalam, kacanya pecah.",
+   "a": 41.852,
+   "b": 45.556,
+   "skor": {
+    "urai-lapisan": 2,
+    "kartun-3d": 3
+   },
+   "kata": {
+    "urai-lapisan": [
+     "lapisan",
+     "kaca"
+    ],
+    "kartun-3d": [
+     "tembus",
+     "pecah"
+    ]
+   },
+   "gaya": "kartun-3d",
+   "alasan": "kata kunci tembus, pecah"
+  },
+  {
+   "teks": "Kabar baiknya, Apple bilang HP bengkok karena pemakaian normal itu sangat jarang.",
+   "a": 45.556,
+   "b": 50.0,
+   "skor": {
+    "kartun-3d": 1
+   },
+   "kata": {
+    "kartun-3d": [
+     "bengkok"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Jadi HP-mu tidak lemah.",
+   "a": 50.0,
+   "b": 51.481,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Dia cuma tidak dirancang jadi bantal duduk.",
+   "a": 51.481,
+   "b": 54.074,
+   "skor": {
+    "kartun-cerah": 1
+   },
+   "kata": {
+    "kartun-cerah": [
+     "dia"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Pencet tombol ikuti buat tambah wawasan bareng Cetakinds.",
+   "a": 54.074,
+   "b": 57.037,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  }
+ ],
+ "catatan": [
+  "kartun-3d: templatnya satu adegan contoh -> adegan baru ditulis per topik",
+  "kartun-cerah: templatnya satu adegan contoh -> adegan baru ditulis per topik"
+ ]
+}

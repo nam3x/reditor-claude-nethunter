@@ -169,6 +169,43 @@ def visual_rhythm(vid, roi, dur, max_static=2.5):
 
 
 # ------------------------------------------------------------------ tahap
+def lengkapi_ekor(vo, tr):
+    """Whisper kadang melewatkan kalimat terakhir (mis. CTA) bila didahului jeda. Bila audio masih berbunyi > 1 dtk
+    setelah kata terakhir transkrip, transkripsi ulang potongan ekornya saja dan sambungkan ke transkrip."""
+    T = json.load(open(tr))
+    words = [w for g in T["segments"] for w in g.get("words", [])]
+    if not words:
+        return
+    last = words[-1]["end"]
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", vo],
+                               capture_output=True, text=True).stdout.strip() or 0)
+    if dur - last < 1.0:
+        return
+    vol = subprocess.run(["ffmpeg", "-v", "info", "-ss", f"{last + 0.15:.2f}", "-i", vo, "-af", "volumedetect", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    m = re.search(r"max_volume: (-?[\d.]+) dB", vol)
+    if not m or float(m.group(1)) < -30:
+        return
+    t0 = max(0.0, last - 0.3)
+    tmp, out = tr + ".ekor.wav", tr + ".ekor.json"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.3f}", "-i", vo, tmp], check=True)
+    sh([sys.executable, "editor/transcribe.py", tmp, "--out", out], quiet=True)
+    E = json.load(open(out))
+    tambah = []
+    for g in E["segments"]:
+        ws = [{**w, "start": round(w["start"] + t0, 3), "end": round(w["end"] + t0, 3)} for w in g.get("words", [])]
+        ws = [w for w in ws if w["start"] >= last - 0.05]
+        if ws:
+            tambah.append({**g, "start": ws[0]["start"], "end": ws[-1]["end"], "text": " ".join(w["word"].strip() for w in ws), "words": ws})
+    for f in (tmp, out):
+        if os.path.exists(f):
+            os.remove(f)
+    if tambah:
+        T["segments"] += tambah
+        json.dump(T, open(tr, "w"), ensure_ascii=False)
+        log(f"transkrip: {sum(len(g['words']) for g in tambah)} kata di ekor VO yang terlewat Whisper ditambahkan")
+
+
 def main():
     global SLUG
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -249,6 +286,7 @@ def run_stages(M, W, cache, cache_p, a):
         n0 = sum(len(s["words"]) for s in T0["segments"]); n1 = sum(len(s["words"]) for s in json.load(open(tr))["segments"])
         if abs(n1 - n0) > max(2, n0 * 0.02):
             die(f"olahan VO merusak kata ({n0} -> {n1} kata); kurangi tempo atau rekam ulang")
+    lengkapi_ekor(vo_use, tr)
     T = json.load(open(tr))
     tp = tempo(T)
     log(f"VO {os.path.relpath(vo_use, ROOT)} — tempo {tp:.2f} kata/dtk")
@@ -397,8 +435,11 @@ def run_stages(M, W, cache, cache_p, a):
     md = [f"# {M.get('judulKerja', SLUG)}", "", f"Jadwal: {M.get('jadwal', '-')}", "", "## Judul (5 variasi)"]
     md += [f"{i}. {t}" for i, t in enumerate(seo.get("judul", []), 1)]
     th = seo.get("thumbnail", {})
-    md += ["", "## Thumbnail", th.get("konsep", ""), "Teks: " + " / ".join(th.get("teks", []))]
+    th = th if isinstance(th, dict) else {"konsep": str(th)}
+    teks = th.get("teks", [])
+    md += ["", "## Thumbnail", th.get("konsep", ""), "Teks: " + " / ".join([teks] if isinstance(teks, str) else teks)]
     hk = seo.get("hook3dtk", {})
+    hk = hk if isinstance(hk, dict) else {"evaluasi": str(hk)}
     md += ["", "## Hook 3 detik", f"> {hk.get('kalimat', '')}", hk.get("evaluasi", "")]
     md += ["", "## Deskripsi", seo.get("deskripsi", ""), "", "Sumber:"]
     md += [f"{i}. {s.get('full', s.get('short'))} — {s.get('url', '')}" for i, s in enumerate(seo["sumber"], 1)]

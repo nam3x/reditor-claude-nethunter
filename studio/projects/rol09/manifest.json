@@ -1,0 +1,461 @@
+{
+  "slug": "rol09",
+  "judulKerja": "Kenapa Rol Mesin Cetak Bisa Menarik Tangan?",
+  "vo": "VO/rol09.mp3",
+  "naskah": "naskah/rol09.txt",
+  "composition": "GayaKombinasi",
+  "words": "studio/src/gaya/words.json",
+  "musik": "Musik/bed_procedural_clean.mp3",
+  "voProcessing": {
+    "auto": true,
+    "tempoMin": 2.6,
+    "tempoMaks": 1.35
+  },
+  "disclaimer": "Tokoh ilustrasi",
+  "sources": [
+    {
+      "short": "OSHA",
+      "year": "",
+      "full": "OSHA, Lockout/Tagout eTool, \"Case Study 1: Printing Press Roll Cleaning\"",
+      "url": "https://www.osha.gov/etools/lockout-tagout/case-studies/printing-press-roll-cleaning",
+      "claim": "Pekerja melewati pelindung dan mengelap rol pakai kain saat mesin menyala; jari bisa terluka parah atau terputus bila kain/tangan tersangkut; wajib lockout/tagout",
+      "scenes": [
+        "osha",
+        "aturan"
+      ]
+    },
+    {
+      "short": "OSHA",
+      "year": "",
+      "full": "OSHA, Woodworking eTool, \"Nip Points\"",
+      "url": "https://osha.gov/etools/woodworking/machine-hazards/nip-points",
+      "claim": "Titik jepit terjadi saat bagian mesin bergerak saling mendekat; bagian tubuh bisa tertarik masuk dan terjepit",
+      "scenes": [
+        "titikjepit"
+      ]
+    },
+    {
+      "short": "HSE UK",
+      "year": "2024",
+      "full": "Health and Safety Executive, \"Printing: the basics\" (diperbarui 19 Des 2024)",
+      "url": "https://www.hse.gov.uk/printing/basics.htm",
+      "claim": "Tertarik ke titik jepit rol termasuk penyebab umum kecelakaan mesin cetak; kebanyakan terjadi saat make ready, membebaskan sumbatan, menyetel, membersihkan",
+      "scenes": [
+        "hse",
+        "kapan"
+      ]
+    }
+  ],
+  "seo": {
+    "judul": [
+      "Kenapa Rol Mesin Cetak Bisa Menarik Tangan?",
+      "Ngelap Mesin Cetak yang Masih Jalan? Ini Bahayanya",
+      "Rahasia Titik Jepit: Bahaya Diam-Diam di Mesin Cetak",
+      "Kecelakaan Mesin Cetak Justru Terjadi Saat Dibersihkan",
+      "Satu Kain Lap, Dua Rol Berputar, Ini yang Terjadi"
+    ],
+    "thumbnail": {
+      "konsep": "Dua rol mesin cetak berputar dengan panah merah menunjuk celah di antaranya, kain lap tersangkut, tanpa tangan/luka",
+      "teks": [
+        "JANGAN DILAP!"
+      ]
+    },
+    "hook3dtk": {
+      "kalimat": "Mengelap mesin cetak yang masih berputar bisa membuat tangan ikut tertarik ke dalam.",
+      "evaluasi": "Kegiatan sepele (mengelap) + akibat tak terduga; khas dunia percetakan dan belum ada pesaing berbahasa Indonesia."
+    },
+    "deskripsi": "Di percetakan, mengelap rol yang masih berputar terlihat sepele. Padahal dua rol yang saling mendekat membentuk titik jepit yang bisa menarik kain dan tangan. Menurut OSHA dan HSE, kecelakaan mesin cetak paling sering terjadi saat membersihkan dan menyetel mesin, bukan saat mencetak. Matikan dan kunci mesin sebelum membersihkan. Tokoh dalam video adalah ilustrasi.",
+    "tags": [
+      "mesin cetak",
+      "mesin offset",
+      "keselamatan kerja",
+      "k3",
+      "titik jepit",
+      "nip point",
+      "percetakan",
+      "operator mesin cetak",
+      "lockout tagout",
+      "kecelakaan kerja",
+      "cetakinds",
+      "kok bisa"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#k3",
+      "#percetakan",
+      "#kokbisa",
+      "#cetakinds"
+    ]
+  },
+  "gaya": {
+    "segmen": [
+      {
+        "kalimat": [
+          1,
+          7
+        ],
+        "gaya": "kartun-cerah",
+        "proyek": "studio/projects/rol09/kartun-cerah"
+      },
+      {
+        "kalimat": [
+          8,
+          10
+        ],
+        "gaya": "kartun-3d",
+        "proyek": "studio/projects/rol09/kartun-3d"
+      },
+      {
+        "kalimat": [
+          11,
+          18
+        ],
+        "gaya": "kartun-cerah",
+        "proyek": "studio/projects/rol09/kartun-cerah"
+      }
+    ],
+    "chip": [
+      {
+        "text": "Sumber: OSHA (studi kasus pembersihan rol)",
+        "a": 16.07,
+        "b": 22.1
+      },
+      {
+        "text": "Sumber: OSHA (Nip Points)",
+        "a": 24.37,
+        "b": 36.1
+      },
+      {
+        "text": "Sumber: HSE UK (2024)",
+        "a": 36.17,
+        "b": 49.4
+      },
+      {
+        "text": "Sumber: OSHA (lockout/tagout)",
+        "a": 49.53,
+        "b": 54.9
+      }
+    ],
+    "captionTop": 1300
+  },
+  "sfx": [
+    {
+      "t": 0.3,
+      "file": "VFX/sfx/swish.wav",
+      "gain": -20,
+      "nama": "SFX_Lap"
+    },
+    {
+      "t": 3.17,
+      "file": "VFX/sfx/impact_low.wav",
+      "gain": -16,
+      "nama": "SFX_Tertarik"
+    },
+    {
+      "t": 3.2,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -18,
+      "nama": "SFX_Peringatan"
+    },
+    {
+      "t": 4.23,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Ganti"
+    },
+    {
+      "t": 4.75,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -19,
+      "nama": "SFX_Nama"
+    },
+    {
+      "t": 5.5,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -20,
+      "nama": "SFX_Operator"
+    },
+    {
+      "t": 6.7,
+      "file": "VFX/sfx/click.wav",
+      "gain": -20,
+      "nama": "SFX_Jam"
+    },
+    {
+      "t": 6.9,
+      "file": "VFX/sfx/swish.wav",
+      "gain": -19,
+      "nama": "SFX_Buru"
+    },
+    {
+      "t": 7.6,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Rol"
+    },
+    {
+      "t": 8.1,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -20,
+      "nama": "SFX_Tinta"
+    },
+    {
+      "t": 9.3,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -20,
+      "nama": "SFX_ON"
+    },
+    {
+      "t": 10.53,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Saklar"
+    },
+    {
+      "t": 11.0,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -18,
+      "nama": "SFX_Silang"
+    },
+    {
+      "t": 12.33,
+      "file": "VFX/sfx/swish.wav",
+      "gain": -18,
+      "nama": "SFX_Pelindung"
+    },
+    {
+      "t": 13.1,
+      "file": "VFX/sfx/swish.wav",
+      "gain": -21,
+      "nama": "SFX_Lap2"
+    },
+    {
+      "t": 14.7,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -19,
+      "nama": "SFX_Biasa"
+    },
+    {
+      "t": 16.07,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -18,
+      "nama": "SFX_Tapi"
+    },
+    {
+      "t": 16.3,
+      "file": "VFX/sfx/impact_low.wav",
+      "gain": -17,
+      "nama": "SFX_Rambu"
+    },
+    {
+      "t": 16.6,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -19,
+      "nama": "SFX_OSHA"
+    },
+    {
+      "t": 20.3,
+      "file": "VFX/sfx/stamp.wav",
+      "gain": -18,
+      "nama": "SFX_Bahaya"
+    },
+    {
+      "t": 22.17,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -18,
+      "nama": "SFX_Nah"
+    },
+    {
+      "t": 23.4,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -19,
+      "nama": "SFX_Titik_Jepit"
+    },
+    {
+      "t": 24.37,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_3D_Masuk"
+    },
+    {
+      "t": 24.97,
+      "file": "VFX/sfx/swish.wav",
+      "gain": -20,
+      "nama": "SFX_Putar"
+    },
+    {
+      "t": 26.67,
+      "file": "VFX/sfx/riser_2s.wav",
+      "gain": -21,
+      "nama": "SFX_Celah"
+    },
+    {
+      "t": 28.9,
+      "file": "VFX/sfx/click.wav",
+      "gain": -19,
+      "nama": "SFX_Sentuh"
+    },
+    {
+      "t": 29.6,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -18,
+      "nama": "SFX_Tarik"
+    },
+    {
+      "t": 30.63,
+      "file": "VFX/sfx/impact_low.wav",
+      "gain": -14,
+      "nama": "SFX_Jepit"
+    },
+    {
+      "t": 32.23,
+      "file": "VFX/sfx/swish.wav",
+      "gain": -17,
+      "nama": "SFX_Lap_Tersangkut"
+    },
+    {
+      "t": 33.23,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Diagram"
+    },
+    {
+      "t": 35.35,
+      "file": "VFX/sfx/stamp.wav",
+      "gain": -17,
+      "nama": "SFX_Terbawa"
+    },
+    {
+      "t": 36.17,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_HSE"
+    },
+    {
+      "t": 37.9,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -19,
+      "nama": "SFX_HSE_Pill"
+    },
+    {
+      "t": 39.2,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -19,
+      "nama": "SFX_Penyebab"
+    },
+    {
+      "t": 42.67,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -18,
+      "nama": "SFX_Dan"
+    },
+    {
+      "t": 44.3,
+      "file": "VFX/sfx/pen_scratch.wav",
+      "gain": -19,
+      "nama": "SFX_Coret"
+    },
+    {
+      "t": 45.57,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Tugas"
+    },
+    {
+      "t": 46.07,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -19,
+      "nama": "SFX_Kartu1"
+    },
+    {
+      "t": 46.9,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -19,
+      "nama": "SFX_Kartu2"
+    },
+    {
+      "t": 47.8,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -19,
+      "nama": "SFX_Kartu3"
+    },
+    {
+      "t": 49.53,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Aturan"
+    },
+    {
+      "t": 51.53,
+      "file": "VFX/sfx/click.wav",
+      "gain": -16,
+      "nama": "SFX_Matikan"
+    },
+    {
+      "t": 52.6,
+      "file": "VFX/sfx/stamp.wav",
+      "gain": -17,
+      "nama": "SFX_Kunci"
+    },
+    {
+      "t": 54.0,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -18,
+      "nama": "SFX_Bersih"
+    },
+    {
+      "t": 55.0,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -20,
+      "nama": "SFX_Lap_Aman"
+    },
+    {
+      "t": 56.1,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -19,
+      "nama": "SFX_Centang"
+    },
+    {
+      "t": 56.77,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Tangan"
+    },
+    {
+      "t": 59.3,
+      "file": "VFX/sfx/swish.wav",
+      "gain": -18,
+      "nama": "SFX_Tarik_Mundur"
+    },
+    {
+      "t": 60.03,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_CTA"
+    },
+    {
+      "t": 60.6,
+      "file": "VFX/sfx/click.wav",
+      "gain": -16,
+      "nama": "SFX_Ikuti"
+    },
+    {
+      "t": 60.7,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -18,
+      "nama": "SFX_Diikuti"
+    }
+  ],
+  "style": {
+    "name": "Stickman 2D (skill stick-figure) + stickman 3D HD (mesin rol)",
+    "confirmed": true,
+    "palette": [
+      "#221c22",
+      "#2f5aa8",
+      "#f08a24",
+      "#2f7a6d",
+      "#ff3b30"
+    ],
+    "struktur": "2D 0-24 (Pak Joko mengelap, OSHA, titik jepit) | 3D 24-33 (rol berputar, kertas tertarik & terjepit, kain lap tersangkut) | 2D 33-63 (tangan terbawa, HSE, kapan kecelakaan, aturan, CTA)"
+  }
+}

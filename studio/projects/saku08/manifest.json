@@ -1,0 +1,499 @@
+{
+  "slug": "saku08",
+  "judulKerja": "HP di Saku Belakang, Lalu Kamu Duduk",
+  "vo": "VO/saku08.mp3",
+  "naskah": "naskah/saku08.txt",
+  "composition": "GayaKombinasi",
+  "words": "studio/src/gaya/words.json",
+  "musik": "Musik/bed_procedural_clean.mp3",
+  "voProcessing": {
+    "auto": true,
+    "tempoMin": 2.6,
+    "tempoMaks": 1.35
+  },
+  "disclaimer": "Tokoh ilustrasi",
+  "sources": [
+    {
+      "short": "MacRumors",
+      "year": "2014",
+      "full": "Juli Clover, \"Apple: Bending in iPhone 6 Plus From Normal Use 'Extremely Rare', Only 9 Customers Have Complained\", MacRumors, 25 Sep 2014",
+      "url": "https://www.macrumors.com/2014/09/25/apple-responds-to-bending-issues",
+      "claim": "Apple: 9 pelanggan membawa iPhone 6 Plus bengkok dalam 6 hari pertama; bengkok karena pemakaian normal sangat jarang; tes Apple mencakup 3-point bending dan sit",
+      "scenes": [
+        "apple9",
+        "ujiduduk",
+        "kabarbaik"
+      ]
+    },
+    {
+      "short": "Consumer Reports via MacRumors",
+      "year": "2014",
+      "full": "Husain Sumra, \"Consumer Reports: iPhone 6 and iPhone 6 Plus Not as Bendable as Believed\", MacRumors, 26 Sep 2014",
+      "url": "https://www.macrumors.com/2014/09/26/consumer-reports-iphone6-bend-test",
+      "claim": "Uji three-point flexural: HP ditopang dua ujung, ditekan di titik ketiga; iPhone 6 mulai berubah bentuk di 70 pon, layar mulai lepas di 100 pon",
+      "scenes": [
+        "uji",
+        "lepas"
+      ]
+    },
+    {
+      "short": "Scientific American",
+      "year": "2013",
+      "full": "Sophie Bushwick, \"Stress Makes Gorilla Glass Stronger\", Scientific American (Inside Science), 20 Mei 2013",
+      "url": "https://www.scientificamerican.com/article/stress-makes-gorilla-glass-stronger/",
+      "claim": "Gorilla Glass punya lapisan luar bertekanan; kaca pecah bila cacat menembus lapisan tekan ke lapisan tarik di dalam",
+      "scenes": [
+        "kaca"
+      ]
+    }
+  ],
+  "seo": {
+    "judul": [
+      "HP di Saku Belakang, Lalu Kamu Duduk. Ini yang Terjadi",
+      "Kenapa HP Bisa Bengkok Cuma Karena Diduduki?",
+      "Apple Punya Uji Khusus Buat Orang yang Duduk di Atas HP",
+      "Bunyi Krek dari Saku Belakang? Ini Penjelasannya",
+      "Seberapa Kuat HP-mu Kalau Kamu Duduki?"
+    ],
+    "thumbnail": {
+      "konsep": "Siluet celana jeans dengan HP melengkung keluar dari saku belakang, retakan tipis, ekspresi kaget",
+      "teks": [
+        "KREK!"
+      ]
+    },
+    "hook3dtk": {
+      "kalimat": "Dimas menaruh HP di saku belakang, lalu duduk.",
+      "evaluasi": "Kebiasaan yang dilakukan hampir semua orang + aksi yang langsung terbayang; bunyi 'krek' di detik 2 jadi pemancing."
+    },
+    "deskripsi": "Banyak orang menyimpan HP di saku belakang. Tahun 2014, iPhone 6 Plus yang bengkok sempat bikin heboh, sampai Consumer Reports mengujinya dengan tekanan. Ternyata Apple sendiri punya uji khusus: uji duduk. Ini cara kerjanya, dan kenapa kaca HP bisa pecah. Tokoh dalam video adalah ilustrasi.",
+    "tags": [
+      "hp bengkok",
+      "saku belakang",
+      "iphone 6 plus",
+      "bendgate",
+      "uji bengkok hp",
+      "gorilla glass",
+      "kaca hp pecah",
+      "kenapa hp bengkok",
+      "fakta hp",
+      "kok bisa",
+      "cetakinds",
+      "sains sehari-hari"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#fakta",
+      "#hp",
+      "#kokbisa",
+      "#cetakinds"
+    ]
+  },
+  "gaya": {
+    "segmen": [
+      {
+        "kalimat": [
+          1,
+          3
+        ],
+        "gaya": "kartun-3d",
+        "proyek": "studio/projects/saku08/kartun-3d"
+      },
+      {
+        "kalimat": [
+          4,
+          12
+        ],
+        "gaya": "kartun-cerah",
+        "proyek": "studio/projects/saku08/kartun-cerah"
+      },
+      {
+        "kalimat": [
+          13,
+          14
+        ],
+        "gaya": "urai-lapisan",
+        "spec": [
+          {
+            "title": "Layar HP",
+            "subtitle": "Bisa lepas dari rangka",
+            "labels": [
+              [
+                "Kaca",
+                "lapisan terluar"
+              ],
+              [
+                "Layar",
+                "panel tampilan"
+              ],
+              [
+                "Rangka",
+                "bodi logam"
+              ],
+              [
+                "",
+                ""
+              ],
+              [
+                "",
+                ""
+              ],
+              [
+                "",
+                ""
+              ]
+            ],
+            "time": "9:41",
+            "date": "Rabu 2 Desember",
+            "accent": "#46b45c"
+          },
+          {
+            "title": "Kaca HP",
+            "subtitle": "Lapisan luar saling menekan",
+            "labels": [
+              [
+                "Kaca",
+                "lapisan tekan di luar"
+              ],
+              [
+                "",
+                ""
+              ],
+              [
+                "",
+                ""
+              ],
+              [
+                "",
+                ""
+              ],
+              [
+                "",
+                ""
+              ],
+              [
+                "",
+                ""
+              ]
+            ],
+            "time": "9:41",
+            "date": "Rabu 2 Desember",
+            "accent": "#4FC3F7"
+          }
+        ]
+      },
+      {
+        "kalimat": [
+          15,
+          19
+        ],
+        "gaya": "kartun-cerah",
+        "proyek": "studio/projects/saku08/kartun-cerah"
+      }
+    ],
+    "chip": [
+      {
+        "text": "Sumber: MacRumors (2014)",
+        "a": 12.33,
+        "b": 17.9
+      },
+      {
+        "text": "Sumber: Consumer Reports via MacRumors (2014)",
+        "a": 17.97,
+        "b": 27.1
+      },
+      {
+        "text": "Sumber: MacRumors (2014)",
+        "a": 27.23,
+        "b": 33.9
+      },
+      {
+        "text": "Sumber: Consumer Reports via MacRumors (2014)",
+        "a": 34.03,
+        "b": 37.45
+      },
+      {
+        "text": "Sumber: Scientific American (2013)",
+        "a": 37.57,
+        "b": 44.85
+      },
+      {
+        "text": "Sumber: MacRumors (2014)",
+        "a": 44.97,
+        "b": 49.3
+      }
+    ],
+    "captionTop": 1300
+  },
+  "sfx": [
+    {
+      "t": 0.45,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_HP_Masuk_Saku"
+    },
+    {
+      "t": 1.35,
+      "file": "VFX/sfx/swish.wav",
+      "gain": -20,
+      "nama": "SFX_Selip_Saku"
+    },
+    {
+      "t": 1.75,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Duduk"
+    },
+    {
+      "t": 2.7,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -20,
+      "nama": "SFX_SlowMo_Masuk"
+    },
+    {
+      "t": 3.47,
+      "file": "VFX/sfx/impact_low.wav",
+      "gain": -14,
+      "nama": "SFX_Krek_Benturan"
+    },
+    {
+      "t": 3.49,
+      "file": "VFX/sfx/stamp.wav",
+      "gain": -17,
+      "nama": "SFX_Krek_Kaca"
+    },
+    {
+      "t": 6.23,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -18,
+      "nama": "SFX_Kaget"
+    },
+    {
+      "t": 7.1,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -19,
+      "nama": "SFX_Tanya"
+    },
+    {
+      "t": 8.0,
+      "file": "VFX/sfx/click.wav",
+      "gain": -17,
+      "nama": "SFX_Tok1"
+    },
+    {
+      "t": 8.2,
+      "file": "VFX/sfx/click.wav",
+      "gain": -17,
+      "nama": "SFX_Tok2"
+    },
+    {
+      "t": 8.83,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -18,
+      "nama": "SFX_Tapi"
+    },
+    {
+      "t": 9.3,
+      "file": "VFX/sfx/stamp.wav",
+      "gain": -17,
+      "nama": "SFX_2014"
+    },
+    {
+      "t": 9.9,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -19,
+      "nama": "SFX_Berita"
+    },
+    {
+      "t": 10.6,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -20,
+      "nama": "SFX_Kaget_Orang"
+    },
+    {
+      "t": 12.33,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Ganti"
+    },
+    {
+      "t": 13.73,
+      "file": "VFX/sfx/click.wav",
+      "gain": -20,
+      "nama": "SFX_Kalender"
+    },
+    {
+      "t": 14.93,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -19,
+      "nama": "SFX_Pelanggan"
+    },
+    {
+      "t": 15.0,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -19,
+      "nama": "SFX_Angka9"
+    },
+    {
+      "t": 17.97,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Lab"
+    },
+    {
+      "t": 18.3,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -19,
+      "nama": "SFX_CR"
+    },
+    {
+      "t": 20.1,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -19,
+      "nama": "SFX_Penopang"
+    },
+    {
+      "t": 21.73,
+      "file": "VFX/sfx/impact_low.wav",
+      "gain": -17,
+      "nama": "SFX_Tekan"
+    },
+    {
+      "t": 23.6,
+      "file": "VFX/sfx/riser_2s.wav",
+      "gain": -21,
+      "nama": "SFX_Beban_Naik"
+    },
+    {
+      "t": 25.4,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -19,
+      "nama": "SFX_32kg"
+    },
+    {
+      "t": 27.23,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -18,
+      "nama": "SFX_Nah"
+    },
+    {
+      "t": 28.9,
+      "file": "VFX/sfx/impact_low.wav",
+      "gain": -18,
+      "nama": "SFX_Uji_Duduk"
+    },
+    {
+      "t": 29.25,
+      "file": "VFX/sfx/stamp.wav",
+      "gain": -16,
+      "nama": "SFX_Stempel"
+    },
+    {
+      "t": 30.6,
+      "file": "VFX/sfx/click.wav",
+      "gain": -20,
+      "nama": "SFX_Cek1"
+    },
+    {
+      "t": 31.3,
+      "file": "VFX/sfx/click.wav",
+      "gain": -19,
+      "nama": "SFX_Cek_Duduk"
+    },
+    {
+      "t": 32.2,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -20,
+      "nama": "SFX_Dimas_Duduk"
+    },
+    {
+      "t": 34.03,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Urai"
+    },
+    {
+      "t": 41.43,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -18,
+      "nama": "SFX_Tapi2"
+    },
+    {
+      "t": 42.67,
+      "file": "VFX/sfx/pen_scratch.wav",
+      "gain": -19,
+      "nama": "SFX_Retak_Tembus"
+    },
+    {
+      "t": 44.37,
+      "file": "VFX/sfx/impact_low.wav",
+      "gain": -15,
+      "nama": "SFX_Pecah"
+    },
+    {
+      "t": 44.38,
+      "file": "VFX/sfx/stamp.wav",
+      "gain": -17,
+      "nama": "SFX_Pecah_Teks"
+    },
+    {
+      "t": 44.97,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Kabar_Baik"
+    },
+    {
+      "t": 48.5,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -19,
+      "nama": "SFX_Jarang"
+    },
+    {
+      "t": 50.2,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -18,
+      "nama": "SFX_Kuat"
+    },
+    {
+      "t": 51.03,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_Bantal"
+    },
+    {
+      "t": 52.5,
+      "file": "VFX/sfx/pop.wav",
+      "gain": -18,
+      "nama": "SFX_Silang"
+    },
+    {
+      "t": 52.97,
+      "file": "VFX/sfx/whoosh_soft.wav",
+      "gain": -19,
+      "nama": "SFX_CTA"
+    },
+    {
+      "t": 53.95,
+      "file": "VFX/sfx/click.wav",
+      "gain": -16,
+      "nama": "SFX_Ikuti"
+    },
+    {
+      "t": 54.1,
+      "file": "VFX/sfx/ding.wav",
+      "gain": -18,
+      "nama": "SFX_Diikuti"
+    }
+  ],
+  "style": {
+    "name": "Stickman 3D HD + stickman 2D (skill stick-figure) + sisipan urai-lapisan",
+    "confirmed": true,
+    "palette": [
+      "#221c22",
+      "#46b45c",
+      "#3e5f95",
+      "#ffd23a",
+      "#e0392f"
+    ],
+    "struktur": "3D 0-7 (saku->duduk->krek->melengkung) | 2D 7-34 (2014, Apple 9 pelanggan, uji 3 titik 70 pon, uji duduk) | urai-lapisan 34-41 | 2D 41-56 (penampang kaca, kabar baik, CTA)"
+  }
+}

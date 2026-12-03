@@ -1,0 +1,247 @@
+{
+ "naskah": "naskah/rol09.txt",
+ "waktu_dari": "perkiraan 2.7 kata/dtk",
+ "gaya_utama": "kartun-cerah",
+ "kombinasi": false,
+ "segmen": [
+  {
+   "gaya": "kartun-cerah",
+   "a": 0.0,
+   "b": 61.111,
+   "kalimat": [
+    1,
+    18
+   ],
+   "teks": "Mengelap mesin cetak yang masih berputar bisa membuat tangan ikut tertarik ke dalam. Bayangkan Pak Joko, operator mesin cetak, sedang buru-buru. Rolnya kotor tinta, dan mesin masih berputar. Daripada mematikan mesin, dia membuka pelindung, lalu mengelap rol pakai kain. Kedengarannya biasa, kan? *Tapi menurut OSHA, lembaga keselamatan kerja Amerika, cara ini bisa membuat jari terluka parah, bahkan terputus. *Nah, masalahnya ada di titik jepit. Dua rol yang berputar saling mendekat menciptakan celah yang menarik ke dalam. Apa pun yang menyentuhnya bisa ikut tertarik, lalu terjepit. Kain lapnya bisa tersangkut duluan. Kalau tangan masih memegangnya, tangan itu ikut terbawa. Di Inggris, badan keselamatan kerja HSE mencatat, tertarik ke titik jepit rol termasuk penyebab umum kecelakaan mesin cetak. *Dan kebanyakan kecelakaan terjadi bukan saat mencetak. Tapi saat membersihkan, menyetel mesin, atau membebaskan kertas yang macet. Karena itu aturannya jelas: matikan mesin, kunci sumber dayanya, baru bersihkan. Jadi yang berbahaya bukan lapnya. Tapi tangan yang masih memegangnya saat rol berputar. Pencet tombol ikuti buat tambah wawasan bareng Cetakinds.",
+   "alasan": "ikut gaya utama"
+  }
+ ],
+ "estimasi_render_dtk": 272,
+ "rinci": [
+  {
+   "gaya": "kartun-cerah",
+   "frame": 1833,
+   "ms_frame": 147,
+   "worker": 4,
+   "dtk": 271
+  }
+ ],
+ "estimasi_satu_gaya_dtk": 272,
+ "kalimat": [
+  {
+   "teks": "Mengelap mesin cetak yang masih berputar bisa membuat tangan ikut tertarik ke dalam.",
+   "a": 0.0,
+   "b": 4.815,
+   "skor": {
+    "urai-lapisan": 1
+   },
+   "kata": {
+    "urai-lapisan": [
+     "mesin"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Bayangkan Pak Joko, operator mesin cetak, sedang buru-buru.",
+   "a": 4.815,
+   "b": 7.778,
+   "skor": {
+    "urai-lapisan": 1,
+    "kartun-cerah": 1
+   },
+   "kata": {
+    "urai-lapisan": [
+     "mesin"
+    ],
+    "kartun-cerah": [
+     "bayangkan"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Rolnya kotor tinta, dan mesin masih berputar.",
+   "a": 7.778,
+   "b": 10.37,
+   "skor": {
+    "urai-lapisan": 1
+   },
+   "kata": {
+    "urai-lapisan": [
+     "mesin"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Daripada mematikan mesin, dia membuka pelindung, lalu mengelap rol pakai kain.",
+   "a": 10.37,
+   "b": 14.444,
+   "skor": {
+    "urai-lapisan": 1,
+    "kartun-cerah": 1
+   },
+   "kata": {
+    "urai-lapisan": [
+     "mesin"
+    ],
+    "kartun-cerah": [
+     "dia"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Kedengarannya biasa, kan?",
+   "a": 14.444,
+   "b": 15.556,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "*Tapi menurut OSHA, lembaga keselamatan kerja Amerika, cara ini bisa membuat jari terluka parah, bahkan terputus.",
+   "a": 15.556,
+   "b": 21.481,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "*Nah, masalahnya ada di titik jepit.",
+   "a": 21.481,
+   "b": 23.704,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Dua rol yang berputar saling mendekat menciptakan celah yang menarik ke dalam.",
+   "a": 23.704,
+   "b": 28.148,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Apa pun yang menyentuhnya bisa ikut tertarik, lalu terjepit.",
+   "a": 28.148,
+   "b": 31.481,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Kain lapnya bisa tersangkut duluan.",
+   "a": 31.481,
+   "b": 33.333,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Kalau tangan masih memegangnya, tangan itu ikut terbawa.",
+   "a": 33.333,
+   "b": 36.296,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Di Inggris, badan keselamatan kerja HSE mencatat, tertarik ke titik jepit rol termasuk penyebab umum kecelakaan mesin cetak.",
+   "a": 36.296,
+   "b": 42.963,
+   "skor": {
+    "urai-lapisan": 1
+   },
+   "kata": {
+    "urai-lapisan": [
+     "mesin"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "*Dan kebanyakan kecelakaan terjadi bukan saat mencetak.",
+   "a": 42.963,
+   "b": 45.556,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Tapi saat membersihkan, menyetel mesin, atau membebaskan kertas yang macet.",
+   "a": 45.556,
+   "b": 49.259,
+   "skor": {
+    "urai-lapisan": 1
+   },
+   "kata": {
+    "urai-lapisan": [
+     "mesin"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Karena itu aturannya jelas: matikan mesin, kunci sumber dayanya, baru bersihkan.",
+   "a": 49.259,
+   "b": 53.333,
+   "skor": {
+    "urai-lapisan": 1
+   },
+   "kata": {
+    "urai-lapisan": [
+     "mesin"
+    ]
+   },
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Jadi yang berbahaya bukan lapnya.",
+   "a": 53.333,
+   "b": 55.185,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Tapi tangan yang masih memegangnya saat rol berputar.",
+   "a": 55.185,
+   "b": 58.148,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  },
+  {
+   "teks": "Pencet tombol ikuti buat tambah wawasan bareng Cetakinds.",
+   "a": 58.148,
+   "b": 61.111,
+   "skor": {},
+   "kata": {},
+   "gaya": "kartun-cerah",
+   "alasan": "ikut gaya utama"
+  }
+ ],
+ "catatan": [
+  "kartun-cerah: templatnya satu adegan contoh -> adegan baru ditulis per topik"
+ ]
+}
