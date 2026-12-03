@@ -26,7 +26,7 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
 - **Kepala Divisi** (`kepala`) memegang kemauan pengguna: menerjemahkannya jadi arahan (`reditor lapor kepala ... --arahan ...`), membagi tugas, dan memeriksa tiap serah terima. Tiap agen membaca `reditor lapor --lihat-arahan` sebelum mulai.
 - Selesai tiap agen: `reditor lapor <kepala|ide|niche|naskah|editor|vfx|sfx> "ringkasan" --status jalan|selesai|gagal`
   (tersimpan di `kantor/laporan.json`, tampil di WebUI `reditor kantor`).
-- **Claude Code mengerjakan semua agen** (riset, naskah, produksi). Model lain hanya Groq (folder `cadangan/`), tiga peran:
+- **Claude Code mengerjakan semua agen** (riset, naskah, produksi). Model lain hanya Groq (folder `cadangan/`), empat peran:
   1. `reditor cadangan`: chat yang dipakai pengguna sendiri saat kuota Claude habis. Jangan disambungkan ke WebUI/Studio
      atau `reditor multi`. Hasil di `naskah/cadangan/` = draf.
   2. `reditor riset` (periset): Groq riset web dan menulis prompt → `naskah/riset/<slug>.md` + `.prompt.txt`, lalu pengguna
@@ -35,8 +35,19 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
   3. `reditor duet`: satu terminal, **briefing Claude (selalu)** → Groq riset sesuai brief → jeda pengguna → Claude (`claude -p`, sesi `.reditor-work/duet_session`);
      kuota Claude habis → Groq lanjut sebagai draf berlabel [CADANGAN GROQ]. Di mode ini pengguna tidak bisa menjawab prompt
      izin/AskUserQuestion: tulis pilihan bernomor (dibalas lewat `/claude ...`). Hasil Claude di `naskah/riset/<slug>.claude.md`.
+     Hemat kuota: briefing jalan di konteks kosong (tanpa `--resume` sesi utama) dengan model ringan (`--claude-ringan`, bawaan
+     haiku; gagal → model bawaan); diskusi memakai sesi sendiri per topik (`.reditor-work/diskusi_sesi/`); eksekusi memakai sesi
+     utama + model bawaan. Pemakaian tiap panggilan dicatat ke `.reditor-work/pemakaian.jsonl` (`/pemakaian`, `reditor pemakaian`).
      Prompt berawalan "MODE BRIEFING duet reditor" = tulis brief riset saja (baca data channel/gaya/arahan, tanpa web,
      tanpa ubah file, tanpa naskah), format label tebal yang diminta. Briefing gagal/kuota → Groq dapat data channel mentah.
+     `/diskusi [n] <topik>`: Groq (penantang, cari web) ↔ Claude bergantian n ronde. Prompt berawalan "MODE DISKUSI duet reditor"
+     = kamu editor channel: timbang dengan data channel + `kantor/pelajaran-duet.md`, tunjuk klaim lemah, maks 120 kata,
+     hanya baca file; "— PENUTUP" = tulis label tebal yang diminta (butir **Pelajaran:** masuk ke `kantor/pelajaran-duet.md`).
+     Hasil di `naskah/diskusi/` = belum diverifikasi.
+  4. `reditor op` / `/op` (operator terbatas): Groq menjalankan perintah KECIL lewat function calling: subperintah `reditor`
+     dari daftar putih (`cadangan/operator_groq.py`, argumen divalidasi, tanpa shell), baca file di folder tertentu, ganti nilai
+     kunci yang sudah ada di manifest proyek (.bak otomatis). Aksi pengubah minta [y/N]. Kode/naskah/adegan baru tetap Claude.
+     Menambah perintah ke daftar putih = ubah `PUTIH` + tes, jangan beri Groq shell bebas.
      Claude tidak memanggil Groq sendiri.
 - `naskah/brief-produksi.md` adalah bahan: fakta di dalamnya dicek ulang ke sumber sebelum tampil di video.
 - `kantor/` = Python stdlib: `multi_tui.py` (terminal `reditor multi`), `webui.py` (pantau & kendali `reditor kantor`, port 5173,

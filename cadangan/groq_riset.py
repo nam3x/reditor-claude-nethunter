@@ -25,6 +25,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import groq_cadangan as gc  # noqa: E402
+import pemakaian as pm  # noqa: E402
 
 RISET_DIR = os.path.join(gc.ROOT, "naskah", "riset")  # naskah/* sudah di-.gitignore
 URL_RE = re.compile(r"https?://[^\s<>\"'\)\]】|,]+")
@@ -128,47 +129,50 @@ def _pesan_galat(e):
         return isi[:300], isi
 
 
+def groq_web(kunci, pesan, model, effort, catat=print, wajib=True, catatan_tanpa_web="", jenis="riset"):
+    """Panggil Groq dengan browser_search + fallback berurutan. Kembalikan (konten, alat, usage, pakai_web)."""
+    dasar = {"model": model, "messages": pesan, "reasoning_effort": effort, "max_completion_tokens": 8192,
+             "stream": False}
+    urutan = PERCOBAAN if wajib else PERCOBAAN[1:]
+    pesan_akhir, mulai = "", time.time()
+    for i, variasi in enumerate(urutan):
+        body = dict(dasar, **variasi)
+        if not variasi and catatan_tanpa_web:  # tanpa web: jangan pura-pura punya sumber
+            body["messages"] = [dict(pesan[0], content=pesan[0]["content"] + "\n" + catatan_tanpa_web), *pesan[1:]]
+        try:
+            with urllib.request.urlopen(gc._request(kunci, "/chat/completions", body), timeout=300) as r:  # noqa: S310
+                data = json.load(r)
+        except urllib.error.HTTPError as e:
+            msg_galat, _ = _pesan_galat(e)
+            pesan_akhir = f"HTTP {e.code} {msg_galat}"
+            if e.code == 400 and any(k in msg_galat.lower() for k in GALAT_ULANG) and i < len(urutan) - 1:
+                langkah = "tanpa pencarian web" if not urutan[i + 1] else "mencoba lagi"
+                catat(gc._c(33, f"[groq] {msg_galat.split('.')[0]} — {langkah}…"))
+                continue
+            raise SystemExit(gc._c(31, f"[groq] {pesan_akhir}")) from None
+        except (urllib.error.URLError, TimeoutError) as e:
+            raise SystemExit(gc._c(31, f"[groq] {gc._galat(e)}")) from None
+        msg = (data.get("choices") or [{}])[0].get("message") or {}
+        konten = CITE_RE.sub("", msg.get("content") or "").strip()
+        if konten:
+            pm.catat(pm.dari_groq(jenis, data.get("usage"), time.time() - mulai))
+            return konten, msg.get("executed_tools") or [], data.get("usage") or {}, bool(variasi)
+        pesan_akhir = "jawaban kosong"
+    raise SystemExit(gc._c(31, f"[groq] gagal setelah {len(urutan)} percobaan: {pesan_akhir}"))
+
+
 def panggil_groq(kunci, perintah, agen, model, effort, catat=print, brief=None):
     konteks = f"\nAgen tim yang akan mengerjakan: {gc.AGEN[agen]}." if agen else ""
     if brief:
         konteks += ("\n\nBRIEF RISET (dari Claude / data channel). Ikuti sudut, kata kunci, sumber prioritas, dan larangannya; "
                     "jawab pertanyaan wajibnya di Temuan atau Belum pasti:\n" + brief.strip())
-    dasar = {
-        "model": model,
-        "messages": [{"role": "system", "content": INSTRUKSI + konteks},
-                     {"role": "user", "content": perintah}],
-        "reasoning_effort": effort,
-        "max_completion_tokens": 8192,
-        "stream": False,
-    }
-    pesan_akhir = ""
-    for i, variasi in enumerate(PERCOBAAN):
-        body = dict(dasar, **variasi)
-        if not variasi:  # tanpa web: jangan pura-pura punya sumber
-            body["messages"] = [dict(body["messages"][0], content=body["messages"][0]["content"]
-                                     + "\nCATATAN: pencarian web gagal kali ini. Tulis semua klaim faktual di 'Belum pasti'."),
-                                body["messages"][1]]
-        try:
-            with urllib.request.urlopen(gc._request(kunci, "/chat/completions", body), timeout=300) as r:  # noqa: S310
-                data = json.load(r)
-        except urllib.error.HTTPError as e:
-            pesan, _ = _pesan_galat(e)
-            pesan_akhir = f"HTTP {e.code} {pesan}"
-            if e.code == 400 and any(k in pesan.lower() for k in GALAT_ULANG) and i < len(PERCOBAAN) - 1:
-                langkah = "tanpa pencarian web" if not PERCOBAAN[i + 1] else "mencoba lagi"
-                catat(gc._c(33, f"[riset] Groq: {pesan.split('.')[0]} — {langkah}…"))
-                continue
-            raise SystemExit(gc._c(31, f"[riset] {pesan_akhir}")) from None
-        except (urllib.error.URLError, TimeoutError) as e:
-            raise SystemExit(gc._c(31, f"[riset] {gc._galat(e)}")) from None
-        msg = (data.get("choices") or [{}])[0].get("message") or {}
-        konten = msg.get("content") or ""
-        if konten.strip():
-            if not variasi:
-                konten = "> ⚠ Pencarian web gagal: semua klaim di bawah BELUM BERSUMBER.\n\n" + konten
-            return konten, msg.get("executed_tools") or [], data.get("usage") or {}
-        pesan_akhir = "jawaban kosong"
-    raise SystemExit(gc._c(31, f"[riset] Groq gagal setelah {len(PERCOBAAN)} percobaan: {pesan_akhir}"))
+    pesan = [{"role": "system", "content": INSTRUKSI + konteks}, {"role": "user", "content": perintah}]
+    konten, alat, usage, web = groq_web(
+        kunci, pesan, model, effort, catat,
+        catatan_tanpa_web="CATATAN: pencarian web gagal kali ini. Tulis semua klaim faktual di 'Belum pasti'.")
+    if not web:
+        konten = "> ⚠ Pencarian web gagal: semua klaim di bawah BELUM BERSUMBER.\n\n" + konten
+    return konten, alat, usage
 
 
 def buat_riset(kunci, perintah, agen=None, model=gc.MODEL, effort="low", slug=None, paksa=False, brief=None,

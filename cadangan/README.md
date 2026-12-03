@@ -4,6 +4,7 @@ Dua alat, kunci API sama:
 - `reditor cadangan` — chat saat kuota Claude habis (di bawah).
 - `reditor riset` — Groq riset web dan menulis prompt, Claude yang mengeksekusi (bagian "Periset untuk Claude").
 - `reditor duet` — keduanya dalam satu terminal (bagian "Duet").
+- `reditor op` / `/op` — Groq sebagai operator perintah kecil (bagian "Operator").
 
 `reditor cadangan` dipakai **hanya saat kuota Claude habis**. Terpisah total dari jalur Claude: tidak mengubah WebUI/Studio
 (`claude -p`), `reditor multi`, maupun laporan kantor. Hanya Python standar, tanpa `pip install`.
@@ -73,6 +74,8 @@ alatnya tampil. Bila kuota Claude habis, Groq otomatis melanjutkan sebagai draf 
 |---|---|
 | `/claude <teks>` | langsung ke Claude tanpa riset (mis. menjawab pilihan bernomor Claude, "lanjutkan") |
 | `/groq <teks>` | tanya Groq saja |
+| `/op <permintaan>` | Groq menjalankan perintah kecil reditor (bagian "Operator") |
+| `/diskusi [n] <topik>` | Groq & Claude berdiskusi n ronde (bawaan 3), lihat bagian "Diskusi" |
 | `/langsung on\|off` | matikan/nyalakan jeda |
 | `/agen <kunci>` | ganti agen (`-` = umum) |
 | `/baru` | sesi Claude baru |
@@ -82,3 +85,59 @@ alatnya tampil. Bila kuota Claude habis, Groq otomatis melanjutkan sebagai draf 
 - `--mode` = permission mode Claude (bawaan `auto`, sama dengan WebUI Studio). Render/ubah banyak file lebih aman lewat
   `reditor riset kirim <slug>` (Claude interaktif).
 - Hasil: riset `naskah/riset/<slug>.md`, prompt `.prompt.txt`, jawaban Claude `.claude.md`.
+
+## Diskusi Groq × Claude (`/diskusi` di dalam duet)
+```
+/diskusi kenapa harga kertas naik        # 3 ronde
+/diskusi 5 ide konten kemasan UMKM       # 5 ronde (maks 8)
+```
+- **Groq = pemburu tren & penantang**: cari data web terbaru, usul ide berani, menyanggah; tiap klaim wajib ber-URL.
+- **Claude = editor channel**: menimbang dengan data channel (hanya baca file), menunjuk klaim lemah/sudut jenuh,
+  menajamkan sudut. Tiap giliran ±120 kata.
+- Di tiap jeda: **Enter** lanjut, **ketik** untuk menyela (masuk ke obrolan sebagai suara Anda), **/stop** tutup.
+- Penutup Claude: kesimpulan, 1–3 ide terpilih, yang perlu dicek, pelajaran → lalu bisa langsung kirim nomor ide ke Claude
+  (agen Ide/Niche/Naskah). Kuota habis di tengah → diskusi berhenti, penutup ditulis Groq berlabel [CADANGAN].
+- Hasil lengkap: `naskah/diskusi/<slug>.md` (belum diverifikasi).
+- **"Saling belajar"**: model tidak benar-benar belajar; butir *Pelajaran* dari penutup Claude ditambahkan ke
+  `kantor/pelajaran-duet.md` (dipangkas otomatis ±6000 karakter, boleh Anda sunting) dan dibaca ulang di diskusi,
+  briefing, dan riset berikutnya.
+- Biaya: n ronde = n panggilan Claude + 1 penutup.
+
+## Operator: Groq untuk perintah kecil (`reditor op`, `/op`)
+Pembagian kerja: **Claude** menulis (naskah, kode Remotion, adegan baru, perbaikan bug, verifikasi fakta);
+**Groq** menjalankan perintah kecil yang jelas.
+
+```
+/op buat still stick hp128
+/op render ulang hp128 pakai --paksa
+/op turunkan volume musik hp128 jadi 0.1 lalu build
+/op lihat laporan agen
+/op cek log render terakhir
+```
+- Hanya alat terbatas (function calling Groq), **tanpa shell bebas**: subperintah `reditor` dari daftar putih
+  (`doctor`, `produksi`, `stick build|still|thumb|render`, `gaya list|rekomendasi|coba|bench`, `fx list`,
+  `lapor --lihat|--lihat-arahan`, `kantor status`, `riset daftar`, `channel laporan`, `export`, `clean`), baca file di
+  folder proyek/naskah/out/docs, lihat isi folder, ganti **nilai** kunci yang sudah ada di `studio/projects/<slug>/manifest.json`.
+- Semua aksi yang mengubah sesuatu minta **[y/N]** dulu. Manifest dicadangkan ke `manifest.json.bak`.
+- Render/produksi jalan di latar; log di `.reditor-work/op/`, cek dengan `/op cek log ...`.
+- Minta yang butuh berpikir (naskah, kode, adegan baru) → Groq menjawab "Ini tugas Claude: /claude ...".
+- Tetap bisa dipakai saat kuota Claude habis.
+
+## Hemat kuota Claude & meteran pemakaian
+Duet sengaja dibuat hemat:
+- **Briefing** jalan di konteks kosong (tidak memuat riwayat sesi utama yang makin panjang) dengan **model ringan**
+  (`--claude-ringan`, bawaan `haiku`; kalau tidak tersedia otomatis pakai model bawaan). Brief tersimpan di file riset,
+  jadi Claude eksekutor tetap tahu isinya.
+- **Diskusi** memakai sesi Claude sendiri per topik + model ringan, jadi tidak membebani sesi utama.
+- **Eksekusi** (pekerjaan sungguhan) memakai sesi utama + model bawaan, supaya kualitas tetap.
+- `/op` dan `/groq` tidak memakai kuota Claude sama sekali.
+
+Meteran:
+```
+/pemakaian                 # di duet: ringkasan sesi ini + saran hemat (juga tampil otomatis saat /keluar)
+reditor pemakaian --hari 7 # rekap seminggu
+```
+Isinya per jenis (briefing, eksekusi, diskusi, penutup, riset, op, chat): jumlah panggilan, token masuk/cache/keluar,
+durasi, porsi token Claude, dan saran, misalnya "sesi utama sudah besar, ketik /baru" atau "diskusi 2 ronde cukup".
+Model ringan bisa diganti: `reditor duet --claude-ringan sonnet`, atau `--claude-ringan ''` untuk selalu model bawaan
+(juga lewat env `REDITOR_CLAUDE_RINGAN`).

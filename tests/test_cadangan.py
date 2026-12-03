@@ -6,6 +6,13 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cadangan"))
 import groq_cadangan as g  # noqa: E402
+import pemakaian as pm  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _meter_sementara(tmp_path, monkeypatch):
+    """Jangan menulis ke .reditor-work/pemakaian.jsonl yang asli selama tes."""
+    monkeypatch.setattr(pm, "METER", pm.Meter(str(tmp_path / "pemakaian.jsonl")))
 
 
 def test_parse_sse_gabung_potongan():
@@ -246,3 +253,194 @@ def test_brief_masuk_ke_groq_dan_file(tmp_path, monkeypatch):
     md = open(r["md"]).read()
     assert "## Brief riset (Claude)" in md and "### Judul nakal" in md and "\n## Judul nakal" not in md
     assert gr.bagian(r["konten"], "Ringkasan")  # struktur jawaban Groq tetap terbaca
+
+
+# --- /diskusi ----------------------------------------------------------------
+import diskusi as dk  # noqa: E402
+
+PENUTUP = """**Kesimpulan:** Sudut pulp kuat.
+**Ide terpilih:**
+1. Kenapa kertas mahal — rantai pulp
+**Perlu dicek:** angka 12%
+**Pelajaran:**
+- Sudut rantai pasok menang
+- Groq pakai angka tanpa URL"""
+
+
+def test_ambil_label():
+    assert dk.ambil_label(PENUTUP, "Perlu dicek") == "angka 12%"
+    assert dk.ambil_label(PENUTUP, "Ide terpilih").startswith("1. Kenapa")
+
+
+def test_pelajaran_ditambah_dan_dipangkas(tmp_path, monkeypatch):
+    monkeypatch.setattr(dk, "PELAJARAN", str(tmp_path / "p.md"))
+    assert dk.simpan_pelajaran("kertas", PENUTUP) == 2
+    assert dk.simpan_pelajaran("tinta", PENUTUP.replace("rantai pasok", "harga tinta")) == 2
+    isi = (tmp_path / "p.md").read_text()
+    assert isi.count("# Pelajaran bersama") == 1 and "· kertas" in isi and "· tinta" in isi
+    monkeypatch.setattr(dk, "PELAJARAN_MAKS", 120)
+    dk.simpan_pelajaran("baru", PENUTUP)
+    isi = (tmp_path / "p.md").read_text()
+    assert "· baru" in isi and "· kertas" not in isi and isi.startswith("# Pelajaran bersama")
+    assert dk.simpan_pelajaran("kosong", "**Pelajaran:** tidak ada butir") == 0
+
+
+def _siapkan_diskusi(tmp_path, monkeypatch, masukan):
+    monkeypatch.setattr(dk, "DISKUSI_DIR", str(tmp_path / "d"))
+    monkeypatch.setattr(dk, "PELAJARAN", str(tmp_path / "p.md"))
+    monkeypatch.setattr(dk.gr, "groq_web", lambda *a, **k: ("Ide: rantai pulp [sumber: https://x.id/a]", [], {}, True))
+    jawaban = iter(masukan)
+    monkeypatch.setattr("builtins.input", lambda *_: next(jawaban))
+
+
+def test_diskusi_lengkap(tmp_path, monkeypatch):
+    _siapkan_diskusi(tmp_path, monkeypatch, ["Fokus ke UMKM", ""])
+    panggilan = []
+
+    def claude(prompt, mode, ekstra, label, tampil, **k):
+        panggilan.append(prompt)
+        return ("ok", PENUTUP) if "PENUTUP" in prompt else ("ok", "Angka 12% perlu sumber resmi.")
+    dk.diskusi("k", {"model": "m", "effort": "low", "agen": None}, "2 harga kertas", claude, lambda *a: None)
+    assert len(panggilan) == 3 and "--allowedTools" in dk.ALAT_BACA
+    assert "PENGGUNA: Fokus ke UMKM" in panggilan[1]  # selaan pengguna sampai ke Claude
+    md = (tmp_path / "d" / "harga-kertas.md").read_text()
+    assert md.count("## Groq") == 2 and "## Pengguna" in md and "## Penutup (Claude)" in md
+    assert "· harga kertas" in (tmp_path / "p.md").read_text()
+
+
+def test_diskusi_kuota_penutup_groq(tmp_path, monkeypatch):
+    _siapkan_diskusi(tmp_path, monkeypatch, [])
+    dk.diskusi("k", {"model": "m", "effort": "low", "agen": None}, "harga kertas",
+               lambda *a, **k: ("kuota", "usage limit reached"), lambda *a: None)
+    md = (tmp_path / "d" / "harga-kertas.md").read_text()
+    assert "## Penutup (CADANGAN Groq)" in md
+    assert not (tmp_path / "p.md").exists()  # pelajaran hanya dari penutup Claude
+
+
+# --- operator Groq (perintah kecil) ----------------------------------------
+import operator_groq as og  # noqa: E402
+
+
+@pytest.mark.parametrize("args,hasil", [
+    (["stick", "still", "hp128"], (["stick", "still", "hp128"], True, False)),
+    (["stick", "still", "hp128", "30", "90"], (["stick", "still", "hp128", "30", "90"], True, False)),
+    (["produksi", "hp128", "--paksa"], (["produksi", "hp128", "--paksa"], True, True)),
+    (["produksi", "hp128", "--sampai=render"], (["produksi", "hp128", "--sampai=render"], True, True)),
+    (["lapor", "--lihat"], (["lapor", "--lihat"], False, False)),
+    (["doctor"], (["doctor"], False, False)),
+])
+def test_daftar_putih_diterima(args, hasil):
+    assert og.validasi_args(args) == hasil
+
+
+@pytest.mark.parametrize("args", [
+    ["setup"], ["clean", "--semua"], ["stick", "new", "x"], ["produksi"], ["produksi", "../etc"],
+    ["produksi", "hp128;rm -rf /"], ["produksi", "hp128", "--sampai=semua"], ["stick", "render", "hp128", "final"],
+    ["lapor", "kepala", "x"], [], "doctor",
+])
+def test_daftar_putih_ditolak(args):
+    with pytest.raises(og.Ditolak):
+        og.validasi_args(args)
+
+
+def test_path_aman(tmp_path, monkeypatch):
+    (tmp_path / "studio" / "projects" / "a").mkdir(parents=True)
+    (tmp_path / "studio" / "projects" / "a" / "manifest.json").write_text("{}")
+    monkeypatch.setattr(og, "ROOT", str(tmp_path))
+    assert og.path_aman("studio/projects/a/manifest.json").endswith("manifest.json")
+    assert og.path_aman("studio/projects", folder=True)
+    for buruk in ["../etc/passwd", "/etc/passwd", "bin/reditor", ".git/config", "studio/projects/../../x"]:
+        with pytest.raises(og.Ditolak):
+            og.path_aman(buruk)
+
+
+def _op(tmp_path, monkeypatch, jawaban):
+    d = tmp_path / "studio" / "projects" / "hp128"
+    d.mkdir(parents=True)
+    (d / "manifest.json").write_text(json.dumps({"musicVolume": 0.14, "style": {"caption": "poppins", "x": {"y": 1}},
+                                                 "scenes": [{"text": "a"}]}))
+    monkeypatch.setattr(og, "ROOT", str(tmp_path))
+    j = iter(jawaban)
+    return og.Operator("k", "m", tanya=lambda *_: next(j), keluaran=lambda *a: None), d / "manifest.json"
+
+
+def test_ubah_manifest(tmp_path, monkeypatch):
+    op, mf = _op(tmp_path, monkeypatch, ["y", "y", "n"])
+    assert op.ubah_manifest("hp128", "musicVolume", "0.1").startswith("OK")
+    assert op.ubah_manifest("hp128", "scenes.0.text", '"halo"').startswith("OK")
+    assert json.loads(mf.read_text())["scenes"][0]["text"] == "halo" and (mf.parent / "manifest.json.bak").exists()
+    assert "DITOLAK" in op.ubah_manifest("hp128", "style.caption", '"lora"')  # pengguna menjawab n
+    assert "tidak ada" in op.ubah_manifest("hp128", "kunciBaru", "1")
+    with pytest.raises(og.Ditolak):
+        op.ubah_manifest("hp128", "style.x", "2")  # objek: tugas Claude
+    with pytest.raises(og.Ditolak):
+        op.ubah_manifest("hp128", "musicVolume", "[1,2]")
+
+
+def test_operator_loop_alat_lalu_jawab(tmp_path, monkeypatch):
+    op, _ = _op(tmp_path, monkeypatch, [])
+    langkah = iter([
+        {"tool_calls": [{"id": "1", "function": {"name": "daftar_folder", "arguments": '{"path":"studio/projects"}'}}]},
+        {"tool_calls": [{"id": "2", "function": {"name": "jalankan_reditor", "arguments": '{"args":["setup"]}'}}]},
+        {"content": "Proyek: hp128. 'setup' tidak diizinkan."},
+    ])
+    terkirim = []
+    monkeypatch.setattr(op, "panggil", lambda pesan: (terkirim.append([m.get("content") for m in pesan]), next(langkah))[1])
+    assert op.kerjakan("proyek apa saja?").startswith("Proyek: hp128")
+    assert "hp128/" in terkirim[1][-1] and "DITOLAK" in terkirim[2][-1]
+
+
+def test_aksi_pengubah_butuh_konfirmasi(tmp_path, monkeypatch):
+    op, _ = _op(tmp_path, monkeypatch, ["n"])
+    monkeypatch.setattr(og.subprocess, "run", lambda *a, **k: pytest.fail("tidak boleh jalan tanpa y"))
+    assert "DITOLAK" in op.jalankan_reditor(["stick", "build", "hp128"])
+
+
+
+# --- pemakaian & hemat -----------------------------------------------------
+def test_meter_claude_dan_groq(tmp_path):
+    m = pm.Meter(str(tmp_path / "p.jsonl"))
+    m.catat(pm.dari_claude("briefing", {"duration_ms": 3000, "usage": {"input_tokens": 1200, "cache_read_input_tokens": 300,
+                                                                      "output_tokens": 200}}, "ok"))
+    m.catat(pm.dari_claude("eksekusi", {"duration_ms": 9000, "usage": {"input_tokens": 70000, "output_tokens": 900},
+                                        "total_cost_usd": 0.21}, "ok"))
+    m.catat(pm.dari_groq("riset", {"prompt_tokens": 900, "completion_tokens": 400}, 2.0))
+    r = m.ringkasan()
+    assert "claude/eksekusi" in r and "groq/riset" in r and "Claude 2× · Groq 1×" in r and "$0.210" in r
+    assert "/baru" in r  # sesi utama besar -> saran
+    assert len((tmp_path / "p.jsonl").read_text().splitlines()) == 3
+
+
+def test_briefing_pakai_sesi_baru_dan_model_ringan(tmp_path, monkeypatch):
+    log = tmp_path / "argv"
+    f = tmp_path / "claude"
+    f.write_text(f'#!/bin/sh\necho "$@" > {log}\n'
+                 'echo \'{"type":"result","subtype":"success","is_error":false,"result":"**Tujuan:** x",'
+                 '"usage":{"input_tokens":500,"output_tokens":50}}\'\n')
+    f.chmod(0o755)
+    monkeypatch.setattr(duet, "CLAUDE_BIN", str(f))
+    monkeypatch.setattr(duet, "SESSION_FILE", str(tmp_path / "sesi"))
+    duet.tulis_sesi("sesi-utama-besar")
+    brief, asal = duet.briefing({"agen": None, "ringan": "haiku"}, "kertas")
+    argv = log.read_text()
+    assert asal == "Claude" and "--model haiku" in argv and "--resume" not in argv
+    assert duet.baca_sesi() == "sesi-utama-besar"  # sesi utama tidak tersentuh
+    assert pm.METER.sesi[-1]["jenis"] == "briefing" and pm.METER.sesi[-1]["masuk"] == 500
+
+
+def test_model_ringan_gagal_diulang_model_bawaan(tmp_path, monkeypatch):
+    f = tmp_path / "claude"
+    f.write_text('#!/bin/sh\ncase "$*" in *--model*) echo "invalid model" >&2; exit 1;; esac\n'
+                 'echo \'{"type":"result","subtype":"success","is_error":false,"result":"ok"}\'\n')
+    f.chmod(0o755)
+    monkeypatch.setattr(duet, "CLAUDE_BIN", str(f))
+    monkeypatch.setattr(duet, "SESSION_FILE", str(tmp_path / "sesi"))
+    assert duet.jalankan_claude("x", "default", sesi="baru", model="haiku") == ("ok", "ok")
+
+
+def test_usage_dari_stream_groq():
+    u = {}
+    baris = [b'data: {"choices":[{"delta":{"content":"hai"}}]}',
+             b'data: {"choices":[{"delta":{}}],"x_groq":{"usage":{"prompt_tokens":10,"completion_tokens":3}}}',
+             b"data: [DONE]"]
+    assert "".join(g.parse_sse(baris, u)) == "hai" and u["completion_tokens"] == 3

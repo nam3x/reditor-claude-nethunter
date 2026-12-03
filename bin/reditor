@@ -38,6 +38,8 @@ GROQ GPT-OSS 120B: CADANGAN SAAT KUOTA CLAUDE HABIS + PERISET UNTUK CLAUDE (cada
   reditor cadangan [--agen ide|niche|naskah|...] [--simpan]   chat terminal; -p "prompt" sekali jalan; cek = uji kunci
   reditor riset "<perintah>" [--agen naskah]   Groq riset web + tulis prompt -> naskah/riset/<slug>.md + .prompt.txt
   reditor riset kirim <slug> [--cetak]         Claude mengeksekusi prompt itu (fakta tetap diverifikasi Claude); riset daftar
+  reditor op ["<permintaan>"]                  Groq operator perintah kecil (daftar putih reditor, konfirmasi [y/N])
+  reditor pemakaian [--hari 7]                 rekap pemakaian Claude & Groq dari duet + saran hemat
   reditor duet [--agen naskah] [--langsung]    Groq + Claude dalam SATU terminal: riset -> jeda -> Claude (-p) -> cadangan bila kuota habis
 
 ALUR CEPAT (editor ffmpeg, tanpa browser — paling ringan di HP):
@@ -270,6 +272,8 @@ case "${1:-help}" in
   cadangan)   shift; exec python3 "$ROOT/cadangan/groq_cadangan.py" "$@" ;;
   riset)      shift; exec python3 "$ROOT/cadangan/groq_riset.py" "$@" ;;
   duet)       shift; exec python3 "$ROOT/cadangan/duet.py" "$@" ;;
+  op)         shift; exec python3 "$ROOT/cadangan/operator_groq.py" "$@" ;;
+  pemakaian)  shift; exec python3 "$ROOT/cadangan/pemakaian.py" "$@" ;;
   lapor)      shift; python3 "$ROOT/editor/lapor.py" "$@" ;;
   stick)      shift; exec python3 "$ROOT/editor/stick.py" "$@" ;;
   yt)         shift; exec python3 "$ROOT/editor/yt.py" "$@" ;;
