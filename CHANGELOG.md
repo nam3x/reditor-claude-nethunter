@@ -4,6 +4,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
 ## [Belum dirilis]
 ### Ditambahkan
+- Jalur cadangan `reditor cadangan` (folder `cadangan/`): chat terminal Groq GPT-OSS 120B saat kuota Claude habis,
+  peran agen dari `tim-agen.md`, simpan ke `naskah/cadangan/`; terpisah dari jalur Claude.
+- `reditor riset`: Groq (browser_search) riset web + menulis prompt ke `naskah/riset/`, lalu `reditor riset kirim`
+  membuka Claude dengan prompt itu; Claude memverifikasi fakta ke URL sumber sebelum dipakai.
 - CI GitHub Actions: ruff, pytest, typecheck studio, ShellCheck.
 - Tes unit (`tests/`): penyelarasan naskah, deteksi beat, validasi URL, uji asap sintaks & JSON.
 - `requirements.txt`, `requirements-dev.txt`, `pyproject.toml` (konfigurasi ruff/pytest), Dependabot.
