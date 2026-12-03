@@ -3,6 +3,8 @@
 duet.py — Groq + Claude bekerja bersama dalam SATU terminal (`reditor duet`).
 
 Tiap pesan Anda:
+  0. Briefing (selalu): Claude membaca data channel + arahan Kepala Divisi dan menulis brief riset (tanpa web,
+     hanya baca file). Kuota habis/gagal -> Groq diberi data channel mentah.
   1. Groq (GPT-OSS + browser_search) riset web + menyusun prompt  -> naskah/riset/<slug>.md + .prompt.txt
   2. Jeda: [1] kirim ke Claude  [2] riset ulang  [3] edit prompt  [4] batal   (lewati dengan --langsung)
   3. Claude Code (`claude -p`, sesi berlanjut) mengerjakan di folder reditor -> naskah/riset/<slug>.claude.md
@@ -46,7 +48,7 @@ KUOTA = ("usage limit", "limit reached", "rate limit", "rate_limit", "quota", "c
 
 
 BANTUAN = """Cara pakai duet:
-  <perintah biasa>   Groq riset web + susun prompt -> Anda pilih [1] kirim ke Claude ...
+  <perintah biasa>   Claude briefing -> Groq riset web sesuai brief + susun prompt -> Anda pilih [1] kirim ke Claude ...
                      cocok untuk: "ide video soal harga kertas", "naskah 60 dtk kenapa tinta mahal"
   /claude <teks>     ngobrol LANGSUNG dengan Claude (tanpa riset), mis. diskusi ide channel, jawab pilihan bernomor
   /groq <teks>       ngobrol dengan Groq saja
@@ -82,17 +84,17 @@ def tulis_sesi(sid):
         f.write(sid or "")
 
 
-def jalankan_claude(prompt, mode):
+def jalankan_claude(prompt, mode, ekstra=(), label="▸ Claude bekerja…", tampil_teks=True):
     """Jalankan claude -p (stream-json), tampilkan progres. Kembalikan (status, teks) status: ok|kuota|gagal."""
     if not os.path.exists(CLAUDE_BIN):
         return "gagal", "perintah `claude` tidak ditemukan (pasang Claude Code dulu)"
     argv = [CLAUDE_BIN, "-p", prompt, "--output-format", "stream-json", "--verbose",
-            "--permission-mode", mode, "--append-system-prompt", CLAUDE_SYS]
+            "--permission-mode", mode, "--append-system-prompt", CLAUDE_SYS, *ekstra]
     sid = baca_sesi()
     if sid:
         argv += ["--resume", sid]
     teks, hasil, galat = [], None, False
-    print(c(95, "▸ Claude bekerja…"))
+    print(c(95, label))
     try:
         proc = subprocess.Popen(argv, cwd=gc.ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                 stdin=subprocess.DEVNULL, text=True, bufsize=1)
@@ -111,7 +113,8 @@ def jalankan_claude(prompt, mode):
                 for blok in (m.get("message") or {}).get("content") or []:
                     if blok.get("type") == "text" and blok.get("text", "").strip():
                         teks.append(blok["text"])
-                        print(blok["text"])
+                        if tampil_teks:
+                            print(blok["text"])
                     elif blok.get("type") == "tool_use":
                         print(c(90, "  · " + ringkas_tool(blok.get("name", "?"), blok.get("input"))))
             elif t == "result":
@@ -130,7 +133,67 @@ def jalankan_claude(prompt, mode):
         return "gagal", (pesan.strip() or f"claude keluar dengan kode {kode}")[-800:]
     dur = (hasil.get("duration_ms") or 0) / 1000
     print(c(90, f"  ✓ Claude selesai {dur:.0f} dtk"))
-    return "ok", "\n\n".join(teks) or (hasil.get("result") or "")
+    return "ok", (hasil.get("result") or "").strip() or "\n\n".join(teks)
+
+
+BRIEF_ALAT = ["--allowedTools", "Read,Glob,Grep", "--disallowedTools", "WebSearch,WebFetch,Bash,Edit,Write,NotebookEdit",
+              "--max-turns", "8"]
+BRIEF_PROMPT = """MODE BRIEFING duet reditor. Groq (GPT-OSS, bisa cari web tapi tidak tahu apa pun soal channel ini) akan riset
+topik di bawah. Tugasmu HANYA menulis brief riset untuk Groq, berdasarkan data channel. Jangan riset web, jangan ubah file,
+jangan tulis naskah, jangan bertanya balik (tulis asumsi di brief bila perlu).
+
+Baca seperlunya (lewati yang tidak ada): kantor/yt-channel-brief.md, referensi/active-style.json dan profil yang ditunjuknya,
+referensi/cetakinds-base-style.md. Arahan Kepala Divisi aktif:
+{arahan}
+
+Topik/perintah pengguna: {perintah}
+Agen yang nanti mengerjakan: {agen}
+
+Tulis brief maksimal 220 kata, pakai label tebal persis ini (tanpa judul #):
+**Tujuan:** ...
+**Sudut yang dicari:** 2–3 sudut, dikaitkan ke pola yang menang di channel
+**Kata kunci pencarian:** 5–8 frasa (Indonesia dan Inggris)
+**Sumber prioritas:** jenis/nama sumber
+**Pertanyaan wajib dijawab:** 3–5 butir
+**Hindari:** sudut jenuh, klaim yang sering keliru, larangan dari arahan
+Jawab HANYA brief-nya."""
+KONTEKS_FILE = [("kantor/yt-channel-brief.md", 3500), ("referensi/active-style.json", 1500),
+                ("referensi/cetakinds-base-style.md", 1500)]
+
+
+def arahan_kepala():
+    try:
+        with open(os.path.join(gc.ROOT, "kantor", "laporan.json"), encoding="utf-8") as f:
+            arahan = json.load(f).get("kepala", {}).get("arahan", [])
+    except (OSError, ValueError, AttributeError):
+        arahan = []
+    return "\n".join(f"{i}. {x}" for i, x in enumerate(arahan, 1)) or "(belum ada arahan Kepala Divisi)"
+
+
+def konteks_lokal():
+    """Cadangan saat briefing Claude tidak bisa: bahan mentah data channel untuk Groq (tanpa kuota Claude)."""
+    bagian_ = [f"Arahan Kepala Divisi:\n{arahan_kepala()}"]
+    for rel, maks in KONTEKS_FILE:
+        try:
+            with open(os.path.join(gc.ROOT, rel), encoding="utf-8") as f:
+                isi = f.read(maks + 1)
+        except OSError:
+            continue
+        bagian_.append(f"Isi {rel}{' (dipotong)' if len(isi) > maks else ''}:\n{isi[:maks]}")
+    return "\n\n".join(bagian_)
+
+
+def briefing(st, perintah):
+    """Claude menulis brief riset (selalu jalan). Kembalikan (brief, asal). Gagal/kuota -> data channel mentah."""
+    prompt = BRIEF_PROMPT.format(arahan=arahan_kepala(), perintah=perintah, agen=gc.AGEN.get(st["agen"], "belum ditentukan"))
+    status, teks = jalankan_claude(prompt, "default", BRIEF_ALAT, "▸ Briefing: Claude menyusun brief riset untuk Groq…",
+                                   tampil_teks=False)
+    if status == "ok" and teks.strip():
+        print(c(96, "\nBrief dari Claude:") + f"\n{teks.strip()}")
+        return teks.strip(), "Claude"
+    alasan = "kuota Claude habis" if status == "kuota" else f"briefing gagal ({teks[:120]})"
+    print(c(33, f"[briefing] {alasan} — Groq diberi data channel mentah saja."))
+    return konteks_lokal(), "data channel mentah, tanpa briefing Claude"
 
 
 def cadangan_groq(kunci, agen, model, prompt, riset_md=None):
@@ -192,10 +255,11 @@ def kirim_claude(kunci, st, prompt, slug=None, riset_md=None):
 
 
 def putaran(kunci, st, perintah):
+    brief, asal = briefing(st, perintah)
     while True:
-        print(c(95, f"▸ Groq riset web… (agen {gc.AGEN.get(st['agen'], 'umum')})"))
+        print(c(95, f"▸ Groq riset web sesuai brief… (agen {gc.AGEN.get(st['agen'], 'umum')})"))
         try:
-            r = gr.buat_riset(kunci, perintah, st["agen"], st["model"], st["effort"])
+            r = gr.buat_riset(kunci, perintah, st["agen"], st["model"], st["effort"], brief=brief, asal_brief=asal)
         except SystemExit as e:
             print(e)
             return
@@ -236,7 +300,7 @@ def main(argv=None):
     st = {"agen": a.agen, "langsung": a.langsung, "mode": a.mode, "model": a.model, "effort": a.effort}
     if not os.path.exists(CLAUDE_BIN):
         print(c(33, "Perintah `claude` tidak ditemukan: duet hanya bisa riset (Groq) + cadangan."))
-    print(c(90, f"[DUET] Groq {st['model']} → Claude ({st['mode']}) · jeda {'mati' if st['langsung'] else 'nyala'} · "
+    print(c(90, f"[DUET] briefing Claude → Groq {st['model']} → Claude ({st['mode']}) · jeda {'mati' if st['langsung'] else 'nyala'} · "
                 "/claude /groq /langsung /agen /baru /keluar"))
     while True:
         try:

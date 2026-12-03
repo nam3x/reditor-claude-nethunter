@@ -106,7 +106,7 @@ def test_kirim_slug_tidak_ada(tmp_path, monkeypatch):
 def test_riset_ujung_ke_ujung_tanpa_jaringan(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(gr, "RISET_DIR", str(tmp_path))
     monkeypatch.setenv("GROQ_API_KEY", "gsk_x")
-    monkeypatch.setattr(gr, "panggil_groq", lambda *a: (CONTOH, [{"output": "https://x.org/y"}], {"total_tokens": 9}))
+    monkeypatch.setattr(gr, "panggil_groq", lambda *a, **k: (CONTOH, [{"output": "https://x.org/y"}], {"total_tokens": 9}))
     gr.main(["harga kertas naik", "--agen", "ide", "--slug", "kertas"])
     md = (tmp_path / "kertas.md").read_text()
     assert "BELUM DIVERIFIKASI" in md and "- https://x.org/y" in md and "【" not in md
@@ -213,3 +213,36 @@ def test_galat_lain_langsung_berhenti(monkeypatch):
     _urlopen_berurutan(monkeypatch, [urllib.error.HTTPError("u", 401, "x", {}, io.BytesIO(b'{"error":{"message":"Invalid API Key"}}'))])
     with pytest.raises(SystemExit):
         gr.panggil_groq("k", "x", None, "m", "low", catat=lambda *_: None)
+
+
+# --- briefing Claude sebelum riset -------------------------------------------
+def test_briefing_ok_dipakai_groq(tmp_path, monkeypatch):
+    _claude_palsu(tmp_path, monkeypatch, [
+        '{"type":"system","session_id":"s-9"}',
+        '{"type":"assistant","message":{"content":[{"type":"text","text":"**Tujuan:** cari sebab harga kertas"}]}}',
+        '{"type":"result","subtype":"success","is_error":false,"result":"**Tujuan:** cari sebab harga kertas","session_id":"s-9"}',
+    ])
+    brief, asal = duet.briefing({"agen": "ide"}, "harga kertas")
+    assert asal == "Claude" and brief.startswith("**Tujuan:**")
+
+
+def test_briefing_kuota_pakai_data_channel(tmp_path, monkeypatch):
+    _claude_palsu(tmp_path, monkeypatch, ['{"type":"result","is_error":true,"result":"usage limit reached"}'], kode=1)
+    root = tmp_path / "root"
+    (root / "kantor").mkdir(parents=True)
+    (root / "kantor" / "yt-channel-brief.md").write_text("Judul 'kok bisa' menang.")
+    (root / "kantor" / "laporan.json").write_text('{"kepala":{"arahan":["Shorts 60 dtk"]}}')
+    monkeypatch.setattr(duet.gc, "ROOT", str(root))
+    brief, asal = duet.briefing({"agen": None}, "harga kertas")
+    assert "tanpa briefing" in asal and "kok bisa" in brief and "1. Shorts 60 dtk" in brief
+
+
+def test_brief_masuk_ke_groq_dan_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(gr, "RISET_DIR", str(tmp_path))
+    dikirim = _urlopen_berurutan(monkeypatch, [OK])
+    r = gr.buat_riset("k", "harga kertas", "ide", "m", "low", slug="kertas",
+                      brief="## Judul nakal\n**Tujuan:** X", asal_brief="Claude")
+    assert "BRIEF RISET" in dikirim[0]["messages"][0]["content"] and "**Tujuan:** X" in dikirim[0]["messages"][0]["content"]
+    md = open(r["md"]).read()
+    assert "## Brief riset (Claude)" in md and "### Judul nakal" in md and "\n## Judul nakal" not in md
+    assert gr.bagian(r["konten"], "Ringkasan")  # struktur jawaban Groq tetap terbaca

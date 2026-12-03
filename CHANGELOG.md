@@ -4,6 +4,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
 ## [Belum dirilis]
 ### Ditambahkan
+- `reditor duet`: briefing Claude selalu jalan sebelum riset Groq (baca data channel + gaya + arahan Kepala Divisi,
+  tulis brief riset); cadangan: data channel mentah bila kuota Claude habis. Brief tersimpan di file riset.
 - Jalur cadangan `reditor cadangan` (folder `cadangan/`): chat terminal Groq GPT-OSS 120B saat kuota Claude habis,
   peran agen dari `tim-agen.md`, simpan ke `naskah/cadangan/`; terpisah dari jalur Claude.
 - `reditor riset`: Groq (browser_search) riset web + menulis prompt ke `naskah/riset/`, lalu `reditor riset kirim`
