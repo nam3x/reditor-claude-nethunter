@@ -62,7 +62,10 @@ reditor riset daftar
 reditor duet --agen naskah          # jeda nyala (disarankan)
 reditor duet --agen ide --langsung  # tanpa jeda
 ```
-Tiap pesan: Groq riset web → ringkasan + jumlah URL + prompt tampil → pilih `[1] kirim ke Claude  [2] riset ulang
+Tiap pesan: **Claude briefing dulu (selalu)**: membaca `kantor/yt-channel-brief.md`, gaya referensi aktif, dan arahan
+Kepala Divisi, lalu menulis brief riset (tujuan, sudut, kata kunci, sumber prioritas, pertanyaan wajib, yang dihindari)
+tanpa riset web dan tanpa mengubah file. Kuota habis/gagal → Groq diberi isi file data channel mentah sebagai gantinya.
+Lalu Groq riset web sesuai brief → ringkasan + jumlah URL + prompt tampil → pilih `[1] kirim ke Claude  [2] riset ulang
 [3] edit prompt  [4] batal` → Claude (`claude -p`, sesi berlanjut antar-pesan) mengerjakan di folder reditor, progres
 alatnya tampil. Bila kuota Claude habis, Groq otomatis melanjutkan sebagai draf **[CADANGAN GROQ]** ke `naskah/cadangan/`.
 

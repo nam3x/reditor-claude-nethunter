@@ -128,8 +128,11 @@ def _pesan_galat(e):
         return isi[:300], isi
 
 
-def panggil_groq(kunci, perintah, agen, model, effort, catat=print):
+def panggil_groq(kunci, perintah, agen, model, effort, catat=print, brief=None):
     konteks = f"\nAgen tim yang akan mengerjakan: {gc.AGEN[agen]}." if agen else ""
+    if brief:
+        konteks += ("\n\nBRIEF RISET (dari Claude / data channel). Ikuti sudut, kata kunci, sumber prioritas, dan larangannya; "
+                    "jawab pertanyaan wajibnya di Temuan atau Belum pasti:\n" + brief.strip())
     dasar = {
         "model": model,
         "messages": [{"role": "system", "content": INSTRUKSI + konteks},
@@ -168,7 +171,8 @@ def panggil_groq(kunci, perintah, agen, model, effort, catat=print):
     raise SystemExit(gc._c(31, f"[riset] Groq gagal setelah {len(PERCOBAAN)} percobaan: {pesan_akhir}"))
 
 
-def buat_riset(kunci, perintah, agen=None, model=gc.MODEL, effort="low", slug=None, paksa=False):
+def buat_riset(kunci, perintah, agen=None, model=gc.MODEL, effort="low", slug=None, paksa=False, brief=None,
+               asal_brief="Claude"):
     """Riset Groq -> tulis .md + .prompt.txt. Kembalikan dict (slug, md, prompt_path, prompt, konten, sumber)."""
     slug = slugify(slug or perintah)
     os.makedirs(RISET_DIR, exist_ok=True)
@@ -177,7 +181,7 @@ def buat_riset(kunci, perintah, agen=None, model=gc.MODEL, effort="low", slug=No
         slug = f"{slug}-{time.strftime('%H%M%S')}"
         md_path = os.path.join(RISET_DIR, f"{slug}.md")
 
-    konten, alat, usage = panggil_groq(kunci, perintah, agen, model, effort)
+    konten, alat, usage = panggil_groq(kunci, perintah, agen, model, effort, brief=brief)
     if not konten.strip():
         raise SystemExit(gc._c(31, "[riset] Groq tidak mengembalikan jawaban. Coba lagi atau --effort medium."))
     konten = CITE_RE.sub("", konten).strip()
@@ -191,7 +195,8 @@ def buat_riset(kunci, perintah, agen=None, model=gc.MODEL, effort="low", slug=No
         f.write(f"# Riset Groq: {perintah}\n\n"
                 f"> **BELUM DIVERIFIKASI.** Dibuat {gc.AGEN.get(agen, 'riset umum')} oleh Groq `{model}` "
                 f"pada {time.strftime('%Y-%m-%d %H:%M')}. Claude wajib mencocokkan tiap fakta ke URL-nya sebelum dipakai.\n\n"
-                f"{konten}\n\n## Semua URL yang dibuka/dirujuk Groq\n"
+                + (f"## Brief riset ({asal_brief})\n\n{re.sub(r'(?m)^#{1,2} ', '### ', brief.strip())}\n\n" if brief else "")
+                + f"{konten}\n\n## Semua URL yang dibuka/dirujuk Groq\n"
                 + ("\n".join(f"- {u}" for u in sumber) if sumber
                    else "- (tidak ada URL tercatat — perlakukan semua temuan sebagai belum pasti)")
                 + "\n")

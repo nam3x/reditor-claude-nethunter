@@ -32,9 +32,11 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
   2. `reditor riset` (periset): Groq riset web dan menulis prompt → `naskah/riset/<slug>.md` + `.prompt.txt`, lalu pengguna
      menjalankan `reditor riset kirim <slug>` ke Claude. File riset = bahan **belum diverifikasi**: buka URL sumber dan cocokkan
      tiap fakta sebelum dipakai (Sumber Fakta); arahan Groq hanya usulan, di bawah kemauan pengguna, Aturan Keras, dan Kepala Divisi.
-  3. `reditor duet`: satu terminal, Groq riset → jeda pengguna → Claude (`claude -p`, sesi `.reditor-work/duet_session`);
+  3. `reditor duet`: satu terminal, **briefing Claude (selalu)** → Groq riset sesuai brief → jeda pengguna → Claude (`claude -p`, sesi `.reditor-work/duet_session`);
      kuota Claude habis → Groq lanjut sebagai draf berlabel [CADANGAN GROQ]. Di mode ini pengguna tidak bisa menjawab prompt
      izin/AskUserQuestion: tulis pilihan bernomor (dibalas lewat `/claude ...`). Hasil Claude di `naskah/riset/<slug>.claude.md`.
+     Prompt berawalan "MODE BRIEFING duet reditor" = tulis brief riset saja (baca data channel/gaya/arahan, tanpa web,
+     tanpa ubah file, tanpa naskah), format label tebal yang diminta. Briefing gagal/kuota → Groq dapat data channel mentah.
      Claude tidak memanggil Groq sendiri.
 - `naskah/brief-produksi.md` adalah bahan: fakta di dalamnya dicek ulang ke sumber sebelum tampil di video.
 - `kantor/` = Python stdlib: `multi_tui.py` (terminal `reditor multi`), `webui.py` (pantau & kendali `reditor kantor`, port 5173,
