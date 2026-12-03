@@ -26,12 +26,15 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
 - **Kepala Divisi** (`kepala`) memegang kemauan pengguna: menerjemahkannya jadi arahan (`reditor lapor kepala ... --arahan ...`), membagi tugas, dan memeriksa tiap serah terima. Tiap agen membaca `reditor lapor --lihat-arahan` sebelum mulai.
 - Selesai tiap agen: `reditor lapor <kepala|ide|niche|naskah|editor|vfx|sfx> "ringkasan" --status jalan|selesai|gagal`
   (tersimpan di `kantor/laporan.json`, tampil di WebUI `reditor kantor`).
-- **Claude Code mengerjakan semua agen** (riset, naskah, produksi). Model lain hanya Groq (folder `cadangan/`), dua peran:
+- **Claude Code mengerjakan semua agen** (riset, naskah, produksi). Model lain hanya Groq (folder `cadangan/`), tiga peran:
   1. `reditor cadangan`: chat yang dipakai pengguna sendiri saat kuota Claude habis. Jangan disambungkan ke WebUI/Studio
      atau `reditor multi`. Hasil di `naskah/cadangan/` = draf.
   2. `reditor riset` (periset): Groq riset web dan menulis prompt → `naskah/riset/<slug>.md` + `.prompt.txt`, lalu pengguna
      menjalankan `reditor riset kirim <slug>` ke Claude. File riset = bahan **belum diverifikasi**: buka URL sumber dan cocokkan
      tiap fakta sebelum dipakai (Sumber Fakta); arahan Groq hanya usulan, di bawah kemauan pengguna, Aturan Keras, dan Kepala Divisi.
+  3. `reditor duet`: satu terminal, Groq riset → jeda pengguna → Claude (`claude -p`, sesi `.reditor-work/duet_session`);
+     kuota Claude habis → Groq lanjut sebagai draf berlabel [CADANGAN GROQ]. Di mode ini pengguna tidak bisa menjawab prompt
+     izin/AskUserQuestion: tulis pilihan bernomor (dibalas lewat `/claude ...`). Hasil Claude di `naskah/riset/<slug>.claude.md`.
      Claude tidak memanggil Groq sendiri.
 - `naskah/brief-produksi.md` adalah bahan: fakta di dalamnya dicek ulang ke sumber sebelum tampil di video.
 - `kantor/` = Python stdlib: `multi_tui.py` (terminal `reditor multi`), `webui.py` (pantau & kendali `reditor kantor`, port 5173,

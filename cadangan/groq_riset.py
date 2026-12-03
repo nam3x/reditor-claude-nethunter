@@ -124,45 +124,53 @@ def panggil_groq(kunci, perintah, agen, model, effort):
     return msg.get("content") or "", msg.get("executed_tools") or [], data.get("usage") or {}
 
 
-def riset(a):
-    kunci = gc.baca_kunci()
-    slug = slugify(a.slug or a.perintah)
+def buat_riset(kunci, perintah, agen=None, model=gc.MODEL, effort="low", slug=None, paksa=False):
+    """Riset Groq -> tulis .md + .prompt.txt. Kembalikan dict (slug, md, prompt_path, prompt, konten, sumber)."""
+    slug = slugify(slug or perintah)
     os.makedirs(RISET_DIR, exist_ok=True)
     md_path = os.path.join(RISET_DIR, f"{slug}.md")
-    if os.path.exists(md_path) and not a.paksa:
+    if os.path.exists(md_path) and not paksa:
         slug = f"{slug}-{time.strftime('%H%M%S')}"
         md_path = os.path.join(RISET_DIR, f"{slug}.md")
 
-    print(gc._c(90, f"[riset] Groq ({a.model}) sedang riset web… (effort {a.effort})"), file=sys.stderr)
-    konten, alat, usage = panggil_groq(kunci, a.perintah, a.agen, a.model, a.effort)
+    konten, alat, usage = panggil_groq(kunci, perintah, agen, model, effort)
     if not konten.strip():
         raise SystemExit(gc._c(31, "[riset] Groq tidak mengembalikan jawaban. Coba lagi atau --effort medium."))
     konten = CITE_RE.sub("", konten).strip()
     sumber = kumpulkan_url(konten, alat)
 
-    prompt_groq = ambil_prompt(konten) or f"Kerjakan perintah pengguna: {a.perintah}"
+    prompt_groq = ambil_prompt(konten) or f"Kerjakan perintah pengguna: {perintah}"
     rel = os.path.relpath(md_path, gc.ROOT)
-    prompt = bungkus_prompt(prompt_groq, rel, a.agen)
+    prompt = bungkus_prompt(prompt_groq, rel, agen)
 
     with open(md_path, "w", encoding="utf-8") as f:
-        f.write(f"# Riset Groq: {a.perintah}\n\n"
-                f"> **BELUM DIVERIFIKASI.** Dibuat {gc.AGEN.get(a.agen, 'riset umum')} oleh Groq `{a.model}` "
+        f.write(f"# Riset Groq: {perintah}\n\n"
+                f"> **BELUM DIVERIFIKASI.** Dibuat {gc.AGEN.get(agen, 'riset umum')} oleh Groq `{model}` "
                 f"pada {time.strftime('%Y-%m-%d %H:%M')}. Claude wajib mencocokkan tiap fakta ke URL-nya sebelum dipakai.\n\n"
                 f"{konten}\n\n## Semua URL yang dibuka/dirujuk Groq\n"
-                + ("\n".join(f"- {u}" for u in sumber) if sumber else "- (tidak ada URL tercatat — perlakukan semua temuan sebagai belum pasti)")
+                + ("\n".join(f"- {u}" for u in sumber) if sumber
+                   else "- (tidak ada URL tercatat — perlakukan semua temuan sebagai belum pasti)")
                 + "\n")
         if usage:
             f.write(f"\n<!-- token: {json.dumps(usage)} -->\n")
-    with open(os.path.join(RISET_DIR, f"{slug}.prompt.txt"), "w", encoding="utf-8") as f:
+    prompt_path = os.path.join(RISET_DIR, f"{slug}.prompt.txt")
+    with open(prompt_path, "w", encoding="utf-8") as f:
         f.write(prompt)
+    return {"slug": slug, "md": md_path, "prompt_path": prompt_path, "prompt": prompt,
+            "konten": konten, "sumber": sumber}
 
-    print(gc._c(32, f"Riset tersimpan: {rel}") + f"  ({len(sumber)} URL)")
-    print(gc._c(32, f"Prompt Claude : naskah/riset/{slug}.prompt.txt"))
-    if not sumber:
+
+def riset(a):
+    kunci = gc.baca_kunci()
+    print(gc._c(90, f"[riset] Groq ({a.model}) sedang riset web… (effort {a.effort})"), file=sys.stderr)
+    r = buat_riset(kunci, a.perintah, a.agen, a.model, a.effort, a.slug, a.paksa)
+    print(gc._c(32, f"Riset tersimpan: {os.path.relpath(r['md'], gc.ROOT)}") + f"  ({len(r['sumber'])} URL)")
+    print(gc._c(32, f"Prompt Claude : naskah/riset/{r['slug']}.prompt.txt"))
+    if not r["sumber"]:
         print(gc._c(33, "Peringatan: tidak ada URL sumber. Periksa file riset sebelum dikirim ke Claude."))
     print(gc._c(90, "\n--- prompt ---"))
-    print(prompt)
-    print(gc._c(96, f"Baca dulu file risetnya, lalu: reditor riset kirim {slug}"))
+    print(r["prompt"])
+    print(gc._c(96, f"Baca dulu file risetnya, lalu: reditor riset kirim {r['slug']}"))
 
 
 def cari_slug(slug):
