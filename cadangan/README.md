@@ -3,6 +3,7 @@
 Dua alat, kunci API sama:
 - `reditor cadangan` — chat saat kuota Claude habis (di bawah).
 - `reditor riset` — Groq riset web dan menulis prompt, Claude yang mengeksekusi (bagian "Periset untuk Claude").
+- `reditor duet` — keduanya dalam satu terminal (bagian "Duet").
 
 `reditor cadangan` dipakai **hanya saat kuota Claude habis**. Terpisah total dari jalur Claude: tidak mengubah WebUI/Studio
 (`claude -p`), `reditor multi`, maupun laporan kantor. Hanya Python standar, tanpa `pip install`.
@@ -55,3 +56,26 @@ reditor riset daftar
 - Prompt Groq hanya arahan/usulan; kemauan Anda, Aturan Keras skill, dan arahan Kepala Divisi tetap menang.
 - `--effort low` (bawaan) disarankan Groq untuk browser search; naikkan ke `medium` bila hasil tipis.
 - Ada jeda baca dari Anda di antara Groq dan Claude (sengaja tidak otomatis penuh) supaya salah riset tidak langsung jadi naskah.
+
+## Duet: Groq + Claude dalam satu terminal (`reditor duet`)
+```bash
+reditor duet --agen naskah          # jeda nyala (disarankan)
+reditor duet --agen ide --langsung  # tanpa jeda
+```
+Tiap pesan: Groq riset web → ringkasan + jumlah URL + prompt tampil → pilih `[1] kirim ke Claude  [2] riset ulang
+[3] edit prompt  [4] batal` → Claude (`claude -p`, sesi berlanjut antar-pesan) mengerjakan di folder reditor, progres
+alatnya tampil. Bila kuota Claude habis, Groq otomatis melanjutkan sebagai draf **[CADANGAN GROQ]** ke `naskah/cadangan/`.
+
+| Di dalam duet | Fungsi |
+|---|---|
+| `/claude <teks>` | langsung ke Claude tanpa riset (mis. menjawab pilihan bernomor Claude, "lanjutkan") |
+| `/groq <teks>` | tanya Groq saja |
+| `/langsung on\|off` | matikan/nyalakan jeda |
+| `/agen <kunci>` | ganti agen (`-` = umum) |
+| `/baru` | sesi Claude baru |
+| `/keluar` | selesai |
+
+- Claude di mode ini tidak bisa meminta izin/bertanya interaktif; ia menulis pilihan bernomor, Anda balas dengan `/claude 2`.
+- `--mode` = permission mode Claude (bawaan `auto`, sama dengan WebUI Studio). Render/ubah banyak file lebih aman lewat
+  `reditor riset kirim <slug>` (Claude interaktif).
+- Hasil: riset `naskah/riset/<slug>.md`, prompt `.prompt.txt`, jawaban Claude `.claude.md`.
