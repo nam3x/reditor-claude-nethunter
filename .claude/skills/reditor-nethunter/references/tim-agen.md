@@ -22,14 +22,6 @@ Mengurus channel YouTube **Cetakinds** dari cari ide sampai mix suara. Enam agen
 5. **Arahan Kepala Divisi mengikat.** Sebelum mulai, tiap agen membaca `reditor lapor --lihat-arahan` dan bekerja sesuai arahan itu. Arahan bertentangan dengan Aturan Keras → Aturan Keras menang, dan Kepala Divisi menyampaikannya ke pengguna.
 6. Di awal tiap agen tulis satu baris `▸ [Agen] sedang …`; di akhir jalankan `reditor lapor <kunci> "<ringkasan>" [--menunggu ...] [--mendesak ...] [--angka "Label=nilai"]`. Tanpa nominal uang/data pribadi.
 
-## Bahan dari `reditor riset` (Groq)
-Bila prompt menyebut `naskah/riset/<slug>.md`, itu riset web dari Groq GPT-OSS: hemat waktu, tapi **belum diverifikasi**.
-1. Baca file itu dulu; jangan riset ulang dari nol untuk hal yang sudah ada.
-2. Tiap fakta yang akan dipakai: buka URL sumbernya dan cocokkan (angka, tanggal, nama). Cocok → pakai dengan sumber itu;
-   tidak cocok/tidak bisa dibuka → buang, catat di laporan. Bagian "Belum pasti" diperlakukan sebagai tanpa sumber.
-3. Riset tambahan sendiri boleh bila bahan kurang. Arahan Groq hanya usulan: kemauan pengguna, Aturan Keras, dan arahan
-   Kepala Divisi tetap lebih tinggi. Aturan 1 (berhenti setelah naskah) tetap berlaku.
-
 ## Memulai
 Tanyakan sekaligus (maks. 3, AskUserQuestion bila ada) hanya yang belum jelas: mulai dari agen mana (Ide = belum ada topik; Naskah = topik ada; Editor/VFX = sudah ada VO/footage; SFX = video sudah dikunci), format (lihat Fase 0), durasi. "Terserah" atau pengguna tidak ada → mulai dari agen yang sesuai bahan yang ada, Shorts 9:16 ±60 dtk, sebut pilihan itu satu baris.
 

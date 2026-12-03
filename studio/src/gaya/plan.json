@@ -1,57 +1,140 @@
 {
  "_catatan": "Ditulis `reditor produksi` (editor/gaya/gaya.py bangun). Jangan diedit manual.",
- "slug": "rol09",
+ "slug": "k3-10",
  "fps": 30,
- "total": 1881,
+ "total": 1200,
  "segments": [
   {
    "a": 0.0,
-   "b": 24.367,
-   "src": "gaya/rol09/01-kartun-cerah.mp4",
-   "gaya": "kartun-cerah",
-   "zoom": true
-  },
-  {
-   "a": 24.367,
-   "b": 33.233,
-   "src": "gaya/rol09/02-kartun-3d.mp4",
+   "b": 40.0,
+   "src": "gaya/k3-10/01-kartun-3d.mp4",
    "gaya": "kartun-3d",
-   "zoom": true
-  },
-  {
-   "a": 33.233,
-   "b": 62.7,
-   "src": "gaya/rol09/03-kartun-cerah.mp4",
-   "gaya": "kartun-cerah",
-   "zoom": true
+   "zoom": false
   }
  ],
  "chips": [
   {
-   "text": "Sumber: OSHA (studi kasus pembersihan rol)",
-   "a": 16.07,
-   "b": 22.1
+   "text": "Sumber: ILO (2023)",
+   "a": 0.3,
+   "b": 3.5
   },
   {
-   "text": "Sumber: OSHA (Nip Points)",
-   "a": 24.37,
-   "b": 36.1
+   "text": "Sumber: OSHA 1926.100",
+   "a": 6.2,
+   "b": 12.0
   },
   {
-   "text": "Sumber: HSE UK (2024)",
-   "a": 36.17,
-   "b": 49.4
+   "text": "Sumber: OSHA (Electrical Incidents)",
+   "a": 12.2,
+   "b": 19.0
   },
   {
-   "text": "Sumber: OSHA (lockout/tagout)",
-   "a": 49.53,
-   "b": 54.9
+   "text": "Sumber: HSE UK (2025)",
+   "a": 19.2,
+   "b": 26.0
+  },
+  {
+   "text": "Sumber: OSHA · data BLS (2024)",
+   "a": 26.2,
+   "b": 33.5
+  },
+  {
+   "text": "Sumber: OSHA 3625 & Fall Protection",
+   "a": 33.6,
+   "b": 37.0
   }
  ],
- "captionTop": 1300,
+ "captionTop": 1390,
  "cta": {
-  "a": 60.033,
-  "b": 62.7
+  "a": 37.0,
+  "b": 40.0
  },
- "disclaimer": "Tokoh ilustrasi"
+ "disclaimer": "Tokoh ilustrasi",
+ "teks": [
+  {
+   "a": 0.0,
+   "b": 3.5,
+   "jenis": "hook",
+   "teks": "Hampir **3 JUTA** pekerja meninggal tiap tahun.",
+   "sub": "karena kecelakaan & penyakit kerja"
+  },
+  {
+   "a": 3.5,
+   "b": 6.0,
+   "jenis": "hook",
+   "teks": "4 bahaya kerja paling sering… **nomor 4** paling mematikan."
+  },
+  {
+   "a": 6.0,
+   "b": 9.0,
+   "jenis": "judul",
+   "no": 1,
+   "teks": "Benda jatuh dari atas"
+  },
+  {
+   "a": 9.0,
+   "b": 12.0,
+   "jenis": "aman",
+   "teks": "Pakai **helm** di area rawan."
+  },
+  {
+   "a": 12.0,
+   "b": 15.0,
+   "jenis": "judul",
+   "no": 2,
+   "teks": "Kabel listrik di atas kepala"
+  },
+  {
+   "a": 15.0,
+   "b": 19.0,
+   "jenis": "aman",
+   "teks": "Jaga jarak minimal **3 meter**."
+  },
+  {
+   "a": 19.0,
+   "b": 22.0,
+   "jenis": "judul",
+   "no": 3,
+   "teks": "Angkat beban sambil membungkuk"
+  },
+  {
+   "a": 22.0,
+   "b": 26.0,
+   "jenis": "aman",
+   "teks": "Dekatkan ke pinggang · Jangan memutar badan"
+  },
+  {
+   "a": 26.0,
+   "b": 28.5,
+   "jenis": "twist",
+   "teks": "Tapi pembunuh nomor 1 di konstruksi…"
+  },
+  {
+   "a": 28.5,
+   "b": 31.0,
+   "jenis": "judul",
+   "no": 4,
+   "teks": "**JATUH.**"
+  },
+  {
+   "a": 31.0,
+   "b": 33.5,
+   "jenis": "stat",
+   "teks": "**389** dari 1.034 kematian",
+   "sub": "konstruksi AS, 2024"
+  },
+  {
+   "a": 33.5,
+   "b": 37.0,
+   "jenis": "aman",
+   "teks": "3 titik pegangan · Bukan anak tangga teratas · Pengaman mulai 1,8 m"
+  },
+  {
+   "a": 37.0,
+   "b": 40.0,
+   "jenis": "cta",
+   "teks": "Satu detik lengah, atau satu detik **waspada**?",
+   "sub": "Ikuti Cetakinds buat tambah wawasan"
+  }
+ ]
 }

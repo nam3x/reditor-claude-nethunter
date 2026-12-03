@@ -1,468 +1,514 @@
+// CONTOH BAKU stickman Cetakinds (dari k3-10 "4 bahaya kerja paling sering", 40 dtk). Ganti adegan, pakai helper cetakinds.js.
+// Waktu = detik VO. Bila animasi dibuat sebelum VO, isi PETA_WAKTU {vo:[...], asli:[...]} (titik sinkron per kalimat).
+// Teks layar digambar Remotion di sepertiga atas, jadi subjek 3D dibingkai di tengah-bawah (y layar ~ 700-1500 px).
+//  S1 0-6     hook: lokasi proyek, kamera turun dari atas, pekerja lalu-lalang
+//  S2 6-12    1 benda jatuh: bata jatuh ke kepala tanpa helm (8.3) -> ulang dengan helm, bata memantul (10.4)
+//  S3 12-19   2 listrik: pipa logam menyentuh kabel (14.0) -> ulang: berhenti, jarak 3 m
+//  S4 19-26   3 angkat beban: membungkuk, tulang belakang merah -> lutut ditekuk, beban dekat pinggang, hijau
+//  S5 26-31   4 jatuh: di anak tangga teratas, terpeleset (28.7), mendarat (29.75)
+//  S6 31-33.5 data: 1.034 pin pekerja, 389 berubah merah
+//  S7 33.5-37 cara aman: naik tangga 3 titik pegangan, tangga menjulang di atas pijakan, harness
+//  S8 37-40   CTA: pekerja berAPD lengkap melambai
+// Kartun: tanpa darah/luka; celaka ditandai kilat, bintang pusing, debu, wajah kaget.
 import * as THREE from 'three';
-import { makeHuman, standArmor } from './human.js';
-import { gunArm, bullet, sword, shield, mace, arrow, bow, stand, glowSprite, sparks, streak, rippleOverlay } from './props.js';
-import { materials } from './materials.js';
-import { kf, lerp, smooth, easeOut, easeIn, easeInOut, range, clamp, V, cam, place, shake, ikArm } from './anim.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { glowSprite, sparks } from './props.js';
+import { lerp, easeOut, easeIn, easeInOut, range, clamp, smooth, V, cam, place, shake, ikArm, aimNegY } from './anim.js';
+import { makeStick, POSE, ink, clothMat } from './stick3d.js';
+import { rng } from './textures.js';
+import { MAT, mats, box, cyl, site, worker, lookAtY, walkPose, ikLeg, labelSprite, starSprite, dizzy, dust, bolt, ring, ladder } from './cetakinds.js';
 
-export const DURATION = 29.49;
-
-// [start, text, end?]
-export const CAPTIONS = [
-  [0.0, 'If you shot'], [0.8, 'a bullet'], [1.4, 'at ancient armor'], [2.6, 'some people think'],
-  [3.9, 'it could actually'], [4.7, 'stop the impact'], [6.1, 'But armor'], [6.7, 'like chain mail'],
-  [7.9, 'was designed'], [8.6, 'to block'], [9.3, 'slashing swords'], [10.7, 'And plate armor'],
-  [11.7, 'was even better'], [12.7, 'at deflecting'], [13.4, 'strikes'], [14.1, 'by spreading'],
-  [14.9, 'the blunt force'], [15.9, 'across more area'], [17.3, 'lessening'], [18.0, 'its impact'],
-  [18.9, 'But these materials'], [20.2, "weren't"], [20.5, 'very good'], [21.3, 'at stopping'],
-  [22.0, 'arrows'], [22.7, 'which had'], [23.3, 'enough energy'], [24.2, 'to enter'], [24.8, 'the armor'],
-  [25.4, 'So a bullet'], [26.3, 'would have'], [26.7, 'no trouble'], [27.5, 'going'], [28.0, 'right through', 28.8],
+export const DURATION = 40.0;
+export const CAPTIONS = [];
+export const FADES = [
+  [8.95, 9.0, 9.0, 9.12],      // kilat putih "ulang" (pakai #fade hitam -> dibuat singkat)
 ];
-// [fadeInStart, fullStart, fullEnd, fadeOutEnd] to black
-export const FADES = [[6.02, 6.2, 6.3, 6.46]];
 
-const toWorld = (obj, v) => obj.localToWorld(v.clone());
-function surfaceHit(scene, target, from, to) {
-  scene.updateMatrixWorld(true);
-  const rc = new THREE.Raycaster(from, to.clone().sub(from).normalize(), 0, 10);
-  const hits = rc.intersectObject(target, false);
-  if (!hits.length) return { point: to.clone(), normal: from.clone().sub(to).normalize() };
-  const n = hits[0].face.normal.clone().transformDirection(target.matrixWorld);
-  return { point: hits[0].point, normal: n };
-}
-function idle(t, k = 1) { return Math.sin(t * 1.6) * 0.012 * k; }
+// ---------------------------------------------------------------- bahan bersama
 
-// relaxed standing pose
-const STAND = {
-  lSh: [0.05, 0, 0.16], rSh: [0.05, 0, -0.16], lEl: [-0.25, 0, 0], rEl: [-0.25, 0, 0],
-  lHip: [0, 0, 0.07], rHip: [0, 0, -0.07], lAn: [0, 0, -0.07], rAn: [0, 0, 0.07],
-};
-function standPose(h, t, extra = {}) {
-  const p = { ...STAND, ...extra };
-  p.chest = [idle(t) + (extra.chest?.[0] || 0), extra.chest?.[1] || 0, extra.chest?.[2] || 0];
-  h.setPose(p);
-}
+// Opsional: peta waktu VO -> timeline adegan (titik sinkron naik). null = waktu adegan = waktu VO.
+export const PETA_WAKTU = null;
 
-// ============ SHOT 1: gun fires at man in steel vest ============
-function shot1({ makeStage }) {
-  const scene = makeStage({ shadowSize: 2.5 });
-  const man = makeHuman('vest'); man.root.rotation.y = -0.55; scene.add(man.root);
-  const arm = gunArm(); scene.add(arm);
-  const target = V(0.03, 1.36, 0.12);
-  const gunPos = V(-0.5, 1.29, 1.15);
-  arm.position.copy(gunPos);
-  const dir = target.clone().sub(gunPos).normalize();
-  arm.rotation.y = -Math.atan2(dir.z, dir.x); arm.rotation.z = Math.asin(dir.y);
-  const flash = glowSprite(0xff7a8a, 0.12); scene.add(flash);
-  const flash2 = glowSprite(0xffe0a0, 0.05); scene.add(flash2);
-  const light = new THREE.PointLight(0xff9a70, 0, 2); scene.add(light);
-  const b = bullet(1); scene.add(b);
-  const bglow = glowSprite(0xff8a40, 0.03); scene.add(bglow);
-  const c = cam(38);
-  return {
-    scene, camera: c,
-    update(t) {
-      standPose(man, t + 3, { neck: [0.05, -0.25, 0], head: [-0.02, -0.15, 0] });
-      man.setMouth(0);
-      scene.updateMatrixWorld(true);
-      const muzzle = arm.localToWorld(arm.muzzle.clone());
-      const f = t < 0.16 ? 1 - t / 0.16 : 0;
-      flash.position.copy(muzzle).addScaledVector(dir, 0.03); flash.scale.setScalar(0.06 + 0.12 * f); flash.material.opacity = f;
-      flash2.position.copy(muzzle).addScaledVector(dir, 0.01); flash2.scale.setScalar(0.08 * f + 0.001); flash2.material.opacity = f;
-      light.position.copy(muzzle); light.intensity = 6 * f;
-      // recoil
-      arm.position.copy(gunPos).addScaledVector(dir, -0.02 * f);
-      // slow-motion bullet
-      const d = 0.12 + t * 0.2;
-      b.position.copy(muzzle).addScaledVector(dir, d);
-      b.quaternion.setFromUnitVectors(V(0, 1, 0), dir);
-      b.scale.setScalar(1.2);
-      bglow.position.copy(b.position); bglow.material.opacity = 0.35;
-      const k = easeInOut(range(t, 0.15, 2.42));
-      const p = [lerp(-0.8, -0.05, k), lerp(1.36, 1.52, k), lerp(2.3, 1.45, k)];
-      const l = [lerp(-0.12, 0.0, k), lerp(1.31, 1.47, k), lerp(0.3, 0.05, k)];
-      const s = shake(t, 0.6);
-      place(c, [p[0] + s[0], p[1] + s[1], p[2]], l);
-      return { dof: { focus: c.position.distanceTo(V(0, 1.45, 0.1)), aperture: 0.004, maxblur: 0.008 }, bloom: 0.6 };
-    },
-  };
-}
-
-// ============ SHOT 2: slow-mo bullet into the vest, flattens ============
-function shot2({ makeStage }) {
-  const scene = makeStage({ shadowSize: 1.5 });
-  const man = makeHuman('vest'); man.root.rotation.y = -0.55; scene.add(man.root);
-  standPose(man, 3, { neck: [0.05, -0.25, 0], head: [-0.02, -0.15, 0] });
-  const from = V(-0.95, 1.33, 0.55), aim = V(0.03, 1.33, 0.12);
-  const hit = surfaceHit(scene, man.armor.plate, from, aim);
-  const dir = aim.clone().sub(from).normalize();
-  const b = bullet(1); scene.add(b);
-  const glow = glowSprite(0xff7a30, 0.05); scene.add(glow);
-  const sp = sparks(120, { speed: 0.25, spread: 1.6, gravity: -0.4, life: 0.9, size: 0.0022, dir: hit.normal, seed: 3, color: [1, 0.45, 0.12] });
-  sp.position.copy(hit.point); scene.add(sp);
-  const puff = glowSprite(0xffb070, 0.01); puff.position.copy(hit.point).addScaledVector(hit.normal, 0.004); scene.add(puff);
-  const light = new THREE.PointLight(0xff8040, 0, 0.5); light.position.copy(hit.point).addScaledVector(hit.normal, 0.03); scene.add(light);
-  const c = cam(30);
-  const TI = 2.95; // impact time (local)
-  const side = new THREE.Vector3().crossVectors(dir, V(0, 1, 0)).normalize();
-  return {
-    scene, camera: c,
-    update(t) {
-      const before = Math.max(0, TI - t);
-      const travel = before * 0.13;
-      const squash = easeOut(range(t, TI, TI + 0.45));
-      b.position.copy(hit.point).addScaledVector(dir, -travel - 0.0185 * (1 - squash * 0.4)).addScaledVector(dir, 0.004 * squash);
-      b.quaternion.setFromUnitVectors(V(0, 1, 0), dir);
-      b.morphTargetInfluences[0] = squash;
-      b.material.emissiveIntensity = 0.4 + squash * 0.9;
-      glow.position.copy(b.position).addScaledVector(dir, 0.012);
-      glow.scale.setScalar(0.03 + squash * 0.03); glow.material.opacity = 0.2 + squash * 0.3;
-      const it = t - TI;
-      sp.update(it);
-      puff.scale.setScalar(it > 0 ? 0.015 + it * 0.05 : 0.001); puff.material.opacity = it > 0 ? Math.max(0, 0.5 - it * 1.0) : 0;
-      light.intensity = it > 0 ? 0.8 * Math.exp(-it * 2) : 0;
-      // camera tracks the bullet from the side, drifting closer
-      const k = range(t, 0, TI + 0.8);
-      const dist = lerp(0.17, 0.11, easeInOut(k));
-      const back = lerp(0.03, -0.01, k);
-      const focusP = b.position.clone();
-      const cp = focusP.clone().addScaledVector(side, dist * 0.75).addScaledVector(dir, -dist * 0.7 - back).add(V(0, lerp(0.015, 0.006, k), 0));
-      const look = focusP.clone().addScaledVector(dir, lerp(0.05, 0.012, k));
-      const s = shake(t, 0.15);
-      place(c, [cp.x + s[0] * 0.2, cp.y + s[1] * 0.2, cp.z], [look.x, look.y, look.z]);
-      return { dof: { focus: c.position.distanceTo(focusP), aperture: 0.06, maxblur: 0.022 }, bloom: 0.55 };
-    },
-  };
-}
-
-// ============ SHOT 3: knight swings sword at chain-mail man ============
-function handsOnHips(h) {
-  for (const [s, k] of [[1, 'l'], [-1, 'r']]) {
-    h.root.updateMatrixWorld(true);
-    const T = h.root.localToWorld(V(s * 0.21, 0.98, 0.03));
-    const P = h.root.localToWorld(V(s * 0.75, 1.15, -0.25));
-    const hint = h.root.localToWorld(V(-s, 0, 0)).sub(h.root.getWorldPosition(V(0, 0, 0)));
-    ikArm(h, k, T, P, hint);
-  }
-}
-function shot3({ makeStage }) {
-  const scene = makeStage({ shadowSize: 3.5, sunDir: [-2, 6, 5] });
-  const man = makeHuman('chainmail'); man.root.position.set(-0.22, 0, 0); scene.add(man.root);
-  const kn = makeHuman('knight'); kn.root.position.set(0.36, 0, 1.0); kn.root.rotation.y = Math.PI + 0.5; scene.add(kn.root);
-  const sw = sword(); kn.j.rWr.add(sw); sw.position.set(0, -0.07, 0.0); sw.rotation.x = Math.PI / 2;
-  const sh = shield(); kn.j.chest.add(sh); sh.position.set(0.24, -0.08, 0.24); sh.rotation.set(0.08, 0.55, 0.05); sh.scale.setScalar(0.88);
-  const c = cam(40);
-  return {
-    scene, camera: c,
-    update(t) {
-      man.setPose({ ...STAND, chest: [idle(t), 0, 0], neck: [0, -0.1, 0], lHip: [0, 0, 0.12], rHip: [0, 0, -0.12], lAn: [0, 0, -0.12], rAn: [0, 0, 0.12] });
-      handsOnHips(man);
-      // knight: lunge + overhead diagonal swing (hit ~t=1.75)
-      const sw1 = easeIn(range(t, 0.9, 1.75));
-      const back = smooth(range(t, 0, 0.9));
-      kn.setPose({
-        pelvis: [0, 0, 0], drop: -0.04 - 0.05 * sw1,
-        spine: [0.1 + sw1 * 0.15, lerp(-0.25, 0.35, sw1) - back * 0.1, 0], chest: [0.05, lerp(-0.2, 0.3, sw1), 0],
-        neck: [0.1, 0.2, 0], head: [0.05, 0.1, 0],
-        lSh: [-0.35, 0.1, 0.2], lEl: [-1.35, 0, 0],
-        lHip: [-0.45, 0, 0.12], lKn: [0.5, 0, 0], lAn: [-0.05, 0, 0],
-        rHip: [0.35, 0, -0.1], rKn: [0.25, 0, 0], rAn: [-0.25, 0, 0],
-      });
-      kn.root.updateMatrixWorld(true);
-      // sword hand path (knight local), blade direction hint (world)
-      const H = kf(t, [[0, [-0.25, 1.75, -0.15]], [0.9, [-0.32, 1.95, -0.25]], [1.75, [0.05, 1.25, 0.55]], [2.5, [0.18, 1.05, 0.5]]], easeInOut);
-      const B = kf(t, [[0, [0.3, 0.6, -1]], [0.9, [0.4, 0.2, -1]], [1.75, [0.75, -0.25, 0.6]], [2.5, [0.85, -0.4, 0.3]]], easeInOut);
-      const T = kn.root.localToWorld(V(...H));
-      const hint = V(...B).applyQuaternion(kn.root.quaternion);
-      ikArm(kn, 'r', T, kn.root.localToWorld(V(-0.7, 1.0, -0.6)), hint);
-      const k = easeInOut(range(t, 0, 2.5));
-      place(c, [lerp(-0.2, -0.12, k), lerp(1.0, 1.05, k), lerp(3.9, 3.5, k)], [0.03, 1.1, 0.4]);
-      return { dof: { focus: 3.2, aperture: 0.0015, maxblur: 0.006 } };
-    },
-  };
-}
-
-// ============ SHOT 4: blade scrapes across chain mail, sparks ============
-function shot4({ makeStage }) {
-  const scene = makeStage({ shadowSize: 1.2, sunDir: [-2, 5, 5] });
-  const man = makeHuman('chainmail'); scene.add(man.root);
-  const sw = sword(); scene.add(sw);
-  const spA = sparks(70, { speed: 1.4, spread: 1.2, gravity: -5, life: 0.5, size: 0.012, seed: 21, dir: V(0.6, 0.4, 1) });
-  const spB = sparks(70, { speed: 1.6, spread: 1.3, gravity: -5, life: 0.6, size: 0.012, seed: 33, dir: V(0.4, 0.5, 1) });
-  scene.add(spA, spB);
+function shotHook({ makeStage }) {
+  const scene = makeStage({ shadowSize: 5, sunDir: [-4, 7, 5] }); site(scene);
+  const M = mats();
+  const ws = [
+    { st: worker(), x0: -2.0, z: 0.7, sp: 0.5, ph: 0 },
+    { st: worker({ hatColor: 0xffffff, shirt: 0xf2c230 }), x0: 2.0, z: -0.4, sp: -0.42, ph: 0.4 },
+  ];
+  ws.forEach(w => scene.add(w.st.root));
+  // pekerja di perancah dengan ember
+  const up = worker({ hatColor: 0xf06a1c }); up.root.position.set(-0.6, 2.6, -3.35); scene.add(up.root);
+  const plank = box(3.3, 0.05, 0.5, M.plank); plank.position.set(-0.6, 2.6, -3.4); scene.add(plank);
+  // gerobak & tumpukan bata
+  for (let i = 0; i < 12; i++) { const b = box(0.2, 0.06, 0.1, M.brick, 0.01); b.position.set(0.9 + (i % 3) * 0.21, 0.03 + Math.floor(i / 6) * 0.065, 0.2 + (Math.floor(i / 3) % 2) * 0.11); scene.add(b); }
   const c = cam(34);
   return {
     scene, camera: c,
-    update(t) {
-      man.setPose({ ...STAND, chest: [idle(t), 0, 0], neck: [0.05, 0.35, 0], head: [0.05, 0.25, 0] });
-      handsOnHips(man);
-      // blade comes in from the right, scraping right-to-left across the chest
-      const k = easeOut(range(t, 0.0, 1.6));
-      const x = lerp(0.62, -0.05, k);
-      const y = lerp(1.33, 1.24, k);
-      const surfZ = 0.205;
-      sw.position.set(x + 0.52, y + 0.06, surfZ + 0.02);
-      sw.rotation.set(0.0, -0.18, Math.PI / 2 + 0.12);
-      // contact point near the blade's mid
-      const contact = V(x + 0.05, y + 0.02, surfZ);
-      if (t < 1.0) { spA.position.copy(contact); }
-      if (t < 1.25) { spB.position.copy(contact); }
-      spA.update(t - 0.95); spB.update(t - 1.2);
-      const kk = easeInOut(range(t, 0, 1.95));
-      place(c, [lerp(-0.22, -0.16, kk), lerp(1.6, 1.58, kk), lerp(1.3, 1.08, kk)], [0.03, 1.47, 0.05]);
-      return { dof: { focus: c.position.distanceTo(V(0.03, 1.3, 0.2)), aperture: 0.012, maxblur: 0.012 }, bloom: 0.5 };
+    update(lt, t) {
+      for (const w of ws) {
+        const x = w.x0 + w.sp * lt;
+        w.st.root.position.set(x, 0, w.z); w.st.root.rotation.y = w.sp > 0 ? Math.PI / 2 : -Math.PI / 2;
+        w.st.setPose(walkPose(lt * 1.5 + w.ph)); w.st.setFace({ mouth: 'smile', look: [0, 0], blink: Math.max(0, 1 - Math.abs(((lt + w.ph * 3) % 3) - 1.5) / 0.08) });
+      }
+      up.setPose({ ...POSE.stand, spine: [0.5, 0, 0], lSh: [-1.0, 0, 0.1], rSh: [-1.0, 0, -0.1], lEl: [-0.3, 0, 0], rEl: [-0.3, 0, 0], lHip: [-0.3, 0, 0.05], rHip: [-0.3, 0, -0.05], lKn: [0.5, 0, 0], rKn: [0.5, 0, 0], drop: -0.08 });
+      up.root.rotation.y = 0.3 + Math.sin(lt * 1.2) * 0.2; up.setFace({ mouth: 'flat', look: [0, -0.6] });
+      const k = easeInOut(range(lt, 0, 6));
+      const s = shake(lt, 0.7, 1);
+      place(c, [lerp(-1.2, 0.8, k) + s[0], lerp(9.0, 2.3, easeOut(range(lt, 0, 4.5))) + s[1], lerp(10.5, 7.2, k)], [lerp(-0.2, 0.2, k), lerp(0.4, 1.7, k), -0.8]);
+      return { dof: { focus: 5.5, aperture: 0.0008, maxblur: 0.004 }, bloom: 0.3 };
     },
   };
 }
 
-// ============ SHOT 5: plate armor, mace slams into chest ============
-const MACE_PIVOT = V(0.72, 1.42, 0.5);
-function plateScene(makeStage, opts = {}) {
-  const scene = makeStage({ shadowSize: 2, ...opts });
-  const man = makeHuman('plate'); scene.add(man.root);
-  standPose(man, 0);
-  const hit = surfaceHit(scene, man.armor.plate, V(0.6, 1.36, 0.9), V(0.06, 1.32, 0.0));
-  return { scene, man, hit };
-}
-function shot5({ makeStage }) {
-  const { scene, man, hit } = plateScene(makeStage);
-  const piv = new THREE.Group(); piv.position.copy(MACE_PIVOT); scene.add(piv);
-  const mc = mace(); mc.rotation.z = Math.PI / 2; mc.position.x = -0.25; piv.add(mc);
-  const rp = rippleOverlay(man.armor.plate);
-  const c = cam(34);
-  // yaw so that the mace head reaches the hit point
-  const d = hit.point.clone().sub(MACE_PIVOT);
-  const yawHit = Math.atan2(d.z, -d.x);
-  const reach = Math.hypot(d.x, d.z) - 0.25 - 0.53 - 0.08;
-  mc.position.x = -0.25 - reach;
-  const TH = 1.9;
-  return {
-    scene, camera: c,
-    update(t) {
-      const it = t - TH;
-      const recoil = it > 0 ? Math.sin(Math.min(it, 0.5) / 0.5 * Math.PI * 0.5) : 0;
-      const look = smooth(range(t, 0.6, 1.4));
-      standPose(man, t, {
-        spine: [-0.1 * recoil, 0.08 * recoil, 0], chest: [-0.12 * recoil, 0.15 * recoil, 0],
-        neck: [-0.25 * recoil, lerp(0, 0.45, look) - 0.2 * recoil, 0], head: [-0.2 * recoil, 0.15 * look, 0],
-        lSh: [0.05 - 0.3 * recoil, 0, 0.16 + 0.25 * recoil], rSh: [0.05 - 0.2 * recoil, 0, -0.16 - 0.2 * recoil],
-      });
-      man.setMouth(it > 0 ? smooth(range(it, 0.05, 0.35)) * 0.9 : 0);
-      // swing: wind-up behind, accelerate in, bounce back a little
-      const sw = it < 0 ? easeIn(range(t, 0.5, TH)) : 1 - 0.18 * Math.sin(Math.min(it, 0.6) / 0.6 * Math.PI * 0.6);
-      piv.rotation.set(0, yawHit - 1.75 * (1 - sw), 0.12 * (1 - sw));
-      rp.material.uniforms.uCenter.value.copy(man.armor.plate.worldToLocal(hit.point.clone()));
-      rp.material.uniforms.uAmp.value = it > 0 ? Math.min(1, it * 6) : 0;
-      rp.material.uniforms.uRadius.value = it > 0 ? 0.02 + easeOut(range(it, 0, 1.5)) * 0.07 : 0;
-      rp.material.uniforms.uSpot.value = 0.03; rp.material.uniforms.uTime.value = t;
-      const k = easeInOut(range(t, 0, 2.32));
-      const s = shake(t, it > 0 ? 3 * Math.exp(-it * 3) + 0.6 : 0.6, 3);
-      place(c, [lerp(-0.72, -0.6, k) + s[0], lerp(1.55, 1.5, k) + s[1], lerp(1.3, 1.12, k)], [0.1, lerp(1.42, 1.38, k), 0]);
-      return { dof: { focus: c.position.distanceTo(V(0, 1.4, 0.1)), aperture: 0.004, maxblur: 0.01 }, bloom: 0.45 };
-    },
-  };
-}
-
-// ============ SHOT 6: red force ripple spreading across the breastplate ============
-function shot6({ makeStage }) {
-  const { scene, man, hit } = plateScene(makeStage, { sunDir: [-3, 5, 5] });
-  const rp = rippleOverlay(man.armor.plate);
+// ================================================================ S2 benda jatuh 6-12
+// 6-9 tanpa helm (bata kena 8.3) · 9-12 ulang dengan helm (bata memantul 10.4)
+function shotBrick({ makeStage }) {
+  const scene = makeStage({ shadowSize: 2.2, sunDir: [-3, 7, 4] }); site(scene, { crane: false });
+  const M = mats();
+  // platform perancah di atas pekerja
+  const PY = 2.5;
+  const deck = box(2.4, 0.05, 0.6, M.plank); deck.position.set(0, PY, -0.25); scene.add(deck);
+  for (const x of [-1.15, 1.15]) for (const z of [-0.5, 0.0]) { const p = cyl(0.025, PY + 1.0, M.pipe, 8); p.position.set(x, (PY + 1.0) / 2, z); scene.add(p); }
+  const rail = cyl(0.02, 2.4, M.pipe, 8); rail.rotation.z = Math.PI / 2; rail.position.set(0, PY + 0.9, 0.0); scene.add(rail);
+  for (let i = 0; i < 6; i++) { const b = box(0.2, 0.06, 0.1, M.brick, 0.01); b.position.set(-0.7 + (i % 3) * 0.21, PY + 0.055 + Math.floor(i / 3) * 0.065, -0.3); scene.add(b); }
+  const bucket = cyl(0.12, 0.22, M.orange, 20); bucket.position.set(0.6, PY + 0.135, -0.3); scene.add(bucket);
+  const brick = box(0.2, 0.06, 0.1, M.brick, 0.01); scene.add(brick);
+  const bare = worker({ helmet: false, shirt: 0x2f5aa8 }), safe = worker({ shirt: 0x2f5aa8 });
+  for (const w of [bare, safe]) { w.root.position.set(0.05, 0, 0.12); w.root.rotation.y = 0.35; scene.add(w.root); }
+  // kertas gambar di tangan (pekerja sedang membaca, tidak melihat ke atas)
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.17), new THREE.MeshStandardMaterial({ color: 0xeaf2ff, side: THREE.DoubleSide, roughness: 0.8 })); scene.add(paper);
+  const flash = glowSprite(0xffffff, 0.5); scene.add(flash);
+  const sp = sparks(40, { speed: 1.4, spread: 1.4, gravity: -5, life: 0.5, size: 0.018, seed: 3, dir: V(0, 1, 0) }); scene.add(sp);
+  const dz = dizzy(scene);
   const c = cam(32);
-  return {
-    scene, camera: c,
-    update(t) {
-      standPose(man, t, { neck: [-0.1, 0.3, 0], head: [-0.1, 0.1, 0] });
-      const u = rp.material.uniforms;
-      u.uCenter.value.copy(man.armor.plate.worldToLocal(hit.point.clone()));
-      u.uRadius.value = 0.06 + easeOut(range(t, 0, 4.6)) * 0.5;
-      u.uAmp.value = 1 - 0.55 * smooth(range(t, 5.0, 6.4));
-      u.uTime.value = t * 0.75;
-      u.uRings.value = 380;
-      u.uSpot.value = 0.05;
-      u.uSpotAmp.value = 0.8;
-      u.uBlot.value = 0.75 * smooth(range(t, 2.2, 4.0)) * (1 - 0.6 * smooth(range(t, 5.4, 6.4)));
-      const k = easeInOut(range(t, 0, 6.45));
-      const ang = lerp(-0.42, -0.18, k);
-      const R = lerp(1.05, 0.88, k);
-      const s = shake(t, 0.5, 7);
-      place(c, [Math.sin(ang) * R + 0.05 + s[0], lerp(1.44, 1.4, k) + s[1], Math.cos(ang) * R], [0.04, 1.33, 0.05]);
-      return { dof: { focus: c.position.distanceTo(hit.point), aperture: 0.008, maxblur: 0.01 }, bloom: 0.5 };
-    },
+  const HIT1 = 8.3, HIT2 = 10.4, HEAD = 1.8;
+  const fall = (t, t0) => { // posisi y bata: tergelincir di tepi 0.5 dtk lalu jatuh (gerak lambat 0.6x)
+    const tt = (t - t0) * 0.6; return PY + 0.06 - 0.5 * 9.8 * tt * tt;
   };
-}
-
-// ============ SHOT 7: archer draws and looses ============
-function shot7({ makeStage }) {
-  const scene = makeStage({ shadowSize: 6, sunDir: [-3, 6, 3] });
-  const man = makeHuman('plate'); man.root.position.set(0.1, 0, -0.4); scene.add(man.root);
-  const aDir = V(0.371, 0, -0.928);
-  const ar = makeHuman('archer'); ar.root.position.set(0.1 - aDir.x * 5.2, 0, -0.4 - aDir.z * 5.2); ar.root.rotation.y = Math.atan2(aDir.x, aDir.z) - 0.25; scene.add(ar.root);
-  const AP = ar.root.position;
-  const bw = bow(); ar.j.lWr.add(bw); bw.position.set(0, -0.065, 0); bw.rotation.set(Math.PI / 2, 0, 0.12);
-  const arw = arrow(); scene.add(arw);
-  const c = cam(52);
-  const TR = 1.6; // release
-  const chestTarget = V(0.18, 1.42, -0.2);
-  let relPos = null, relDir = null;
   return {
     scene, camera: c,
-    update(t) {
-      if (t >= TR && !relPos) this.update(TR - 1e-3);   // a render can start after the release: work out where the arrow left the bow
-      standPose(man, t + 1);
-      const draw = t < TR ? easeInOut(range(t, 0.05, 1.25)) : Math.max(0, 1 - (t - TR) / 0.06);
-      ar.setPose({
-        lHip: [0.05, 0, 0.12], rHip: [-0.05, 0, -0.1], lKn: [0.05, 0, 0], rKn: [0.05, 0, 0],
-        spine: [0, -0.15, 0], chest: [0, -0.35, -0.04], neck: [0.05, 0.4, 0], head: [0.1, 0.12, 0.05],
-        lSh: [-1.48, 0, 0.12], lEl: [-0.08, 0, 0], drop: -0.02,
-      });
-      bw.update(draw);
-      ar.root.updateMatrixWorld(true);
-      const nock = bw.localToWorld(bw.nock.clone());
-      const handT = t < TR ? nock.clone() : nock.clone().add(V(0.05, 0.02, 0.12).multiplyScalar(Math.min(1, (t - TR) * 3)));
-      ikArm(ar, 'r', handT.add(V(0, -0.02, 0)), ar.root.localToWorld(V(-0.4, 1.45, -0.6)), V(0, 0, -1).applyQuaternion(ar.root.quaternion));
-      // arrow
-      if (t < TR) {
-        const tip = bw.localToWorld(V(0, 0.035, 0.16)).clone();
-        const tail = nock.clone();
-        const dir = tip.clone().sub(tail).normalize();
-        arw.position.copy(tail).addScaledVector(dir, 0.78);
-        arw.quaternion.setFromUnitVectors(V(0, 0, 1), dir);
-        relPos = arw.position.clone(); relDir = chestTarget.clone().sub(relPos).normalize();
+    update(lt, t) {
+      const second = t >= 9.0;
+      bare.root.visible = !second; safe.root.visible = second;
+      const w = second ? safe : bare;
+      const HIT = second ? HIT2 : HIT1;
+      const tFall = HIT - Math.sqrt(2 * (PY + 0.06 - HEAD) / 9.8) / 0.6;   // kapan bata lepas supaya kena tepat di HIT
+      const tSlide = tFall - 0.6;
+      const hit = t - HIT;
+      // bata: diam di tepi -> bergeser -> jatuh -> (1) diam di kepala lalu menggelinding / (2) memantul dari helm
+      let bp, rot = 0;
+      if (t < tSlide) bp = V(0.05, PY + 0.055, 0.0);
+      else if (t < tFall) bp = V(0.05, PY + 0.055, lerp(0.0, 0.07, range(t, tSlide, tFall)));
+      else if (hit < 0) { bp = V(0.05, fall(t, tFall), 0.1); rot = (t - tFall) * 5; }
+      else if (!second) { const k = range(hit, 0, 0.5); bp = V(0.05 + 0.4 * k, lerp(HEAD, 0.05, easeIn(k)) + Math.sin(k * Math.PI) * 0.15, 0.1 + 0.25 * k); rot = 1 + k * 8; }
+      else { const k = range(hit, 0, 0.8); bp = V(0.05 - 0.7 * k, Math.max(0.05, HEAD + 0.02 + 1.6 * k - 3.5 * k * k), 0.1 + 0.4 * k); rot = 1 + k * 14; }
+      brick.position.copy(bp); brick.rotation.set(rot, rot * 0.6, 0.3);
+      // pekerja: membaca -> (1) kena: lutut lemas, bintang | (2) kena helm: kaget lalu jempol
+      const knock = !second && hit > 0 ? easeOut(range(hit, 0, 0.35)) : 0;
+      const pose = { ...POSE.stand, neck: [0.35 - knock * 0.2, 0, knock * 0.25], head: [0.15, 0, knock * 0.2],
+        lHip: [-knock * 0.6, 0, 0.06], rHip: [-knock * 0.5, 0, -0.06], lKn: [knock * 1.1, 0, 0], rKn: [knock * 1.0, 0, 0], drop: -knock * 0.2, spine: [knock * 0.2, 0, 0] };
+      w.setPose(pose);
+      w.root.updateMatrixWorld(true);
+      const thumbs = second ? easeOut(range(t, HIT2 + 0.5, HIT2 + 0.9)) : 0;
+      const hp = w.root.localToWorld(V(0, 1.02 - knock * 0.2, 0.3));
+      ikArm(w, 'l', hp.clone().add(V(0.11, 0, 0)), w.root.localToWorld(V(0.5, 0.9, -0.3)), V(0, 1, 0));
+      const rTarget = thumbs > 0 ? w.root.localToWorld(V(-0.28, lerp(1.02, 1.35, thumbs), lerp(0.3, 0.2, thumbs))) : hp.clone().add(V(-0.11, 0, 0));
+      ikArm(w, 'r', rTarget, w.root.localToWorld(V(-0.5, 0.9, -0.3)), V(0, 1, 0));
+      paper.position.copy(hp).add(V(0, 0.02, 0.02)); paper.rotation.set(-1.1, 0.35, 0);
+      paper.visible = !(second && thumbs > 0.3);
+      const surprised = second && hit > 0 && hit < 0.5;
+      w.setFace(!second ? (hit > 0 ? { mouth: 'o', blink: 0.55, brow: { up: 0.5, tilt: -0.5 }, look: [0, 0] } : { mouth: 'flat', look: [0, -0.8] })
+        : (hit < 0 ? { mouth: 'flat', look: [0, -0.8] } : surprised ? { mouth: 'o', brow: 0.9, look: [0, 1] } : { mouth: 'grin', look: [0.3, 0.2], blush: 0.4 }));
+      const headPos = w.root.localToWorld(V(0, HEAD - knock * 0.2, 0));
+      dz(headPos, t, !second && hit > 0.1 ? 1 : 0);
+      const f = hit > 0 ? Math.max(0, 1 - hit / 0.18) : 0;
+      flash.position.copy(headPos); flash.material.opacity = f; flash.scale.setScalar(0.2 + 0.6 * f);
+      sp.position.copy(headPos); sp.update(second ? hit : -1);
+      // kamera: (1) sudut rendah melihat bata di atas -> turun ke kepala; (2) samping sedang
+      const s = shake(lt, 0.6, 2), sh = hit > 0 ? Math.exp(-hit * 6) * 0.03 : 0;
+      if (!second) {
+        const k = easeInOut(range(t, 6.0, HIT1));
+        place(c, [lerp(2.2, 1.3, k) + s[0] + Math.sin(t * 60) * sh, lerp(0.7, 1.2, k) + s[1], lerp(5.6, 3.2, k)], [0.05, lerp(1.85, 1.5, k), 0.0]);
       } else {
-        const p = relPos.clone().addScaledVector(relDir, (t - TR) * 22);
-        if (p.distanceTo(relPos) > chestTarget.distanceTo(relPos)) p.copy(chestTarget);
-        arw.position.copy(p); arw.quaternion.setFromUnitVectors(V(0, 0, 1), relDir);
+        const k = easeInOut(range(t, 9.0, 12.0));
+        place(c, [lerp(1.6, 1.1, k) + s[0] + Math.sin(t * 60) * sh, lerp(1.25, 1.3, k) + s[1], lerp(3.6, 3.1, k)], [0.05, 1.5, 0.0]);
       }
-      const k = easeInOut(range(t, 0, 2.4));
-      const pan = smooth(range(t, TR - 0.1, TR + 0.7));
-      const cp = [AP.x + lerp(0.38, 0.5, k) + 0.25 * pan, 1.38, AP.z + lerp(1.65, 1.4, k)];
-      const yaw = lerp(0.03, 0.2, pan);
-      place(c, cp, [cp[0] + Math.sin(yaw) * 3, lerp(1.22, 1.15, pan), cp[2] - Math.cos(yaw) * 3]);
-      return { dof: { focus: lerp(1.6, 5.6, pan), aperture: 0.0022, maxblur: 0.007 } };
+      return { dof: { focus: c.position.distanceTo(headPos), aperture: 0.0016, maxblur: 0.006 }, bloom: 0.35 + f, exposure: 1 + 0.3 * f };
     },
   };
 }
 
-// ============ SHOT 8: arrow punches into the plate, he screams ============
-function shot8({ makeStage }) {
-  const scene = makeStage({ shadowSize: 2 });
-  const man = makeHuman('plate'); scene.add(man.root);
-  standPose(man, 0);
-  const from = V(1.1, 1.22, 2.6), aim = V(0.08, 1.42, 0.0);
-  const hit = surfaceHit(scene, man.armor.plate, from, aim);
-  const dir = aim.clone().sub(from).normalize();
-  const arw = arrow(); scene.add(arw);
-  const rp = rippleOverlay(man.armor.plate);
-  const sp = sparks(40, { speed: 0.9, spread: 1.3, gravity: -4, life: 0.4, size: 0.01, seed: 41, dir: hit.normal });
-  sp.position.copy(hit.point); scene.add(sp);
-  const c = cam(34);
-  const TH = 0.12;
+// ================================================================ S3 listrik 12-19
+function shotPower({ makeStage }) {
+  const scene = makeStage({ shadowSize: 3, sunDir: [-3, 7, 4] }); site(scene, { crane: false });
+  const M = mats();
+  const WY = 2.8, WZ = -0.6;
+  for (const x of [-3.5, 3.5]) {
+    const p = cyl(0.09, 3.5, M.wood, 12); p.position.set(x, 1.75, WZ); scene.add(p);
+    const arm = box(1.1, 0.08, 0.08, M.wood); arm.position.set(x, WY + 0.25, WZ); scene.add(arm);
+  }
+  const wires = [-0.45, 0, 0.45].map(dz => { const w = cyl(0.012, 7.0, M.wire, 6); w.rotation.z = Math.PI / 2; w.position.set(0, WY + 0.22 - Math.abs(dz) * 0.05, WZ + dz); scene.add(w); return w; });
+  // tanda bahaya di tiang
+  const sign = labelSprite('⚡ BAHAYA', { color: '#111', bg: 'rgba(242,194,48,0.95)', font: 80 }); sign.scale.multiplyScalar(0.9); sign.position.set(-3.5, 1.7, WZ + 0.15); scene.add(sign);
+  const w = worker({ shirt: 0x2f8a4a }); scene.add(w.root);
+  const pole = cyl(0.025, 3.0, M.alu, 10); scene.add(pole);
+  const zap = bolt(scene);
+  const sp = sparks(70, { speed: 1.8, spread: 1.6, gravity: -4, life: 0.6, size: 0.02, seed: 5, dir: V(0, -1, 0), color: [0.6, 0.85, 1] }); scene.add(sp);
+  const blue = new THREE.PointLight(0x8fd0ff, 0, 6); scene.add(blue);
+  const aura = glowSprite(0x8fd0ff, 1.6); scene.add(aura);
+  // penanda jarak 3 m (aman)
+  const lineM = new THREE.MeshBasicMaterial({ color: 0x3ddc84, transparent: true, toneMapped: false, depthTest: false });
+  const dline = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 8), lineM); dline.renderOrder = 14; scene.add(dline);
+  const heads = [0, 1].map(() => { const h = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.12, 14), lineM); h.renderOrder = 14; scene.add(h); return h; });
+  const lab = labelSprite('3 m', { color: '#0b2a17', bg: 'rgba(61,220,132,0.95)', w: 300, font: 100 }); lab.scale.multiplyScalar(1.2); scene.add(lab);
+  const zone = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 7, 40, 1, true), new THREE.MeshBasicMaterial({ color: 0xff4a3a, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+  zone.rotation.z = Math.PI / 2; zone.position.set(0, WY + 0.22, WZ); scene.add(zone);
+  const c = cam(44);
+  const TOUCH = 14.0;
   return {
     scene, camera: c,
-    update(t) {
-      const it = t - TH;
-      const pain = smooth(range(t, 0.3, 1.1));
-      const sh = Math.sin(t * 23) * 0.02 * pain;
-      standPose(man, t, {
-        spine: [-0.06 * pain, 0, 0], chest: [-0.08 * pain + sh * 0.3, 0.12 * pain, 0],
-        neck: [-0.2 * pain, 0.1 * pain + sh, 0], head: [-0.25 * pain, 0.1 * pain, sh * 0.5],
-        lSh: [0.05, 0, 0.16 + 0.15 * pain], rSh: [0.05 - 0.4 * pain, 0, -0.25 - 0.2 * pain], rEl: [-0.25 - 0.9 * pain, 0, 0],
-      });
-      man.setMouth(pain * (0.85 + 0.1 * Math.sin(t * 9)));
-      // arrow flies in, then creeps deeper ("enough energy to enter")
-      const depth = it < 0 ? it * 20 : 0.012 + easeOut(range(it, 0, 3.2)) * 0.05;
-      const wob = it > 0 ? Math.sin(it * 38) * 0.05 * Math.exp(-it * 5) : 0;
-      arw.position.copy(hit.point).addScaledVector(dir, depth);
-      const d2 = dir.clone().add(V(wob, wob * 0.6, 0)).normalize();
-      arw.quaternion.setFromUnitVectors(V(0, 0, 1), d2);
-      sp.update(it);
-      const u = rp.material.uniforms;
-      u.uCenter.value.copy(man.armor.plate.worldToLocal(hit.point.clone()));
-      u.uAmp.value = it > 0 ? 0.55 + 0.35 * smooth(range(it, 0, 2.5)) : 0;
-      u.uRadius.value = 0.05 + 0.05 * smooth(range(it, 0, 3));
-      u.uRings.value = 0.0; u.uSpot.value = 0.03 + 0.025 * smooth(range(it, 0, 3)); u.uSpotAmp.value = 1.0; u.uTime.value = t;
-      const k = easeInOut(range(t, 0, 3.55));
-      const s = shake(t, 1 + 2 * pain, 11);
-      place(c, [lerp(-0.22, -0.16, k) + s[0], lerp(1.64, 1.62, k) + s[1], lerp(1.12, 0.92, k)], [0.05, 1.5, 0]);
-      return { dof: { focus: c.position.distanceTo(V(0, 1.55, 0.08)), aperture: 0.005, maxblur: 0.01 }, bloom: 0.45 };
+    update(lt, t) {
+      const safeRun = t >= 15.0;
+      // jalan maju (z+ -> z-) dengan pipa tegak; aman: berhenti jauh, pipa mendatar
+      let z, walking;
+      if (!safeRun) { z = lerp(2.2, 0.05, easeOut(range(t, 12.0, TOUCH))); walking = t < TOUCH - 0.15; }
+      else { z = lerp(2.8, 2.1, easeOut(range(t, 15.0, 16.6))); walking = t < 16.4; }
+      const shock = !safeRun && t >= TOUCH ? 1 - range(t, TOUCH + 0.9, TOUCH + 1.0) * 0.6 : 0;
+      w.root.position.set(0.15 + (shock ? Math.sin(t * 90) * 0.01 : 0), 0, z); w.root.rotation.y = Math.PI;
+      w.setPose(walking ? walkPose(t * 1.6, 0.8) : { ...POSE.stand, spine: [shock ? -0.15 : 0, 0, 0] });
+      w.root.updateMatrixWorld(true);
+      // pipa dipegang dua tangan di depan badan
+      const hold = w.root.localToWorld(V(0, 1.05, 0.3));
+      let top, bot;
+      if (!safeRun) { const tilt = lerp(0.05, -0.32, easeInOut(range(t, 12.6, TOUCH))); top = hold.clone().add(V(0, 2.1 * Math.cos(tilt), 2.1 * Math.sin(tilt) * -1)); bot = hold.clone().add(V(0, -0.9 * Math.cos(tilt), 0.9 * Math.sin(tilt))); }
+      else { const k = easeInOut(range(t, 15.6, 16.6)); const ang = lerp(0.05, Math.PI / 2 - 0.05, k); top = hold.clone().add(V(Math.sin(ang) * 1.6, Math.cos(ang) * 2.1, 0)); bot = hold.clone().add(V(-Math.sin(ang) * 1.4, -Math.cos(ang) * 0.9, 0)); }
+      pole.position.copy(top).add(bot).multiplyScalar(0.5);
+      const dir = top.clone().sub(bot); pole.scale.set(1, dir.length() / 3.0, 1); pole.quaternion.setFromUnitVectors(V(0, 1, 0), dir.normalize());
+      const hA = top.clone().lerp(bot, 0.62), hB = top.clone().lerp(bot, 0.74);
+      ikArm(w, 'l', hA.add(V(0.03, 0, 0)), w.root.localToWorld(V(0.5, 0.8, -0.2)), V(0, 0, -1));
+      ikArm(w, 'r', hB.add(V(-0.03, 0, 0)), w.root.localToWorld(V(-0.5, 0.8, -0.2)), V(0, 0, -1));
+      // kilat: ujung pipa ke kabel terdekat
+      const wireP = V(top.x, WY + 0.22, WZ);
+      const zOn = !safeRun && t >= TOUCH - 0.08 ? (t < TOUCH + 0.9 ? 0.75 + 0.25 * Math.sin(t * 80) : Math.max(0, 1 - (t - TOUCH - 0.9) / 0.15)) : 0;
+      zap(top, wireP, t, zOn);
+      sp.position.copy(wireP); sp.update(!safeRun ? t - TOUCH : -1);
+      blue.position.copy(w.root.position).add(V(0, 1.4, 0.4)); blue.intensity = 8 * zOn;
+      aura.position.copy(w.root.position).add(V(0, 1.0, 0)); aura.material.opacity = 0.7 * zOn;
+      zone.visible = false;
+      w.setFace(!safeRun ? (t < TOUCH ? { mouth: 'smile', look: [0, -0.2] } : { mouth: 'open', brow: 1, look: [0, 0.8], blink: 0 })
+        : { mouth: t > 16.6 ? 'smile' : 'flat', look: [0, 1], brow: t > 16.6 ? 0.2 : 0 });
+      // jarak aman
+      const on = safeRun ? easeOut(range(t, 16.7, 17.2)) : 0;
+      const pTop = safeRun ? w.root.position.clone().add(V(0, 1.86, 0)) : top.clone(), pW = V(pTop.x, WY + 0.2, WZ);
+      const mid = pTop.clone().lerp(pW, 0.5);
+      const showA = pTop.clone().add(V(0, 0.08, 0)), showB = pW.clone().add(V(0, -0.06, 0));
+      dline.position.copy(showA).lerp(showB, 0.5); dline.quaternion.setFromUnitVectors(V(0, 1, 0), showB.clone().sub(showA).normalize());
+      dline.scale.set(1, showA.distanceTo(showB) * on, 1);
+      heads[0].position.copy(showB); heads[0].quaternion.copy(dline.quaternion);
+      heads[1].position.copy(showA); heads[1].quaternion.setFromUnitVectors(V(0, 1, 0), showA.clone().sub(showB).normalize());
+      lineM.opacity = on; dline.visible = heads[0].visible = heads[1].visible = on > 0.01;
+      lab.position.copy(mid).add(V(0.45, 0, 0)); lab.material.opacity = on; lab.visible = on > 0.01;
+      const s = shake(lt, 0.6, 3), sh = zOn * 0.02;
+      if (!safeRun) {
+        const k = easeInOut(range(t, 12.0, 15.0));
+        place(c, [lerp(3.8, 3.2, k) + s[0] + Math.sin(t * 70) * sh, lerp(1.1, 1.3, k) + s[1], lerp(5.2, 4.4, k)], [0, 2.05, lerp(0.8, 0.2, k)]);
+      } else {
+        const k = easeInOut(range(t, 15.0, 19.0));
+        place(c, [lerp(4.2, 3.8, k) + s[0], lerp(1.2, 1.4, k) + s[1], lerp(6.6, 6.0, k)], [0.3, 2.0, 1.0]);
+      }
+      return { dof: { focus: c.position.distanceTo(w.root.position) , aperture: 0.0008, maxblur: 0.004 }, bloom: 0.35 + 1.2 * zOn, exposure: 1 - 0.25 * zOn };
     },
   };
 }
 
-// ============ SHOT 9: bullet tears through plate, then chain mail ============
-function shot9({ makeStage }) {
-  const scene = makeStage({ shadowSize: 3, sunDir: [-2, 6, 4] });
-  const yaw = -0.95;
-  const mk = (kind, x) => {
-    const st = stand(); st.position.set(x, 0, 0); st.rotation.y = yaw; scene.add(st);
-    const a = standArmor(kind); a.group.position.y = 0.93; st.add(a.group);
-    return a;
+// ================================================================ S4 angkat beban 19-26
+function vertebrae(scene) {
+  const n = 9, V_ = [];
+  const mat = (c) => new THREE.MeshBasicMaterial({ color: c, transparent: true, depthTest: false, toneMapped: false });
+  for (let i = 0; i < n; i++) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.028, 16), mat(0xf6f1e4)); m.renderOrder = 12; scene.add(m);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.01, 16), mat(0x7fc8ff)); disc.renderOrder = 13; scene.add(disc);
+    V_.push({ m, disc });
+  }
+  const pain = glowSprite(0xff2a1a, 0.5); scene.add(pain);
+  // titik di sepanjang punggung (lokal tulang tokoh, belakang badan z -0.11)
+  return (st, on, bad, t) => {
+    st.root.updateMatrixWorld(true);
+    for (let i = 0; i < n; i++) {
+      const k = i / (n - 1);
+      const g = k < 0.5 ? st.j.spine : st.j.chest;
+      const y = k < 0.5 ? lerp(-0.02, 0.18, k * 2) : lerp(-0.04, 0.17, (k - 0.5) * 2);
+      const p = g.localToWorld(V(0, y, -0.105));
+      const q = g.getWorldQuaternion(new THREE.Quaternion());
+      const { m, disc } = V_[i];
+      m.position.copy(p); m.quaternion.copy(q); disc.position.copy(g.localToWorld(V(0, y + 0.02, -0.105))); disc.quaternion.copy(q);
+      const red = bad * (i < 4 ? 1 : 0.25) * (0.7 + 0.3 * Math.sin(t * 10));
+      disc.material.color.setRGB(lerp(0.5, 1, red), lerp(0.78, 0.15, red), lerp(1, 0.1, red));
+      if (bad === 0 && on > 0) disc.material.color.set(0x3ddc84);
+      m.material.opacity = disc.material.opacity = on; m.visible = disc.visible = on > 0.01;
+    }
+    pain.position.copy(st.j.spine.localToWorld(V(0, 0.05, -0.14))); pain.material.opacity = on * bad * (0.6 + 0.4 * Math.sin(t * 10)); pain.visible = bad > 0.01;
   };
-  const plate = mk('plate', 0), mail = mk('mail', 1.15);
-  scene.updateMatrixWorld(true);
-  const Y = 1.3;
-  const P0 = V(-2.2, Y, 0.05), P1 = V(2.8, Y, 0.05);
-  const dir = P1.clone().sub(P0).normalize();
-  const hP = surfaceHit(scene, plate.target, P0, V(0, Y, 0.05));
-  const hM = surfaceHit(scene, mail.target, P0.clone().setX(0.7), V(1.15, Y, 0.05));
-  const b = bullet(1.6); scene.add(b);
-  b.quaternion.setFromUnitVectors(V(0, 1, 0), dir);
-  const bg = glowSprite(0xff8a40, 0.04); scene.add(bg);
-  const tr = streak(); scene.add(tr);
-  const rP = rippleOverlay(plate.target), rM = rippleOverlay(mail.target);
-  const spP = sparks(60, { speed: 0.8, spread: 1.2, gravity: -3, life: 0.6, size: 0.012, seed: 51, dir: hP.normal });
-  spP.position.copy(hP.point); scene.add(spP);
-  const spM = sparks(40, { speed: 0.6, spread: 1.2, gravity: -3, life: 0.6, size: 0.01, seed: 52, dir: hM.normal });
-  spM.position.copy(hM.point); scene.add(spM);
-  const c = cam(34);
-  const tP = 1.05, tM = 2.55;
-  const xAt = (t) => kf(t, [[0, -1.0], [tP, hP.point.x], [tM, hM.point.x], [4.1, 3.0]], x => x);
+}
+function shotLift({ makeStage }) {
+  const scene = makeStage({ shadowSize: 2, sunDir: [-3, 7, 4] }); site(scene, { crane: false });
+  const M = mats();
+  const w = worker({ shirt: 0x8a3ab9 }); w.root.position.set(0, 0, 0); w.root.rotation.y = Math.PI / 2; scene.add(w.root);
+  const crate = new THREE.Group(); scene.add(crate);
+  const cb = box(0.42, 0.32, 0.36, M.box, 0.015); crate.add(cb);
+  const tp = box(0.43, 0.01, 0.08, M.tape); tp.position.y = 0.161; crate.add(tp);
+  const spine = vertebrae(scene);
+  const arrowM = new THREE.MeshBasicMaterial({ color: 0x3ddc84, transparent: true, toneMapped: false, depthTest: false });
+  const arrow = new THREE.Group(); scene.add(arrow);
+  { const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.22, 8), arrowM); sh.rotation.z = Math.PI / 2; sh.position.x = 0.11; arrow.add(sh);
+    const hd = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.09, 12), arrowM); hd.rotation.z = Math.PI / 2; arrow.add(hd); arrow.children.forEach(o => { o.renderOrder = 14; }); }
+  const c = cam(33);
   return {
     scene, camera: c,
-    update(t) {
-      const x = xAt(t);
-      b.position.copy(P0).addScaledVector(dir, (x - P0.x) / dir.x);
-      bg.position.copy(b.position); bg.material.opacity = 0.4;
-      const start = P0.clone().addScaledVector(dir, (Math.max(-2.2, x - 2.5) - P0.x) / dir.x);
-      tr.set(start, b.position, 0.0022, t < 3.2 ? 0.55 : 0.4);
-      for (const [r, tt, h, spot] of [[rP, tP, hP, 0.04], [rM, tM, hM, 0.035]]) {
-        const it = t - tt, u = r.material.uniforms;
-        u.uCenter.value.copy(r.parent.worldToLocal(h.point.clone()));
-        u.uAmp.value = it > 0 ? Math.min(1, it * 8) * (1 - 0.4 * smooth(range(it, 0.6, 2))) : 0;
-        u.uRadius.value = it > 0 ? 0.03 + easeOut(range(it, 0, 1)) * 0.09 : 0;
-        u.uSpot.value = spot; u.uSpotAmp.value = 1.2; u.uRings.value = 220; u.uTime.value = t;
+    update(lt, t) {
+      const good = t >= 22.0;
+      let pose, boxP;
+      const fwd = V(1, 0, 0); // tokoh menghadap +x
+      if (!good) {
+        // membungkuk dengan lutut lurus, lalu mengangkat sedikit memakai punggung
+        const b = easeInOut(range(t, 19.0, 19.9)), lift = easeInOut(range(t, 20.3, 21.4));
+        const bend = lerp(0, 1.25, b) - 0.35 * lift;
+        pose = { ...POSE.stand, spine: [bend * 0.55, 0, 0], pelvis: [bend * 0.45, 0, 0], neck: [-0.4 * b, 0, 0], lHip: [-0.05, 0, 0.08], rHip: [-0.05, 0, -0.08], drop: -0.02 * b };
+        boxP = V(0.48, 0.16 + 0.12 * lift, 0);
+      } else {
+        // lutut ditekuk, punggung tegak, kotak dekat pinggang lalu berdiri
+        const sq = easeInOut(range(t, 22.0, 22.8)) * (1 - easeInOut(range(t, 23.6, 24.6)));
+        pose = { ...POSE.stand, spine: [0.25 * sq, 0, 0], pelvis: [0.35 * sq, 0, 0], lHip: [-1.25 * sq, 0, 0.12], rHip: [-1.25 * sq, 0, -0.12], lKn: [1.7 * sq, 0, 0], rKn: [1.7 * sq, 0, 0], drop: -0.36 * sq };
+        const up = easeInOut(range(t, 23.6, 24.6));
+        boxP = V(lerp(0.4, 0.27, easeInOut(range(t, 22.6, 23.4))), lerp(0.16, 0.95, up), 0);
       }
-      spP.update(t - tP); spM.update(t - tM);
-      let dof;
-      c.fov = 34;
-      if (t < 0.6) { // tight on the bullet, motion blurred feel
-        const p = b.position;
-        place(c, [p.x - 0.05, p.y + 0.02, p.z + 0.14], [p.x + 0.04, p.y, p.z]);
-        dof = { focus: 0.15, aperture: 0.08, maxblur: 0.02 };
-      } else if (t < 3.2) { // plate stand, then pan right to the mail
-        c.fov = 34;
-        const k = easeInOut(range(t, 1.5, 2.4));
-        const px = lerp(-0.42, 0.85, k), lx = lerp(0.05, 1.2, k);
-        place(c, [px, 1.42, lerp(1.0, 1.05, k)], [lx, 1.3, -0.05]);
-        dof = { focus: lerp(1.05, 1.05, k), aperture: 0.004, maxblur: 0.008 };
-      } else { // wide reveal of both stands
-        const k = easeOut(range(t, 3.2, 4.1));
-        c.fov = 44;
-        place(c, [lerp(-0.55, -0.85, k), lerp(1.15, 1.2, k), lerp(3.2, 3.8, k)], [0.55, 0.95, 0]);
-        dof = { focus: 3, aperture: 0.0015, maxblur: 0.006 };
+      w.setPose(pose); w.root.updateMatrixWorld(true);
+      crate.position.copy(boxP); crate.rotation.set(0, 0, 0);
+      ikArm(w, 'l', boxP.clone().add(V(0, 0.02, -0.2)), w.root.localToWorld(V(0.4, 0.8, -0.3)).add(V(0, 0, -0.3)), fwd);
+      ikArm(w, 'r', boxP.clone().add(V(0, 0.02, 0.2)), w.root.localToWorld(V(-0.4, 0.8, -0.3)).add(V(0, 0, 0.3)), fwd);
+      const bad = !good ? easeOut(range(t, 20.4, 20.9)) : 0;
+      spine(w, easeOut(range(t, 19.5, 19.9)), bad, t);
+      w.setFace(!good ? (bad > 0.5 ? { mouth: 'frown', brow: { up: 0.3, tilt: -0.8 }, blink: 0.4, look: [0, -0.5] } : { mouth: 'flat', look: [0, -0.8] })
+        : { mouth: t > 24.6 ? 'smile' : 'flat', look: [0.2, 0], brow: 0 });
+      const ar = good ? easeOut(range(t, 23.0, 23.4)) * (1 - range(t, 25.3, 25.7)) : 0;
+      arrow.position.copy(boxP).add(V(0.33, 0, 0.0)); arrow.children.forEach(o => { o.material.opacity = ar; }); arrow.visible = ar > 0.01;
+      arrow.position.x += Math.sin(t * 8) * 0.02;
+      const s = shake(lt, 0.5, 4);
+      const k = easeInOut(range(t, good ? 22.0 : 19.0, good ? 26.0 : 22.0));
+      place(c, [lerp(good ? 1.4 : 1.0, good ? 1.6 : 1.3, k) + s[0], lerp(1.15, 1.25, k) + s[1], lerp(4.8, 4.3, k)], [0.2, 1.25, 0]);
+      return { dof: { focus: c.position.distanceTo(V(0.1, 0.9, 0)), aperture: 0.0016, maxblur: 0.006 }, bloom: 0.35 + 0.5 * bad };
+    },
+  };
+}
+
+// ================================================================ S5 jatuh 26-31
+function shotFall({ makeStage }) {
+  const scene = makeStage({ shadowSize: 3, sunDir: [-3, 7, 3], sun: 1.4 }); site(scene, { dark: 0.55, crane: false });
+  const M = mats();
+  // dinding/tepi lantai dua di z=-0.2, tinggi 3.0
+  const wall = box(4, 2.2, 0.3, M.conc); wall.position.set(0, 1.1, -0.35); scene.add(wall);
+  const slab = box(4, 0.22, 2.5, M.concDark); slab.position.set(0, 2.2, -1.5); scene.add(slab);
+  const ANG = 0.25;                                       // tangga bersandar
+  const lad = ladder(2.3, 8); lad.position.set(0, 0, 0.45); lad.rotation.x = -ANG; scene.add(lad);
+  const w = worker({ shirt: 0xd23a3a }); scene.add(w.root);
+  const ds = dust(scene, 16, 7);
+  const dz = dizzy(scene);
+  const red = new THREE.PointLight(0xff3a2a, 0, 8); red.position.set(1.5, 2.5, 2.5); scene.add(red);
+  const c = cam(34);
+  const SLIP = 28.7, LAND = 29.75;
+  const rungs = lad.userData.rungs;
+  const rungW = (i) => lad.localToWorld(V(0, rungs[i], 0));
+  return {
+    scene, camera: c,
+    update(lt, t) {
+      lad.updateMatrixWorld(true);
+      const top = rungW(rungs.length - 1);            // anak tangga teratas
+      const wob = t > SLIP - 0.4 && t < LAND ? Math.sin(t * 25) * 0.04 * range(t, SLIP - 0.4, SLIP) : 0;
+      lad.rotation.set(-ANG, 0, wob + (t > SLIP ? 0.25 * easeIn(range(t, SLIP, LAND)) : 0));
+      if (t < SLIP) {
+        // berdiri di anak tangga teratas, meraih ke atas
+        w.root.position.copy(top).add(V(0, 0.02, 0.06)); w.root.rotation.set(0, Math.PI, 0);
+        const reach = Math.sin(t * 3) * 0.1;
+        w.setPose({ ...POSE.stand, lSh: [-2.6 + reach, 0, 0.2], rSh: [-2.4 - reach, 0, -0.2], lEl: [-0.2, 0, 0], rEl: [-0.2, 0, 0], spine: [-0.08, 0, 0], neck: [-0.25, 0, 0] });
+        w.setFace({ mouth: 'flat', look: [0, 1] });
+        dz(V(0, 0, 0), t, 0);
+      } else if (t < LAND) {
+        // terpeleset: jatuh ke belakang (menjauhi dinding), berputar telentang, lambat 0.75x
+        const k = range(t, SLIP, LAND);
+        const y = lerp(top.y + 0.02, 0.12, easeIn(k));
+        const z = lerp(top.z + 0.06, 1.0, easeOut(k));
+        w.root.position.set(0.15 * k, y, z);
+        w.root.rotation.set(Math.PI / 2 * easeInOut(clamp(k * 1.25)), Math.PI, 0.25 * k);
+        const fl = Math.sin(t * 14);
+        w.setPose({ ...POSE.stand, lSh: [-2.2 + fl * 0.4, 0, 0.9], rSh: [-2.0 - fl * 0.4, 0, -0.9], lHip: [-0.8 + fl * 0.3, 0, 0.1], rHip: [-0.3 - fl * 0.3, 0, -0.1], lKn: [0.8, 0, 0], rKn: [0.4, 0, 0] });
+        w.setFace({ mouth: 'open', brow: 1, look: [0, -0.5] });
+        dz(V(0, 0, 0), t, 0);
+      } else {
+        // telentang, kepala ke arah dinding; pusing
+        w.root.position.set(0.15, 0.12, 1.0); w.root.rotation.set(Math.PI / 2, Math.PI, 0.25);
+        w.setPose({ ...POSE.stand, lSh: [-0.2, 0, 1.2], rSh: [-0.2, 0, -1.2], lHip: [-0.1, 0, 0.2], rHip: [0, 0, -0.15] });
+        w.setFace({ mouth: 'o', blink: 0.6, brow: { up: 0.3, tilt: -0.6 }, look: [0, 0] });
+        w.root.updateMatrixWorld(true);
+        dz(w.j.head.localToWorld(V(0, 0.28, 0)), t, range(t, LAND + 0.3, LAND + 0.5));
       }
-      return { dof, bloom: 0.5 };
+      ds(V(0.2, 0.05, 1.9), t - LAND);
+      red.intensity = t > LAND ? 6 * Math.exp(-(t - LAND) * 2) : 0;
+      const s = shake(lt, 0.8, 5), sh = t > LAND ? Math.exp(-(t - LAND) * 5) * 0.06 : 0;
+      if (t < SLIP) {
+        // dolly pelan mendekat (tegang), sudut rendah
+        const k = easeInOut(range(t, 26.0, SLIP));
+        place(c, [lerp(3.4, 2.7, k) + s[0], lerp(1.2, 1.6, k) + s[1], lerp(6.8, 5.8, k)], [0, lerp(2.7, 2.9, k), 0.4]);
+      } else {
+        const k = easeInOut(range(t, SLIP, LAND));
+        place(c, [lerp(2.7, 2.4, k) + s[0] + Math.sin(t * 61) * sh, lerp(1.6, 3.6, k) + s[1] + Math.cos(t * 53) * sh, lerp(5.8, 5.6, k)], [0, lerp(2.9, 0.45, k), lerp(0.4, 2.1, k)]);
+      }
+      return { dof: { focus: c.position.distanceTo(w.root.position), aperture: 0.001, maxblur: 0.005 }, bloom: 0.35, exposure: lerp(0.95, 0.8, range(t, 26.0, 28.0)) };
+    },
+  };
+}
+
+// ================================================================ S6 data 31-33.5: 1.034 pin, 389 merah
+function shotData({ makeStage }) {
+  const scene = makeStage({ shadowSize: 6, sunDir: [-2, 8, 3], sun: 1.6 });
+  const u = scene.userData.sky.material.uniforms;
+  u.top.value.set(0x15181f); u.mid.value.set(0x1d222c); u.horizon.value.set(0x2a303c); u.floorC.value.set(0x15181f);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x242a35, roughness: 0.9 }));
+  fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
+  const N = 1034, COLS = 47, GAP = 0.13;
+  const rows = Math.ceil(N / COLS);
+  const body = new THREE.CapsuleGeometry(0.028, 0.05, 4, 8); body.translate(0, 0.055, 0);
+  const head = new THREE.SphereGeometry(0.028, 10, 8); head.translate(0, 0.135, 0);
+  const mk = (g) => { const m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ roughness: 0.6 }), N); m.castShadow = true; scene.add(m); return m; };
+  const B = mk(body), H = mk(head);
+  const mtx = new THREE.Matrix4(), col = new THREE.Color();
+  const P = [];
+  for (let i = 0; i < N; i++) {
+    const x = (i % COLS - (COLS - 1) / 2) * GAP, z = (Math.floor(i / COLS) - (rows - 1) / 2) * GAP;
+    P.push([x, z]); mtx.makeTranslation(x, 0, z); B.setMatrixAt(i, mtx); H.setMatrixAt(i, mtx);
+  }
+  // 389 merah dipilih acak tetap (urutan menyala dari depan ke belakang)
+  const r = rng(11), idx = [...Array(N).keys()].sort(() => r() - 0.5).slice(0, 389).sort((a, b) => b - a);
+  const order = new Map(idx.map((v, k) => [v, k]));
+  const c = cam(30);
+  return {
+    scene, camera: c,
+    update(lt, t) {
+      const n = Math.floor(389 * easeInOut(range(t, 31.3, 32.6)));
+      for (let i = 0; i < N; i++) {
+        const k = order.get(i);
+        const isRed = k !== undefined && k < n;
+        col.set(isRed ? 0xff3a2a : 0xd8dde6);
+        B.setColorAt(i, col); H.setColorAt(i, col);
+      }
+      B.instanceColor.needsUpdate = H.instanceColor.needsUpdate = true;
+      const k = easeInOut(range(t, 31.0, 33.5));
+      place(c, [lerp(-0.6, 0.6, k), lerp(4.4, 3.7, k), lerp(4.3, 3.8, k)], [0, 0, lerp(0.6, 0.4, k)]);
+      return { dof: { focus: 4.5, aperture: 0, maxblur: 0 }, bloom: 0.5 };
+    },
+  };
+}
+
+// ================================================================ S7 cara aman naik tangga 33.5-37
+function shotLadderSafe({ makeStage }) {
+  const scene = makeStage({ shadowSize: 3, sunDir: [-3, 7, 4] }); site(scene, { crane: false });
+  const M = mats();
+  const wall = box(4, 2.4, 0.3, M.conc); wall.position.set(0, 1.2, -0.35); scene.add(wall);
+  const slab = box(4, 0.22, 2.5, M.concDark); slab.position.set(0, 2.4, -1.5); scene.add(slab);
+  // titik angkur + tali pengaman di atas lantai dua
+  const anchor = box(0.12, 0.3, 0.12, M.yellow); anchor.position.set(-0.6, 2.66, -0.7); scene.add(anchor);
+  const ANG = 0.25;
+  const lad = ladder(3.4, 11); lad.position.set(0, 0, 0.6); lad.rotation.x = -ANG; scene.add(lad);   // ujung 0.9 m di atas tepi
+  // pengikat tangga di puncak
+  const tie = box(0.5, 0.04, 0.04, M.strap); scene.add(tie);
+  const w = worker({ shirt: 0x2f5aa8 }); scene.add(w.root);
+  // harness: tali bahu & pinggang
+  for (const [grp, y, r] of [[w.j.spine, 0.0, 0.17]]) { const tr = new THREE.Mesh(new THREE.TorusGeometry(r, 0.014, 8, 40), M.strap); tr.rotation.x = Math.PI / 2; tr.scale.set(1.12, 0.78, 1); tr.position.y = y; grp.add(tr); }
+  for (const s of [-1, 1]) { const st = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.012, 6, 30, Math.PI), M.strap); st.rotation.y = Math.PI / 2; st.position.set(s * 0.08, 0.05, 0); w.j.chest.add(st); }
+  const ropeGeo = new THREE.BufferGeometry(); const rp = new Float32Array(16 * 3); ropeGeo.setAttribute('position', new THREE.BufferAttribute(rp, 3));
+  const rope = new THREE.Line(ropeGeo, new THREE.LineBasicMaterial({ color: 0xf2c230 })); rope.frustumCulled = false; scene.add(rope);
+  const rings = [ring(scene), ring(scene), ring(scene)];
+  const lab = labelSprite('1,8 m', { color: '#111', bg: 'rgba(242,194,48,0.95)', w: 340, font: 96 }); scene.add(lab);
+  const c = cam(34);
+  const rungs = lad.userData.rungs;
+  const RW = (i, x = 0) => lad.localToWorld(V(x, rungs[Math.max(0, Math.min(rungs.length - 1, i))], 0.0));
+  return {
+    scene, camera: c,
+    update(lt, t) {
+      lad.updateMatrixWorld(true);
+      const climb = range(t, 33.5, 36.6) * 4.0;             // anak tangga yang sudah dinaiki (pecahan)
+      const base = Math.floor(climb), fr = climb - base;
+      // tokoh menempel di tangga (ikut miring), kaki di anak tangga base, naik halus
+      const yLocal = rungs[Math.min(base, rungs.length - 1)] + (rungs[1] - rungs[0]) * smooth(fr) - 0.05;
+      const wp = lad.localToWorld(V(0, yLocal, 0.2));
+      w.root.position.copy(wp); w.root.rotation.set(-ANG * 0.6, Math.PI, 0);
+      w.setPose({ ...POSE.stand, spine: [0.1, 0, 0] });
+      w.root.updateMatrixWorld(true);
+      // tangan: selalu memegang anak tangga ~4-5 di atas kaki; bergantian pindah (satu tangan + dua kaki = 3 titik)
+      const handBase = base + 5;
+      const leftMove = base % 2 === 0;
+      const lH = RW(handBase + (leftMove ? smooth(fr) : 0) | 0, 0.12).add(V(0, 0, 0.04));
+      const rH = RW(handBase + (!leftMove ? smooth(fr) : 0) | 0, -0.12).add(V(0, 0, 0.04));
+      const lRung = leftMove && fr > 0.15 && fr < 0.85 ? lH.clone().add(V(0, 0.12, 0.08)) : lH;
+      const rRung = !leftMove && fr > 0.15 && fr < 0.85 ? rH.clone().add(V(0, 0.12, 0.08)) : rH;
+      ikArm(w, 'l', lRung, w.root.localToWorld(V(0.6, 1.0, 0.4)), V(0, 1, 0));
+      ikArm(w, 'r', rRung, w.root.localToWorld(V(-0.6, 1.0, 0.4)), V(0, 1, 0));
+      // kaki: satu di anak tangga, satu terangkat bergantian (lawan tangan yang bergerak)
+      const fwdW = w.root.localToWorld(V(0, 0, 1)).sub(w.root.getWorldPosition(new THREE.Vector3())).normalize();
+      const fl = RW(base + (leftMove ? 0 : (fr > 0.5 ? 1 : 0)), 0.09).add(V(0, 0.05, 0.03));
+      const fr_ = RW(base + (leftMove ? (fr > 0.5 ? 1 : 0) : 0), -0.09).add(V(0, 0.05, 0.03));
+      ikLeg(w, 'l', fl, w.root.localToWorld(V(0.1, 0.5, 1.5)), fwdW);
+      ikLeg(w, 'r', fr_, w.root.localToWorld(V(-0.1, 0.5, 1.5)), fwdW);
+      w.setFace({ mouth: 'smile', look: [0, 1] });
+      // 3 titik pegangan: cincin di dua kaki + tangan yang sedang memegang
+      const cp = c.position;
+      const holdHand = leftMove ? rH : lH;
+      const on = easeOut(range(t, 33.8, 34.2));
+      rings[0](holdHand, cp, on, t); rings[1](fl, cp, on, t); rings[2](fr_, cp, on, t);
+      // tali pengaman dari punggung ke angkur (melengkung)
+      const back = w.j.chest.localToWorld(V(0, 0.12, -0.13)), an = anchor.position.clone().add(V(0, 0.12, 0));
+      for (let i = 0; i < 16; i++) { const k = i / 15; const p = back.clone().lerp(an, k); p.y -= Math.sin(k * Math.PI) * 0.25; rp.set([p.x, p.y, p.z], i * 3); }
+      ropeGeo.attributes.position.needsUpdate = true;
+      tie.position.copy(lad.localToWorld(V(0, 2.5, -0.03)));
+      const lo = easeOut(range(t, 35.2, 35.6));
+      lab.position.set(0.75, 1.9, 0.6); lab.material.opacity = lo; lab.visible = lo > 0.01;
+      const s = shake(lt, 0.5, 6);
+      const k = easeInOut(range(t, 33.5, 37.0));
+      place(c, [lerp(3.0, 2.5, k) + s[0], lerp(1.5, 1.9, k) + s[1], lerp(5.4, 4.9, k)], [0, lerp(1.9, 2.3, k), 0.4]);
+      return { dof: { focus: c.position.distanceTo(w.root.position), aperture: 0.0008, maxblur: 0.004 }, bloom: 0.4 };
+    },
+  };
+}
+
+// ================================================================ S8 CTA 37-40
+function shotCTA({ makeStage }) {
+  const scene = makeStage({ shadowSize: 3, sunDir: [-3, 7, 5], sun: 2.5 }); site(scene);
+  const w = worker(); w.root.position.set(0, 0, 0.3); scene.add(w.root);
+  const w2 = worker({ hatColor: 0xffffff, shirt: 0xf2c230 }); w2.root.position.set(-0.6, 0, -0.45); w2.root.rotation.y = 0.4; scene.add(w2.root);
+  const c = cam(34);
+  return {
+    scene, camera: c,
+    update(lt, t) {
+      const wave = Math.sin(t * 9);
+      w.setPose({ ...POSE.stand, rSh: [-0.2, 0, -2.6 + wave * 0.25], rEl: [-0.5, 0, 0], neck: [0, 0.1, 0] });
+      w.setFace({ mouth: 'grin', look: [0, 0], blink: Math.max(0, 1 - Math.abs(lt - 1.4) / 0.08) });
+      w2.setPose({ ...POSE.stand, lSh: [-0.6, 0, 0.6], lEl: [-1.8, 0, 0] });
+      w2.setFace({ mouth: 'smile', look: [0.5, 0] });
+      const k = easeOut(range(t, 37.0, 40.0));
+      const s = shake(lt, 0.5, 8);
+      place(c, [lerp(0.3, 0.5, k) + s[0], lerp(1.4, 1.5, k) + s[1], lerp(3.6, 4.6, k)], [-0.2, 1.75, 0]);
+      return { dof: { focus: c.position.distanceTo(w.root.position), aperture: 0.0012, maxblur: 0.005 }, bloom: 0.35 };
     },
   };
 }
 
 export const SHOTS = [
-  { start: 0.0, end: 2.42, build: shot1 },
-  { start: 2.42, end: 6.25, build: shot2 },
-  { start: 6.25, end: 8.75, build: shot3 },
-  { start: 8.75, end: 10.68, build: shot4 },
-  { start: 10.68, end: 13.0, build: shot5 },
-  { start: 13.0, end: 19.45, build: shot6 },
-  { start: 19.45, end: 21.85, build: shot7 },
-  { start: 21.85, end: 25.4, build: shot8 },
-  { start: 25.4, end: DURATION + 1, build: shot9 },
+  { start: 0, end: 6.0, build: shotHook },
+  { start: 6.0, end: 12.0, build: shotBrick },
+  { start: 12.0, end: 19.0, build: shotPower },
+  { start: 19.0, end: 26.0, build: shotLift },
+  { start: 26.0, end: 31.0, build: shotFall },
+  { start: 31.0, end: 33.5, build: shotData },
+  { start: 33.5, end: 37.0, build: shotLadderSafe },
+  { start: 37.0, end: DURATION + 1, build: shotCTA },
 ];

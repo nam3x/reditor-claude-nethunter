@@ -2,6 +2,8 @@
 """produksi.py — satu perintah dari VO sampai file final: `reditor produksi <slug> [--paksa] [--galeri]`.
 
 Proyek = studio/projects/<slug>/manifest.json (lihat studio/projects/README.md). Tahap (semua ber-cache hash):
+  0 tanpa VO  (pengguna menyatakan tanpa narasi) manifest "vo": null + "teksLayar" [{a, b, teks, sub?, jenis?}] + "durasi":
+              tahap 1-3 diganti data kata dari teksLayar (waktu = detik kartu), mix = musik + SFX saja.
   1 vo        cek tempo; < tempoMin -> editor/vo_olah.py (jeda dipendekkan + tempo, maks 1,35x). File asli tidak ditimpa.
   2 transkrip editor/transcribe.py (cache hash audio)
   3 kata      editor/align_naskah.py -> data kata komposisi (manifest "words")
@@ -226,7 +228,7 @@ def main():
         M = json.load(open(mpath))
     except json.JSONDecodeError as e:
         die(f"manifest bukan JSON valid ({mpath}): {e}")
-    for k in ("composition", "vo", "naskah", "words"):
+    for k in ("composition", "words") + (("vo", "naskah") if M.get("vo") or not M.get("teksLayar") else ()):
         if k not in M:
             die(f"manifest kurang kolom '{k}'")
     SLUG = a.slug  # status untuk WebUI baru ditulis setelah manifest valid (slug salah tidak muncul sebagai proyek)
@@ -260,6 +262,41 @@ def run_stages(M, W, cache, cache_p, a):
     def save():
         json.dump(cache, open(cache_p, "w"), indent=1)
 
+    if not M.get("vo"):
+        vo_use = tr = tp = None
+        dur, data = kata_teks_layar(M)
+    else:
+        vo_use, tr, tp, dur, data = tahap_vo(M, W, cache, save)
+    tahap_lanjut(M, W, cache, save, a, vo_use, tr, tp, dur, data)
+
+
+def kata_teks_layar(M):
+    """Tanpa VO: kartu teks layar -> data kata (satu kartu = satu kalimat, kata dibagi rata di rentang kartu)."""
+    status(stage="kata", progress=12)
+    TL = M.get("teksLayar") or die("tanpa VO butuh kolom 'teksLayar' [{a, b, teks}] dan 'durasi'")
+    fps = 30
+    dur = float(M.get("durasi") or TL[-1]["b"])
+    words, prev = [], 0.0
+    for i, c in enumerate(TL):
+        a_, b_ = float(c["a"]), float(c["b"])
+        if a_ < prev - 1e-6 or b_ <= a_ or b_ > dur + 1e-6:
+            die(f"teksLayar kartu {i + 1}: rentang {a_}-{b_} tumpang tindih/di luar durasi {dur}")
+        prev = b_
+        ws = c["teks"].replace("·", " ").split()
+        # tanda akhir kalimat hanya di kata terakhir kartu, supaya kalimat = kartu (dipakai gaya.py & logo CTA)
+        ws = [re.sub(r"[.?!…]+$", "", w) or w for w in ws[:-1]] + [ws[-1] if re.search(r"[.?!…]$", ws[-1]) else ws[-1] + "."]
+        step = (b_ - a_) / len(ws)
+        words += [{"w": w, "s": round((a_ + k * step) * fps), "e": round((a_ + (k + 1) * step) * fps)} for k, w in enumerate(ws)]
+    data = {"fps": fps, "total": round(dur * fps), "words": words, "tanpaVO": True}
+    wpath = os.path.join(ROOT, M["words"])
+    new = json.dumps(data, ensure_ascii=False)
+    if not os.path.exists(wpath) or open(wpath).read() != new:
+        open(wpath, "w").write(new)
+    log(f"tanpa VO: {len(TL)} kartu teks layar, {len(words)} kata -> {M['words']} ({data['total']} frame)")
+    return dur, data
+
+
+def tahap_vo(M, W, cache, save):
     # 1-2 VO + transkrip (+ olah tempo bila perlu)
     status(stage="transkrip", progress=5)
     vo_src = os.path.join(ROOT, M["vo"])
@@ -306,6 +343,10 @@ def run_stages(M, W, cache, cache_p, a):
         open(wpath, "w").write(new)
     log(f"kata: {nn} naskah / {nt} transkrip -> {M['words']} ({data['total']} frame)")
     dur = data["total"] / data["fps"]
+    return vo_use, tr, tp, dur, data
+
+
+def tahap_lanjut(M, W, cache, save, a, vo_use, tr, tp, dur, data):
 
     # 4 gaya referensi aktif
     act = os.path.join(ROOT, "referensi", "active-style.json")
@@ -383,12 +424,14 @@ def run_stages(M, W, cache, cache_p, a):
     json.dump(M.get("sfx", []), open(cues, "w"))
     mix = os.path.join(W, "mix.wav")
     qa = os.path.join(W, "audio_qc.json")
-    mkey = sha([vo_use, cues, os.path.join(ROOT, "editor", "mix_audio.py")] + ([os.path.join(ROOT, M["musik"])] if M.get("musik") else []), f"{dur}")
+    sfx_files = sorted({os.path.join(ROOT, c["file"]) for c in M.get("sfx", []) if os.path.exists(os.path.join(ROOT, c["file"]))})
+    mkey = sha([p for p in [vo_use, cues, os.path.join(ROOT, "editor", "mix_audio.py")] if p] + sfx_files
+               + ([os.path.join(ROOT, M["musik"])] if M.get("musik") else []), f"{dur}")
     if cache.get("mix") == mkey and os.path.exists(mix) and os.path.exists(qa):
         log("mix: cache cocok, dilewati")
     else:
-        cmd = [sys.executable, "editor/mix_audio.py", "--vo", vo_use, "--dur", f"{dur:.3f}", "--cues", cues, "--transcript", tr,
-               "--out", mix, "--report", qa]
+        cmd = [sys.executable, "editor/mix_audio.py", "--dur", f"{dur:.3f}", "--cues", cues, "--out", mix, "--report", qa]
+        cmd += ["--vo", vo_use, "--transcript", tr] if vo_use else []
         if M.get("musik"):
             cmd += ["--music", os.path.join(ROOT, M["musik"])]
         p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
@@ -420,7 +463,7 @@ def run_stages(M, W, cache, cache_p, a):
         "file": os.path.relpath(final, ROOT), "ukuranMB": round(int(P["format"]["size"]) / 1e6, 2),
         "durasi": round(float(P["format"]["duration"]), 2), "resolusi": f"{vs['width']}x{vs['height']}", "fps": vs.get("r_frame_rate"),
         "warna": {k: vs.get(k) for k in ("color_space", "color_primaries", "color_transfer")}, "audio": bool(au),
-        "driftAV_dtk": round(drift, 3), "tempoVO": round(tp, 2), "audioQC": AQ,
+        "driftAV_dtk": round(drift, 3), "tempoVO": round(tp, 2) if tp else None, "audioQC": AQ,
         "ritme": ritme,
     }
     qc["lulus"] = {**AQ.get("lulus", {}), "resolusi_1080x1920": qc["resolusi"] in ("1080x1920", "1920x1080"),

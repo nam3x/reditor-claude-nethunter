@@ -1,0 +1,509 @@
+{
+ "slug": "k3-10",
+ "judulKerja": "4 Bahaya Kerja Paling Sering, Nomor 4 Paling Mematikan",
+ "vo": null,
+ "tanpaVO": "Dinyatakan pengguna (2026-12-03): video tanpa voiceover, info lewat teks layar + musik + SFX",
+ "naskah": "naskah/k3-10.txt",
+ "composition": "GayaKombinasi",
+ "words": "studio/src/gaya/words.json",
+ "musik": "Musik/k3-10_bed.wav",
+ "durasi": 40.0,
+ "style": {
+  "nama": "kartun-3d (stickman 3D HD), genre explainer 'bagaimana kalau'",
+  "dikonfirmasi": "2026-12-03 (pilihan 2a)",
+  "palet": [
+   "#FFD23A",
+   "#FF4A3A",
+   "#3DDC84",
+   "#F08A24",
+   "#111111"
+  ],
+  "font": "Inter 800/600",
+  "gerak": "kamera sinematik pelan, slow-mo di momen celaka, replay cara aman"
+ },
+ "disclaimer": "Tokoh ilustrasi",
+ "teksLayar": [
+  {
+   "a": 0.0,
+   "b": 3.5,
+   "jenis": "hook",
+   "teks": "Hampir **3 JUTA** pekerja meninggal tiap tahun.",
+   "sub": "karena kecelakaan & penyakit kerja"
+  },
+  {
+   "a": 3.5,
+   "b": 6.0,
+   "jenis": "hook",
+   "teks": "4 bahaya kerja paling sering… **nomor 4** paling mematikan."
+  },
+  {
+   "a": 6.0,
+   "b": 9.0,
+   "jenis": "judul",
+   "no": 1,
+   "teks": "Benda jatuh dari atas"
+  },
+  {
+   "a": 9.0,
+   "b": 12.0,
+   "jenis": "aman",
+   "teks": "Pakai **helm** di area rawan."
+  },
+  {
+   "a": 12.0,
+   "b": 15.0,
+   "jenis": "judul",
+   "no": 2,
+   "teks": "Kabel listrik di atas kepala"
+  },
+  {
+   "a": 15.0,
+   "b": 19.0,
+   "jenis": "aman",
+   "teks": "Jaga jarak minimal **3 meter**."
+  },
+  {
+   "a": 19.0,
+   "b": 22.0,
+   "jenis": "judul",
+   "no": 3,
+   "teks": "Angkat beban sambil membungkuk"
+  },
+  {
+   "a": 22.0,
+   "b": 26.0,
+   "jenis": "aman",
+   "teks": "Dekatkan ke pinggang · Jangan memutar badan"
+  },
+  {
+   "a": 26.0,
+   "b": 28.5,
+   "jenis": "twist",
+   "teks": "Tapi pembunuh nomor 1 di konstruksi…"
+  },
+  {
+   "a": 28.5,
+   "b": 31.0,
+   "jenis": "judul",
+   "no": 4,
+   "teks": "**JATUH.**"
+  },
+  {
+   "a": 31.0,
+   "b": 33.5,
+   "jenis": "stat",
+   "teks": "**389** dari 1.034 kematian",
+   "sub": "konstruksi AS, 2024"
+  },
+  {
+   "a": 33.5,
+   "b": 37.0,
+   "jenis": "aman",
+   "teks": "3 titik pegangan · Bukan anak tangga teratas · Pengaman mulai 1,8 m"
+  },
+  {
+   "a": 37.0,
+   "b": 40.0,
+   "jenis": "cta",
+   "teks": "Satu detik lengah, atau satu detik **waspada**?",
+   "sub": "Ikuti Cetakinds buat tambah wawasan"
+  }
+ ],
+ "sources": [
+  {
+   "short": "ILO",
+   "year": "2023",
+   "full": "ILO, \"Nearly 3 million people die of work-related accidents and diseases\" (26 Nov 2023)",
+   "url": "https://www.ilo.org/resource/news/nearly-3-million-people-die-work-related-accidents-and-diseases",
+   "claim": "Hampir tiga juta pekerja meninggal tiap tahun akibat kecelakaan & penyakit kerja",
+   "scenes": [
+    "1"
+   ]
+  },
+  {
+   "short": "OSHA 1926.100",
+   "year": "",
+   "full": "OSHA, 29 CFR 1926.100 \"Head protection\"",
+   "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.100",
+   "claim": "Pekerja di area berbahaya benda jatuh/benturan wajib helm pelindung",
+   "scenes": [
+    "3",
+    "4"
+   ]
+  },
+  {
+   "short": "OSHA",
+   "year": "",
+   "full": "OSHA, eTool Construction \"Electrical Incidents\"",
+   "url": "https://www.osha.gov/etools/construction/electrical-incidents",
+   "claim": "Jaga jarak minimal 10 kaki (±3 m) dari kabel listrik di atas",
+   "scenes": [
+    "5",
+    "6"
+   ]
+  },
+  {
+   "short": "HSE UK",
+   "year": "2025",
+   "full": "HSE, \"Manual handling at work: Good handling technique\" (diperbarui 2 Apr 2025)",
+   "url": "https://www.hse.gov.uk/msd/manual-handling/good-handling-technique.htm",
+   "claim": "Dekatkan beban ke pinggang; hindari membungkuk penuh & memutar punggung",
+   "scenes": [
+    "7",
+    "8"
+   ]
+  },
+  {
+   "short": "OSHA (BLS)",
+   "year": "2024",
+   "full": "OSHA, \"OSHA's Fall Prevention Campaign\" (data BLS)",
+   "url": "https://www.osha.gov/stop-falls",
+   "claim": "Jatuh = penyebab kematian nomor 1 di konstruksi; 2024: 389 jatuh fatal dari 1.034 kematian konstruksi",
+   "scenes": [
+    "9",
+    "10",
+    "11"
+   ]
+  },
+  {
+   "short": "OSHA",
+   "year": "2018",
+   "full": "OSHA 3625 \"Falling Off Ladders Can Kill: Use Them Safely\" (2018)",
+   "url": "https://www.osha.gov/sites/default/files/publications/OSHA3625.pdf",
+   "claim": "Tiga titik kontak dengan tangga; jangan bekerja di anak tangga teratas",
+   "scenes": [
+    "12"
+   ]
+  },
+  {
+   "short": "OSHA",
+   "year": "",
+   "full": "OSHA, \"Fall Protection - Overview\"",
+   "url": "https://www.osha.gov/fall-protection",
+   "claim": "Pengaman jatuh wajib mulai ketinggian 6 kaki (±1,8 m) di konstruksi",
+   "scenes": [
+    "12"
+   ]
+  }
+ ],
+ "gaya": {
+  "segmen": [
+   {
+    "kalimat": [
+     1,
+     13
+    ],
+    "gaya": "kartun-3d",
+    "proyek": "studio/projects/k3-10/kartun-3d",
+    "zoom": false
+   }
+  ],
+  "cta": 13,
+  "captionTop": 1390,
+  "chip": [
+   {
+    "text": "Sumber: ILO (2023)",
+    "a": 0.3,
+    "b": 3.5
+   },
+   {
+    "text": "Sumber: OSHA 1926.100",
+    "a": 6.2,
+    "b": 12.0
+   },
+   {
+    "text": "Sumber: OSHA (Electrical Incidents)",
+    "a": 12.2,
+    "b": 19.0
+   },
+   {
+    "text": "Sumber: HSE UK (2025)",
+    "a": 19.2,
+    "b": 26.0
+   },
+   {
+    "text": "Sumber: OSHA · data BLS (2024)",
+    "a": 26.2,
+    "b": 33.5
+   },
+   {
+    "text": "Sumber: OSHA 3625 & Fall Protection",
+    "a": 33.6,
+    "b": 37.0
+   }
+  ]
+ },
+ "seo": {
+  "judul": [
+   "4 Bahaya Kerja Paling Sering, Nomor 4 Paling Mematikan!",
+   "Bukan Listrik! Ini Pembunuh Nomor 1 di Proyek Konstruksi",
+   "Kenapa Helm Proyek Wajib? Lihat Simulasi 3D Ini",
+   "Salah Angkat Beban Bisa Merusak Punggungmu?",
+   "389 dari 1.034 Pekerja Tewas karena Hal Sepele Ini"
+  ],
+  "thumbnail": {
+   "konsep": "Stickman 3D berhelm di anak tangga teratas, tangga miring, panah merah ke kaki yang terpeleset, latar proyek",
+   "teks": [
+    "NOMOR 4?!"
+   ]
+  },
+  "hook3dtk": {
+   "kalimat": "Hampir 3 JUTA pekerja meninggal tiap tahun.",
+   "evaluasi": "Angka besar bersumber (ILO) + adegan 3D proyek di frame 0; loop dibuka 'nomor 4 paling mematikan' dan baru dijawab di 28,5 dtk (±71%)."
+  },
+  "deskripsi": "4 bahaya kerja paling sering dan cara menghindarinya, dalam simulasi 3D 40 detik: benda jatuh, kabel listrik, angkat beban, dan jatuh dari ketinggian.\nMenurut ILO, hampir tiga juta pekerja meninggal tiap tahun karena kecelakaan & penyakit kerja. Data OSHA/BLS: jatuh adalah penyebab kematian nomor 1 di konstruksi AS (389 dari 1.034 kematian tahun 2024). Pakai helm, jaga jarak 3 meter dari kabel listrik, dekatkan beban ke pinggang, dan jaga 3 titik pegangan di tangga. Tokoh dalam video adalah ilustrasi.",
+  "tags": [
+   "keselamatan kerja",
+   "k3",
+   "k3 konstruksi",
+   "bahaya kerja",
+   "kecelakaan kerja",
+   "helm proyek",
+   "jatuh dari ketinggian",
+   "cara angkat beban",
+   "tangga aman",
+   "apd",
+   "safety first",
+   "animasi 3d",
+   "cetakinds",
+   "kok bisa"
+  ],
+  "hashtags": [
+   "#shorts",
+   "#k3",
+   "#keselamatankerja",
+   "#safetyfirst",
+   "#cetakinds"
+  ]
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "file": "VFX/sfx/impact_low.wav",
+   "gain": -8,
+   "nama": "SFX_Hook"
+  },
+  {
+   "t": 3.5,
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "gain": -11,
+   "nama": "SFX_Kartu2"
+  },
+  {
+   "t": 6.0,
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "gain": -10,
+   "nama": "SFX_Bahaya1"
+  },
+  {
+   "t": 6.15,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -11,
+   "nama": "SFX_Nomor1"
+  },
+  {
+   "t": 7.64,
+   "file": "VFX/sfx/swish.wav",
+   "gain": -12,
+   "nama": "SFX_BataLepas"
+  },
+  {
+   "t": 8.3,
+   "file": "VFX/sfx/bonk.wav",
+   "gain": -4,
+   "nama": "SFX_BataKepala"
+  },
+  {
+   "t": 8.95,
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "gain": -10,
+   "nama": "SFX_Ulang"
+  },
+  {
+   "t": 9.1,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -11,
+   "nama": "SFX_CaraAman1"
+  },
+  {
+   "t": 10.4,
+   "file": "VFX/sfx/clang.wav",
+   "gain": -5,
+   "nama": "SFX_BataHelm"
+  },
+  {
+   "t": 10.9,
+   "file": "VFX/sfx/ding.wav",
+   "gain": -12,
+   "nama": "SFX_Jempol"
+  },
+  {
+   "t": 12.0,
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "gain": -10,
+   "nama": "SFX_Bahaya2"
+  },
+  {
+   "t": 12.15,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -11,
+   "nama": "SFX_Nomor2"
+  },
+  {
+   "t": 14.0,
+   "file": "VFX/sfx/zap.wav",
+   "gain": -4,
+   "nama": "SFX_Setrum"
+  },
+  {
+   "t": 15.0,
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "gain": -10,
+   "nama": "SFX_Ulang2"
+  },
+  {
+   "t": 15.1,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -11,
+   "nama": "SFX_CaraAman2"
+  },
+  {
+   "t": 16.7,
+   "file": "VFX/sfx/ding.wav",
+   "gain": -11,
+   "nama": "SFX_Jarak3m"
+  },
+  {
+   "t": 19.0,
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "gain": -10,
+   "nama": "SFX_Bahaya3"
+  },
+  {
+   "t": 19.15,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -11,
+   "nama": "SFX_Nomor3"
+  },
+  {
+   "t": 20.4,
+   "file": "VFX/sfx/impact_low.wav",
+   "gain": -9,
+   "nama": "SFX_PunggungMerah"
+  },
+  {
+   "t": 22.0,
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "gain": -10,
+   "nama": "SFX_Ulang3"
+  },
+  {
+   "t": 22.1,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -11,
+   "nama": "SFX_CaraAman3"
+  },
+  {
+   "t": 23.0,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -12,
+   "nama": "SFX_Panah"
+  },
+  {
+   "t": 24.6,
+   "file": "VFX/sfx/ding.wav",
+   "gain": -12,
+   "nama": "SFX_Berdiri"
+  },
+  {
+   "t": 26.0,
+   "file": "VFX/sfx/riser_2s.wav",
+   "gain": -10,
+   "nama": "SFX_Twist"
+  },
+  {
+   "t": 28.5,
+   "file": "VFX/sfx/stamp.wav",
+   "gain": -7,
+   "nama": "SFX_Jatuh"
+  },
+  {
+   "t": 28.7,
+   "file": "VFX/sfx/swish.wav",
+   "gain": -9,
+   "nama": "SFX_Terpeleset"
+  },
+  {
+   "t": 29.75,
+   "file": "VFX/sfx/thud.wav",
+   "gain": -2,
+   "nama": "SFX_Mendarat"
+  },
+  {
+   "t": 31.0,
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "gain": -10,
+   "nama": "SFX_Data"
+  },
+  {
+   "t": 31.5,
+   "file": "VFX/sfx/click.wav",
+   "gain": -13,
+   "nama": "SFX_Pin1"
+  },
+  {
+   "t": 31.95,
+   "file": "VFX/sfx/click.wav",
+   "gain": -13,
+   "nama": "SFX_Pin2"
+  },
+  {
+   "t": 32.4,
+   "file": "VFX/sfx/click.wav",
+   "gain": -13,
+   "nama": "SFX_Pin3"
+  },
+  {
+   "t": 33.5,
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "gain": -10,
+   "nama": "SFX_CaraAman4"
+  },
+  {
+   "t": 33.55,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -12,
+   "nama": "SFX_Daftar1"
+  },
+  {
+   "t": 33.85,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -12,
+   "nama": "SFX_Daftar2"
+  },
+  {
+   "t": 34.2,
+   "file": "VFX/sfx/pop.wav",
+   "gain": -12,
+   "nama": "SFX_Daftar3"
+  },
+  {
+   "t": 35.25,
+   "file": "VFX/sfx/ding.wav",
+   "gain": -12,
+   "nama": "SFX_Label18m"
+  },
+  {
+   "t": 37.0,
+   "file": "VFX/sfx/whoosh_soft.wav",
+   "gain": -10,
+   "nama": "SFX_CTA"
+  },
+  {
+   "t": 37.15,
+   "file": "VFX/sfx/ding.wav",
+   "gain": -10,
+   "nama": "SFX_Logo"
+  }
+ ]
+}

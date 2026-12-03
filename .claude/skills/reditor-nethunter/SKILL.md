@@ -12,7 +12,7 @@ Skill ini adalah turunan `remotion-storyteller` yang disesuaikan untuk berjalan 
 - Komposisi baru dibangun di atas `studio/src/kit` (takarir, chip, adegan, grid); jangan menyalin ulang komponen itu.
 - **Memilih gaya animasi** (`editor/gaya/README.md`): jalankan `reditor gaya rekomendasi <slug>` setelah naskah final, lalu PERIKSA
   hasilnya terhadap isi naskah, kalimat demi kalimat. Satu gaya bila isinya satu jenis; kombinasi (maks 3) hanya bila isi memang
-  berpindah jenis (angka → `garis-grafik`, lokasi → `peta-rute`, komponen gadget → `urai-lapisan`, uji fisik → `kartun-3d`) dan
+  berpindah jenis (angka → `garis-grafik`, lokasi → `peta-rute`, komponen gadget → `urai-lapisan`, uji fisik → `kartun-3d`, gaya stickman 3D baku Cetakinds: `referensi/stickman-cetakinds.md`) dan
   segmennya ≥ 3 dtk. Sampaikan ke pengguna: gaya per segmen + alasan + perkiraan waktu render (dari `gaya bench`), lalu tunggu
   persetujuan sebelum menulis adegan. Kombinasi dirakit lewat composition `GayaKombinasi` + kolom manifest `gaya`.
 - Ikuti `referensi/active-style.json` (ritme `pacing`, takarir `caption`, gaya animasi `anim`; bila ada `skill_animasi`, baca file skill itu sebelum membuat/mengubah komposisi) dan brief channel `kantor/yt-channel-brief.md`. Perubahan visual tiap 1,5–2,5 dtk. **Tanpa watermark.**

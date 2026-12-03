@@ -5,6 +5,7 @@ raw-footage/*
 referensi/*
 !referensi/README.md
 !referensi/.gitkeep
+!referensi/stickman-cetakinds.md
 VO/*
 !VO/README.md
 !VO/.gitkeep

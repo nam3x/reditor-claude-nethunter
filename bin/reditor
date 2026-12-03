@@ -34,12 +34,6 @@ PRODUKSI SATU PINTU (disarankan; alur lengkap di docs/alur-produksi.md):
   reditor gaya coba <gaya> [spec.json] [--snap t] render satu gaya; `gaya proyek <slug> kartun-3d|kartun-cerah` = adegan-kode
   reditor channel sync | laporan  data & analisis channel Cetakinds -> kantor/yt-channel-data.json + yt-channel-brief.md
 
-GROQ GPT-OSS 120B: CADANGAN SAAT KUOTA CLAUDE HABIS + PERISET UNTUK CLAUDE (cadangan/README.md):
-  reditor cadangan [--agen ide|niche|naskah|...] [--simpan]   chat terminal; -p "prompt" sekali jalan; cek = uji kunci
-  reditor riset "<perintah>" [--agen naskah]   Groq riset web + tulis prompt -> naskah/riset/<slug>.md + .prompt.txt
-  reditor riset kirim <slug> [--cetak]         Claude mengeksekusi prompt itu (fakta tetap diverifikasi Claude); riset daftar
-  reditor duet [--agen naskah] [--langsung]    Groq + Claude dalam SATU terminal: riset -> jeda -> Claude (-p) -> cadangan bila kuota habis
-
 ALUR CEPAT (editor ffmpeg, tanpa browser — paling ringan di HP):
   reditor doctor                 cek semua dependensi & folder
   reditor transcribe             VO/ -> transcript.json (takarir per kata, offline)
@@ -267,9 +261,6 @@ case "${1:-help}" in
   gaya)       shift; exec python3 "$ROOT/editor/gaya/gaya.py" "$@" ;;
   channel)    shift; exec python3 "$ROOT/kantor/youtube_channel.py" "$@" ;;
   multi)      shift; exec "$ROOT/bin/reditor-multi" "$@" ;;
-  cadangan)   shift; exec python3 "$ROOT/cadangan/groq_cadangan.py" "$@" ;;
-  riset)      shift; exec python3 "$ROOT/cadangan/groq_riset.py" "$@" ;;
-  duet)       shift; exec python3 "$ROOT/cadangan/duet.py" "$@" ;;
   lapor)      shift; python3 "$ROOT/editor/lapor.py" "$@" ;;
   stick)      shift; exec python3 "$ROOT/editor/stick.py" "$@" ;;
   yt)         shift; exec python3 "$ROOT/editor/yt.py" "$@" ;;

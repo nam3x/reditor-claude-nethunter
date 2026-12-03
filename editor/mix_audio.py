@@ -12,6 +12,9 @@ Rantai (standar proyek, lihat references/audio-mix.md):
   SFX    : bus dari cue {t, file, gain}; dasar trek hening sepanjang durasi (tanpa apad, tidak pernah macet)
   Master : loudnorm 2-pass I -14 LUFS, TP -1,0 dBTP, LRA 11 (linear)
 
+Tanpa --vo (video tanpa narasi yang dinyatakan pengguna): musik = trek utama (highpass 40 Hz, tanpa carving/ducking),
+SFX di atasnya; QC: master -14 LUFS / -1 dBTP, musik terdengar (<= 6 LU di bawah master), bus SFX tidak menenggelamkan musik.
+
 Gain dasar musik dicari otomatis (maks 5 putaran) agar saat VO bicara musik >= 11 dB di bawah VO,
 dan saat jeda musik terdengar jelas (4-8 dB di bawah level bicara); pita bicara 1-4 kHz VO >= 20 dB di atas musik. Laporan QC (JSON) berisi semua angka.
 """
@@ -104,9 +107,57 @@ def build_sfx(cues, dur, out, base_dir):
     ff(*ins, "-filter_complex", ";".join(fc), "-map", "[out]", "-ar", "48000", out)
 
 
+def mix_tanpa_vo(a):
+    """Musik + SFX tanpa VO. Kembalikan exit code (0 lulus, 3 QC gagal)."""
+    tmp = a.keep_stems or tempfile.mkdtemp(prefix="mix_")
+    os.makedirs(tmp, exist_ok=True)
+    mus, sfx, pre = (os.path.join(tmp, n) for n in ("music.wav", "sfx.wav", "pre.wav"))
+    D = a.dur
+    cues = json.load(open(a.cues)) if a.cues else []
+    build_sfx(cues, D, sfx, a.root)
+    if a.music:
+        ff("-stream_loop", "-1", "-i", a.music, "-af",
+           f"highpass=f=40,aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.5,afade=t=out:st={max(0.0, D - 1.0):.2f}:d=1.0",
+           "-t", f"{D}", mus)
+    else:
+        ff("-f", "lavfi", "-t", f"{D}", "-i", "anullsrc=r=48000:cl=stereo", mus)
+    L_m0, L_s = loud(mus), loud(sfx)
+    # musik dibawa ke -16 LUFS sebelum master; SFX memakai gain cue apa adanya
+    g = (-16.0 - L_m0["I"]) if L_m0["I"] is not None and L_m0["I"] > -70 else 0.0
+    ff("-i", mus, "-i", sfx, "-filter_complex", f"[0:a]volume={g:.2f}dB[m];[m][1:a]amix=inputs=2:normalize=0[o]", "-map", "[o]", "-t", f"{D}", pre)
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-i", pre, "-af", "loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    j = json.loads(p.stderr[p.stderr.rindex("{"):p.stderr.rindex("}") + 1])
+    ln = (f"loudnorm=I=-14:TP=-1.0:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
+          f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+    # limiter -1,2 dBFS: tanpa VO, transien SFX + musik penuh mudah melewati -1 dBTP (puncak antar-sampel)
+    ff("-i", pre, "-af", f"{ln},alimiter=limit=0.871:level=false:attack=3:release=50", "-ar", "48000", a.out)
+    off = -14.0 - float(j["input_i"])  # penguatan loudnorm linear
+    m_I = (L_m0["I"] + g + off) if L_m0["I"] is not None and L_m0["I"] > -70 else None
+    s_I = (L_s["I"] + off) if L_s["I"] is not None and L_s["I"] > -70 else None
+    report = {"mode": "tanpa_vo", "music": {"file": a.music, "gain_db": round(g, 2), "I_di_master": None if m_I is None else round(m_I, 1)},
+              "sfx": {**L_s, "I_di_master": None if s_I is None else round(s_I, 1), "cues": len(cues)}, "master": loud(a.out)}
+    M_ = report["master"]
+    report["lulus"] = {
+        "loudness_-14": M_["I"] is not None and abs(M_["I"] - TARGET["I"]) <= 0.6,
+        "true_peak_<=-1": M_["TP"] is not None and M_["TP"] <= TARGET["TP"] + 0.05,
+        "musik_terdengar": m_I is not None and m_I >= M_["I"] - 6.0,
+        "sfx_tidak_menenggelamkan_musik": s_I is None or m_I is None or s_I <= m_I + 2.0,
+    }
+    if a.report:
+        json.dump(report, open(a.report, "w"), indent=1)
+    if not a.keep_stems:
+        for f in (mus, sfx, pre):
+            if os.path.exists(f):
+                os.remove(f)
+        os.rmdir(tmp)
+    print(json.dumps({"master": M_, "music": report["music"], "lulus": report["lulus"]}, indent=1))
+    return 0 if all(report["lulus"].values()) else 3
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--vo", required=True)
+    ap.add_argument("--vo", help="VO; kosongkan untuk video tanpa narasi (musik + SFX saja)")
     ap.add_argument("--music")
     ap.add_argument("--cues", help="JSON list [{t, file, gain}] (path relatif ke root proyek)")
     ap.add_argument("--dur", type=float, required=True)
@@ -117,6 +168,8 @@ def main():
     ap.add_argument("--root", default=os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
     a = ap.parse_args()
 
+    if not a.vo:
+        sys.exit(mix_tanpa_vo(a))
     tmp = a.keep_stems or tempfile.mkdtemp(prefix="mix_")
     os.makedirs(tmp, exist_ok=True)
     vo, mus, mus_d, sfx, pre = (os.path.join(tmp, n) for n in ("vo.wav", "music_eq.wav", "music_duck.wav", "sfx.wav", "pre.wav"))

@@ -5,7 +5,8 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { SHOTS, CAPTIONS, DURATION, FADES } from './shots.js';
+import * as SH from './shots.js';
+const { SHOTS, CAPTIONS, FADES } = SH;
 
 // HD: ukuran mengikuti viewport (renderer reditor = 1080x1920); pratinjau manual tetap 720x1280
 const W = window.innerWidth >= 1000 ? 1080 : 720, H = Math.round(W * 16 / 9);
@@ -114,8 +115,19 @@ function getShot(i) {
   return built.get(i);
 }
 
+// peta waktu VO -> timeline adegan (shots.js PETA_WAKTU {vo:[...], asli:[...]}), linear per potongan
+const PW = SH.PETA_WAKTU;
+function petaWaktu(t) {
+  if (!PW) return t;
+  const a = PW.vo, b = PW.asli, n = a.length;
+  if (t >= a[n - 1]) return b[n - 1] + (t - a[n - 1]);
+  let i = 0; while (i < n - 2 && t >= a[i + 1]) i++;
+  return b[i] + (t - a[i]) * (b[i + 1] - b[i]) / (a[i + 1] - a[i]);
+}
+const DURATION = PW ? PW.vo[PW.vo.length - 1] : SH.DURATION;
 window.DURATION = DURATION;
-window.renderAt = (t) => {
+window.renderAt = (tVO) => {
+  const t = petaWaktu(tVO);
   let idx = SHOTS.findIndex(s => t >= s.start && t < s.end);
   if (idx < 0) idx = SHOTS.length - 1;
   const def = SHOTS[idx];

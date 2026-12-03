@@ -83,7 +83,7 @@ KATALOG = {
                  "cocok": "kisah nyata yang sedikit sedih/aneh: hewan, sejarah, legenda (adegan contoh: anjing di stasiun)",
                  "kata": ["kisah", "setia", "menunggu", "bertahun", "legenda", "anjing", "kucing", "hewan", "sedih", "zaman dulu", "konon"],
                  "spec": {"lines": ["ia menunggu tiap hari", "hampir 10 tahun"], "sign": "SHIBUYA", "prev": "EBISU", "next": "HARAJUKU", "snow": True}},
-    "kartun-3d": {"kuat": ["benturan", "peluru", "menghantam", "tembus", "zirah", "meledak", "retak", "remuk", "penyok"], "peran": "pembawa", "nama": "Kartun 3D (uji fisik)", "dimensi": "3d", "mesin": "renderAt", "engine": "kartun-3d", "durasi": None, "ms": 2400, "skala": 1, "kode": True,
+    "kartun-3d": {"kuat": ["benturan", "peluru", "menghantam", "tembus", "zirah", "meledak", "retak", "remuk", "penyok"], "peran": "pembawa", "nama": "Kartun 3D · stickman Cetakinds", "dimensi": "3d", "mesin": "renderAt", "engine": "kartun-3d", "durasi": None, "ms": 10000, "skala": 1, "kode": True,
                   "lebar": 1080, "tinggi": 1920,
                   "deskripsi": "orang kartun & properti 3D prosedural, slow-mo benturan, percikan, riak merah, DOF + bloom",
                   "cocok": "pertanyaan 'bagaimana kalau' yang fisik: benturan, jatuh, pecah, tembus, tahan tekanan",
@@ -637,6 +637,27 @@ def cmd_coba(a):
     print(json.dumps(st, ensure_ascii=False), "->", os.path.relpath(out, ROOT))
 
 
+def belajar_biaya(res, stats):
+    """Biaya render terukur dari produksi -> gaya-bench.json, supaya perkiraan waktu (rekomendasi/ETA) ikut kenyataan.
+    Pilihan worker & jalur grafis dari `reditor gaya bench` dipertahankan; hanya ms/frame, buka & muat yang diperbarui
+    (rata-rata bergerak antar-produksi). Adegan produksi biasanya lebih berat dari adegan uji bench."""
+    baru = [r for r in res if not r["cache"]]
+    if not baru or len(baru) != len(stats):
+        return
+    B = bench_data()
+    for r, st in zip(baru, stats):
+        if r["frame"] < 60 or not st.get("frame"):
+            continue
+        lama = B.get(r["gaya"]) or {}
+        fr = round(0.5 * lama["frame"] + 0.5 * st["frame"]) if lama.get("sumber") == "produksi" else st["frame"]
+        w = lama.get("worker") or r["worker"]
+        B[r["gaya"]] = {**lama, "frame": fr, "worker": w, "buka": st["buka"], "muat": st["muat"],
+                        "ms_efektif": round(fr / max(1, w)), "sumber": "produksi"}
+        log(f"biaya {r['gaya']} dipelajari dari produksi: {fr} ms/frame/worker x {w} worker")
+    os.makedirs(os.path.dirname(BENCH), exist_ok=True)
+    json.dump(B, open(BENCH, "w"), indent=1)
+
+
 def cmd_proyek(a):
     if a.gaya not in ("kartun-3d", "kartun-cerah"):
         sys.exit("proyek adegan-kode hanya untuk kartun-3d / kartun-cerah")
@@ -645,7 +666,9 @@ def cmd_proyek(a):
         sys.exit(f"sudah ada: {os.path.relpath(dst, ROOT)} (edit langsung; hapus dulu bila ingin mulai ulang)")
     shutil.copytree(os.path.join(HERE, "engine", a.gaya), dst)
     f = "src/shots.js" if a.gaya == "kartun-3d" else "shots.js"
-    print(f"-> {os.path.relpath(dst, ROOT)}  (tulis adegan di {f}; waktu dalam detik VO; contoh bawaan = adegan referensi repo)")
+    print(f"-> {os.path.relpath(dst, ROOT)}  (tulis adegan di {f}; waktu dalam detik VO)")
+    if a.gaya == "kartun-3d":
+        print("   gaya terkunci: stickman Cetakinds (src/cetakinds.js, referensi/stickman-cetakinds.md); contoh = adegan k3-10")
 
 
 # ------------------------------------------------------------------ bangun (untuk produksi)
@@ -654,9 +677,12 @@ def cmd_bangun(a):
     mp = os.path.join(STUDIO, "projects", a.slug, "manifest.json")
     M = json.load(open(mp))
     G = M.get("gaya") or sys.exit("manifest tidak punya kolom 'gaya'")
-    words = naskah_text(os.path.join(ROOT, M["naskah"]))
-    sents = sentences(words)
     wj = os.path.join(ROOT, M["words"])
+    if M.get("teksLayar"):  # tanpa VO: kata dari kartu teks layar (ditulis produksi.py, satu kartu = satu kalimat)
+        words = [w["w"] for w in json.load(open(wj))["words"]] if os.path.exists(wj) else []
+    else:
+        words = naskah_text(os.path.join(ROOT, M["naskah"]))
+    sents = sentences(words)
     times, real = sentence_times(wj, sents, len(words))
     if not real:
         sys.exit("data kata belum sesuai naskah: jalankan dulu `reditor produksi <slug> --sampai kata`")
@@ -695,13 +721,15 @@ def cmd_bangun(a):
         log(f"job {k + 1}: buka browser {st['buka']} ms, muat halaman {st['muat']} ms, {st['frame']} ms/frame/worker")
     for i, st in enumerate(res):
         log(f"segmen {i + 1}: " + ("cache" if st["cache"] else f"{st['frame']} frame dirender, {st['tahan_dtk']} dtk ditahan gratis"))
+    belajar_biaya(res, stats)
     used = [os.path.basename(o) for _, o in pairs]
     for f in os.listdir(pub):
         if not any(f == u or f.startswith(u + ".") for u in used):
             os.remove(os.path.join(pub, f))
     P = {"_catatan": "Ditulis `reditor produksi` (editor/gaya/gaya.py bangun). Jangan diedit manual.", "slug": a.slug,
          "fps": FPS, "total": round(total * FPS), "segments": plan, "chips": M["gaya"].get("chip", []), "captionTop": M["gaya"].get("captionTop", 1300),
-         "cta": cta_window(G.get("cta"), sents, times, total), "disclaimer": M.get("disclaimer") or ""}
+         "cta": cta_window(G.get("cta"), sents, times, total), "disclaimer": M.get("disclaimer") or "",
+         "teks": M.get("teksLayar") or []}
     pj = os.path.join(STUDIO, "src", "gaya", "plan.json")
     new = json.dumps(P, indent=1, ensure_ascii=False)
     if not os.path.exists(pj) or open(pj).read() != new:

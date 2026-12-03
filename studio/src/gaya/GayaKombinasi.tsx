@@ -2,16 +2,17 @@
 // untuk tiap bagian naskah (2D GSAP, 2,5D/3D/rute three.js, kartun-3d, kartun-cerah), lalu disatukan di sini.
 // Lapisan Remotion hanya: video segmen + push-in pelan (menjaga ritme visual saat frame ditahan) + transisi kit +
 // takarir kit + chip sumber + logo di kartu CTA saja. Data: src/gaya/plan.json & words.json (ditulis `reditor produksi`).
-// Tanpa watermark di luar CTA.
+// Video tanpa VO: kartu teks layar (TeksLayar) menggantikan takarir. Tanpa watermark di luar CTA.
 import React from 'react';
 import { AbsoluteFill, Img, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { clamp, Scenes, SourceChip, WordCaption, type WordsData } from '../kit';
 import planJson from './plan.json';
 import wordsJson from './words.json';
+import { TeksLayar, type Kartu } from './TeksLayar';
 
 type Seg = { a: number; b: number; src: string; gaya: string; zoom?: boolean };
 type Plan = { fps: number; total: number; segments: Seg[]; chips: { text: string; a: number; b: number }[]; captionTop: number;
-  cta?: { a: number; b: number } | null; disclaimer?: string };
+  cta?: { a: number; b: number } | null; disclaimer?: string; teks?: Kartu[] };
 
 const PLAN = planJson as unknown as Plan;
 const WORDS = wordsJson as unknown as WordsData;
@@ -60,7 +61,9 @@ export const GayaKombinasi: React.FC = () => (
     {PLAN.chips.map((c, i) => (
       <SourceChip key={i} text={c.text} from={Math.round(c.a * 30)} dur={Math.max(16, Math.round((c.b - c.a) * 30))} top={PLAN.captionTop + 140} />
     ))}
-    {WORDS.words.length > 0 && <WordCaption data={WORDS} top={PLAN.captionTop} />}
+    {PLAN.teks && PLAN.teks.length > 0
+      ? <TeksLayar kartu={PLAN.teks} />
+      : WORDS.words.length > 0 && <WordCaption data={WORDS} top={PLAN.captionTop} />}
     {PLAN.disclaimer ? <Sequence from={0} durationInFrames={90}><Disclaimer text={PLAN.disclaimer} /></Sequence> : null}
     {PLAN.cta && (
       <Sequence from={Math.round(PLAN.cta.a * 30)} durationInFrames={Math.max(1, Math.round((PLAN.cta.b - PLAN.cta.a) * 30))}>
