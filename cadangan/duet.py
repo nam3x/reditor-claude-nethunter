@@ -11,6 +11,7 @@ Tiap pesan Anda:
   4. Kuota Claude habis -> Groq melanjutkan sebagai draf, berlabel [CADANGAN GROQ] -> naskah/cadangan/
 
 Perintah di dalam duet:
+  /op <permintaan>  Groq menjalankan perintah kecil reditor (daftar putih, konfirmasi [y/N]); lihat operator_groq.py
   /diskusi [n] <topik>  Groq & Claude berdiskusi n ronde (bawaan 3), Anda boleh menyela; lihat diskusi.py
   /claude <teks>    langsung ke Claude tanpa riset Groq (mis. "lanjutkan", jawab pilihan bernomor Claude)
   /groq <teks>      tanya Groq saja (tanpa riset web, tanpa Claude)
@@ -34,6 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import groq_cadangan as gc  # noqa: E402
 import diskusi as dk  # noqa: E402
 import groq_riset as gr  # noqa: E402
+import operator_groq as og  # noqa: E402
 
 c = gc._c
 CLAUDE_BIN = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
@@ -54,6 +56,8 @@ BANTUAN = """Cara pakai duet:
                      cocok untuk: "ide video soal harga kertas", "naskah 60 dtk kenapa tinta mahal"
   /claude <teks>     ngobrol LANGSUNG dengan Claude (tanpa riset), mis. diskusi ide channel, jawab pilihan bernomor
   /groq <teks>       ngobrol dengan Groq saja
+  /op <permintaan>   Groq sebagai OPERATOR perintah kecil: render ulang, still, cek status/laporan, ganti 1 nilai manifest
+                     (daftar putih, aksi pengubah minta [y/N]). Menulis kode/naskah/adegan = /claude
   /diskusi [n] <topik>  Groq (penantang, cari web) dan Claude (editor channel) berdiskusi n ronde (bawaan 3);
                      Enter=lanjut, ketik=menyela, /stop. Hasil naskah/diskusi/, pelajaran ke kantor/pelajaran-duet.md
   /langsung on|off   tanpa/dengan jeda sebelum kirim ke Claude
@@ -202,7 +206,8 @@ def briefing(st, perintah):
 
 def cadangan_groq(kunci, agen, model, prompt, riset_md=None):
     """Kuota Claude habis: Groq melanjutkan sebagai draf."""
-    print(c(33, "\n[CADANGAN GROQ] Kuota Claude habis — Groq melanjutkan sebagai DRAF (tanpa akses file/perintah)."))
+    print(c(33, "\n[CADANGAN GROQ] Kuota Claude habis — Groq melanjutkan sebagai DRAF (tanpa akses file/perintah). "
+                "Perintah kecil (render, still, status) tetap bisa lewat /op."))
     isi = prompt
     if riset_md and os.path.exists(riset_md):
         with open(riset_md, encoding="utf-8") as f:
@@ -305,7 +310,7 @@ def main(argv=None):
     if not os.path.exists(CLAUDE_BIN):
         print(c(33, "Perintah `claude` tidak ditemukan: duet hanya bisa riset (Groq) + cadangan."))
     print(c(90, f"[DUET] briefing Claude → Groq {st['model']} → Claude ({st['mode']}) · jeda {'mati' if st['langsung'] else 'nyala'} · "
-                "/diskusi /claude /groq /langsung /agen /baru /keluar · help"))
+                "/op /diskusi /claude /groq /langsung /agen /baru /keluar · help"))
     while True:
         try:
             masuk = input(c(96, "\nKamu > ")).strip()
@@ -336,6 +341,14 @@ def main(argv=None):
         elif cmd == "/claude":
             if arg:
                 kirim_claude(kunci, st, arg)
+        elif cmd == "/op":
+            if arg:
+                try:
+                    og.Operator(kunci, st["model"]).kerjakan(arg)
+                except SystemExit as e:
+                    print(e)
+            else:
+                print(c(90, 'Pakai: /op <permintaan>   mis. /op buat still stick hp128'))
         elif cmd == "/diskusi":
             dk.diskusi(kunci, st, arg, jalankan_claude, kirim_claude)
         elif cmd == "/groq":

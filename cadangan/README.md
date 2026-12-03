@@ -4,6 +4,7 @@ Dua alat, kunci API sama:
 - `reditor cadangan` — chat saat kuota Claude habis (di bawah).
 - `reditor riset` — Groq riset web dan menulis prompt, Claude yang mengeksekusi (bagian "Periset untuk Claude").
 - `reditor duet` — keduanya dalam satu terminal (bagian "Duet").
+- `reditor op` / `/op` — Groq sebagai operator perintah kecil (bagian "Operator").
 
 `reditor cadangan` dipakai **hanya saat kuota Claude habis**. Terpisah total dari jalur Claude: tidak mengubah WebUI/Studio
 (`claude -p`), `reditor multi`, maupun laporan kantor. Hanya Python standar, tanpa `pip install`.
@@ -73,6 +74,7 @@ alatnya tampil. Bila kuota Claude habis, Groq otomatis melanjutkan sebagai draf 
 |---|---|
 | `/claude <teks>` | langsung ke Claude tanpa riset (mis. menjawab pilihan bernomor Claude, "lanjutkan") |
 | `/groq <teks>` | tanya Groq saja |
+| `/op <permintaan>` | Groq menjalankan perintah kecil reditor (bagian "Operator") |
 | `/diskusi [n] <topik>` | Groq & Claude berdiskusi n ronde (bawaan 3), lihat bagian "Diskusi" |
 | `/langsung on\|off` | matikan/nyalakan jeda |
 | `/agen <kunci>` | ganti agen (`-` = umum) |
@@ -100,3 +102,23 @@ alatnya tampil. Bila kuota Claude habis, Groq otomatis melanjutkan sebagai draf 
   `kantor/pelajaran-duet.md` (dipangkas otomatis ±6000 karakter, boleh Anda sunting) dan dibaca ulang di diskusi,
   briefing, dan riset berikutnya.
 - Biaya: n ronde = n panggilan Claude + 1 penutup.
+
+## Operator: Groq untuk perintah kecil (`reditor op`, `/op`)
+Pembagian kerja: **Claude** menulis (naskah, kode Remotion, adegan baru, perbaikan bug, verifikasi fakta);
+**Groq** menjalankan perintah kecil yang jelas.
+
+```
+/op buat still stick hp128
+/op render ulang hp128 pakai --paksa
+/op turunkan volume musik hp128 jadi 0.1 lalu build
+/op lihat laporan agen
+/op cek log render terakhir
+```
+- Hanya alat terbatas (function calling Groq), **tanpa shell bebas**: subperintah `reditor` dari daftar putih
+  (`doctor`, `produksi`, `stick build|still|thumb|render`, `gaya list|rekomendasi|coba|bench`, `fx list`,
+  `lapor --lihat|--lihat-arahan`, `kantor status`, `riset daftar`, `channel laporan`, `export`, `clean`), baca file di
+  folder proyek/naskah/out/docs, lihat isi folder, ganti **nilai** kunci yang sudah ada di `studio/projects/<slug>/manifest.json`.
+- Semua aksi yang mengubah sesuatu minta **[y/N]** dulu. Manifest dicadangkan ke `manifest.json.bak`.
+- Render/produksi jalan di latar; log di `.reditor-work/op/`, cek dengan `/op cek log ...`.
+- Minta yang butuh berpikir (naskah, kode, adegan baru) → Groq menjawab "Ini tugas Claude: /claude ...".
+- Tetap bisa dipakai saat kuota Claude habis.

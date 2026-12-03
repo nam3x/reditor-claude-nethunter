@@ -308,3 +308,82 @@ def test_diskusi_kuota_penutup_groq(tmp_path, monkeypatch):
     md = (tmp_path / "d" / "harga-kertas.md").read_text()
     assert "## Penutup (CADANGAN Groq)" in md
     assert not (tmp_path / "p.md").exists()  # pelajaran hanya dari penutup Claude
+
+
+# --- operator Groq (perintah kecil) ----------------------------------------
+import operator_groq as og  # noqa: E402
+
+
+@pytest.mark.parametrize("args,hasil", [
+    (["stick", "still", "hp128"], (["stick", "still", "hp128"], True, False)),
+    (["stick", "still", "hp128", "30", "90"], (["stick", "still", "hp128", "30", "90"], True, False)),
+    (["produksi", "hp128", "--paksa"], (["produksi", "hp128", "--paksa"], True, True)),
+    (["produksi", "hp128", "--sampai=render"], (["produksi", "hp128", "--sampai=render"], True, True)),
+    (["lapor", "--lihat"], (["lapor", "--lihat"], False, False)),
+    (["doctor"], (["doctor"], False, False)),
+])
+def test_daftar_putih_diterima(args, hasil):
+    assert og.validasi_args(args) == hasil
+
+
+@pytest.mark.parametrize("args", [
+    ["setup"], ["clean", "--semua"], ["stick", "new", "x"], ["produksi"], ["produksi", "../etc"],
+    ["produksi", "hp128;rm -rf /"], ["produksi", "hp128", "--sampai=semua"], ["stick", "render", "hp128", "final"],
+    ["lapor", "kepala", "x"], [], "doctor",
+])
+def test_daftar_putih_ditolak(args):
+    with pytest.raises(og.Ditolak):
+        og.validasi_args(args)
+
+
+def test_path_aman(tmp_path, monkeypatch):
+    (tmp_path / "studio" / "projects" / "a").mkdir(parents=True)
+    (tmp_path / "studio" / "projects" / "a" / "manifest.json").write_text("{}")
+    monkeypatch.setattr(og, "ROOT", str(tmp_path))
+    assert og.path_aman("studio/projects/a/manifest.json").endswith("manifest.json")
+    assert og.path_aman("studio/projects", folder=True)
+    for buruk in ["../etc/passwd", "/etc/passwd", "bin/reditor", ".git/config", "studio/projects/../../x"]:
+        with pytest.raises(og.Ditolak):
+            og.path_aman(buruk)
+
+
+def _op(tmp_path, monkeypatch, jawaban):
+    d = tmp_path / "studio" / "projects" / "hp128"
+    d.mkdir(parents=True)
+    (d / "manifest.json").write_text(json.dumps({"musicVolume": 0.14, "style": {"caption": "poppins", "x": {"y": 1}},
+                                                 "scenes": [{"text": "a"}]}))
+    monkeypatch.setattr(og, "ROOT", str(tmp_path))
+    j = iter(jawaban)
+    return og.Operator("k", "m", tanya=lambda *_: next(j), keluaran=lambda *a: None), d / "manifest.json"
+
+
+def test_ubah_manifest(tmp_path, monkeypatch):
+    op, mf = _op(tmp_path, monkeypatch, ["y", "y", "n"])
+    assert op.ubah_manifest("hp128", "musicVolume", "0.1").startswith("OK")
+    assert op.ubah_manifest("hp128", "scenes.0.text", '"halo"').startswith("OK")
+    assert json.loads(mf.read_text())["scenes"][0]["text"] == "halo" and (mf.parent / "manifest.json.bak").exists()
+    assert "DITOLAK" in op.ubah_manifest("hp128", "style.caption", '"lora"')  # pengguna menjawab n
+    assert "tidak ada" in op.ubah_manifest("hp128", "kunciBaru", "1")
+    with pytest.raises(og.Ditolak):
+        op.ubah_manifest("hp128", "style.x", "2")  # objek: tugas Claude
+    with pytest.raises(og.Ditolak):
+        op.ubah_manifest("hp128", "musicVolume", "[1,2]")
+
+
+def test_operator_loop_alat_lalu_jawab(tmp_path, monkeypatch):
+    op, _ = _op(tmp_path, monkeypatch, [])
+    langkah = iter([
+        {"tool_calls": [{"id": "1", "function": {"name": "daftar_folder", "arguments": '{"path":"studio/projects"}'}}]},
+        {"tool_calls": [{"id": "2", "function": {"name": "jalankan_reditor", "arguments": '{"args":["setup"]}'}}]},
+        {"content": "Proyek: hp128. 'setup' tidak diizinkan."},
+    ])
+    terkirim = []
+    monkeypatch.setattr(op, "panggil", lambda pesan: (terkirim.append([m.get("content") for m in pesan]), next(langkah))[1])
+    assert op.kerjakan("proyek apa saja?").startswith("Proyek: hp128")
+    assert "hp128/" in terkirim[1][-1] and "DITOLAK" in terkirim[2][-1]
+
+
+def test_aksi_pengubah_butuh_konfirmasi(tmp_path, monkeypatch):
+    op, _ = _op(tmp_path, monkeypatch, ["n"])
+    monkeypatch.setattr(og.subprocess, "run", lambda *a, **k: pytest.fail("tidak boleh jalan tanpa y"))
+    assert "DITOLAK" in op.jalankan_reditor(["stick", "build", "hp128"])

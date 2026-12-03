@@ -4,6 +4,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
 ## [Belum dirilis]
 ### Ditambahkan
+- `reditor op` / `/op`: Groq sebagai operator perintah kecil (function calling, daftar putih `reditor`, baca file
+  terbatas, ubah nilai manifest dengan .bak, konfirmasi [y/N] untuk aksi pengubah, render di latar).
 - `/diskusi [n] <topik>` di duet: Groq (penantang, cari web) dan Claude (editor channel) berdiskusi bergantian,
   pengguna boleh menyela; penutup + ide terpilih ke `naskah/diskusi/`, pelajaran ke `kantor/pelajaran-duet.md`.
 - `reditor duet`: briefing Claude selalu jalan sebelum riset Groq (baca data channel + gaya + arahan Kepala Divisi,
