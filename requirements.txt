@@ -3,7 +3,7 @@
 numpy>=1.24
 Pillow>=10.0
 # Opsional — transkripsi VO per kata:
-faster-whisper>=1.0
+faster-whisper>=1.2.1
 # Opsional — lacak wajah/badan & outline (Mode Shorts Beat):
 opencv-python-headless>=4.8
 onnxruntime>=1.16
