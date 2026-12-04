@@ -1,7 +1,7 @@
 # Dependensi Python reditor (dipasang oleh install/nethunter-setup.sh).
 # Yang wajib untuk editor inti:
 numpy>=1.24
-Pillow>=10.0
+Pillow>=12.3.0
 # Opsional — transkripsi VO per kata:
 faster-whisper>=1.0
 # Opsional — lacak wajah/badan & outline (Mode Shorts Beat):
