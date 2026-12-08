@@ -124,8 +124,9 @@ manual "youtube-agent-skill: salin vendor/youtube-agent-skill/templates/voice.md
 
 # 5. alat npm (lokal di vendor/node) + kompositor
 mkdir -p "$VENDOR/node"; [ -f "$VENDOR/node/package.json" ] || (cd "$VENDOR/node" && run npm init -y)
-(cd "$VENDOR/node" && run npm i --no-audit --no-fund gsap three hyperframes impeccable "github:patch-gg/pixelfx") \
-  && ok "npm: gsap three hyperframes impeccable pixelfx -> vendor/node" || gagal "npm alat (lihat $LOG)"
+# pixelfx tidak lewat npm: dipakai langsung dari clone vendor/pixelfx (npm 12 menolak paket git: EALLOWGIT)
+(cd "$VENDOR/node" && run npm i --no-audit --no-fund gsap three hyperframes impeccable) \
+  && ok "npm: gsap three hyperframes impeccable -> vendor/node" || gagal "npm alat (lihat $LOG)"
 (cd "$TARGET/editor/kompositor" && run npm ci --no-audit --no-fund) && ok "kompositor: npm ci -> editor/kompositor/node_modules" || gagal "kompositor npm ci"
 if [ -n "${REDITOR_BROWSER:-}" ] || command -v chromium >/dev/null || command -v chromium-browser >/dev/null; then ok "chromium ada (kompositor)"
 else manual "kompositor butuh Chromium: apt install chromium (atau --apt), atau export REDITOR_BROWSER=/path/chromium"; fi
