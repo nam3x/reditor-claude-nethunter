@@ -1,0 +1,214 @@
+{
+ "lebar": 1080,
+ "tinggi": 1920,
+ "fps": 30,
+ "durasi": 4,
+ "latar": "#0d0d0d",
+ "lapisan": [
+  {
+   "id": "kartu",
+   "jenis": "gambar",
+   "src": "gambar.png",
+   "jangkar": 0.5,
+   "awal": {
+    "x": 540,
+    "y": 820,
+    "skala": 0.6,
+    "alpha": 0
+   },
+   "kunci": {
+    "alpha": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      1
+     ]
+    ],
+    "skala": [
+     [
+      0,
+      0.6
+     ],
+     [
+      0.8,
+      1,
+      "back.out(1.6)"
+     ]
+    ],
+    "rotasi": [
+     [
+      0,
+      -6
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   },
+   "efek": [
+    {
+     "nama": "shockwave",
+     "param": {
+      "center": {
+       "x": 540,
+       "y": 820
+      },
+      "speed": 900,
+      "amplitude": 30,
+      "wavelength": 160,
+      "radius": -1
+     }
+    },
+    {
+     "nama": "bayangan",
+     "param": {
+      "offset": {
+       "x": 0,
+       "y": 24
+      },
+      "blur": 8,
+      "alpha": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "judul",
+   "jenis": "teks",
+   "teks": "KOK BISA?",
+   "jangkar": 0.5,
+   "awal": {
+    "x": 540,
+    "y": 1380
+   },
+   "gaya": {
+    "fontSize": 150,
+    "fill": "#ffffff",
+    "fontWeight": "900",
+    "stroke": {
+     "color": "#000000",
+     "width": 10
+    }
+   },
+   "mulai": 0.6,
+   "kunci": {
+    "y": [
+     [
+      0,
+      1480
+     ],
+     [
+      0.5,
+      1380,
+      "power3.out"
+     ]
+    ],
+    "alpha": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      1
+     ]
+    ]
+   },
+   "efek": [
+    {
+     "nama": "glow",
+     "param": {
+      "distance": 20,
+      "outerStrength": 3,
+      "color": "#E8C27A"
+     },
+     "kunci": {
+      "outerStrength": [
+       [
+        0,
+        0
+       ],
+       [
+        0.6,
+        3
+       ],
+       [
+        3.4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "nama": "rgbSplit",
+     "param": {
+      "red": {
+       "x": -8,
+       "y": 0
+      },
+      "green": {
+       "x": 0,
+       "y": 0
+      },
+      "blue": {
+       "x": 8,
+       "y": 0
+      }
+     },
+     "kunci": {
+      "red.x": [
+       [
+        0,
+        -14
+       ],
+       [
+        0.4,
+        0
+       ]
+      ],
+      "blue.x": [
+       [
+        0,
+        14
+       ],
+       [
+        0.4,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "titik",
+   "jenis": "lottie",
+   "src": "titik.json",
+   "jangkar": 0.5,
+   "awal": {
+    "x": 540,
+    "y": 1620
+   },
+   "mulai": 1.0
+  }
+ ],
+ "efek": [
+  {
+   "nama": "penyesuaian",
+   "param": {
+    "saturation": 1.15,
+    "contrast": 1.05
+   }
+  },
+  {
+   "nama": "noisePixi",
+   "param": {
+    "noise": 0.05
+   }
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+  "_tentang": "Studio Film Cetakinds untuk reditor: tahap, kru (hierarki kru film), alat, gerbang, combo 9Router. Film = studio/projects/<slug>/, hasil = out/<slug>.mp4. jenis: ai = kru AI (claude -p lewat 9Router), otomatis = skrip tanpa AI, gerbang = keputusan pemilik studio.",
+  "combo": {
+    "gratis": "combo-gratis",
+    "berbayar": "combo-bayar"
+  },
+  "tahap": [
+    {
+      "id": "pitch",
+      "babak": "1 Development",
+      "kru": "Periset (lapor ke Produser)",
+      "jenis": "ai",
+      "combo": "gratis",
+      "skill": [
+        "yt-viral",
+        "yt-plan"
+      ],
+      "referensi": [
+        "awesome-opus5-5-videos/data/videos.json (format video, bukan isi)"
+      ],
+      "masukan": [
+        "brief.md"
+      ],
+      "keluaran": [
+        "pitch.md"
+      ],
+      "tugas": "Tulis 5 pitch ide (judul kerja, hook satu kalimat, sumber yang benar-benar dibuka, kenapa sekarang). Tandai 2 terkuat. Jangan mengarang data views/tren."
+    },
+    {
+      "id": "pilih-ide",
+      "babak": "1 Development",
+      "kru": "Executive Producer (kamu)",
+      "jenis": "gerbang",
+      "perlu_file": [
+        "pilihan-ide.txt"
+      ],
+      "pesan": "Pilih satu pitch dari pitch.md, tulis nomornya (dan catatan) di pilihan-ide.txt, lalu: reditor-studio setujui <slug> pilih-ide"
+    },
+    {
+      "id": "pasar",
+      "babak": "1 Development",
+      "kru": "Analis (lapor ke Produser)",
+      "jenis": "ai",
+      "combo": "gratis",
+      "skill": [
+        "yt-viral",
+        "yt-audit"
+      ],
+      "masukan": [
+        "brief.md",
+        "pitch.md",
+        "pilihan-ide.txt"
+      ],
+      "keluaran": [
+        "sudut.md"
+      ],
+      "tugas": "Peta 5-10 video pesaing yang benar-benar dilihat, celah sudut, 1 kata kunci utama + 3-6 turunan, lalu 2-3 sudut + kerangka. Pilih sudut terkuat dan sebut alasannya."
+    },
+    {
+      "id": "naskah",
+      "babak": "1 Development",
+      "kru": "Penulis + Script Supervisor (lapor ke Sutradara)",
+      "jenis": "ai",
+      "combo": "berbayar",
+      "skill": [
+        "yt-script"
+      ],
+      "masukan": [
+        "brief.md",
+        "sudut.md"
+      ],
+      "keluaran": [
+        "naskah.txt",
+        "klaim-sumber.md"
+      ],
+      "tugas": "Tulis naskah VO (hook dari 21 formula yt-script, skor hook), versi bersih siap rekam di naskah.txt, dan tabel klaim -> URL sumber di klaim-sumber.md. Script Supervisor mencocokkan tiap klaim ke sumbernya. SETELAH NASKAH SELESAI: BERHENTI, jangan buat storyboard, kode, SFX, atau render."
+    },
+    {
+      "id": "rekam-vo",
+      "babak": "2 Rekaman",
+      "kru": "Talent suara (kamu)",
+      "jenis": "gerbang",
+      "perlu_file": [
+        "vo.*"
+      ],
+      "pesan": "Rekam naskah.txt, simpan sebagai vo.mp3/vo.wav/vo.m4a di studio/projects/<slug>/, lalu: reditor-studio setujui <slug> rekam-vo"
+    },
+    {
+      "id": "cek-vo",
+      "babak": "2 Rekaman",
+      "kru": "Production Sound Mixer",
+      "jenis": "otomatis",
+      "perintah": "ffmpeg -hide_banner -nostats -i {vo} -af ebur128=peak=true,volumedetect -f null - 2> {film}/cek-vo.log; tail -20 {film}/cek-vo.log",
+      "keluaran": [
+        "cek-vo.log"
+      ]
+    },
+    {
+      "id": "unduh-referensi",
+      "babak": "3 Pra-produksi",
+      "kru": "Production Designer (alat: yt-dlp + gallery-dl)",
+      "jenis": "otomatis",
+      "opsional_jika_ada": "referensi.txt",
+      "perintah": "mkdir -p {film}/referensi-unduh; grep -v '^\\s*#' {film}/referensi.txt | grep -v '^\\s*$' | while read -r u; do case \"$u\" in *youtube.com*|*youtu.be*|*tiktok.com*|*instagram.com*|*x.com*|*twitter.com*|*facebook.com*|*vimeo.com*) yt-dlp -q --no-playlist ${REFERENSI_COOKIES:+--cookies \"$REFERENSI_COOKIES\"} -f 'bv*[height<=720]+ba/b[height<=720]/b' --merge-output-format mp4 -P {film}/referensi-unduh -o '%(extractor)s-%(id)s.%(ext)s' \"$u\" || echo \"gagal: $u\";; *) gallery-dl -q --no-mtime ${REFERENSI_COOKIES:+--cookies \"$REFERENSI_COOKIES\"} -D {film}/referensi-unduh \"$u\" || echo \"gagal: $u\";; esac; done; n=$(ls {film}/referensi-unduh | wc -l); echo \"$n file referensi\"; [ \"$n\" -gt 0 ]",
+      "keluaran": [
+        "referensi-unduh/ (gambar & video dari Pinterest/YouTube/dll.; hanya acuan, tidak dipublikasikan)"
+      ]
+    },
+    {
+      "id": "referensi",
+      "babak": "3 Pra-produksi",
+      "kru": "Production Designer (alat: rea-video)",
+      "jenis": "otomatis",
+      "opsional_jika_ada": "referensi-unduh",
+      "perintah": "n=0; for v in {film}/referensi-unduh/*.mp4 {film}/referensi-unduh/*.webm; do [ -f \"$v\" ] || continue; n=$((n+1)); rea-video decompose \"$v\" -o {film}/referensi/$(basename \"${v%.*}\") --lang en || exit 1; done; echo \"$n video dibedah; gambar dibaca langsung oleh Art Director\"",
+      "keluaran": [
+        "(referensi/<nama>/VIDEO.md per video Pinterest)"
+      ]
+    },
+    {
+      "id": "storyboard",
+      "babak": "3 Pra-produksi",
+      "kru": "Sutradara + DP + Production Designer + Art Director",
+      "jenis": "ai",
+      "combo": "berbayar",
+      "skill": [
+        "remotion-best-practices",
+        "hyperframes",
+        "lemo-opuscar",
+        "frontend-design"
+      ],
+      "masukan": [
+        "naskah.txt",
+        "vo.*",
+        "referensi-unduh/ (gambar & video referensi: lihat langsung)",
+        "referensi/*/VIDEO.md (bila ada)",
+        "art/style-bible.md (bila ada)"
+      ],
+      "keluaran": [
+        "storyboard.json",
+        "lookbook.md"
+      ],
+      "tugas": "Pecah naskah jadi adegan 1,5-3 dtk. Tiap adegan di storyboard.json: id, mulai, selesai, teks VO, jenis (2d|kinetik|data|3d|piksel|kompositing|footage), mesin (lihat aturan mesin), kamera, cahaya, palet, efek_piksel (nama pixelfx bila ada). Art Director menulis lookbook.md (palet HEX, tipografi, larangan). Tiru TEKNIK referensi, bukan karakter/logo/adegannya. Semua acuan visual ada di referensi-unduh/: ambil palet, komposisi, tekstur, ritme, dan cara gerak; jangan menyalin gambar, logo, atau teks. KARAKTER: selalu orisinal. Dari referensi hanya boleh diambil gaya gambarnya (proporsi umum, ketebalan garis, cara shading, suasana warna). Siluet, bentuk wajah, gaya rambut, pakaian, aksesori khas, kombinasi warna khas, dan nama harus dirancang baru sehingga orang tidak akan mengenali karakter itu sebagai karakter referensi. Karakter tetap channel diambil dari art/karakter/ bila ada."
+    },
+    {
+      "id": "greenlight",
+      "babak": "3 Pra-produksi",
+      "kru": "Executive Producer (kamu)",
+      "jenis": "gerbang",
+      "perlu_file": [
+        "storyboard.json"
+      ],
+      "pesan": "Periksa storyboard.json + lookbook.md (reditor-studio mesin <slug> untuk lihat pembagian mesin), lalu: reditor-studio setujui <slug> greenlight"
+    },
+    {
+      "id": "aset-piksel",
+      "babak": "4 Produksi",
+      "kru": "VFX Artist (alat: pixelfx)",
+      "jenis": "otomatis",
+      "per_adegan": "efek_piksel",
+      "perintah": "cd {vendor}/pixelfx && node tools/render.mjs {efek} --sheet",
+      "keluaran": [
+        "(sprite sheet di vendor/pixelfx/records/)"
+      ]
+    },
+    {
+      "id": "animasi",
+      "babak": "4 Produksi",
+      "kru": "VFX Artist / Animator (lapor ke Sutradara)",
+      "jenis": "ai",
+      "combo": "berbayar",
+      "skill": [
+        "remotion-best-practices",
+        "remotion-markup",
+        "hyperframes",
+        "pixelfx"
+      ],
+      "masukan": [
+        "storyboard.json",
+        "lookbook.md",
+        "vo.*"
+      ],
+      "keluaran": [
+        "adegan/ (HyperFrames) atau studio/src/<film>/ (Remotion) dan/atau kompositor/*.json"
+      ],
+      "tugas": "Bangun tiap adegan di mesin yang tertulis di storyboard.json. Adegan HTML ditaruh di {film}/adegan/ sebagai proyek HyperFrames. Adegan Remotion memakai studio/src/kit reditor. Perubahan visual tiap 1,5-2,5 dtk, teks di safe zone. Adegan jenis kompositing ditulis sebagai {film}/kompositor/<adegan>.json (skema di docs/studio-film/04-kompositor.md), aset di folder yang sama. Adegan Remotion: tulis juga manifest.json di folder film ini mengikuti studio/projects/README.md reditor (composition, vo, naskah, words, sfx, sources, seo) supaya tahap render bisa memanggil reditor produksi."
+    },
+    {
+      "id": "kompositing",
+      "babak": "4 Produksi",
+      "kru": "VFX Artist (alat: kompositor ringan, mode cpu|angle)",
+      "jenis": "otomatis",
+      "opsional_jika_ada": "kompositor",
+      "perintah": "for k in {film}/kompositor/*.json; do node {root}/editor/kompositor/render.mjs \"$k\" --mode ${KOMPOSITOR_MODE:-cpu} $KOMPOSITOR_OPSI || exit 1; done",
+      "keluaran": [
+        "(kompositor/<adegan>.mp4 atau .mkv alpha)"
+      ]
+    },
+    {
+      "id": "qc-desain",
+      "babak": "5 Pasca-produksi",
+      "kru": "Art Director (alat: impeccable detect, tanpa AI)",
+      "jenis": "otomatis",
+      "opsional_jika_ada": "adegan",
+      "perintah": "npx -y impeccable detect --json {film}/adegan > {film}/qc-desain.json; python3 -c \"import json,sys;d=json.load(open('{film}/qc-desain.json'));[print(' -',x['name'],':',x.get('snippet','')) for x in d];print(len(d),'temuan');sys.exit(1 if d else 0)\"",
+      "keluaran": [
+        "qc-desain.json"
+      ],
+      "catatan": "Ada temuan -> tahap gagal. Perbaiki: tulis catatan-revisi.md lalu reditor-studio ulang <slug> animasi. Temuan sengaja dipertahankan: reditor-studio lewati <slug> qc-desain"
+    },
+    {
+      "id": "render",
+      "babak": "5 Pasca-produksi",
+      "kru": "Editor + Sound Designer + Colorist",
+      "jenis": "otomatis",
+      "perintah": "cd {film}/adegan && npx -y hyperframes render && f=$(ls -t renders/*.mp4 | head -1) && mkdir -p {out} && ffmpeg -v error -y -i \"$f\" -i {vo} -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1:LRA=11 -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart {out}/{slug}.mp4 && echo hasil: {out}/{slug}.mp4",
+      "perintah_remotion": "reditor produksi {slug}",
+      "keluaran": [
+        "out/<slug>.mp4 (folder out/ di akar reditor)"
+      ],
+      "perintah_kompositor": "cd {film}/kompositor && ls *.mp4 | sort | sed \"s/^/file '/;s/$/'/\" > daftar.txt && mkdir -p {out} && ffmpeg -v error -y -f concat -safe 0 -i daftar.txt -i {vo} -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1:LRA=11 -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart {out}/{slug}.mp4 && echo hasil: {out}/{slug}.mp4"
+    },
+    {
+      "id": "dailies",
+      "babak": "5 Pasca-produksi",
+      "kru": "Executive Producer (kamu)",
+      "jenis": "gerbang",
+      "pesan": "Tonton hasil render. Revisi: tulis catatan-revisi.md lalu reditor-studio ulang <slug> animasi. Setuju: reditor-studio setujui <slug> dailies"
+    },
+    {
+      "id": "rilis",
+      "babak": "6 Distribusi",
+      "kru": "Tim Rilis",
+      "jenis": "ai",
+      "combo": "gratis",
+      "skill": [
+        "yt-package",
+        "yt-seo",
+        "yt-chapters",
+        "yt-shorts"
+      ],
+      "masukan": [
+        "naskah.txt",
+        "sudut.md",
+        "klaim-sumber.md"
+      ],
+      "keluaran": [
+        "rilis.md"
+      ],
+      "tugas": "5 judul (<=60 karakter) + konsep thumbnail (teks <=3 kata, tidak mengulang judul) dilint sebagai pasangan, deskripsi (2 baris pertama = kueri), tag <=15, hashtag, sumber bernomor dari klaim-sumber.md."
+    }
+  ],
+  "aturan_mesin": {
+    "2d": "remotion",
+    "kinetik": "hyperframes",
+    "data": "remotion",
+    "3d": "remotion (@remotion/three / three.js)",
+    "piksel": "pixelfx (sprite sheet) -> dipasang di remotion/hyperframes",
+    "footage": "reditor edit (ffmpeg)",
+    "kompositing": "kompositor ringan (editor/kompositor/render.mjs: PixiJS + pixi-filters + GSAP + Lottie, mode cpu|angle; --alpha --di-atas untuk menumpuk di footage)"
+  },
+  "referensi_bawaan": [
+    "https://pin.it/3ZHg51MJX"
+  ],
+  "_referensi": "Referensi gaya dari Pinterest, YouTube, TikTok, Instagram, dll. reditor-studio baru menulis referensi.txt berisi referensi_bawaan; tambahkan link lain per film (satu per baris). YouTube/TikTok/Instagram/Shorts diunduh yt-dlp (maks 720p), sisanya (Pinterest, ArtStation, Behance, dll.) gallery-dl."
+}
