@@ -54,3 +54,18 @@ naskah/*
 .reditor-web/
 .pytest_cache/
 .ruff_cache/
+
+# studio film (reditor-studio): salinan repo sumber, media & berkas pribadi per film
+vendor/
+studio/projects/*/referensi-unduh/
+studio/projects/*/referensi/
+studio/projects/*/vo.*
+studio/projects/*/naskah.txt
+studio/projects/*/prompt/
+studio/projects/*/adegan/renders/
+studio/projects/*/kompositor/*.mp4
+studio/projects/*/kompositor/*.mkv
+studio/projects/*/cek-vo.log
+studio/projects/*/kompositor/daftar.txt
+studio/projects/*/qc-desain.json
+editor/kompositor/node_modules/

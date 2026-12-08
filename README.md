@@ -72,6 +72,15 @@ reditor multi        # atau reditor-multi
 # perintah lain: /baru /produksi /status /graph /keluar
 ```
 
+### Studio Film: `reditor-studio`
+Alur produksi dengan hierarki kru film (ide → naskah → VO → referensi → storyboard → animasi/kompositor → QC → render → rilis),
+kru AI lewat 9Router, gerbang keputusan, kompositor ringan mode CPU/ANGLE. Panduan: [`docs/studio-film/README.md`](docs/studio-film/README.md).
+```bash
+bash install/studio-setup.sh --apt      # sekali; berikutnya: reditor-studio setup
+reditor-studio baru hp-panas --topik "kenapa HP cepat panas"
+reditor-studio lanjut hp-panas --jalankan
+```
+
 ### Produksi satu pintu & WebUI kantor
 Alur lengkap: [`docs/alur-produksi.md`](docs/alur-produksi.md).
 ```bash

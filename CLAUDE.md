@@ -59,6 +59,16 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
   Pengguna yang memilih klip; Claude hanya mencarikan/mengunduh pilihan pengguna. Kredit tercatat di
   `raw-footage/.kredit.json` → masukkan `reditor stok kredit` ke caption.txt bila footage stok dipakai.
 
+## Studio Film (reditor-studio)
+- `bin/reditor-studio` + `kantor/studio_film.py` (+ `kantor/studio_film.json`): alur 17 tahap dengan hierarki kru film
+  (Periset, Analis, Penulis+Script Supervisor, Sutradara/DP/Production Designer/Art Director, Animator, Tim Rilis) dan gerbang
+  keputusan pengguna. Kru AI = `claude -p --model <combo 9Router>` (`combo-gratis` / `combo-bayar`). Film = `studio/projects/<slug>/`
+  (+ `status-studio.json`), hasil `out/<slug>.mp4`. Setelah naskah: berhenti di gerbang `rekam-vo`.
+- `editor/kompositor/`: kompositor ringan (PixiJS + pixi-filters + GSAP + Lottie) lewat Chromium mode `cpu|angle`; pengganti EffectCraft.
+- Referensi (Pinterest/YouTube/dll.) diunduh ke `studio/projects/<slug>/referensi-unduh/`: tiru teknik, karakter selalu orisinal.
+- Pasang/perbarui: `install/studio-setup.sh` (mengganti berkas/skill lama bernama sama, arsip di `.reditor-work/arsip-studio/`).
+  Panduan: `docs/studio-film/README.md`.
+
 ## Peta kode (graphify)
 - WAJIB sebelum mengubah kode/komponen di `bin/`, `editor/`, `studio/`, atau `kantor/`: cek peta graphify; belum ada/usang → `reditor graph`.
 - Sebelum membaca banyak file, baca `graphify-out/GRAPH_REPORT.md` atau jalankan `graphify explain "NamaKomponen"` /

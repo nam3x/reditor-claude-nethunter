@@ -1,0 +1,20 @@
+{
+  "name": "kompositor-cetakinds",
+  "version": "0.1.0",
+  "description": "Kompositor ringan pengganti EffectCraft untuk Kali NetHunter (mode cpu|angle)",
+  "main": "render.mjs",
+  "scripts": {
+    "render": "node render.mjs",
+    "bench": "node render.mjs bench contoh/komposisi.json --frame 0-29",
+    "contoh": "node render.mjs contoh/komposisi.json --skala 0.5"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lottie-web": "^5.13.0",
+    "pixi-filters": "^6.1.5",
+    "pixi.js": "^8.23.0",
+    "playwright-core": "^1.65.2"
+  },
+  "private": true
+}

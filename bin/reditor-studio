@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# reditor-studio — Studio Film Cetakinds di atas reditor: kru AI (lewat 9Router), gerbang keputusan, kompositor ringan.
+# Jalankan dari mana saja (setelah install/studio-setup.sh menautkannya ke /usr/local/bin):
+#   reditor-studio cek | baru | status | lanjut | setujui | ulang | lewati | mesin | prompt   (reditor-studio -h)
+#   reditor-studio kompositor <komposisi.json> [opsi]     kompositor ringan langsung (docs/studio-film/04-kompositor.md)
+#   reditor-studio setup [opsi]                           pasang / perbarui (install/studio-setup.sh)
+# Film = studio/projects/<slug>/, hasil = out/<slug>.mp4. Panduan: docs/studio-film/README.md
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+# Rahasia (token 9Router, cookies) di luar repo: ~/.config/reditor/studio.env (contoh: kantor/studio.env.contoh)
+ENVF="${STUDIO_ENV:-$HOME/.config/reditor/studio.env}"
+[ -f "$ENVF" ] && set -a && . "$ENVF" && set +a
+export REDITOR_ROOT="$ROOT"
+export PATH="$ROOT/vendor/node/node_modules/.bin:$ROOT/vendor/.venv-rea/bin:$ROOT/vendor/.venv-gdl/bin:$HOME/.local/bin:$PATH"
+case "${1:-}" in
+  kompositor) shift; exec node "$ROOT/editor/kompositor/render.mjs" "$@";;
+  setup)      shift; exec bash "$ROOT/install/studio-setup.sh" --target "$ROOT" "$@";;
+  *)          exec python3 "$ROOT/kantor/studio_film.py" "$@";;
+esac
