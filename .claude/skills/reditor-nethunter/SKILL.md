@@ -17,6 +17,9 @@ Skill ini adalah turunan `remotion-storyteller` yang disesuaikan untuk berjalan 
   persetujuan sebelum menulis adegan. Kombinasi dirakit lewat composition `GayaKombinasi` + kolom manifest `gaya`.
 - Ikuti `referensi/active-style.json` (ritme `pacing`, takarir `caption`, gaya animasi `anim`; bila ada `skill_animasi`, baca file skill itu sebelum membuat/mengubah komposisi) dan brief channel `kantor/yt-channel-brief.md`. Perubahan visual tiap 1,5–2,5 dtk. **Tanpa watermark.**
 
+- **Explainer motion graphic ≤60 dtk dari topik, atau "tiru gaya/karakter referensi ini"**: pakai skill `motion-graphics-by-nalarka`
+  (`.claude/skills/motion-graphics-by-nalarka/SKILL.md`, perintah `reditor nalarka`). Aturan keras skill ini tetap berlaku di sana.
+
 ## Peta Proyek (baca dulu, jangan cari ulang)
 ```
 raw-footage/   klip & foto mentah dari pengguna            -> studio/public/footage/

@@ -81,6 +81,18 @@ reditor-studio baru hp-panas --topik "kenapa HP cepat panas"
 reditor-studio lanjut hp-panas --jalankan
 ```
 
+### Motion graphic explainer ≤60 dtk: `reditor nalarka`
+Skill `motion-graphics-by-nalarka`: naskah → VO → video explainer yang durasinya mengikuti VO (maks 60 dtk, 30 fps, H.264+AAC),
+meniru gaya video referensi (palet, latar bergantian, garis tepi, tempo) dan membuat **karakter sesuai gambar referensi**
+(rig SVG: pose, ekspresi, kedip, mulut ikut suara). Panduan: [`.claude/skills/motion-graphics-by-nalarka/SKILL.md`](.claude/skills/motion-graphics-by-nalarka/SKILL.md).
+```bash
+reditor nalarka baru kemasan --topik "kenapa kemasan berwarna cerah"
+reditor nalarka referensi kemasan "Referensi Motion Graphic.mp4" --terapkan   # gaya -> gaya-referensi.json + lembar kontak
+reditor nalarka karakter kemasan karakter-ana.png --id ana                   # karakter dari gambar referensi
+reditor nalarka karakter-cek kemasan                                         # out/kemasan-karakter.jpg (pose & ekspresi vs referensi)
+reditor nalarka still kemasan && reditor nalarka render kemasan              # out/kemasan.mp4 + -qc.json (durasi/frame terverifikasi)
+```
+
 ### Produksi satu pintu & WebUI kantor
 Alur lengkap: [`docs/alur-produksi.md`](docs/alur-produksi.md).
 ```bash

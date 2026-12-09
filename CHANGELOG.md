@@ -4,6 +4,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
 ## [Belum dirilis]
 ### Ditambahkan
+- Skill `motion-graphics-by-nalarka` + `reditor nalarka`: motion graphic explainer ≤60 dtk yang durasinya mengikuti VO
+  (VO + ~1 dtk pembuka + ~1,5 dtk penutup, dibulatkan ke atas, 30 fps CFR), composition Remotion `NalarkaExplainer`
+  (tipografi kinetik sinkron kata, 10 jenis adegan, 7 transisi, tekstur, latar bergantian), analisis gaya video referensi
+  (palet & peran warna, tempo potongan, energi gerak, garis tepi), karakter dari gambar referensi (rig SVG bersendi:
+  10 pose, 7 ekspresi, kedip, mulut ikut amplitudo VO) + lembar `NalarkaKarakter`, mix lewat `mix_audio.py`,
+  verifikasi durasi/frame/codec/frame hitam otomatis (`out/<slug>-qc.json`). Proyek contoh `studio/projects/contoh-nalarka`.
 - `reditor duet`: briefing Claude selalu jalan sebelum riset Groq (baca data channel + gaya + arahan Kepala Divisi,
   tulis brief riset); cadangan: data channel mentah bila kuota Claude habis. Brief tersimpan di file riset.
 - Jalur cadangan `reditor cadangan` (folder `cadangan/`): chat terminal Groq GPT-OSS 120B saat kuota Claude habis,
