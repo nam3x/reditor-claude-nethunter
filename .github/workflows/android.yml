@@ -18,12 +18,13 @@ jobs:
         working-directory: android
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
+      - name: Android SDK bawaan runner
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties && ls "$ANDROID_HOME/platforms"
       - name: Bangun APK, tes (markdown + tangkapan layar Paparazzi), lint
         run: ./gradlew --no-daemon assembleRelease assembleDebug testDebugUnitTest lintDebug
       - uses: actions/upload-artifact@v4

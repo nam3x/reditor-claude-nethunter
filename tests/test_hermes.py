@@ -117,6 +117,17 @@ def api(base, tok, metode, path, badan=None):
         return json.loads(r.read())
 
 
+def tunggu_selesai(base, tok, rid, batas=20):
+    """Polling seperti aplikasi: lanjut dari event terakhir sampai run selesai."""
+    evs, akhir = [], time.time() + batas
+    while time.time() < akhir:
+        p = api(base, tok, "GET", f"/api/run/{rid}?dari={len(evs)}&tunggu=1")
+        evs += p["events"]
+        if p["selesai"]:
+            return evs
+    raise AssertionError("run tidak selesai")
+
+
 def test_server_butuh_token(server):
     _, base, _ = server
     assert json.loads(urllib.request.urlopen(base + "/api/ping").read())["ok"]
@@ -150,10 +161,7 @@ def test_server_alur_chat(server):
     assert isi["pesan"][1] == {**isi["pesan"][1], "peran": "hermes", "teks": "Halo, ini Hermes.", "alat": ["terminal: ls"]}
     # pesan kedua melanjutkan sesi Hermes
     rid2 = api(base, tok, "POST", f"/api/percakapan/{c['id']}/kirim", {"teks": "lanjut"})["run"]
-    for _ in range(100):
-        p = api(base, tok, "GET", f"/api/run/{rid2}?dari=0&tunggu=1")
-        if p["selesai"]:
-            break
+    tunggu_selesai(base, tok, rid2)
     argv = [json.loads(x) for x in open(os.environ["REDITOR_HERMES"] + ".argv").read().splitlines()]
     chat = [x for x in argv if x and x[0] == "chat"]
     assert "--resume" not in chat[0] and chat[1][chat[1].index("--resume") + 1] == "20261209_101010_abcd12"
@@ -180,8 +188,5 @@ def test_server_stop_dan_validasi(server):
         api(base, tok, "POST", f"/api/percakapan/{c['id']}/kirim", {"teks": "lagi"})
     assert e.value.code == 400
     assert api(base, tok, "POST", f"/api/run/{rid}/stop")["ok"]
-    for _ in range(100):
-        p = api(base, tok, "GET", f"/api/run/{rid}?dari=0&tunggu=1")
-        if p["selesai"]:
-            break
-    assert p["selesai"] and p["events"][-1]["text"] == "dihentikan"
+    evs = tunggu_selesai(base, tok, rid)
+    assert evs[-1]["text"] == "dihentikan"
