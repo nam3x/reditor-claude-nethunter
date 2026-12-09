@@ -1,6 +1,7 @@
 ---
 name: "reditor-nethunter"
 description: "Editor video + motion graphic storytelling di terminal Kali NetHunter (Android arm64): Shorts/Reels sinkron beat dari raw footage + musik (video-editor-shorts: goyang kamera seperlunya, motion control, efek menempel di wajah/badan, kartu 3:4 modern clean), Remotion storyteller (Shorts 9:16, YouTube 16:9, hybrid highlight, takarir karaoke per kata, preset stickman/Cetakinds, sumber fakta di video) DIGABUNG editor ffmpeg ringan untuk raw footage (cut, transisi, LUT, VFX light leak/grain/dust, ducking musik, loudnorm). Juga tim 6 agen Studio Cetakinds (Ide, Niche, Naskah, Editor, VFX, SFX spesialis sound design 10 langkah) ; semua agen dikerjakan Claude Code (`reditor multi`). Pakai saat pengguna minta edit video, olah raw footage, motion graphic, takarir karaoke, VFX, sound design/SFX, cari ide/niche/naskah YouTube, mengurus channel Cetakinds, atau menyebut reditor/NetHunter/HP."
+version: 1.0.0
 ---
 
 # reditor-nethunter — Director, Editor & Production Skill (Kali NetHunter)

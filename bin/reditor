@@ -67,6 +67,8 @@ STICK EXPLAINER (preset S1 Cetakinds, cukup isi manifest — tanpa kode baru):
   reditor nalarka referensi <slug> <f..>  baca gaya video/gambar referensi (palet, tempo, garis) [--terapkan]
   reditor nalarka karakter <slug> <img>   karakter dari gambar referensi (--id, --kotak x,y,w,h) ; karakter-cek
   reditor nalarka render <slug>           sinkron VO -> render -> mix -> verifikasi durasi/frame (out/<slug>.mp4)
+  reditor skill cek [nama]                periksa skill .claude/skills (frontmatter, panjang, referensi, evals, rahasia)
+  reditor skill uji <nama>                uji pemicu skill dgn evals/pemicu.json lewat claude -p (pakai kuota)
 
 DATA YOUTUBE (YouTube Data API v3; kunci YOUTUBE_KEY di ~/.config/reditor/keys):
   reditor yt cek | cari "<kueri>" | channel <@handle> | retensi <csv> [--slug <proyek>]
@@ -277,6 +279,7 @@ case "${1:-help}" in
   lapor)      shift; python3 "$ROOT/editor/lapor.py" "$@" ;;
   stick)      shift; exec python3 "$ROOT/editor/stick.py" "$@" ;;
   nalarka)    shift; exec python3 "$ROOT/editor/nalarka.py" "$@" ;;
+  skill)      shift; exec python3 "$ROOT/editor/skill_uji.py" "$@" ;;
   yt)         shift; exec python3 "$ROOT/editor/yt.py" "$@" ;;
   sfx)        shift; bash "$ROOT/editor/sfx_qc.sh" "$@" ;;
   export)     cmd_export ;;
