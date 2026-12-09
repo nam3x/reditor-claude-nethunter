@@ -61,6 +61,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private var pertama = true
 
+    init {
+        Root.pasang(app)
+    }
+
     /** Dipanggil setiap aplikasi tampil; percobaan menyalakan server otomatis hanya saat pertama dibuka. */
     fun saatTampil() {
         segarkan(nyalakanBilaMati = pertama && prefs.autoNyala)

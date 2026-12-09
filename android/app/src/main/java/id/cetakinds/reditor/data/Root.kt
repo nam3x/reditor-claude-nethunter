@@ -1,5 +1,6 @@
 package id.cetakinds.reditor.data
 
+import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -14,10 +15,16 @@ data class Hasil(val kode: Int, val keluar: String, val galat: String) {
 /**
  * Akses root (Magisk / KernelSU / SukiSU) untuk masuk ke chroot Kali NetHunter.
  *
- * Mount chroot dibuat di namespace global (`su --mount-master`) agar sama dengan yang dipakai aplikasi NetHunter.
+ * Aplikasi TIDAK PERNAH mengubah mount Android: chroot yang sudah dinyalakan NetHunter dipakai apa adanya, dan bila
+ * belum, mount dibuat di namespace privat (assets/masuk-chroot.sh). Versi 1.0.0 memasang devpts/tmpfs di namespace
+ * global dan menimpa /dev/pts Android sehingga aplikasi lain berhenti.
  */
 object Root {
-    private var mountMaster: Boolean? = null
+    private var skripMasuk = ""
+
+    fun pasang(ctx: Context) {
+        if (skripMasuk.isEmpty()) skripMasuk = ctx.assets.open("masuk-chroot.sh").bufferedReader().readText()
+    }
 
     val KANDIDAT = listOf(
         "/data/local/nhsystem/kalifs",
@@ -26,13 +33,7 @@ object Root {
         "/data/local/nhsystem/kali",
     )
 
-    private fun suArgs(skrip: String): List<String> {
-        val mm = mountMaster ?: run {
-            val r = jalanMentah(listOf("su", "--mount-master", "-c", "echo ok"), 8)
-            (r.ok && r.keluar.contains("ok")).also { mountMaster = it }
-        }
-        return if (mm) listOf("su", "--mount-master", "-c", skrip) else listOf("su", "-c", skrip)
-    }
+    private fun suArgs(skrip: String): List<String> = listOf("su", "-c", skrip)
 
     private fun jalanMentah(argv: List<String>, detik: Long): Hasil = try {
         val p = ProcessBuilder(argv).start()
@@ -66,21 +67,11 @@ object Root {
 
     private fun kutip(s: String) = "'" + s.replace("'", "'\\''") + "'"
 
-    /** Skrip shell Android: pasang mount yang dibutuhkan lalu jalankan [perintah] di dalam chroot sebagai root. */
-    fun skripChroot(kali: String, perintah: String): String = """
-        K=${kutip(kali)}
-        [ -x "${'$'}K/bin/bash" ] || { echo "chroot tidak ditemukan: ${'$'}K" >&2; exit 90; }
-        ada() { grep -q " ${'$'}K/${'$'}1 " /proc/mounts; }
-        ada proc || mount -t proc proc "${'$'}K/proc"
-        ada sys || mount -t sysfs sysfs "${'$'}K/sys"
-        ada dev || mount -o bind /dev "${'$'}K/dev"
-        ada dev/pts || mount -t devpts devpts "${'$'}K/dev/pts"
-        mkdir -p "${'$'}K/dev/shm"; ada dev/shm || mount -t tmpfs -o size=512M tmpfs "${'$'}K/dev/shm"
-        [ -d /sdcard ] && mkdir -p "${'$'}K/sdcard" && { ada sdcard || mount -o bind /sdcard "${'$'}K/sdcard"; }
-        exec chroot "${'$'}K" /usr/bin/env -i HOME=/root USER=root TERM=xterm-256color LANG=C.UTF-8 \
-          PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-          /bin/bash -lc ${kutip(perintah)}
-    """.trimIndent()
+    /** Skrip shell Android untuk menjalankan [perintah] di dalam chroot sebagai root (tanpa mengubah mount Android). */
+    fun skripChroot(kali: String, perintah: String): String {
+        check(skripMasuk.isNotEmpty()) { "Root.pasang(context) belum dipanggil" }
+        return "K=${kutip(kali)}\nCMD=${kutip(perintah)}\n$skripMasuk"
+    }
 
     suspend fun diChroot(kali: String, perintah: String, detik: Long = 60): Hasil = su(skripChroot(kali, perintah), detik)
 

@@ -190,3 +190,29 @@ def test_server_stop_dan_validasi(server):
     assert api(base, tok, "POST", f"/api/run/{rid}/stop")["ok"]
     evs = tunggu_selesai(base, tok, rid)
     assert evs[-1]["text"] == "dihentikan"
+
+
+# ------------------------------------------------------------------ skrip masuk chroot aplikasi Android
+SKRIP = os.path.join(ROOT, "android", "app", "src", "main", "assets", "masuk-chroot.sh")
+
+
+def test_skrip_chroot_tidak_mengubah_mount_global():
+    isi = open(SKRIP).read()
+    assert subprocess.run(["sh", "-n", SKRIP]).returncode == 0
+    # mount hanya boleh di dalam blok SIAPKAN, yang dijalankan lewat `unshare -m` (namespace privat)
+    blok = isi[isi.index("SIAPKAN='"):isi.index("'\"$MASUK\"")]
+    luar = isi.replace(blok, "")
+    kode_luar = [b for b in luar.splitlines() if b.strip() and not b.strip().startswith("#")]
+    assert not [b for b in kode_luar if "mount " in b], kode_luar
+    kode = "\n".join(b for b in isi.splitlines() if not b.strip().startswith("#"))
+    assert "devpts" not in kode and "tmpfs" not in kode and "--mount-master" not in kode
+    assert "make-rprivate" in isi and "-m sh -c \"$SIAPKAN\"" in isi
+
+
+@pytest.mark.skipif(os.geteuid() != 0, reason="butuh root untuk chroot")
+def test_skrip_chroot_memakai_chroot_yang_sudah_siap():
+    p = subprocess.run(["sh", SKRIP], capture_output=True, text=True,
+                       env={**os.environ, "K": "/", "CMD": "echo halo-$HOME; exit 7"})
+    assert p.returncode == 7 and "halo-/root" in p.stdout
+    p = subprocess.run(["sh", SKRIP], capture_output=True, text=True, env={**os.environ, "K": "/tidak-ada", "CMD": "x"})
+    assert p.returncode == 90

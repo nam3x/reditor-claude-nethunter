@@ -3,6 +3,12 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
 ## [Belum dirilis]
+### Diperbaiki (aplikasi Android 1.0.1)
+- Aplikasi 1.0.0 memasang mount `devpts`/`tmpfs` di namespace global (`su --mount-master`); karena `/dev` chroot adalah bind
+  `/dev` Android, `/dev/pts` Android tertimpa dan aplikasi lain berhenti. Sekarang chroot yang sudah dinyalakan NetHunter
+  dipakai apa adanya; bila belum, mount hanya di namespace privat (`assets/masuk-chroot.sh`, `unshare -m`). Dijaga tes.
+- `reditor app` berjalan dengan prioritas CPU rendah dan `oom_score_adj` tinggi agar Android mengorbankan Hermes, bukan aplikasi lain.
+- Installer dan `reditor doctor` tidak lagi menyarankan remount `/dev/shm` dari chroot.
 ### Diubah (semua AI pindah ke Hermes Agent)
 - Semua jalur AI memakai **Hermes Agent** (provider 9Router lokal, `combo-gratis`/`combo-bayar`) lewat satu adaptor
   `kantor/hermes.py`: chat tab Studio WebUI (stream-json + `--resume`), `reditor multi`, kru Studio Film, `reditor belajar --skill`,

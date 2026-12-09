@@ -52,10 +52,10 @@ fi
 node -v; npm -v
 
 say "3. /dev/shm (Chromium butuh >= 256 MB; chroot NetHunter sering 64 MB)"
+# Tidak di-remount di sini: /dev chroot NetHunter adalah bind /dev Android, mount baru di bawahnya ikut ke Android
+# dan bisa mengganggu aplikasi lain.
 SHM=$(df -m /dev/shm 2>/dev/null | awk 'NR==2{print $2}' || echo 0)
-if [ "${SHM:-0}" -lt 256 ]; then
-  $SUDO mount -t tmpfs -o size=512M tmpfs /dev/shm 2>/dev/null && echo "/dev/shm -> 512M" || warn "gagal remount /dev/shm; Remotion akan memakai --disable-dev-shm-usage"
-fi
+[ "${SHM:-0}" -lt 256 ] && warn "/dev/shm ${SHM:-0} MB: bila render Chromium crash, pakai REDITOR_CONCURRENCY=1"
 
 say "4. Python: graphify, faster-whisper, OpenCV 4 (Haar) + onnxruntime (u2net) untuk pelacakan"
 PIP=(python3 -m pip install --break-system-packages -q)
