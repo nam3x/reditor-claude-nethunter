@@ -57,3 +57,8 @@ def test_skill_dimuat_dari_stream_json():
         "bukan json",
     ]
     assert s.skill_dimuat(baris) == ["motion-graphics-by-nalarka", "reditor-nethunter"]
+
+
+def test_hasil_akhir_galat_login():
+    baris = [json.dumps({"type": "result", "subtype": "success", "result": "Authentication error · not signed in"})]
+    assert "Authentication" in s.hasil_akhir(baris)

@@ -156,6 +156,19 @@ def skill_dimuat(baris_json):
     return dimuat
 
 
+def hasil_akhir(baris_json):
+    """Teks event `result` terakhir dari stream-json (untuk mendeteksi galat login/kuota)."""
+    teks = ""
+    for b in baris_json:
+        try:
+            ev = json.loads(b)
+        except ValueError:
+            continue
+        if ev.get("type") == "result":
+            teks = str(ev.get("result") or ev.get("subtype") or "")
+    return teks
+
+
 def cmd_uji(a):
     ev = os.path.join(SKILLS, a.nama, "evals", "pemicu.json")
     if not os.path.exists(ev):
@@ -173,7 +186,11 @@ def cmd_uji(a):
         try:
             r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=240)
             dimuat = skill_dimuat(r.stdout.splitlines())
-            err = None if r.returncode == 0 else (r.stderr.strip()[-300:] or f"exit {r.returncode}")
+            akhir = hasil_akhir(r.stdout.splitlines())
+            if re.search(r"Authentication|not signed in|login", akhir, re.I):
+                sys.exit(f"Claude CLI belum login ({akhir[:120]}). Jalankan `claude` sekali untuk login, lalu ulangi.")
+            # keluar karena batas giliran (--max-turns) itu wajar: yang dinilai hanya skill yang dimuat
+            err = None if r.returncode == 0 or dimuat or "max_turns" in r.stdout else (r.stderr.strip()[-300:] or akhir[:200] or f"exit {r.returncode}")
         except (subprocess.TimeoutExpired, FileNotFoundError) as e:
             dimuat, err = [], str(e)
         benar = (a.nama in dimuat) == bool(k.get("harus_memicu"))
