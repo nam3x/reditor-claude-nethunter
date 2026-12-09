@@ -1,7 +1,7 @@
 ---
 name: "reditor-nethunter"
 description: "Editor video + motion graphic storytelling di terminal Kali NetHunter (Android arm64): Shorts/Reels sinkron beat dari raw footage + musik (video-editor-shorts: goyang kamera seperlunya, motion control, efek menempel di wajah/badan, kartu 3:4 modern clean), Remotion storyteller (Shorts 9:16, YouTube 16:9, hybrid highlight, takarir karaoke per kata, preset stickman/Cetakinds, sumber fakta di video) DIGABUNG editor ffmpeg ringan untuk raw footage (cut, transisi, LUT, VFX light leak/grain/dust, ducking musik, loudnorm). Juga tim 6 agen Studio Cetakinds (Ide, Niche, Naskah, Editor, VFX, SFX spesialis sound design 10 langkah) ; semua agen dikerjakan Claude Code (`reditor multi`). Pakai saat pengguna minta edit video, olah raw footage, motion graphic, takarir karaoke, VFX, sound design/SFX, cari ide/niche/naskah YouTube, mengurus channel Cetakinds, atau menyebut reditor/NetHunter/HP."
-version: 1.0.0
+version: 1.1.0
 ---
 
 # reditor-nethunter — Director, Editor & Production Skill (Kali NetHunter)
@@ -115,7 +115,8 @@ Dilarang menjalankan render dalam bentuk APA PUN — pratinjau skala 0.5, `make_
 
 Selama syarat belum lengkap:
 - BOLEH: menulis naskah voiceover, menawarkan/menyusun style brief, menyusun `manifest.json`/storyboard, menjalankan `sync_timeline.py` tanpa transkrip untuk estimasi, menulis kode komponen Remotion, dan mengambil aset yang SUDAH ADA di cache GitHub (cache HIT tidak termasuk render).
-- TIDAK BOLEH: render apa pun (termasuk `reditor still`, `reditor sheet`, `reditor render`, `reditor edit preview/render`); mengambil gambar stok dari internet atau memakai placeholder sebagai "referensi gambar"; memakai suara TTS/sintetis sebagai pengganti voiceover pengguna; atau memilih style sendiri tanpa konfirmasi pengguna.
+- BOLEH juga: membuat gambar dari teks (text-to-image) untuk ilustrasi/metafora/latar, mis. "tikus berdasi" (`reditor gambar buat "<prompt bahasa Inggris>"` → `referensi/ai/`). Gambar AI yang sudah disetujui pengguna dihitung acuan visual. Aturan & batasnya (tanpa orang nyata yang bisa dikenali, tanpa merek/tokoh berhak cipta, bukan bukti fakta, tanpa watermark, kredit di deskripsi): `.claude/skills/motion-graphics-by-nalarka/references/gambar-ai.md`.
+- TIDAK BOLEH: render apa pun (termasuk `reditor still`, `reditor sheet`, `reditor render`, `reditor edit preview/render`); mengambil gambar stok dari internet tanpa pilihan pengguna atau memakai placeholder sebagai "referensi gambar"; memakai suara TTS/sintetis sebagai pengganti voiceover pengguna; atau memilih style sendiri tanpa konfirmasi pengguna.
 - Setelah pekerjaan yang boleh selesai, BERHENTI dan beri tahu pengguna dengan jelas apa yang masih kurang (acuan visual — gambar atau konfirmasi style — dan/atau voiceover) beserta lokasi penyimpanan file. Tunggu sampai pengguna melengkapinya.
 - Permintaan seperti "render dulu saja" atau "coba lihat hasilnya" tetap tidak membuka gerbang ini selama syarat belum lengkap; ingatkan pengguna apa yang dibutuhkan.
 

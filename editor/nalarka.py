@@ -13,6 +13,7 @@
   reditor nalarka render <slug>                                      video bisu Remotion + mix audio -> out/<slug>.mp4 -> cek
   reditor nalarka cek <slug> [file.mp4]                              verifikasi metadata & cacat -> out/<slug>-qc.json
   reditor nalarka musik <slug>                                       musik latar sintetis sederhana (bila tidak ada musik)
+  reditor nalarka gambar <slug> [--jumlah N] [--ulang]               gambar AI dari kolom adegan "gambarAi" (text-to-image) -> ai/
 
 Aturan durasi: total = durasi VO + ~1 dtk pembuka + ~1,5 dtk penutup, dibulatkan ke atas ke detik penuh; maks 60 dtk; 30 fps CFR.
 """
@@ -82,6 +83,7 @@ FONT_FILE = {  # famili -> (folder sumber relatif ROOT, file)
 JENIS = {"judul", "kata", "angka", "daftar", "banding", "karakter", "gambar", "diagram", "kutipan", "penutup",
          "gali", "arsip", "editorial", "dinding", "hp", "pil", "klip", "kota"}
 KOLOM_UMUM = {"id", "jenis", "teks", "layar", "transisi", "gambar", "karakter", "daftar", "simpul", "banding", "takarirTekan",
+              "gambarAi", "gambarAiGaya", "gambarAiPotong",
               "label", "judul", "sub", "angka", "satuan", "latar", "sumber"}
 TRANSISI = {"potong", "wipe", "whip", "skala", "bentuk", "mask", "geser"}
 EXT_GAMBAR = (".png", ".jpg", ".jpeg", ".webp")
@@ -832,6 +834,7 @@ def bangun(slug, perlu_vo=True):
     os.makedirs(os.path.join(pub, "img"), exist_ok=True)
     adegan = []
     peringatan = []
+    gambar_ai_dipakai = []
     for i, x in enumerate(ad):
         jenis = x.get("jenis", "kata")
         if jenis not in JENIS:
@@ -905,12 +908,25 @@ def bangun(slug, perlu_vo=True):
             b = dict(x["banding"])
             b["f"] = frame_teks(b.get("kiri"), 0, 1)
             o["banding"] = b
+        if x.get("gambarAi") and not x.get("gambar"):
+            keluar(f"adegan {i}: ada gambarAi tapi gambarnya belum dibuat — jalankan: reditor nalarka gambar {slug}")
         if x.get("gambar"):
             gs = []
             for gname in x["gambar"]:
                 src = cari_file(gname, slug)
                 if not src:
                     keluar(f"adegan {i}: gambar '{gname}' tidak ditemukan (taruh di referensi/ atau folder proyek)")
+                meta_ai = os.path.splitext(src)[0] + ".json"
+                if os.path.exists(meta_ai):
+                    try:
+                        m_ai = json.load(open(meta_ai, encoding="utf-8"))
+                    except ValueError:
+                        m_ai = {}
+                    if m_ai.get("ai"):
+                        gambar_ai_dipakai.append({"file": os.path.relpath(src, ROOT), "penyedia": m_ai.get("penyedia"),
+                                                  "watermark": bool(m_ai.get("watermark"))})
+                        if m_ai.get("watermark"):
+                            peringatan.append(f"adegan {i}: {os.path.basename(src)} ber-watermark (pollinations tanpa token) — QC final akan GAGAL")
                 dst = os.path.join(pub, "img", os.path.basename(src))
                 shutil.copy2(src, dst)
                 gs.append(f"{pub_rel}/img/{os.path.basename(src)}")
@@ -1009,7 +1025,7 @@ def bangun(slug, perlu_vo=True):
     lebar, tinggi = (1920, 1080) if data.get("orientasi") == "16:9" else (1080, 1920)
     aktif = {
         "slug": slug, "fps": FPS, "width": lebar, "height": tinggi, "totalFrames": TF, "voMulai": voF, "gaya": g, "karakter": kar,
-        "mulut": amplop_mulut(vo, TF, voF) if vo else [0.0] * TF, "adegan": adegan, "takarir": takarir, "dir": pub_rel, "fonts": sorted(set(fonts)),
+        "mulut": amplop_mulut(vo, TF, voF) if vo else [0.0] * TF, "adegan": adegan, "takarir": takarir, "gambarAi": gambar_ai_dipakai, "dir": pub_rel, "fonts": sorted(set(fonts)),
     }
     with open(AKTIF, "w", encoding="utf-8") as f:
         json.dump(aktif, f, ensure_ascii=False, separators=(",", ":"))
@@ -1145,6 +1161,40 @@ def musik_sintetis(path, dur, bpm=100):
     return path
 
 
+GAYA_AI_PRESET = {"malam": "malam", "arsip": "arsip", "editorial": "editorial", "klip": "kartun-3d", "ui": "realistis", "umum": "flat"}
+
+
+def cmd_gambar(a):
+    """Buat gambar AI (text-to-image) untuk tiap adegan berkolom gambarAi, isi kolom gambar dengan hasilnya."""
+    import gambar_ai
+    data = muat(a.slug)
+    preset = gabung_gaya(data)["preset"]
+    ke = os.path.join(proj_dir(a.slug), "ai")
+    rasio = "16:9" if data.get("orientasi") == "16:9" else "9:16"
+    ada = 0
+    for i, x in enumerate(data["adegan"]):
+        prompts = x.get("gambarAi")
+        if not prompts:
+            continue
+        prompts = [prompts] if isinstance(prompts, str) else prompts
+        gaya = x.get("gambarAiGaya") or GAYA_AI_PRESET.get(preset, "flat")
+        potong = bool(x.get("gambarAiPotong", preset == "editorial" and x.get("jenis") == "editorial"))
+        hasil = []
+        for j, pr in enumerate(prompts):
+            nama = f"{x.get('id') or f'a{i:02d}'}-{j + 1}-{gambar_ai.slug(pr, 20)}"
+            pertama = os.path.join(ke, f"{nama}-1.png")
+            meta = pertama[:-4] + ".json"
+            sama = os.path.exists(meta) and json.load(open(meta, encoding="utf-8")).get("prompt") == pr
+            if a.ulang or not (os.path.exists(pertama) and sama):
+                gambar_ai.buat(pr, nama=nama, rasio="1:1" if potong else rasio, gaya=gaya, jumlah=a.jumlah, potong=potong, ke=ke)
+            hasil.append(os.path.relpath(pertama, proj_dir(a.slug)))
+        x["gambar"] = hasil
+        ada += len(hasil)
+    simpan(a.slug, data)
+    print(f"OK {ada} gambar AI di {os.path.relpath(ke, ROOT)} -> kolom gambar terisi. Lihat hasilnya (dan lembar pilihan bila --jumlah > 1); "
+          "ganti nomor file di kolom gambar bila memilih variasi lain.")
+
+
 def cmd_musik(a):
     data = muat(a.slug)
     vo = vo_proyek(data, a.slug)
@@ -1204,18 +1254,18 @@ def cmd_render(a):
     sh(["ffmpeg", "-v", "error", "-y", "-i", bisu, "-i", mix, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", str(total), "-movflags", "+faststart", hasil])
     gelap = rentang_gelap(aktif)
-    lapor = verifikasi(hasil, total, gelap)
+    lapor = verifikasi(hasil, total, gelap, aktif.get("gambarAi", []))
     if not lapor["lulus"] and any("frame" in m and "hitam" not in m or "durasi" in m or "fps" in m for m in lapor["masalah"]):  # salin video tidak tepat -> encode ulang dengan frame dipaksa
         print("[nalarka] metadata meleset, encode ulang CFR 30 fps …")
         sh(["ffmpeg", "-v", "error", "-y", "-i", bisu, "-i", mix, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
             "-pix_fmt", "yuv420p", "-r", "30", "-frames:v", str(TF), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", str(total),
             "-movflags", "+faststart", hasil])
-        lapor = verifikasi(hasil, total, gelap)
+        lapor = verifikasi(hasil, total, gelap, aktif.get("gambarAi", []))
     tulis_qc(a.slug, hasil, lapor)
 
 
 # ================================================================== verifikasi
-def verifikasi(path, total, gelap=()):
+def verifikasi(path, total, gelap=(), gambar_ai=()):
     """gelap: rentang (dtk) adegan yang sengaja berlatar hitam; frame hitam di dalamnya hanya dicatat."""
     pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries",
                                     "format=duration:stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,duration,nb_frames,pix_fmt",
@@ -1262,6 +1312,7 @@ def verifikasi(path, total, gelap=()):
         masalah.append("codec bukan H.264 + AAC")
     if total > MAKS:
         masalah.append("melebihi 60 detik")
+    masalah += masalah_watermark(gambar_ai)
     hitam_f = [(float(x), float(y)) for x, y in hitam]
     sengaja = [h for h in hitam_f if any(g0 - 0.6 <= h[0] and h[1] <= g1 + 0.6 for g0, g1 in gelap)]
     liar = [h for h in hitam_f if h not in sengaja]
@@ -1274,10 +1325,18 @@ def verifikasi(path, total, gelap=()):
         catatan.append(f"frame gelap di adegan berlatar hitam (disengaja): {[h for h in hitam_f if h not in liar]}")
     if beku:
         catatan.append(f"frame beku >1,5 dtk mulai {beku} — cek apakah disengaja")
+    if gambar_ai:
+        catatan.append("ada gambar AI: cantumkan `reditor gambar kredit` di deskripsi/caption")
     cek["masalah"] = masalah
     cek["catatan"] = catatan
     cek["lulus"] = not masalah
     return cek
+
+
+def masalah_watermark(gambar_ai):
+    """Aturan repo: video tanpa watermark. Gambar AI bertanda watermark (pollinations tanpa token) menggagalkan QC."""
+    wm = [g["file"] for g in gambar_ai or () if g.get("watermark")]
+    return [f"gambar AI ber-watermark dipakai (aturan: video tanpa watermark): {wm} — buat ulang dengan HF_TOKEN/Cloudflare"] if wm else []
 
 
 def rentang_gelap(aktif):
@@ -1306,7 +1365,7 @@ def cmd_cek(a):
         keluar(f"tidak ada {path}")
     akt = json.load(open(AKTIF)) if os.path.exists(AKTIF) else {}
     total = akt.get("totalFrames", 0) // FPS if akt else round(ffprobe_dur(path))
-    tulis_qc(a.slug, path, verifikasi(path, total, rentang_gelap(akt) if akt else ()))
+    tulis_qc(a.slug, path, verifikasi(path, total, rentang_gelap(akt) if akt else (), akt.get("gambarAi", []) if akt else ()))
 
 
 # ================================================================== main
@@ -1325,6 +1384,8 @@ def main(argv=None):
     p = sp.add_parser("render"); p.add_argument("slug"); p.add_argument("--draf", action="store_true", help="tanpa VO: draf berlabel"); p.set_defaults(fn=cmd_render)
     p = sp.add_parser("cek"); p.add_argument("slug"); p.add_argument("file", nargs="?"); p.set_defaults(fn=cmd_cek)
     p = sp.add_parser("musik"); p.add_argument("slug"); p.set_defaults(fn=cmd_musik)
+    p = sp.add_parser("gambar"); p.add_argument("slug"); p.add_argument("--jumlah", type=int, default=1); p.add_argument("--ulang", action="store_true")
+    p.set_defaults(fn=cmd_gambar)
     a = ap.parse_args(argv)
     a.fn(a)
 

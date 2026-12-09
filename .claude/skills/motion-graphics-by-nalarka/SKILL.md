@@ -1,7 +1,7 @@
 ---
 name: motion-graphics-by-nalarka
-description: 'Membuat video explainer motion graphic 9:16 yang durasinya mengikuti voiceover (maks 60 dtk, MP4 30 fps) lewat `reditor nalarka`: tulis naskah VO dulu, tawarkan aset (VO, gambar, video referensi, musik), lalu tiru gaya referensi (palet, tipografi, garis, tempo) dan buat karakter sesuai gambar referensi yang berpose, berekspresi, dan bergerak mulut ikut suara; preset malam (tokoh menggali), arsip (kolase kertas), editorial, UI HP, klip 3D AI + kota isometrik; render lalu verifikasi durasi. Pakai setiap kali user minta motion graphic, video penjelasan singkat, explainer animasi, kinetic typography, video berkarakter, "tiru gaya video ini", "bikin kayak referensi", atau mengunggah "Referensi Motion Graphic", "gambar1", "Suara Voiceover", karakter-*.png, meski tidak menyebut nama skill. Bukan untuk mengedit raw footage (pakai reditor-nethunter).'
-version: 1.1.0
+description: 'Membuat video explainer motion graphic 9:16 yang durasinya mengikuti voiceover (maks 60 dtk, MP4 30 fps) lewat `reditor nalarka`: tulis naskah VO dulu, tawarkan aset (VO, gambar, video referensi, musik), lalu tiru gaya referensi (palet, tipografi, garis, tempo) dan buat karakter sesuai gambar referensi yang berpose, berekspresi, dan bergerak mulut ikut suara; preset malam (tokoh menggali), arsip (kolase kertas), editorial, UI HP, klip 3D AI + kota isometrik; boleh membuat gambar dari teks (AI), mis. tikus berdasi; render lalu verifikasi durasi. Pakai setiap kali user minta motion graphic, video penjelasan singkat, explainer animasi, kinetic typography, video berkarakter, "tiru gaya video ini", "bikin kayak referensi", atau mengunggah "Referensi Motion Graphic", "gambar1", "Suara Voiceover", karakter-*.png, meski tidak menyebut nama skill. Bukan untuk mengedit raw footage (pakai reditor-nethunter).'
+version: 1.2.0
 ---
 
 # Motion Graphics by Nalarka (reditor)
@@ -23,6 +23,7 @@ Semua komunikasi dengan user memakai Bahasa Indonesia. Aturan keras skill `redit
 | `reditor nalarka still <slug> [frame ...]` | Frame inspeksi → `out/<slug>-sheet.jpg` |
 | `reditor nalarka render <slug> [--draf]` | Video bisu Remotion (`NalarkaExplainer`) + mix (`editor/mix_audio.py`) → `out/<slug>.mp4` → verifikasi otomatis |
 | `reditor nalarka cek <slug>` | Verifikasi ulang → `out/<slug>-qc.json` |
+| `reditor nalarka gambar <slug> [--jumlah N]` / `reditor gambar buat "<prompt>"` | Gambar dari teks (AI) untuk adegan berkolom `gambarAi` → `ai/`; QC menolak gambar ber-watermark |
 
 Kode: `editor/nalarka.py`, `studio/src/nalarka/` (`NalarkaExplainer.tsx`, `Karakter.tsx`, `Takarir.tsx`, `bersama.tsx`, `gerak.ts`, `tipe.ts`, `dunia/` = Malam, Arsip, Editorial, UI, Kota).
 
@@ -87,7 +88,7 @@ Di pesan yang sama dengan naskah, tampilkan daftar media di bawah dan tanyakan m
 | Media | Taruh di / nama file | Status | Kalau user tidak punya |
 |---|---|---|---|
 | Suara voiceover (rekaman sendiri atau suara AI dari naskah yang sudah disetujui) | `VO/Suara Voiceover.mp3` | Sangat disarankan, karena jadi acuan timing | Lihat bagian "Tanpa voiceover" di bawah |
-| Gambar, ilustrasi, ikon pendukung | `referensi/gambar1.png`, `gambar2`, dst. | Opsional | Claude membuat elemen grafis motion graphic sendiri |
+| Gambar, ilustrasi, ikon pendukung | `referensi/gambar1.png`, `gambar2`, dst. | Opsional | Claude membuat grafis kode atau gambar dari teks (AI), mis. "tikus berdasi" |
 | Video referensi gaya | `referensi/Referensi Motion Graphic.mp4` | Opsional | Pakai preset yang paling cocok dengan topik (lihat tabel preset) |
 | Klip video karakter 3D (buatan generator video AI) | `referensi/klip-<nama>.mp4` | Opsional, khusus preset `klip` | Tanpa klip: pakai preset 2D |
 | Gambar karakter referensi (tokoh/maskot yang ingin ditiru) | `referensi/karakter-<nama>.png` (atau tunjuk detik di video referensi) | Opsional | Karakter bawaan, atau tanpa karakter |
@@ -103,7 +104,7 @@ Tawarkan juga secara eksplisit opsi "serahkan saja ke Claude, buat acak/otomatis
 - **User memilih tidak memberi referensi/aset atau meminta acak**: lanjut dengan default, tulis asumsinya dalam satu kalimat.
 - **File penting tidak bisa dibuka atau rusak**: beri tahu user. Jangan pura-pura sudah memprosesnya.
 
-Kalau user mengupload gambar, semua visual dibangun dari gambar itu (adegan `gambar`) dan disesuaikan dengan voiceover. Jangan menggantinya dengan stok generik atau visual yang tidak berhubungan. Kalau tidak ada gambar, buat elemen grafis sendiri (bentuk, ikon, diagram, angka, tipografi, karakter) lewat kode. Jujurlah bahwa ini grafis buatan kode, bukan foto atau gambar AI fotorealistik.
+Kalau user mengupload gambar, semua visual dibangun dari gambar itu (adegan `gambar`) dan disesuaikan dengan voiceover. Jangan menggantinya dengan stok generik atau visual yang tidak berhubungan. Kalau tidak ada gambar, buat elemen grafis sendiri lewat kode (bentuk, ikon, diagram, angka, tipografi, karakter) **atau buat gambar dari teks (text-to-image)** untuk ilustrasi, metafora, dan latar, misalnya "tikus berdasi" untuk koruptor: kolom `gambarAi` + `reditor nalarka gambar <slug>`. Aturan, batas (tanpa orang nyata, tanpa merek/tokoh berhak cipta, bukan bukti fakta, tanpa watermark), dan cara menulis prompt: `references/gambar-ai.md`. Selalu jujur mana yang grafis kode, mana yang gambar AI.
 
 **Tanpa voiceover.** Cek dulu apakah ada TTS di lingkungan (`which espeak-ng`). Kalau tidak ada, jangan berpura-pura bisa: sarankan user membuat suara dari naskah yang sudah disetujui lalu mengupload hasilnya. Kalau user tetap ingin lanjut, `reditor nalarka render <slug> --draf` membuat versi draf tanpa suara dengan timing perkiraan (file `out/<slug>-DRAF.mp4`); sebut jelas bahwa itu draf, bukan hasil final yang tersinkron.
 
@@ -138,6 +139,7 @@ Baca file referensi sebelum membangun apa pun:
 - `references/panduan-visual.md` untuk arah kreatif, tipografi, animasi aset, transisi, dan mixing audio.
 - `references/referensi-dan-karakter.md` untuk meniru gaya referensi dan membuat karakter sesuai referensi.
 - `references/kosakata-adegan.md` untuk isi `nalarka.json`.
+- `references/gambar-ai.md` sebelum membuat gambar dari teks (aturan, batas, prompt, penyedia).
 - `references/preset-gaya.md` untuk preset & jenis adegan dunia (`gali`, `arsip`, `editorial`, `dinding`, `hp`, `pil`, `klip`, `kota`) dan takarir karaoke.
 - `references/render-dan-verifikasi.md` untuk cek lingkungan, render, perintah ffmpeg, dan cara verifikasi.
 

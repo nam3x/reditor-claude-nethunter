@@ -59,6 +59,13 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
   Pengguna yang memilih klip; Claude hanya mencarikan/mengunduh pilihan pengguna. Kredit tercatat di
   `raw-footage/.kredit.json` → masukkan `reditor stok kredit` ke caption.txt bila footage stok dipakai.
 
+## Gambar dari teks (AI)
+- **Boleh** membuat gambar dari teks untuk ilustrasi, metafora (mis. "tikus berdasi" = koruptor), karakter orisinal, latar:
+  `reditor gambar buat "<prompt bahasa Inggris>" [--gaya --jumlah --potong]` (`editor/gambar_ai.py`) → `referensi/ai/` + `.json` asal-usul;
+  di Nalarka kolom `gambarAi` + `reditor nalarka gambar <slug>`. Kunci di `~/.config/reditor/keys`: `HF_TOKEN` atau `CF_ACCOUNT_ID`+`CF_API_TOKEN`.
+- Batas: tanpa orang nyata yang bisa dikenali, tanpa merek/tokoh berhak cipta, bukan bukti fakta, tanpa watermark (Pollinations tanpa token
+  = draf saja, QC menolak), aset pengguna tetap utama, kredit `reditor gambar kredit` di deskripsi. Rincian: `.claude/skills/motion-graphics-by-nalarka/references/gambar-ai.md`.
+
 ## Motion graphic explainer Nalarka (≤60 dtk, durasi mengikuti VO)
 - Skill: `.claude/skills/motion-graphics-by-nalarka/SKILL.md` — dipakai untuk video explainer/motion graphic singkat dari topik,
   terutama bila pengguna memberi video/gambar referensi gaya atau karakter. Alur: naskah → tawarkan aset → BERHENTI tunggu VO →

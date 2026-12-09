@@ -4,6 +4,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
 ## [Belum dirilis]
 ### Ditambahkan
+- Aturan & perkakas gambar dari teks: `reditor gambar buat|daftar|kredit` (`editor/gambar_ai.py`; Hugging Face / Cloudflare
+  FLUX.1-schnell, cadangan Pollinations), asal-usul `.json` per gambar, `--potong` latar transparan, akhiran gaya per preset,
+  penolakan nama tokoh nyata/merek, peringatan prompt non-Inggris. Nalarka: kolom `gambarAi` + `reditor nalarka gambar <slug>`;
+  QC menolak gambar AI ber-watermark. Aturan di `references/gambar-ai.md`, kedua skill (versi 1.2.0 / 1.1.0), dan CLAUDE.md.
 - `reditor skill cek|uji` (`editor/skill_uji.py`): pemeriksaan skill ala pedoman production-ready (frontmatter name ≤64,
   description ≤1024, version semver, SKILL.md ≤500 baris, referensi disebut, evals valid, tanpa kunci API) dan uji pemicu lewat
   `claude -p` dengan `evals/pemicu.json`. Field `version` di kedua skill; kasus pemicu untuk `motion-graphics-by-nalarka` (20) dan

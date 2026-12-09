@@ -2,25 +2,95 @@
   "skill": "motion-graphics-by-nalarka",
   "catatan": "Kasus uji pemicu: permintaan nyata (santai, salah ketik, detail kurang). harus_memicu=true berarti skill ini yang seharusnya dimuat. Tambahkan tiap laporan 'skill tidak jalan' sebagai kasus baru.",
   "kasus": [
-    {"prompt": "bikinin motion graphic soal kenapa harga cabe naik, 9:16 ya", "harus_memicu": true},
-    {"prompt": "buatkan video penjelasan singkat tentang cara kerja mesin offset", "harus_memicu": true},
-    {"prompt": "tolong bikin explainer animasi 30 detik ttg inflasi buat shorts", "harus_memicu": true},
-    {"prompt": "ini referensinya, tiru gaya video ini buat topik disiplin", "harus_memicu": true},
-    {"prompt": "bikin kayak referensi yg tokohnya gali tanah malem2 itu, topiknya nabung", "harus_memicu": true},
-    {"prompt": "aku upload Referensi Motion Graphic.mp4 sama gambar1 gambar2, jadiin video", "harus_memicu": true},
-    {"prompt": "Suara Voiceover udah aku kirim, lanjut render videonya", "harus_memicu": true},
-    {"prompt": "karakternya pake karakter-ana.png ya, bikin dia nunjuk2 sambil ngomong", "harus_memicu": true},
-    {"prompt": "kinetic typografi buat kutipan motivasi, teksnya muncul pas diucapin", "harus_memicu": true},
-    {"prompt": "video sejarah bank swiss gaya kolase kertas lama + benang merah", "harus_memicu": true},
-    {"prompt": "bikin vidio animasi pendek ada hp sama tombol neon kaya story2", "harus_memicu": true},
-    {"prompt": "klip 3d dari AI ini rangkai jadi satu video + takarir kuning", "harus_memicu": true},
-    {"prompt": "mg tentang kemasan ramah lingkungan, maks semenit", "harus_memicu": true},
-    {"prompt": "gmn caranya video animasi yg durasinya ngikutin vo", "harus_memicu": true},
-    {"prompt": "potong raw footage aku jadi shorts sinkron beat musik", "harus_memicu": false, "skill_benar": "reditor-nethunter"},
-    {"prompt": "edit video vlog ini, kasih LUT sama transisi", "harus_memicu": false, "skill_benar": "reditor-nethunter"},
-    {"prompt": "tulis 5 judul youtube yg clickbait buat video indomie", "harus_memicu": false},
-    {"prompt": "kenapa remotion error browser not found di nethunter", "harus_memicu": false},
-    {"prompt": "rapikan kode python ini", "harus_memicu": false},
-    {"prompt": "jelasin apa itu motion graphic", "harus_memicu": false}
+    {
+      "prompt": "bikinin motion graphic soal kenapa harga cabe naik, 9:16 ya",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "buatkan video penjelasan singkat tentang cara kerja mesin offset",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "tolong bikin explainer animasi 30 detik ttg inflasi buat shorts",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "ini referensinya, tiru gaya video ini buat topik disiplin",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "bikin kayak referensi yg tokohnya gali tanah malem2 itu, topiknya nabung",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "aku upload Referensi Motion Graphic.mp4 sama gambar1 gambar2, jadiin video",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "Suara Voiceover udah aku kirim, lanjut render videonya",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "karakternya pake karakter-ana.png ya, bikin dia nunjuk2 sambil ngomong",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "kinetic typografi buat kutipan motivasi, teksnya muncul pas diucapin",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "video sejarah bank swiss gaya kolase kertas lama + benang merah",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "bikin vidio animasi pendek ada hp sama tombol neon kaya story2",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "klip 3d dari AI ini rangkai jadi satu video + takarir kuning",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "mg tentang kemasan ramah lingkungan, maks semenit",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "gmn caranya video animasi yg durasinya ngikutin vo",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "potong raw footage aku jadi shorts sinkron beat musik",
+      "harus_memicu": false,
+      "skill_benar": "reditor-nethunter"
+    },
+    {
+      "prompt": "edit video vlog ini, kasih LUT sama transisi",
+      "harus_memicu": false,
+      "skill_benar": "reditor-nethunter"
+    },
+    {
+      "prompt": "tulis 5 judul youtube yg clickbait buat video indomie",
+      "harus_memicu": false
+    },
+    {
+      "prompt": "kenapa remotion error browser not found di nethunter",
+      "harus_memicu": false
+    },
+    {
+      "prompt": "rapikan kode python ini",
+      "harus_memicu": false
+    },
+    {
+      "prompt": "jelasin apa itu motion graphic",
+      "harus_memicu": false
+    },
+    {
+      "prompt": "bikin video korupsi pake gambar tikus berdasi ya, 9:16",
+      "harus_memicu": true
+    },
+    {
+      "prompt": "gambar ilustrasinya generate aja pake AI, aku ga punya foto",
+      "harus_memicu": true
+    }
   ]
 }
