@@ -31,7 +31,7 @@ WPS = 2.7  # kata/dtk VO Cetakinds setelah olah tempo (perkiraan durasi bila bel
 
 # ------------------------------------------------------------------ katalog
 # dimensi: 2d | 2.5d | 3d | rute.  mesin: hf (template GSAP/three.js) | renderAt (kartun-3d) | frame (kartun-cerah) | remotion
-# kode: True = templatnya SATU adegan contoh; topik baru perlu adegan baru ditulis (biaya kerja Claude, bukan CPU).
+# kode: True = templatnya SATU adegan contoh; topik baru perlu adegan baru ditulis (biaya kerja Hermes, bukan CPU).
 # ms: perkiraan ms/frame awal (SwiftShader, 8 core) sebelum `bench` dijalankan. skala: resolusi WebGL.
 KATALOG = {
     "garis-grafik": {"kuat": ["persen", "%", "kali lipat", "grafik", "statistik", "pertumbuhan"], "nama": "Grafik garis", "dimensi": "2d", "mesin": "hf", "templat": "garis-grafik", "durasi": 4.0, "ms": 180, "skala": 1,
@@ -530,7 +530,7 @@ def cmd_rekomendasi(a):
     if not bench_data():
         print("  (biaya masih perkiraan; jalankan `reditor gaya bench` untuk angka perangkat ini)")
     if slug:
-        print(f"-> studio/projects/{slug}/gaya-rekomendasi.json (Claude memeriksa isi naskah sebelum dipakai di manifest)")
+        print(f"-> studio/projects/{slug}/gaya-rekomendasi.json (Hermes memeriksa isi naskah sebelum dipakai di manifest)")
 
 
 # ------------------------------------------------------------------ bench

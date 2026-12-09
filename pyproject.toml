@@ -1,7 +1,7 @@
 [project]
 name = "reditor"
 version = "1.0.0"
-description = "Editor video Claude Code untuk Kali NetHunter (ffmpeg + Remotion)"
+description = "Editor video Hermes untuk Kali NetHunter (ffmpeg + Remotion)"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 

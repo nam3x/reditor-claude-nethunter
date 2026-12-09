@@ -1,8 +1,8 @@
-# reditor — Claude Code video editor untuk Kali NetHunter
+# reditor — editor video berbasis Hermes Agent untuk Kali NetHunter
 
 [![CI](https://github.com/nam3x/reditor-claude-nethunter/actions/workflows/ci.yml/badge.svg?branch=sistem-produksi)](https://github.com/nam3x/reditor-claude-nethunter/actions/workflows/ci.yml)
 
-Edit video **langsung dari HP** lewat terminal NetHunter: Claude Code + skill `reditor-nethunter`
+Edit video **langsung dari HP** lewat terminal NetHunter: Hermes + skill `reditor-nethunter`
 (turunan *remotion-storyteller*) + editor ffmpeg ringan + paket VFX bebas lisensi + peta kode graphify.
 
 ```
@@ -13,8 +13,8 @@ editor/        editor ffmpeg (EDL JSON), transkripsi, generator VFX/LUT, beat/tr
 studio/        proyek Remotion (Shorts 9:16, YouTube 16:9, highlight; takarir karaoke; sumber fakta)
 bin/reditor    CLI satu pintu
 kantor/        reditor multi, WebUI kantor (:5173), belajar referensi YouTube, data channel, laporan agen
-naskah/        brief-produksi.md, claude-prompt.txt, <slug>.txt (naskah VO per video)
-.claude/skills/reditor-nethunter/   skill Claude Code (aturan sutradara + referensi preset)
+naskah/        brief-produksi.md, prompt-produksi.txt, <slug>.txt (naskah VO per video)
+.agents/skills/reditor-nethunter/   skill Hermes (aturan sutradara + referensi preset)
 docs/REKOMENDASI.md                 referensi kode lain yang lebih kuat + saran integrasi
 ```
 
@@ -27,13 +27,21 @@ docs/REKOMENDASI.md                 referensi kode lain yang lebih kuat + saran 
    ```
    Installer memasang ffmpeg, Node ≥ 18, Python, font, library Chromium, `npm install` studio
    (Chrome Headless Shell linux-arm64 atau fallback `chromium` apt), **graphify**, faster-whisper,
-   membuat paket VFX, menautkan perintah `reditor`, dan Claude Code CLI.
-3. `reditor doctor` → semua `[ok]`.
+   membuat paket VFX, menautkan perintah `reditor`, dan Hermes Agent (+ symlink skill ke `~/.hermes/skills`).
+3. Atur model Hermes sekali: `hermes model` → *Custom endpoint* `http://127.0.0.1:20128/v1` (9Router), model `combo-gratis`.
+   Semua AI di repo ini (chat, riset, kru Studio Film, tab Studio WebUI, aplikasi Android) memakai Hermes ini.
+4. `reditor doctor` → semua `[ok]`.
+
+## Aplikasi Android "Reditor" (UI mirip aplikasi chat AI, Hermes lokal)
+Folder `android/` berisi aplikasi Kotlin/Jetpack Compose (APK dibangun GitHub Actions, unduh dari artifact
+workflow **Android APK**). Aplikasi memakai akses root (`su`) untuk menyalakan `reditor app` di chroot NetHunter,
+lalu chat dengan Hermes yang berjalan lokal: daftar percakapan di laci, jawaban mengalir (streaming), markdown,
+tombol stop, ganti combo model, dan layar status NetHunter. Server manual: `reditor app start` (port 5174).
 
 ## Pakai
-**Dengan Claude (disarankan):**
+**Dengan Hermes (disarankan):**
 ```bash
-cd /root/reditor-claude-nethunter && claude
+cd /root/reditor-claude-nethunter && reditor hermes     # = hermes chat -s reditor-nethunter
 > edit raw footage di folder raw-footage pakai VO, gaya clean modern 9:16
 ```
 **Manual (Mode Editor, paling cepat di HP):**
@@ -62,13 +70,13 @@ reditor render short                   # out: studio/out/short_9x16.mp4
 ```
 
 ## Satu terminal untuk channel: `reditor multi`
-Kepala Divisi + 6 agen Studio Cetakinds, **semuanya dikerjakan Claude Code** (aturan:
-`.claude/skills/reditor-nethunter/references/tim-agen.md`).
+Kepala Divisi + 6 agen Studio Cetakinds, **semuanya dikerjakan Hermes** (aturan:
+`.agents/skills/reditor-nethunter/references/tim-agen.md`).
 
 ```bash
 reditor multi        # atau reditor-multi
-# ketik topik -> pilih format & durasi -> Claude Code riset ide/niche + tulis naskah/brief-produksi.md, lalu berhenti menunggu VO
-# rekam VO ke VO/ -> [Enter] di checkpoint aset -> Claude Code produksi (docs/alur-produksi.md)
+# ketik topik -> pilih format & durasi -> Hermes riset ide/niche + tulis naskah/brief-produksi.md, lalu berhenti menunggu VO
+# rekam VO ke VO/ -> [Enter] di checkpoint aset -> Hermes produksi (docs/alur-produksi.md)
 # perintah lain: /baru /produksi /status /graph /keluar
 ```
 
@@ -84,7 +92,7 @@ reditor-studio lanjut hp-panas --jalankan
 ### Motion graphic explainer ≤60 dtk: `reditor nalarka`
 Skill `motion-graphics-by-nalarka`: naskah → VO → video explainer yang durasinya mengikuti VO (maks 60 dtk, 30 fps, H.264+AAC),
 meniru gaya video referensi (palet, latar bergantian, garis tepi, tempo) dan membuat **karakter sesuai gambar referensi**
-(rig SVG: pose, ekspresi, kedip, mulut ikut suara). Panduan: [`.claude/skills/motion-graphics-by-nalarka/SKILL.md`](.claude/skills/motion-graphics-by-nalarka/SKILL.md).
+(rig SVG: pose, ekspresi, kedip, mulut ikut suara). Panduan: [`.agents/skills/motion-graphics-by-nalarka/SKILL.md`](.agents/skills/motion-graphics-by-nalarka/SKILL.md).
 ```bash
 reditor nalarka baru kemasan --topik "kenapa kemasan berwarna cerah"
 reditor nalarka referensi kemasan "Referensi Motion Graphic.mp4" --terapkan   # gaya -> gaya-referensi.json + lembar kontak
@@ -97,7 +105,7 @@ reditor nalarka still kemasan && reditor nalarka render kemasan              # o
 Alur lengkap: [`docs/alur-produksi.md`](docs/alur-produksi.md).
 ```bash
 reditor produksi video-01 --galeri      # VO -> out/video-01.mp4 + -seo.md + -qc.json (cache, QC, bersih otomatis)
-reditor kantor                          # SATU WebUI http://127.0.0.1:5173/?t=<token>: tab Pantau + tab Studio (unggah, chat Claude)
+reditor kantor                          # SATU WebUI http://127.0.0.1:5173/?t=<token>: tab Pantau + tab Studio (unggah, chat Hermes)
 reditor belajar "<link/playlist/channel/topik>" --aktifkan --skill   # profil gaya + skill animasi -> referensi/learned-styles/
 reditor channel sync                    # data channel -> kantor/yt-channel-data.json + brief agen
 ```
@@ -105,7 +113,7 @@ reditor channel sync                    # data channel -> kantor/yt-channel-data
 ### Antarmuka web & alat lain
 | Perintah | Fungsi | Port |
 |---|---|---|
-| `reditor kantor` (= `reditor web`) | SATU WebUI: tab Pantau (proses, progres, QC, pratinjau, SEO, log) + tab Studio (unggah, chat Claude `claude -p`, edit file, job) | **5173** (`REDITOR_WEBUI_PORT`) |
+| `reditor kantor` (= `reditor web`) | SATU WebUI: tab Pantau (proses, progres, QC, pratinjau, SEO, log) + tab Studio (unggah, chat Hermes `hermes chat`, edit file, job) | **5173** (`REDITOR_WEBUI_PORT`) |
 | `reditor yt cek\|cari\|channel\|retensi` | data YouTube (kunci `YOUTUBE_KEY` di `~/.config/reditor/keys`); `channel` → `kantor/channel.json` | – |
 | `reditor stick …` | Stick Explainer: video baru cukup manifest (build/still/thumb/render) | – |
 | `reditor fx list\|coba` | efek ala CapCut lewat `edit.json` | – |
@@ -114,7 +122,7 @@ reditor channel sync                    # data channel -> kantor/yt-channel-data
 
 ### graphify
 Peta kode `bin/`, `editor/`, `studio/`, `kantor/` (AST, offline, tanpa API key): `reditor graph` atau `/graph` di
-`reditor multi`. Claude wajib mengecek peta ini (`graphify explain`, `graphify path`) sebelum mengubah kode.
+`reditor multi`. Hermes wajib mengecek peta ini (`graphify explain`, `graphify path`) sebelum mengubah kode.
 
 ### Bersih-bersih sisa instalasi lama
 `bash install/bersihkan-root.sh` menampilkan sisa Kantor 3D, artefak sementara, dan salinan repo reditor/template lama

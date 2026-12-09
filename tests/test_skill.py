@@ -1,4 +1,4 @@
-"""Skill Claude Code di repo memenuhi pedoman production-ready (frontmatter, panjang, referensi, evals, tanpa rahasia)."""
+"""Skill Hermes Agent di repo memenuhi pedoman production-ready (frontmatter, panjang, referensi, evals, tanpa rahasia)."""
 import json
 import os
 
@@ -52,11 +52,16 @@ def test_description_tanpa_kutip_dengan_titik_dua_ditolak(tmp_path):
 
 def test_skill_dimuat_dari_stream_json():
     baris = [
-        json.dumps({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Skill", "input": {"skill": "motion-graphics-by-nalarka"}}]}}),
-        json.dumps({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Read", "input": {"file_path": "/r/.claude/skills/reditor-nethunter/SKILL.md"}}]}}),
-        "bukan json",
+        json.dumps({"type": "tool_call", "name": "skill_view", "arguments": {"name": "motion-graphics-by-nalarka"}}),
+        json.dumps({"type": "message", "tool_calls": [{"function": {"name": "skill_view", "arguments": json.dumps({"name": "reditor-nethunter"})}}]}),
+        json.dumps({"type": "tool_call", "name": "skill_view", "arguments": {"name": "reditor-nethunter"}}),
+        "teks biasa",
     ]
     assert s.skill_dimuat(baris) == ["motion-graphics-by-nalarka", "reditor-nethunter"]
+
+
+def test_skill_dimuat_dari_teks_polos():
+    assert s.skill_dimuat(["  ┊ 📚 skill_view(name='motion-graphics-by-nalarka')"]) == ["motion-graphics-by-nalarka"]
 
 
 def test_hasil_akhir_galat_login():

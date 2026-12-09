@@ -5,7 +5,7 @@ Dipanggil lewat bin/reditor-studio.
 Satu video = satu proyek reditor di studio/projects/<slug>/ (+ status-studio.json). Hasil akhir: out/<slug>.mp4.
 Tahap, kru, alat, dan gerbang ada di kantor/studio_film.json.
 
-  reditor-studio cek                          cek alat & versi (node, ffmpeg, rea-video, claude, 9Router)
+  reditor-studio cek                          cek alat & versi (node, ffmpeg, rea-video, hermes, model 9Router)
   reditor-studio baru <slug> --topik "..."    buka film baru di studio/projects/<slug> (+ brief.md, referensi.txt)
   reditor-studio status [slug]                papan produksi
   reditor-studio lanjut <slug> [--jalankan]   kerjakan tahap berikutnya (tanpa --jalankan = hanya tampilkan perintah)
@@ -16,8 +16,8 @@ Tahap, kru, alat, dan gerbang ada di kantor/studio_film.json.
   reditor-studio mesin <slug>                 pembagian mesin render per adegan dari storyboard.json
 
 Lingkungan (dimuat bin/reditor-studio dari ~/.config/reditor/studio.env): REDITOR_ROOT (default: induk folder kantor/),
-STUDIO_VENDOR (default: $REDITOR_ROOT/vendor), CLAUDE_BIN (default: claude).
-Model AI lewat 9Router: ANTHROPIC_BASE_URL + ANTHROPIC_AUTH_TOKEN, ANTHROPIC_API_KEY kosong.
+STUDIO_VENDOR (default: $REDITOR_ROOT/vendor), REDITOR_HERMES (default: hermes).
+Model AI: Hermes Agent dengan provider 9Router (atur lewat `hermes model`); combo per kru ditimpa dengan -m.
 """
 import argparse, glob, json, os, re, shlex, shutil, subprocess, sys, time
 
@@ -113,7 +113,7 @@ def cmd_cek(_a):
         ("ffmpeg", ["ffmpeg", "-version"], (7, 0), True, "lemo-opuscar butuh ffmpeg 7+; reditor jalan di 6"),
         ("python3", ["python3", "--version"], (3, 10), True, "rea-video butuh 3.10+"),
         ("uv", ["uv", "--version"], None, False, "pasang rea-video"),
-        ("claude", [os.environ.get("CLAUDE_BIN", "claude"), "--version"], None, True, "kru AI"),
+        ("hermes", [os.environ.get("REDITOR_HERMES", "hermes"), "--version"], None, True, "kru AI (Hermes Agent -> 9Router)"),
         ("rea-video", ["rea-video", "--help"], None, False, "bedah video referensi"),
         ("gallery-dl", ["gallery-dl", "--version"], None, False, "unduh referensi Pinterest dll."),
         ("yt-dlp", ["yt-dlp", "--version"], None, False, "unduh referensi YouTube/TikTok/IG"),
@@ -132,11 +132,14 @@ def cmd_cek(_a):
         else:
             tanda = "ok"
         print(f"  {nama:16} {tanda:28} {(v or '')[:40]:40} {alasan}")
-    base = os.environ.get("ANTHROPIC_BASE_URL", "")
-    st9 = "belum diset" if not base else ("bukan 9Router" if "anthropic.com" in base else "ok")
-    print(f"  {'9Router':16} {st9:28} {base[:40]:40} ANTHROPIC_BASE_URL")
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        print("  PERINGATAN: ANTHROPIC_API_KEY berisi -> Claude Code mengabaikan gateway 9Router. Kosongkan.")
+    model = ""
+    if shutil.which(os.environ.get("REDITOR_HERMES", "hermes")):
+        try:
+            model = subprocess.run([os.environ.get("REDITOR_HERMES", "hermes"), "config", "get", "model"], capture_output=True,
+                                   text=True, timeout=20).stdout.strip().splitlines()[0]
+        except Exception:
+            model = ""
+    print(f"  {'model Hermes':16} {'ok' if model else 'belum diatur':28} {model[:40]:40} hermes model (provider 9Router)")
     for k, v in CFG["combo"].items():
         if v.startswith("GANTI_"):
             print(f"  PERINGATAN: nama combo '{k}' belum diisi di kantor/studio_film.json")
@@ -288,9 +291,9 @@ def cmd_lanjut(a):
     pfile = os.path.join(fd, "prompt", f"{t['id']}.txt")
     os.makedirs(os.path.dirname(pfile), exist_ok=True)
     open(pfile, "w", encoding="utf-8").write(prompt_kru(a.slug, t))
-    claude = os.environ.get("CLAUDE_BIN", "claude")
-    cmd = (f"{claude} -p \"$(cat {shlex.quote(pfile)})\" --model {shlex.quote(combo)} "
-           f"--permission-mode acceptEdits --add-dir {shlex.quote(fd)}")
+    hermes_bin = os.environ.get("REDITOR_HERMES", "hermes")
+    cmd = (f"{shlex.quote(hermes_bin)} chat -Q -s reditor-nethunter -m {shlex.quote(combo)} --source tool "
+           f"--query-file {shlex.quote(pfile)}")
     print(f"  combo: {t['combo']} ({combo}) · prompt: {pfile}")
     r = jalankan(cmd, a.jalankan, ROOT)
     if not a.jalankan:

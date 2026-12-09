@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lambang orisinal: sayap bergaya (Hermes) + kilau; bukan logo pihak lain. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#E8A15A"
+        android:pathData="M34,66 C40,48 54,38 74,36 C68,40 64,44 62,48 C68,47 72,47 76,48 C70,52 64,55 58,56 C62,57 66,58 69,60 C61,63 52,64 44,63 Z" />
+    <path android:fillColor="#F4EDE1"
+        android:pathData="M38,72 L70,72 C70,74.2 68.2,76 66,76 L42,76 C39.8,76 38,74.2 38,72 Z" />
+</vector>

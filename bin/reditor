@@ -25,20 +25,20 @@ PRODUKSI SATU PINTU (disarankan; alur lengkap di docs/alur-produksi.md):
   reditor produksi <slug> [--paksa] [--galeri]   studio/projects/<slug>/manifest.json -> out/<slug>.mp4 + -seo.json/.md + -qc.json
                                  (olah tempo VO, transkrip ber-cache, render, mix VO/musik standar, QC, bersih otomatis)
   reditor kantor  (= reditor web)  SATU WebUI http://127.0.0.1:5173: tab Pantau (render, proses, QC, pratinjau, SEO, log)
-                                 + tab Studio (unggah bahan, chat Claude, edit file, job). reditor kantor stop|status
+                                 + tab Studio (unggah bahan, chat Hermes, edit file, job). reditor kantor stop|status
   reditor belajar "<link|topik>" [--maks 3] [--aktifkan] [--skill]   pelajari gaya (ritme + animasi) video/playlist/channel/topik YouTube;
-                                                  --skill: Claude menulis skill gaya animasi referensi/learned-styles/<slug>-animasi.md
+                                                  --skill: Hermes menulis skill gaya animasi referensi/learned-styles/<slug>-animasi.md
   reditor belajar --daftar | --aktif <slug>       daftar / pilih profil gaya di referensi/learned-styles/
   reditor gaya list|siapkan|bench                 pustaka gaya animasi 2D/2,5D/3D/rute (editor/gaya) + ukur biaya CPU
   reditor gaya rekomendasi <slug|naskah>          gaya per kalimat naskah, perlu kombinasi atau tidak, perkiraan waktu render
   reditor gaya coba <gaya> [spec.json] [--snap t] render satu gaya; `gaya proyek <slug> kartun-3d|kartun-cerah` = adegan-kode
   reditor channel sync | laporan  data & analisis channel Cetakinds -> kantor/yt-channel-data.json + yt-channel-brief.md
 
-GROQ GPT-OSS 120B: CADANGAN SAAT KUOTA CLAUDE HABIS + PERISET UNTUK CLAUDE (cadangan/README.md):
-  reditor cadangan [--agen ide|niche|naskah|...] [--simpan]   chat terminal; -p "prompt" sekali jalan; cek = uji kunci
-  reditor riset "<perintah>" [--agen naskah]   Groq riset web + tulis prompt -> naskah/riset/<slug>.md + .prompt.txt
-  reditor riset kirim <slug> [--cetak]         Claude mengeksekusi prompt itu (fakta tetap diverifikasi Claude); riset daftar
-  reditor duet [--agen naskah] [--langsung]    Groq + Claude dalam SATU terminal: riset -> jeda -> Claude (-p) -> cadangan bila kuota habis
+HERMES AGENT (satu-satunya AI; provider 9Router, combo-gratis/combo-bayar diatur lewat `hermes model`):
+  reditor hermes [prompt]          buka Hermes di folder reditor (AGENTS.md + skill reditor-nethunter)
+  reditor tanya "<prompt>"         satu perintah sekali jalan, jawaban ke layar
+  reditor riset "<topik>"          riset bersumber -> naskah/riset/<slug>.md ; riset daftar
+  reditor app [start|stop|status]  server aplikasi Android "reditor" (chat Hermes + NetHunter) di port 5174
 
 ALUR CEPAT (editor ffmpeg, tanpa browser — paling ringan di HP):
   reditor doctor                 cek semua dependensi & folder
@@ -67,8 +67,8 @@ STICK EXPLAINER (preset S1 Cetakinds, cukup isi manifest — tanpa kode baru):
   reditor nalarka referensi <slug> <f..>  baca gaya video/gambar referensi (palet, tempo, garis) [--terapkan]
   reditor nalarka karakter <slug> <img>   karakter dari gambar referensi (--id, --kotak x,y,w,h) ; karakter-cek
   reditor nalarka render <slug>           sinkron VO -> render -> mix -> verifikasi durasi/frame (out/<slug>.mp4)
-  reditor skill cek [nama]                periksa skill .claude/skills (frontmatter, panjang, referensi, evals, rahasia)
-  reditor skill uji <nama>                uji pemicu skill dgn evals/pemicu.json lewat claude -p (pakai kuota)
+  reditor skill cek [nama]                periksa skill .agents/skills (frontmatter, panjang, referensi, evals, rahasia)
+  reditor skill uji <nama>                uji pemicu skill dgn evals/pemicu.json lewat Hermes (pakai kuota)
 
 DATA YOUTUBE (YouTube Data API v3; kunci YOUTUBE_KEY di ~/.config/reditor/keys):
   reditor yt cek | cari "<kueri>" | channel <@handle> | retensi <csv> [--slug <proyek>]
@@ -85,7 +85,7 @@ ALUR SHORTS BEAT (video-editor-shorts: footage + musik, sinkron ketukan, kartu 3
   reditor models                 unduh model u2net_human_seg (±176 MB) + Haar ke editor/models/
 
 TIM AGEN, MULTI-AGENT & MONITOR (Studio Cetakinds):
-  reditor multi                  satu terminal: Claude Code mengerjakan semua agen (topik -> naskah -> VO -> produksi)
+  reditor multi                  satu terminal: Hermes Agent mengerjakan semua agen (topik -> naskah -> VO -> produksi)
                                  perintah: /baru /produksi /status /graph /keluar
   reditor lapor <agen> "ringkasan" [--menunggu X] [--mendesak X] [--angka "Label=nilai"]   agen: kepala ide niche naskah editor vfx sfx
   reditor lapor kepala "ringkasan" --arahan X [--arahan Y]   Kepala Divisi memberi arahan ke semua agen
@@ -127,12 +127,12 @@ cmd_doctor() {
   grep -q ' lut3d ' <<<"$flt" && c_ok "  [ok] ffmpeg lut3d" || c_warn "  [..] ffmpeg tanpa lut3d"
   need graphify && c_ok "  [ok] graphify" || c_warn "  [..] graphify belum terpasang (pip install --break-system-packages graphifyy)"
   [ -f "$ROOT/graphify-out/graph.json" ] && c_ok "  [ok] peta graphify ada (graphify-out/)" || c_warn "  [..] peta graphify belum dibuat: reditor graph"
-  for f in kantor/multi_tui.py kantor/webui.py kantor/studio_api.py kantor/yt_reference_learner.py kantor/youtube_channel.py editor/produksi.py editor/mix_audio.py editor/align_naskah.py; do
+  for f in kantor/hermes.py kantor/agen.py kantor/app_server.py kantor/multi_tui.py kantor/webui.py kantor/studio_api.py kantor/yt_reference_learner.py kantor/youtube_channel.py editor/produksi.py editor/mix_audio.py editor/align_naskah.py; do
     if [ -f "$ROOT/$f" ] && python3 -m py_compile "$ROOT/$f" 2>/dev/null; then c_ok "  [ok] $f"; else c_err "  [!!] $f hilang/rusak"; bad=1; fi
   done
   need yt-dlp && c_ok "  [ok] yt-dlp (reditor belajar)" || c_warn "  [..] yt-dlp belum ada: pip install --break-system-packages yt-dlp"
   [ -d "$ROOT/editor/gaya/node_modules/playwright-core" ] && c_ok "  [ok] mesin gaya animasi (reditor gaya)" || c_warn "  [..] mesin gaya belum dipasang: reditor gaya siapkan"
-  need claude && c_ok "  [ok] claude (Claude Code)" || c_warn "  [..] Claude Code belum terpasang: npm install -g @anthropic-ai/claude-code"
+  if need hermes; then c_ok "  [ok] hermes (Hermes Agent) — model: $(hermes config get model 2>/dev/null | head -1)"; else c_warn "  [..] Hermes Agent belum terpasang: curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash"; fi
   python3 -c 'import faster_whisper' 2>/dev/null && c_ok "  [ok] faster-whisper" || c_warn "  [..] faster-whisper belum ada (reditor transcribe akan gagal)"
   [ -d "$STUDIO/node_modules/remotion" ] && c_ok "  [ok] studio/node_modules" || c_warn "  [..] studio belum di-npm install (cd studio && npm install)"
   for b in /usr/bin/chromium /usr/bin/chromium-browser; do [ -x "$b" ] && c_ok "  [ok] chromium sistem: $b (fallback Remotion)"; done
@@ -273,9 +273,17 @@ case "${1:-help}" in
   gaya)       shift; exec python3 "$ROOT/editor/gaya/gaya.py" "$@" ;;
   channel)    shift; exec python3 "$ROOT/kantor/youtube_channel.py" "$@" ;;
   multi)      shift; exec "$ROOT/bin/reditor-multi" "$@" ;;
-  cadangan)   shift; exec python3 "$ROOT/cadangan/groq_cadangan.py" "$@" ;;
-  riset)      shift; exec python3 "$ROOT/cadangan/groq_riset.py" "$@" ;;
-  duet)       shift; exec python3 "$ROOT/cadangan/duet.py" "$@" ;;
+  hermes|tanya|riset) exec python3 "$ROOT/kantor/agen.py" "$@" ;;
+  app)        shift
+              case "${1:-start}" in
+                stop)   if [ -f "$ROOT/.reditor-work/app.pid" ] && kill "$(cat "$ROOT/.reditor-work/app.pid")" 2>/dev/null; then
+                          rm -f "$ROOT/.reditor-work/app.pid"; c_ok "server aplikasi dihentikan"
+                        else c_warn "server aplikasi tidak berjalan"; fi ;;
+                status) exec python3 "$ROOT/kantor/app_server.py" status ;;
+                start)  shift || true; exec python3 "$ROOT/kantor/app_server.py" start "$@" ;;
+                jalan)  shift; exec python3 "$ROOT/kantor/app_server.py" jalan "$@" ;;
+                *)      exec python3 "$ROOT/kantor/app_server.py" "$@" ;;
+              esac ;;
   lapor)      shift; python3 "$ROOT/editor/lapor.py" "$@" ;;
   stick)      shift; exec python3 "$ROOT/editor/stick.py" "$@" ;;
   nalarka)    shift; exec python3 "$ROOT/editor/nalarka.py" "$@" ;;

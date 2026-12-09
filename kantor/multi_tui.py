@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """reditor multi — terminal satu layar untuk channel Cetakinds (Python stdlib, ringan untuk NetHunter arm64).
 
-Semua agen (Kepala Divisi, Ide, Niche, Naskah, Editor, VFX, SFX) dikerjakan Claude Code.
+Semua agen (Kepala Divisi, Ide, Niche, Naskah, Editor, VFX, SFX) dikerjakan Hermes Agent (lewat 9Router).
 
 Perintah di menu:
-  <topik>      pra-produksi topik itu: Claude riset ide/niche + menulis naskah, lalu berhenti menunggu VO
+  <topik>      pra-produksi topik itu: Hermes riset ide/niche + menulis naskah, lalu berhenti menunggu VO
   /baru        sama, tanya topik dulu
-  /produksi    buka Claude Code dengan naskah/claude-prompt.txt (Editor -> VFX -> SFX)
+  /produksi    buka Hermes dengan naskah/prompt-produksi.txt (Editor -> VFX -> SFX)
   /status      jumlah aset + laporan agen
   /graph       perbarui peta kode graphify
   /keluar      keluar
@@ -18,11 +18,14 @@ import shutil
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hermes  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REDITOR = os.path.join(ROOT, "bin", "reditor")
 NASKAH_DIR = os.path.join(ROOT, "naskah")
 BRIEF = os.path.join(NASKAH_DIR, "brief-produksi.md")
-CPROMPT = os.path.join(NASKAH_DIR, "claude-prompt.txt")
+CPROMPT = os.path.join(NASKAH_DIR, "prompt-produksi.txt")
 FOLDER_ASET = ["VO", "raw-footage", "Musik", "VFX"]
 
 TTY = sys.stdout.isatty()
@@ -65,18 +68,18 @@ def naskah_bersih(brief: str) -> str:
     return "\n".join(out).strip()
 
 
-# ---------------------------------------------------------------- prompt Claude
-PROMPT_CLAUDE_HULU = """Jalankan Studio Cetakinds tahap hulu (Kepala Divisi -> Ide -> Niche -> Naskah) mengikuti
-.claude/skills/reditor-nethunter/references/tim-agen.md untuk:
+# ---------------------------------------------------------------- prompt Hermes
+PROMPT_HULU = """Jalankan Studio Cetakinds tahap hulu (Kepala Divisi -> Ide -> Niche -> Naskah) mengikuti
+.agents/skills/reditor-nethunter/references/tim-agen.md untuk:
 TOPIK: {tema}
 FORMAT: {rasio} ({jenis}), durasi ±{durasi} detik.
 Riset bersumber (jangan mengarang data). Tulis naskah/brief-produksi.md dengan bagian: judul, Format,
 Validasi Niche & Target Audiens, Naskah Voiceover (bersih, siap rekam ke VO/vo.mp3), Shotlist, Arahan Visual/VFX/SFX,
-Sumber. Tulis juga naskah/claude-prompt.txt berisi prompt produksi Editor -> VFX -> SFX. Laporkan
+Sumber. Tulis juga naskah/prompt-produksi.txt berisi prompt produksi Editor -> VFX -> SFX. Laporkan
 reditor lapor ide/niche/naskah. Setelah naskah selesai BERHENTI dan tunggu saya merekam voiceover
 (jangan storyboard, kode, SFX, atau render)."""
 
-CLAUDE_PROMPT_DEFAULT = ("Produksi video Cetakinds dari naskah/brief-produksi.md ({rasio}, durasi {durasi}). "
+PROMPT_PRODUKSI_DEFAULT = ("Produksi video Cetakinds dari naskah/brief-produksi.md ({rasio}, durasi {durasi}). "
     "Ikuti docs/alur-produksi.md (manifest studio/projects/<slug>/ -> reditor produksi <slug>). "
     "Pakai skill reditor-nethunter dan tim agen Editor -> VFX -> SFX (references/tim-agen.md, references/sfx-spesialis.md). "
     "Cek peta graphify sebelum mengubah kode, pilih mesin terbaik (Editor FFmpeg, Shorts Beat, atau Remotion studio/), "
@@ -103,34 +106,34 @@ def tampil_naskah_vo() -> None:
     info("=" * 60)
 
 
-# ---------------------------------------------------------------- pra-produksi (Claude)
+# ---------------------------------------------------------------- pra-produksi (Hermes)
 def pra_produksi(topik: str | None = None) -> None:
     if not topik:
         topik = input(emas("Topik video: ")).strip()
         if not topik:
             return
     fmt = tanya_format()
-    if not shutil.which("claude"):
-        galat("Claude Code belum terpasang (npm install -g @anthropic-ai/claude-code).")
+    if not hermes.bin_hermes():
+        galat("Hermes Agent belum terpasang (curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash).")
         return
     rasio, jenis, durasi = fmt
-    lapor("ide", f"Claude mulai riset: {topik[:60]}", "--menunggu", "", "--mendesak", "")
-    info("Membuka Claude Code untuk Ide -> Niche -> Naskah. Claude berhenti setelah naskah; ketik /exit untuk kembali.")
+    lapor("ide", f"Hermes mulai riset: {topik[:60]}", "--menunggu", "", "--mendesak", "")
+    info("Membuka Hermes untuk Ide -> Niche -> Naskah. Hermes berhenti setelah naskah; ketik /exit untuk kembali.")
     try:
-        subprocess.run(["claude", PROMPT_CLAUDE_HULU.format(tema=topik, rasio=rasio, jenis=jenis, durasi=durasi)], cwd=ROOT)
+        hermes.interaktif(PROMPT_HULU.format(tema=topik, rasio=rasio, jenis=jenis, durasi=durasi), skill=hermes.SKILL_UTAMA)
     except KeyboardInterrupt:
         pass
     if os.path.isfile(BRIEF):
         if not os.path.isfile(CPROMPT):
             with open(CPROMPT, "w", encoding="utf-8") as f:
-                f.write(CLAUDE_PROMPT_DEFAULT.format(rasio=rasio, durasi=f"±{durasi} dtk") + "\n")
+                f.write(PROMPT_PRODUKSI_DEFAULT.format(rasio=rasio, durasi=f"±{durasi} dtk") + "\n")
         tampil_naskah_vo()
         checkpoint()
     else:
-        peringatan("naskah/brief-produksi.md belum ada. Lanjutkan dengan /baru atau minta Claude menulisnya.")
+        peringatan("naskah/brief-produksi.md belum ada. Lanjutkan dengan /baru atau minta Hermes menulisnya.")
 
 
-# ---------------------------------------------------------------- checkpoint & produksi (Claude)
+# ---------------------------------------------------------------- checkpoint & produksi (Hermes)
 def tampil_aset() -> dict:
     n = {f: hitung(f) for f in FOLDER_ASET}
     print("  " + "   ".join(f"{f}/ {warna('32' if n[f] else '90', str(n[f]))}" for f in FOLDER_ASET))
@@ -142,7 +145,7 @@ def checkpoint() -> None:
     info("Checkpoint aset — rekam VO dulu, taruh footage/musik bila ada.")
     while True:
         n = tampil_aset()
-        k = input(emas("[Enter] lanjut ke Claude   r refresh   b baca brief   m menu > ")).strip().lower()
+        k = input(emas("[Enter] lanjut ke Hermes   r refresh   b baca brief   m menu > ")).strip().lower()
         if k == "r":
             continue
         if k == "b":
@@ -151,7 +154,7 @@ def checkpoint() -> None:
         if k == "m":
             return
         if k == "":
-            if n["VO"] == 0 and input(emas("VO/ masih kosong. Tetap lanjut ke Claude? [y/N] ")).strip().lower() != "y":
+            if n["VO"] == 0 and input(emas("VO/ masih kosong. Tetap lanjut ke Hermes? [y/N] ")).strip().lower() != "y":
                 continue
             produksi()
             return
@@ -170,17 +173,17 @@ def baca_brief() -> None:
 
 
 def produksi() -> None:
-    if not shutil.which("claude"):
-        galat("Claude Code belum terpasang (npm install -g @anthropic-ai/claude-code).")
+    if not hermes.bin_hermes():
+        galat("Hermes Agent belum terpasang (curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash).")
         return
     if not os.path.isfile(CPROMPT):
-        peringatan("Belum ada naskah/claude-prompt.txt — jalankan /baru dulu")
+        peringatan("Belum ada naskah/prompt-produksi.txt — jalankan /baru dulu")
         return
     with open(CPROMPT, encoding="utf-8") as f:
         prompt = f.read().strip()
-    info("Membuka Claude Code (interaktif penuh). Ketik /exit di Claude untuk kembali ke reditor multi.")
+    info("Membuka Hermes (interaktif penuh). Ketik /exit di Hermes untuk kembali ke reditor multi.")
     try:
-        subprocess.run(["claude", prompt], cwd=ROOT)
+        hermes.interaktif(prompt, skill=hermes.SKILL_UTAMA)
     except KeyboardInterrupt:
         pass
     print()
@@ -189,8 +192,8 @@ def produksi() -> None:
 
 # ---------------------------------------------------------------- menu
 def status_cmd() -> None:
-    (ok if shutil.which("claude") else peringatan)(f"Claude Code: {'ada' if shutil.which('claude') else 'belum terpasang'}")
-    print(f"Brief      : {'ada' if os.path.isfile(BRIEF) else 'belum ada'}   Prompt Claude: {'ada' if os.path.isfile(CPROMPT) else 'belum ada'}")
+    (ok if hermes.bin_hermes() else peringatan)(f"Hermes     : {'ada' if hermes.bin_hermes() else 'belum terpasang'}")
+    print(f"Brief      : {'ada' if os.path.isfile(BRIEF) else 'belum ada'}   Prompt produksi: {'ada' if os.path.isfile(CPROMPT) else 'belum ada'}")
     tampil_aset()
     subprocess.run([sys.executable, os.path.join(ROOT, "editor", "lapor.py"), "--lihat"], cwd=ROOT)
 
@@ -207,9 +210,9 @@ BANTUAN = "Perintah: <topik> | /baru | /produksi | /status | /graph | /keluar"
 
 def main() -> int:
     os.chdir(ROOT)
-    print(emas("reditor multi") + " — Claude Code mengerjakan semua agen")
-    if not shutil.which("claude"):
-        peringatan("Claude Code belum terpasang: npm install -g @anthropic-ai/claude-code")
+    print(emas("reditor multi") + " — Hermes Agent mengerjakan semua agen")
+    if not hermes.bin_hermes():
+        peringatan("Hermes Agent belum terpasang: curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash")
     print(BANTUAN)
     while True:
         try:

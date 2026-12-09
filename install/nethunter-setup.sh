@@ -6,7 +6,7 @@
 #
 # Opsi env:
 #   REDITOR_SKIP_WHISPER=1   lewati faster-whisper (hemat ±300 MB)
-#   REDITOR_SKIP_CLAUDE=1    lewati pemasangan Claude Code
+#   REDITOR_SKIP_HERMES=1    lewati pemasangan Hermes Agent
 #   REDITOR_SKIP_CHROMIUM=1  lewati chromium apt (fallback browser Remotion)
 #   REDITOR_SKIP_MODELS=1    lewati unduhan model u2net (±176 MB)
 set -euo pipefail
@@ -103,9 +103,20 @@ $SUDO ln -sf "$ROOT/bin/reditor-multi" /usr/local/bin/reditor-multi
 rm -rf "$ROOT/kantor/node_modules" "$ROOT/kantor/dist" "$ROOT/kantor/src" "$ROOT/kantor/scripts" "$ROOT/kantor/tsconfig.tsbuildinfo" 2>/dev/null || true
 command -v graphify >/dev/null && graphify update "$ROOT" >/dev/null 2>&1 && echo "graphify-out/ dibuat" || true
 
-if [ "${REDITOR_SKIP_CLAUDE:-0}" != "1" ] && ! command -v claude >/dev/null; then
-  say "8. Claude Code CLI"
-  npm install -g @anthropic-ai/claude-code || warn "gagal; coba: curl -fsSL https://claude.ai/install.sh | bash"
+if [ "${REDITOR_SKIP_HERMES:-0}" != "1" ]; then
+  say "8. Hermes Agent (semua AI reditor) + skill proyek"
+  export PATH="$HOME/.local/bin:$PATH"
+  if ! command -v hermes >/dev/null; then
+    curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash || warn "Hermes gagal dipasang; ulangi perintah di atas nanti"
+    export PATH="$HOME/.local/bin:$PATH"
+  fi
+  # skill proyek (.agents/skills) juga tersedia di luar folder repo
+  mkdir -p "$HOME/.hermes/skills"
+  for d in "$ROOT"/.agents/skills/*/; do ln -sfn "${d%/}" "$HOME/.hermes/skills/$(basename "$d")"; done
+  if command -v hermes >/dev/null; then
+    hermes config get model >/dev/null 2>&1 && hermes config get model | grep -q . || \
+      warn "model Hermes belum diatur: jalankan 'hermes model' -> Custom endpoint http://127.0.0.1:20128/v1 (9Router), model combo-gratis"
+  fi
 fi
 
 say "Selesai"
@@ -114,7 +125,8 @@ cat <<'EOF'
 
 Langkah berikut:
   1) Taruh file: raw-footage/  referensi/  VO/  Musik/  (VFX/ sudah terisi)
-  2) reditor multi    -> tulis topik video (Claude riset + naskah, lalu produksi)
-     atau: cd ~/reditor-claude-nethunter && claude   -> minta: "buat video dari raw footage + VO"
+  2) reditor multi    -> tulis topik video (Hermes riset + naskah, lalu produksi)
+     atau: cd ~/reditor-claude-nethunter && reditor hermes   -> minta: "buat video dari raw footage + VO"
+  3) reditor app start  -> server untuk aplikasi Android "Reditor" (chat Hermes, port 5174)
      atau manual: reditor transcribe && reditor edit auto && reditor edit preview
 EOF

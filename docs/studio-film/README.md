@@ -14,7 +14,7 @@ Pemasang ini:
 
 - **Mencari repo reditor** (`bin/reditor`). Kalau tidak ketemu, berhenti. Lokasi lain bisa ditentukan dengan `--target /path`.
 - **Mengganti berkas, folder, dan skill lama** yang namanya sama dengan versi baru. Versi lamanya diarsipkan ke `.reditor-work/arsip-studio/<waktu>/`.
-  - Skill yang dicek ada di `.claude/skills` proyek maupun `~/.claude/skills` global.
+  - Skill yang dicek ada di `.agents/skills` proyek maupun `~/.hermes/skills` global.
   - Skill `reditor-nethunter` tidak disentuh.
 - **Merapikan sisa versi lama:** `pipeline/` diarsipkan, `film/<slug>` dipindah ke `studio/projects/<slug>`, dan `vendor-repos/` menjadi `vendor/`.
 - **Menautkan perintah** `reditor-studio` ke `/usr/local/bin`, seperti `reditor` dan `reditor-multi`.

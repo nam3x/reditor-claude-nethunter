@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""reditor skill — periksa & uji skill Claude Code di .claude/skills (pedoman "production-ready skill").
+"""reditor skill — periksa & uji skill Hermes Agent di .agents/skills (pedoman "production-ready skill").
 
   reditor skill cek [nama]                 pemeriksaan statis: frontmatter (name <=64, description <=1024, version semver),
                                            SKILL.md <=500 baris, semua references/* disebut di SKILL.md, evals/pemicu.json valid,
                                            tidak ada kunci API tertanam
   reditor skill uji <nama> [--model M] [--batas N] [--kasus i,j]
-                                           uji pemicu sungguhan: tiap prompt di evals/pemicu.json dijalankan lewat `claude -p`
-                                           (mode plan, tanpa mengubah file) dan dicatat skill mana yang dimuat -> out/skill-uji-<nama>.json
-                                           MEMAKAI KUOTA Claude (satu panggilan per kasus); jalankan di latar.
+                                           uji pemicu sungguhan: tiap prompt di evals/pemicu.json dijalankan lewat Hermes
+                                           (`hermes chat --format stream-json`, skill TIDAK dipramuat, maks 3 giliran) dan dicatat
+                                           skill mana yang dimuat (skill_view) -> out/skill-uji-<nama>.json
+                                           MEMAKAI KUOTA model (satu panggilan per kasus); jalankan di latar.
 
 Siklus: kasus gagal -> perbaiki description/SKILL.md -> naikkan version -> uji lagi. Laporan "skill tidak jalan" dari
 pemakaian nyata ditambahkan sebagai kasus baru di evals/pemicu.json.
@@ -21,7 +22,9 @@ import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-SKILLS = os.path.join(ROOT, ".claude", "skills")
+SKILLS = os.path.join(ROOT, ".agents", "skills")
+sys.path.insert(0, os.path.join(ROOT, "kantor"))
+import hermes  # noqa: E402
 OUT = os.path.join(ROOT, "out")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 RAHASIA = re.compile(r"(sk-ant-[A-Za-z0-9_-]{20,}|gsk_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|AIza[0-9A-Za-z_-]{30,})")
@@ -90,7 +93,7 @@ def cek_skill(folder):
         masalah.append(f"{nama_folder}: SKILL.md {baris} baris (> 500) — pindahkan rincian ke references/")
     for ref in sorted(glob.glob(os.path.join(folder, "references", "*"))):
         if os.path.basename(ref) not in teks:
-            masalah.append(f"{nama_folder}: references/{os.path.basename(ref)} tidak disebut di SKILL.md (Claude tidak akan membacanya)")
+            masalah.append(f"{nama_folder}: references/{os.path.basename(ref)} tidak disebut di SKILL.md (agen tidak akan membacanya)")
     ev = os.path.join(folder, "evals", "pemicu.json")
     if not os.path.exists(ev):
         masalah.append(f"{nama_folder}: evals/pemicu.json belum ada")
@@ -132,40 +135,54 @@ def cmd_cek(a):
     sys.exit(1 if total else 0)
 
 
-def skill_dimuat(baris_json):
-    """Cari skill yang dipanggil di keluaran stream-json `claude -p` (tool Skill, atau Read pada .../skills/<nama>/SKILL.md)."""
+def _jelajah(o, hasil):
+    """Cari pemanggilan skill_view (Hermes) di objek JSON apa pun: {"name": "skill_view", "arguments": {"name": "<skill>"}}."""
+    if isinstance(o, dict):
+        nama = o.get("name") or o.get("tool") or o.get("tool_name")
+        if nama in ("skill_view", "skills_view", "load_skill"):
+            arg = o.get("arguments") or o.get("args") or o.get("input") or {}
+            if isinstance(arg, str):
+                try:
+                    arg = json.loads(arg)
+                except ValueError:
+                    m = re.search(r"name['\"]?\s*[:=]\s*['\"]([\w:.-]+)", arg)
+                    arg = {"name": m.group(1)} if m else {}
+            if isinstance(arg, dict) and arg.get("name"):
+                hasil.append(str(arg["name"]).split(":")[-1])
+        for v in o.values():
+            _jelajah(v, hasil)
+    elif isinstance(o, list):
+        for v in o:
+            _jelajah(v, hasil)
+
+
+def skill_dimuat(baris):
+    """Skill yang dimuat Hermes dalam satu jalan: dari event JSON (skill_view) atau teks `skill_view(name='x')`."""
     dimuat = []
-    for b in baris_json:
+    for b in baris:
         try:
-            ev = json.loads(b)
+            _jelajah(json.loads(b), dimuat)
         except ValueError:
-            continue
-        isi = (ev.get("message") or {}).get("content") or []
-        if not isinstance(isi, list):
-            continue
-        for c in isi:
-            if c.get("type") != "tool_use":
-                continue
-            inp = c.get("input") or {}
-            if c.get("name") == "Skill" and inp.get("skill"):
-                dimuat.append(str(inp["skill"]).split(":")[-1])
-            elif c.get("name") == "Read":
-                m = re.search(r"skills/([^/]+)/SKILL\.md$", str(inp.get("file_path", "")))
-                if m:
-                    dimuat.append(m.group(1))
-    return dimuat
+            dimuat += [m.split(":")[-1] for m in re.findall(r"skill_view\(\s*(?:name\s*=\s*)?['\"]([\w:.-]+)['\"]", b)]
+    out = []
+    for d in dimuat:
+        if d not in out:
+            out.append(d)
+    return out
 
 
-def hasil_akhir(baris_json):
-    """Teks event `result` terakhir dari stream-json (untuk mendeteksi galat login/kuota)."""
+def hasil_akhir(baris):
+    """Teks terakhir keluaran Hermes (untuk mendeteksi galat provider/kunci)."""
     teks = ""
-    for b in baris_json:
+    for b in baris:
         try:
             ev = json.loads(b)
         except ValueError:
+            if b.strip():
+                teks = b.strip()
             continue
-        if ev.get("type") == "result":
-            teks = str(ev.get("result") or ev.get("subtype") or "")
+        if isinstance(ev, dict) and str(ev.get("type", "")).lower() in ("result", "final", "error", "done"):
+            teks = str(ev.get("text") or ev.get("result") or ev.get("message") or ev.get("error") or ev.get("type"))
     return teks
 
 
@@ -180,18 +197,19 @@ def cmd_uji(a):
         if a.batas and len(hasil) >= a.batas:
             break
         k = kasus[i]
-        cmd = ["claude", "-p", k["prompt"], "--output-format", "stream-json", "--verbose", "--max-turns", "3", "--permission-mode", "plan"]
-        if a.model:
-            cmd += ["--model", a.model]
+        if not hermes.bin_hermes():
+            sys.exit("Hermes Agent belum terpasang: curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash")
+        cmd = hermes.perintah(k["prompt"], model=a.model, diam=False, format_json=True, max_turns=3, sumber="tool")
         try:
-            r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=240)
-            dimuat = skill_dimuat(r.stdout.splitlines())
-            akhir = hasil_akhir(r.stdout.splitlines())
-            if re.search(r"Authentication|not signed in|login", akhir, re.I):
-                sys.exit(f"Claude CLI belum login ({akhir[:120]}). Jalankan `claude` sekali untuk login, lalu ulangi.")
-            # keluar karena batas giliran (--max-turns) itu wajar: yang dinilai hanya skill yang dimuat
-            err = None if r.returncode == 0 or dimuat or "max_turns" in r.stdout else (r.stderr.strip()[-300:] or akhir[:200] or f"exit {r.returncode}")
-        except (subprocess.TimeoutExpired, FileNotFoundError) as e:
+            r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=300)
+            baris = (r.stdout + "\n" + r.stderr).splitlines()
+            dimuat = skill_dimuat(baris)
+            akhir = hasil_akhir(baris)
+            if re.search(r"(401|unauthori[sz]ed|invalid api key|no provider configured)", akhir, re.I):
+                sys.exit(f"Hermes belum bisa memanggil model ({akhir[:160]}). Cek `hermes model` dan kunci 9Router.")
+            # keluar karena batas giliran itu wajar: yang dinilai hanya skill yang dimuat
+            err = None if r.returncode == 0 or dimuat else (akhir[:200] or f"exit {r.returncode}")
+        except subprocess.TimeoutExpired as e:
             dimuat, err = [], str(e)
         benar = (a.nama in dimuat) == bool(k.get("harus_memicu"))
         hasil.append({"i": i, "prompt": k["prompt"], "harus_memicu": bool(k.get("harus_memicu")), "dimuat": dimuat, "benar": benar, "error": err})

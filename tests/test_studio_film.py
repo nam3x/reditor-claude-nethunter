@@ -10,7 +10,7 @@ CFG = json.load(open(os.path.join(ROOT, "kantor", "studio_film.json"), encoding=
 
 
 def jalan(tmp_path, *args, ok=True):
-    env = {**os.environ, "REDITOR_ROOT": str(tmp_path), "CLAUDE_BIN": str(tmp_path / "kru-tiruan")}
+    env = {**os.environ, "REDITOR_ROOT": str(tmp_path), "REDITOR_HERMES": str(tmp_path / "kru-tiruan")}
     p = subprocess.run([sys.executable, SF, *args], capture_output=True, text=True, env=env)
     if ok:
         assert p.returncode == 0, p.stderr
@@ -48,6 +48,7 @@ def test_alur_gerbang_dengan_kru_tiruan(tmp_path):
     kru = tmp_path / "kru-tiruan"  # menulis file keluaran yang diminta prompt
     kru.write_text(
         "#!/usr/bin/env bash\n"
+        "while [ $# -gt 0 ]; do [ \"$1\" = --query-file ] && P=$(cat \"$2\"); shift; done; set -- x \"$P\"\n"
         "fd=$(echo \"$2\" | grep -o 'Folder film: [^ ]*' | head -1 | cut -d' ' -f3)\n"
         "out=$(echo \"$2\" | grep 'Keluaran wajib' | sed 's/.*berhenti): //')\n"
         "IFS=',' read -ra F <<< \"$out\"; for f in \"${F[@]}\"; do f=$(echo $f | awk '{print $1}'); "
