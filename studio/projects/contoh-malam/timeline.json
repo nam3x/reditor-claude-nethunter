@@ -1,0 +1,41 @@
+{
+  "total_detik": 19,
+  "frame": 570,
+  "vo": null,
+  "vo_detik": 15.6,
+  "timing": "DRAF tanpa suara (2,5 kata/dtk)",
+  "draf": true,
+  "adegan": [
+    [
+      "a00",
+      "gali",
+      0.0,
+      3.6
+    ],
+    [
+      "a01",
+      "gali",
+      3.6,
+      8.77
+    ],
+    [
+      "a02",
+      "gali",
+      8.77,
+      12.4
+    ],
+    [
+      "a03",
+      "gali",
+      12.4,
+      15.5
+    ],
+    [
+      "a04",
+      "gali",
+      15.5,
+      19.0
+    ]
+  ],
+  "peringatan": []
+}

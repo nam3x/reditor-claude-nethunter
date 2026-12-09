@@ -1,0 +1,138 @@
+{
+  "slug": "contoh-nalarka",
+  "topik": "cara kerja mesin offset",
+  "orientasi": "9:16",
+  "naskah": null,
+  "vo": null,
+  "musik": "sintetis",
+  "target_durasi": null,
+  "sfx_transisi": true,
+  "gaya": {
+    "latar": "#1b2948",
+    "latar2": "#f2eada",
+    "tinta": "#f2eada",
+    "aksen": "#fc7a19",
+    "aksen2": "#24a599",
+    "tempo": "cepat",
+    "garis": 6,
+    "bayanganKeras": true,
+    "bayangan": 0.6,
+    "tekstur": "none",
+    "ornamen": "bentuk",
+    "latarAlt": "#f2eada"
+  },
+  "karakter": {
+    "ana": {
+      "nama": "Ana",
+      "kepalaRasio": 0.367,
+      "lebarBadan": 0.95,
+      "bentukKepala": "bulat",
+      "kulit": "#c6865e",
+      "rambutWarna": "#19141e",
+      "rambut": "panjang",
+      "mata": "oval",
+      "mataWarna": "#3b2a20",
+      "alis": true,
+      "pipi": true,
+      "baju": "kaos",
+      "bajuWarna": "#26a69a",
+      "bajuAksen": "",
+      "celanaWarna": "#283050",
+      "rok": false,
+      "sepatuWarna": "#283050",
+      "garisTepi": 7,
+      "warnaGaris": "#1b1b1f",
+      "arsir": "flat",
+      "aksesori": [],
+      "_kunci": [
+        "rambut",
+        "mata"
+      ]
+    }
+  },
+  "adegan": [
+    {
+      "jenis": "judul",
+      "teks": "Pernah lihat kemasan makanan yang warnanya cerah sekali?",
+      "layar": "Kemasan warnanya *cerah* sekali?",
+      "label": "Cetak Offset",
+      "karakter": [
+        {
+          "id": "ana",
+          "pose": "tunjuk",
+          "ekspresi": "kaget",
+          "posisi": "kanan",
+          "bicara": true
+        }
+      ],
+      "transisi": "potong"
+    },
+    {
+      "jenis": "kata",
+      "teks": "Warna itu tidak muncul begitu saja.",
+      "layar": "Warna itu tidak muncul *begitu saja*",
+      "transisi": "whip"
+    },
+    {
+      "jenis": "diagram",
+      "teks": "Mesin offset mencetak tinta lewat pelat logam. Tinta berpindah ke karet blanket, lalu ke kertas.",
+      "layar": "Jalur *tinta* di mesin offset",
+      "simpul": [
+        "Pelat logam",
+        "Karet blanket",
+        "Kertas"
+      ],
+      "karakter": [
+        {
+          "id": "ana",
+          "pose": "pikir",
+          "poseAkhir": "tunjuk",
+          "ekspresi": "serius",
+          "posisi": "kanan",
+          "bicara": true
+        }
+      ],
+      "transisi": "mask"
+    },
+    {
+      "jenis": "angka",
+      "teks": "Satu warna, satu lintasan.",
+      "layar": "Satu warna, satu *lintasan*",
+      "angka": "1",
+      "satuan": "lintasan",
+      "transisi": "skala"
+    },
+    {
+      "jenis": "karakter",
+      "teks": "Itulah sebabnya kemasan lima warna butuh lima kali proses.",
+      "layar": "Itulah sebabnya *lima warna* = lima proses",
+      "karakter": [
+        {
+          "id": "ana",
+          "pose": "presentasi",
+          "poseAkhir": "senang",
+          "ekspresi": "senang",
+          "posisi": "kiri",
+          "bicara": true,
+          "gantiKata": "lima"
+        }
+      ],
+      "transisi": "bentuk"
+    },
+    {
+      "jenis": "penutup",
+      "teks": "",
+      "layar": "Satu warna, *satu lintasan*",
+      "sub": "Cetak offset dalam 25 detik",
+      "karakter": [
+        {
+          "id": "ana",
+          "pose": "lambai",
+          "ekspresi": "senang",
+          "posisi": "kanan"
+        }
+      ],
+      "transisi": "wipe"
+    }
+  ]
+}

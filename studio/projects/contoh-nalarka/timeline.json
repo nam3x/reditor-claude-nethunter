@@ -1,0 +1,47 @@
+{
+  "total_detik": 20,
+  "frame": 600,
+  "vo": null,
+  "vo_detik": 16.8,
+  "timing": "DRAF tanpa suara (2,5 kata/dtk)",
+  "draf": true,
+  "adegan": [
+    [
+      "a00",
+      "judul",
+      0.0,
+      4.27
+    ],
+    [
+      "a01",
+      "kata",
+      4.27,
+      6.67
+    ],
+    [
+      "a02",
+      "diagram",
+      6.67,
+      12.2
+    ],
+    [
+      "a03",
+      "angka",
+      12.2,
+      13.83
+    ],
+    [
+      "a04",
+      "karakter",
+      13.83,
+      18.0
+    ],
+    [
+      "a05",
+      "penutup",
+      18.0,
+      20.0
+    ]
+  ],
+  "peringatan": []
+}

@@ -59,6 +59,17 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
   Pengguna yang memilih klip; Claude hanya mencarikan/mengunduh pilihan pengguna. Kredit tercatat di
   `raw-footage/.kredit.json` → masukkan `reditor stok kredit` ke caption.txt bila footage stok dipakai.
 
+## Motion graphic explainer Nalarka (≤60 dtk, durasi mengikuti VO)
+- Skill: `.claude/skills/motion-graphics-by-nalarka/SKILL.md` — dipakai untuk video explainer/motion graphic singkat dari topik,
+  terutama bila pengguna memberi video/gambar referensi gaya atau karakter. Alur: naskah → tawarkan aset → BERHENTI tunggu VO →
+  `reditor nalarka referensi|karakter|bangun|still|render` → `out/<slug>.mp4` (durasi = VO + ~2,5 dtk dibulatkan ke atas, 30 fps, maks 60).
+- Proyek: `studio/projects/<slug>/nalarka.json` (contoh: `contoh-nalarka`); kode: `editor/nalarka.py`, `studio/src/nalarka/`
+  (composition `NalarkaExplainer` + lembar `NalarkaKarakter`). `studio/src/nalarka/aktif.json` ditulis perkakas, jangan disunting tangan.
+- Gaya referensi diukur otomatis lalu WAJIB dicek mata (lembar kontak); karakter dibuat dari gambar referensi (rig SVG berpose,
+  berekspresi, mulut ikut VO) dan dibandingkan lewat `reditor nalarka karakter-cek`. Karakter milik pihak lain: tiru gayanya, tokohnya orisinal.
+- Output bawaan **9:16**. Preset gaya (`--preset`): `malam` (gali malam 2D), `arsip` (kolase kertas + takarir sorot biru), `editorial`, `ui`,
+  `klip` (klip 3D AI pengguna + kota isometrik), `umum`. Detail: `references/preset-gaya.md` di skill.
+
 ## Studio Film (reditor-studio)
 - `bin/reditor-studio` + `kantor/studio_film.py` (+ `kantor/studio_film.json`): alur 17 tahap dengan hierarki kru film
   (Periset, Analis, Penulis+Script Supervisor, Sutradara/DP/Production Designer/Art Director, Animator, Tim Rilis) dan gerbang

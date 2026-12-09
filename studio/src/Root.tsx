@@ -11,6 +11,7 @@ import { WaChat, WA_TOTAL } from './wa/WaChat';
 import { ArsipSepia, ARSIP_TOTAL } from './arsip/ArsipSepia';
 import { RetroPC, RETRO_TOTAL } from './retro/RetroPC';
 import { GayaKombinasi, GAYA_TOTAL } from './gaya/GayaKombinasi';
+import { NalarkaExplainer, NalarkaKarakter, NALARKA_TOTAL, NALARKA_W, NALARKA_H, NALARKA_SHEET_H } from './nalarka/NalarkaExplainer';
 
 loadFonts();
 
@@ -61,6 +62,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ArsipSepia" component={ArsipSepia} durationInFrames={Math.max(1, ARSIP_TOTAL)} fps={30} width={1080} height={1920} />
     {/* Gabungan gaya animasi editor/gaya per bagian naskah (`reditor gaya rekomendasi`, manifest "gaya") */}
     <Composition id="GayaKombinasi" component={GayaKombinasi} durationInFrames={GAYA_TOTAL} fps={30} width={1080} height={1920} />
+    {/* Motion graphic explainer Nalarka (skill motion-graphics-by-nalarka): `reditor nalarka bangun <slug>` -> src/nalarka/aktif.json */}
+    <Composition id="NalarkaExplainer" component={NalarkaExplainer} durationInFrames={NALARKA_TOTAL} fps={30} width={NALARKA_W} height={NALARKA_H} />
+    {/* Lembar karakter Nalarka (pose & ekspresi vs gambar referensi): `reditor nalarka karakter-cek <slug>` */}
+    <Composition id="NalarkaKarakter" component={NalarkaKarakter} durationInFrames={90} fps={30} width={1920} height={NALARKA_SHEET_H} defaultProps={{}} />
     {/* Retro komputer 90-an 9:16 (CRT, jendela OS lama generik, disket) */}
     <Composition id="RetroPC" component={RetroPC} durationInFrames={Math.max(1, RETRO_TOTAL)} fps={30} width={1080} height={1920} />
     {/* Mode Shorts Beat (video-editor-shorts): footage + musik, kartu 3:4, sinkron ketukan */}
