@@ -33,7 +33,7 @@ Kode: `editor/nalarka.py`, `studio/src/nalarka/` (`NalarkaExplainer.tsx`, `Karak
 | Frame rate | 30 fps, constant frame rate |
 | Jumlah frame | Durasi total (detik) × 30. Contoh: 43 detik = 1.290 frame |
 | Format | MP4, video H.264, audio AAC |
-| Resolusi | Ikuti orientasi video referensi. Tanpa referensi: tanyakan, dan kalau tidak dijawab pakai 1920×1080 (landscape). Portrait = 1080×1920 |
+| Resolusi | **Bawaan 9:16 portrait 1080×1920** (permintaan pengguna). Landscape 1920×1080 hanya bila user memintanya (`--orientasi 16:9`) |
 
 Tidak ada durasi tetap. Audio yang menentukan panjang video, dan 60 detik adalah batas atas yang keras. Kalau user menyebut target durasi sendiri (misalnya 30 detik), isi `target_durasi` di `nalarka.json`; dipakai selama muat dengan voiceover dan tidak melewati 60 detik.
 
@@ -77,7 +77,7 @@ Di pesan yang sama dengan naskah, tampilkan daftar media di bawah dan tanyakan m
 | Video referensi gaya | `referensi/Referensi Motion Graphic.mp4` | Opsional | Pakai gaya editorial minimalis default (lihat `references/panduan-visual.md`) |
 | Gambar karakter referensi (tokoh/maskot yang ingin ditiru) | `referensi/karakter-<nama>.png` (atau tunjuk detik di video referensi) | Opsional | Karakter bawaan, atau tanpa karakter |
 | Musik latar | `Musik/Musik Latar.mp3` | Opsional | Claude membuat musik latar sintetis sederhana, atau render tanpa musik |
-| Orientasi layar | — | Tanyakan | Default landscape 1920×1080 |
+| Orientasi layar | — | Tidak perlu ditanya | Bawaan portrait 9:16 (1080×1920) |
 
 Tawarkan juga secara eksplisit opsi "serahkan saja ke Claude, buat acak/otomatis" untuk user yang tidak mau repot menyiapkan referensi.
 

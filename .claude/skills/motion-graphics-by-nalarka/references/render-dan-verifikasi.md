@@ -57,7 +57,7 @@ ffprobe -v error -show_entries stream=width,height,r_frame_rate,duration -of def
 mkdir -p ref && ffmpeg -i "referensi/Referensi Motion Graphic.mp4" -vf "fps=2,scale=480:-1" ref/%03d.png
 ```
 
-Lihat lembar kontaknya. Ambil prinsipnya, bukan salinannya. Orientasi referensi menjadi default orientasi output.
+Lihat lembar kontaknya. Ambil prinsipnya, bukan salinannya. Output tetap 9:16 walau referensinya landscape, kecuali user meminta 16:9.
 
 ## 5. Menyusun frame secara deterministik
 

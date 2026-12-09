@@ -418,8 +418,7 @@ def cmd_referensi(a):
     sh(["ffmpeg", "-v", "error", "-y", "-pattern_type", "glob", "-i", os.path.join(lembar, "*.jpg"),
         "-vf", f"scale=300:-2,pad=ceil(iw/2)*2:ceil(ih/2)*2,tile={cols}x{rows}:padding=6:color=white", "-frames:v", "1", sheet])
     data["gaya_referensi"] = os.path.relpath(pg, ROOT)
-    if not data.get("orientasi_dikunci"):
-        data["orientasi"] = hasil["orientasi"]
+    # orientasi output tidak mengikuti referensi: bawaan 9:16, 16:9 hanya bila diminta pengguna
     if a.terapkan:
         data["gaya"] = {**saran, **{k: v for k, v in data.get("gaya", {}).items() if k not in saran}}
     simpan(a.slug, data)
@@ -928,7 +927,7 @@ def bangun(slug, perlu_vo=True):
             if os.path.exists(src):
                 shutil.copy2(src, os.path.join(pub, "fonts", fn))
                 fonts.append(fn)
-    lebar, tinggi = (1080, 1920) if data.get("orientasi") == "9:16" else (1920, 1080)
+    lebar, tinggi = (1920, 1080) if data.get("orientasi") == "16:9" else (1080, 1920)
     aktif = {
         "slug": slug, "fps": FPS, "width": lebar, "height": tinggi, "totalFrames": TF, "voMulai": voF, "gaya": g, "karakter": kar,
         "mulut": amplop_mulut(vo, TF, voF) if vo else [0.0] * TF, "adegan": adegan, "dir": pub_rel, "fonts": sorted(set(fonts)),
@@ -1187,7 +1186,7 @@ def cmd_cek(a):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="reditor nalarka", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
-    p = sp.add_parser("baru"); p.add_argument("slug"); p.add_argument("--topik"); p.add_argument("--orientasi", default="16:9", choices=["16:9", "9:16"]); p.set_defaults(fn=cmd_baru)
+    p = sp.add_parser("baru"); p.add_argument("slug"); p.add_argument("--topik"); p.add_argument("--orientasi", default="9:16", choices=["9:16", "16:9"]); p.set_defaults(fn=cmd_baru)
     p = sp.add_parser("referensi"); p.add_argument("slug"); p.add_argument("file", nargs="+"); p.add_argument("--terapkan", action="store_true"); p.set_defaults(fn=cmd_referensi)
     p = sp.add_parser("karakter"); p.add_argument("slug"); p.add_argument("gambar"); p.add_argument("--id", default="tokoh"); p.add_argument("--nama")
     p.add_argument("--kotak", help="x,y,w,h potongan di gambar"); p.add_argument("--detik", type=float, help="ambil frame dari video referensi"); p.set_defaults(fn=cmd_karakter)

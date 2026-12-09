@@ -6,7 +6,7 @@ File proyek: `studio/projects/<slug>/nalarka.json`. Setelah diubah, jalankan `re
 
 | Kolom | Isi |
 |---|---|
-| `orientasi` | `16:9` (1920×1080) atau `9:16` (1080×1920). `referensi` mengisinya dari video referensi kecuali `orientasi_dikunci: true` |
+| `orientasi` | bawaan `9:16` (1080×1920); `16:9` (1920×1080) hanya bila diminta |
 | `vo` | path VO (`VO/Suara Voiceover.mp3`); kosong = satu-satunya file di `VO/` |
 | `musik` | path musik, `"sintetis"`, atau `null` (tanpa musik) |
 | `target_durasi` | detik, opsional (≤ 60 dan muat dengan VO) |
