@@ -104,4 +104,4 @@ def test_bangun_sinkron_vo(tmp_path, monkeypatch):
         for k in a["layar"]:
             assert a["mulai"] <= k["f0"] < a["selesai"]
     assert len(aktif["mulut"]) == 300 and max(aktif["mulut"][:30]) == 0 and max(aktif["mulut"]) > 0.3
-    assert aktif["width"] == 1920 and aktif["voMulai"] == 30
+    assert aktif["width"] == 1080 and aktif["height"] == 1920 and aktif["voMulai"] == 30
