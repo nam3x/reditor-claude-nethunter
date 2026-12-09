@@ -1,0 +1,385 @@
+{
+  "slug": "contoh-malam",
+  "topik": "",
+  "orientasi": "9:16",
+  "naskah": null,
+  "vo": null,
+  "musik": "sintetis",
+  "target_durasi": null,
+  "sfx_transisi": true,
+  "gaya": {
+    "preset": "malam"
+  },
+  "karakter": {
+    "motivasi": {
+      "kepalaRasio": 0.16,
+      "lebarBadan": 1.05,
+      "bentukKepala": "oval",
+      "kulit": "#b9774e",
+      "rambutWarna": "#1e1712",
+      "rambut": "pendek",
+      "mata": "titik",
+      "mataWarna": "#222",
+      "alis": false,
+      "pipi": false,
+      "baju": "kaos",
+      "bajuAksen": "#e74c3c",
+      "rok": false,
+      "sepatuWarna": "#e8e8e8",
+      "garisTepi": 0,
+      "warnaGaris": "#1b1410",
+      "arsir": "cel",
+      "aksesori": [
+        "sekop",
+        "lentera",
+        "ikat-kepala"
+      ],
+      "wajah": "polos",
+      "nama": "Motivasi",
+      "bajuWarna": "#e3b52b",
+      "celanaWarna": "#9a7a1e",
+      "aura": "#ffd23f"
+    },
+    "disiplin": {
+      "kepalaRasio": 0.16,
+      "lebarBadan": 1.05,
+      "bentukKepala": "oval",
+      "kulit": "#b9774e",
+      "rambutWarna": "#1e1712",
+      "rambut": "pendek",
+      "mata": "titik",
+      "mataWarna": "#222",
+      "alis": false,
+      "pipi": false,
+      "baju": "kaos",
+      "bajuAksen": "",
+      "rok": false,
+      "sepatuWarna": "#e8e8e8",
+      "garisTepi": 0,
+      "warnaGaris": "#1b1410",
+      "arsir": "cel",
+      "aksesori": [
+        "sekop",
+        "lentera"
+      ],
+      "wajah": "polos",
+      "nama": "Disiplin",
+      "bajuWarna": "#3f86d9",
+      "celanaWarna": "#2c5c9a",
+      "aura": "#5aa9ff"
+    },
+    "ego": {
+      "kepalaRasio": 0.16,
+      "lebarBadan": 1.05,
+      "bentukKepala": "oval",
+      "kulit": "#b9774e",
+      "rambutWarna": "#1e1712",
+      "rambut": "pendek",
+      "mata": "titik",
+      "mataWarna": "#222",
+      "alis": false,
+      "pipi": false,
+      "baju": "kaos",
+      "bajuAksen": "",
+      "rok": false,
+      "sepatuWarna": "#e8e8e8",
+      "garisTepi": 0,
+      "warnaGaris": "#1b1410",
+      "arsir": "cel",
+      "aksesori": [
+        "sekop",
+        "lentera"
+      ],
+      "wajah": "polos",
+      "nama": "Ego",
+      "bajuWarna": "#e2483a",
+      "celanaWarna": "#2b2b33",
+      "aura": "#ff5a4a"
+    },
+    "obsesi": {
+      "kepalaRasio": 0.16,
+      "lebarBadan": 1.05,
+      "bentukKepala": "oval",
+      "kulit": "#b9774e",
+      "rambutWarna": "#1e1712",
+      "rambut": "pendek",
+      "mata": "titik",
+      "mataWarna": "#222",
+      "alis": false,
+      "pipi": false,
+      "baju": "kaos",
+      "bajuAksen": "",
+      "rok": false,
+      "sepatuWarna": "#e8e8e8",
+      "garisTepi": 0,
+      "warnaGaris": "#1b1410",
+      "arsir": "cel",
+      "aksesori": [
+        "sekop",
+        "lentera"
+      ],
+      "wajah": "polos",
+      "nama": "Obsesi",
+      "bajuWarna": "#7b55d6",
+      "celanaWarna": "#563a9e",
+      "aura": "#a77bff"
+    }
+  },
+  "adegan": [
+    {
+      "jenis": "gali",
+      "teks": "Empat orang mulai menggali di malam yang sama.",
+      "layar": "",
+      "kamera": [
+        0,
+        0.6
+      ],
+      "tokoh": [
+        {
+          "id": "motivasi",
+          "label": "Motivasi",
+          "dalam": [
+            0,
+            1.2
+          ],
+          "aksi": "gali"
+        },
+        {
+          "id": "disiplin",
+          "label": "Disiplin",
+          "dalam": [
+            0,
+            1.0
+          ],
+          "aksi": "gali"
+        },
+        {
+          "id": "ego",
+          "label": "Ego",
+          "dalam": [
+            0,
+            1.4
+          ],
+          "aksi": "gali"
+        },
+        {
+          "id": "obsesi",
+          "label": "Obsesi",
+          "dalam": [
+            0,
+            1.5
+          ],
+          "aksi": "gali"
+        }
+      ],
+      "transisi": "potong"
+    },
+    {
+      "jenis": "gali",
+      "teks": "Motivasi cepat lelah, lalu berhenti. Disiplin terus menggali, sedikit demi sedikit.",
+      "layar": "",
+      "kamera": [
+        0.6,
+        2.6
+      ],
+      "tokoh": [
+        {
+          "id": "motivasi",
+          "label": "Motivasi",
+          "dalam": [
+            1.2,
+            1.6
+          ],
+          "aksi": "duduk",
+          "gelembung": "Nanti aja *deh*",
+          "gelembungKata": "berhenti"
+        },
+        {
+          "id": "disiplin",
+          "label": "Disiplin",
+          "dalam": [
+            1.0,
+            3.6
+          ],
+          "aksi": "gali",
+          "gelembung": "Sedikit demi *sedikit*",
+          "gelembungKata": "sedikit"
+        },
+        {
+          "id": "ego",
+          "label": "Ego",
+          "dalam": [
+            1.4,
+            3.2
+          ],
+          "aksi": "gali"
+        },
+        {
+          "id": "obsesi",
+          "label": "Obsesi",
+          "dalam": [
+            1.5,
+            3.4
+          ],
+          "aksi": "gali"
+        }
+      ],
+      "transisi": "potong"
+    },
+    {
+      "jenis": "gali",
+      "teks": "Ego dan obsesi menggali paling cepat, sampai menabrak batu.",
+      "layar": "",
+      "kamera": [
+        2.6,
+        6.5
+      ],
+      "harta": 11,
+      "tokoh": [
+        {
+          "id": "motivasi",
+          "label": "Motivasi",
+          "dalam": [
+            1.6,
+            1.6
+          ],
+          "aksi": "tidur"
+        },
+        {
+          "id": "disiplin",
+          "label": "Disiplin",
+          "dalam": [
+            3.6,
+            6.0
+          ],
+          "aksi": "gali"
+        },
+        {
+          "id": "ego",
+          "label": "Ego",
+          "dalam": [
+            3.2,
+            8.2
+          ],
+          "aksi": "gali",
+          "sfx": "KRAK!",
+          "sfxKata": "batu",
+          "batu": 8.3
+        },
+        {
+          "id": "obsesi",
+          "label": "Obsesi",
+          "dalam": [
+            3.4,
+            8.6
+          ],
+          "aksi": "jongkok"
+        }
+      ],
+      "transisi": "potong"
+    },
+    {
+      "jenis": "gali",
+      "teks": "Tapi hanya yang tidak berhenti yang menemukan harta.",
+      "layar": "",
+      "kamera": [
+        6.5,
+        8.6
+      ],
+      "harta": 11,
+      "temukanKata": "harta",
+      "temukanTokoh": 1,
+      "tokoh": [
+        {
+          "id": "motivasi",
+          "label": "Motivasi",
+          "dalam": [
+            1.6,
+            1.6
+          ],
+          "aksi": "tidur"
+        },
+        {
+          "id": "disiplin",
+          "label": "Disiplin",
+          "dalam": [
+            6.0,
+            10.2
+          ],
+          "aksi": "gali"
+        },
+        {
+          "id": "ego",
+          "label": "Ego",
+          "dalam": [
+            8.2,
+            8.2
+          ],
+          "aksi": "bahu",
+          "ekspresi": "kaget"
+        },
+        {
+          "id": "obsesi",
+          "label": "Obsesi",
+          "dalam": [
+            8.6,
+            8.6
+          ],
+          "aksi": "rebah"
+        }
+      ],
+      "transisi": "potong"
+    },
+    {
+      "jenis": "gali",
+      "teks": "Kamu yang mana?",
+      "layar": "Kamu yang *mana?*",
+      "kamera": [
+        8.6,
+        8.0
+      ],
+      "harta": 11,
+      "temukanF": 0,
+      "temukanTokoh": 1,
+      "tokoh": [
+        {
+          "id": "motivasi",
+          "label": "Motivasi",
+          "dalam": [
+            1.6,
+            1.6
+          ],
+          "aksi": "tidur"
+        },
+        {
+          "id": "disiplin",
+          "label": "Disiplin",
+          "dalam": [
+            10.2,
+            10.2
+          ],
+          "aksi": "senang"
+        },
+        {
+          "id": "ego",
+          "label": "Ego",
+          "dalam": [
+            8.2,
+            8.2
+          ],
+          "aksi": "bahu"
+        },
+        {
+          "id": "obsesi",
+          "label": "Obsesi",
+          "dalam": [
+            8.6,
+            8.6
+          ],
+          "aksi": "rebah"
+        }
+      ],
+      "transisi": "skala"
+    }
+  ]
+}

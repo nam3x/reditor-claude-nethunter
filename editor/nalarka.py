@@ -43,7 +43,26 @@ BROWSER = os.environ.get("REDITOR_BROWSER") or ("/usr/bin/chromium" if os.path.e
 GAYA_BAWAAN = {
     "latar": "#F4F1EA", "latar2": "#FFFFFF", "tinta": "#141414", "aksen": "#FFD23F", "aksen2": "#3A86FF",
     "font": "Poppins", "fontIsi": "Inter", "bobot": 800, "sudut": 24, "garis": 0, "bayangan": 0.4, "bayanganKeras": False,
-    "tekstur": "grain", "tempo": "sedang", "kapital": False, "ornamen": "bentuk", "latarAlt": "",
+    "tekstur": "grain", "tempo": "sedang", "kapital": False, "ornamen": "bentuk", "latarAlt": "", "preset": "umum", "takarir": "none",
+}
+# Preset gaya dari referensi pengguna (semua 9:16). Palet/font bawaan; referensi --terapkan & kolom gaya tetap bisa menimpa.
+GAYA_PRESET = {
+    "umum": {},
+    "malam": {"latar": "#161c46", "latar2": "#262c66", "tinta": "#ffffff", "aksen": "#ffc93c", "aksen2": "#5aa9ff", "font": "Poppins",
+              "fontIsi": "Poppins", "bobot": 800, "garis": 0, "bayangan": 0.3, "tekstur": "grain", "ornamen": "none", "takarir": "kapital-kuning",
+              "tempo": "sedang", "sudut": 22},
+    "arsip": {"latar": "#d6c49d", "latar2": "#efe6cf", "tinta": "#1d1a16", "aksen": "#1f6fe0", "aksen2": "#b3261e", "font": "Inter Tight",
+              "fontIsi": "JetBrains Mono", "bobot": 800, "garis": 0, "bayangan": 0.5, "tekstur": "kertas", "ornamen": "none",
+              "takarir": "sorot-biru", "tempo": "sedang", "kapital": True, "sudut": 4},
+    "editorial": {"latar": "#e6e3e1", "latar2": "#ffffff", "tinta": "#111111", "aksen": "#d40f1d", "aksen2": "#111111", "font": "Inter Tight",
+                  "fontIsi": "Inter", "bobot": 700, "garis": 0, "bayangan": 0.2, "tekstur": "grain", "ornamen": "none", "takarir": "none",
+                  "tempo": "sedang", "sudut": 0},
+    "ui": {"latar": "#0b0d10", "latar2": "#f5f5f7", "tinta": "#ffffff", "aksen": "#1d6b33", "aksen2": "#ff3b30", "font": "Inter Tight",
+           "fontIsi": "Inter", "bobot": 800, "garis": 0, "bayangan": 0.3, "tekstur": "grain", "ornamen": "none", "takarir": "putih-tegas",
+           "tempo": "cepat", "sudut": 28},
+    "klip": {"latar": "#000000", "latar2": "#1b1b1b", "tinta": "#ffffff", "aksen": "#ffd23f", "aksen2": "#3a86ff", "font": "Poppins",
+             "fontIsi": "Inter", "bobot": 800, "garis": 0, "bayangan": 0.3, "tekstur": "none", "ornamen": "none", "takarir": "kapital-kuning",
+             "tempo": "sedang"},
 }
 KARAKTER_BAWAAN = {
     "nama": "Nara", "kepalaRasio": 0.27, "lebarBadan": 1.0, "bentukKepala": "bulat", "kulit": "#f2c29b", "rambutWarna": "#2b2230",
@@ -60,7 +79,10 @@ FONT_FILE = {  # famili -> (folder sumber relatif ROOT, file)
     "JetBrains Mono": [("editor/gaya/fonts", "jetbrains-mono-latin-500-normal.woff2")],
     "Lora": [("editor/gaya/engine/kartun-cerah/fonts", "Lora-Variable.ttf")],
 }
-JENIS = {"judul", "kata", "angka", "daftar", "banding", "karakter", "gambar", "diagram", "kutipan", "penutup"}
+JENIS = {"judul", "kata", "angka", "daftar", "banding", "karakter", "gambar", "diagram", "kutipan", "penutup",
+         "gali", "arsip", "editorial", "dinding", "hp", "pil", "klip", "kota"}
+KOLOM_UMUM = {"id", "jenis", "teks", "layar", "transisi", "gambar", "karakter", "daftar", "simpul", "banding", "takarirTekan",
+              "label", "judul", "sub", "angka", "satuan", "latar", "sumber"}
 TRANSISI = {"potong", "wipe", "whip", "skala", "bentuk", "mask", "geser"}
 EXT_GAMBAR = (".png", ".jpg", ".jpeg", ".webp")
 EXT_VIDEO = (".mp4", ".mov", ".mkv", ".webm", ".gif")
@@ -196,7 +218,7 @@ def cmd_baru(a):
         "musik": None,
         "target_durasi": None,
         "sfx_transisi": True,
-        "gaya": {},
+        "gaya": {"preset": a.preset},
         "karakter": {},
         "adegan": [
             {"jenis": "judul", "teks": "", "layar": "Judul *pembuka*", "label": "Tahukah kamu?", "transisi": "potong"},
@@ -707,10 +729,16 @@ def cmd_durasi(a):
 
 def gabung_gaya(data):
     g = dict(GAYA_BAWAAN)
+    preset = (data.get("gaya") or {}).get("preset") or data.get("preset") or "umum"
+    if preset not in GAYA_PRESET:
+        keluar(f"preset '{preset}' tidak dikenal ({', '.join(GAYA_PRESET)})")
+    g.update(GAYA_PRESET[preset])
+    g["preset"] = preset
     pg = data.get("gaya_referensi")
     if pg and os.path.exists(os.path.join(ROOT, pg)):
         g.update(json.load(open(os.path.join(ROOT, pg), encoding="utf-8")).get("saran_gaya", {}))
     g.update({k: v for k, v in data.get("gaya", {}).items() if k in GAYA_BAWAAN})
+    g["preset"] = preset
     return g
 
 
@@ -815,7 +843,7 @@ def bangun(slug, perlu_vo=True):
         if a1 - a0 < 20:
             peringatan.append(f"adegan {i} hanya {a1 - a0} frame — terlalu cepat dibaca")
         ucap = per.get(i, [])
-        lay = parse_layar(x.get("layar") or x.get("teks") or "")
+        lay = parse_layar(x["layar"] if "layar" in x else (x.get("teks") or ""))  # layar "" = tanpa teks layar
         # sinkron kata layar ke kata ucapan (berurutan); tak cocok -> sebar rata
         ptr, kw = 0, []
         cadang_mulai = (ucap[0][1] if ucap else a0 + 6)
@@ -901,6 +929,56 @@ def bangun(slug, perlu_vo=True):
                     k.pop("gantiKata")
                 ks.append(k)
             o["karakter"] = ks
+        # kolom khusus jenis "dunia": salin apa adanya; kunci berakhiran "Kata" -> frame kata itu diucapkan ("...F")
+        def frame_kata(w, ucap=ucap, a0=a0, i=i):
+            for kk, f0, _ in ucap:
+                if norm(kk) == norm(w) or (len(norm(w)) > 3 and norm(kk).startswith(norm(w)[:4])):
+                    return f0
+            peringatan.append(f"adegan {i}: kata '{w}' tidak ditemukan di teks ucapan adegan; dipakai awal adegan")
+            return a0 + 10
+
+        def urai(v):
+            if isinstance(v, dict):
+                out = {}
+                for kk, vv in v.items():
+                    if kk.endswith("Kata") and isinstance(vv, str):
+                        out[kk[:-4] + "F"] = frame_kata(vv)
+                    else:
+                        out[kk] = urai(vv)
+                return out
+            if isinstance(v, list):
+                return [urai(z) for z in v]
+            return v
+
+        for kk, vv in x.items():
+            if kk in KOLOM_UMUM:
+                continue
+            if kk.endswith("Kata") and isinstance(vv, str):
+                o[kk[:-4] + "F"] = frame_kata(vv)
+            elif kk == "pil":
+                o["pil"] = rapikan([{"teks": t, "f": frame_teks(t, j, len(vv))} if isinstance(t, str) else
+                                    {**urai(t), "f": urai(t).get("f", frame_teks(t.get("teks"), j, len(vv)))} for j, t in enumerate(vv)])
+            elif kk == "hp" and isinstance(vv, dict):
+                hp = urai(vv)
+                if hp.get("pesan"):
+                    ps = hp["pesan"]
+                    hp["pesan"] = rapikan([{"teks": m, "f": frame_teks(m, j, len(ps))} if isinstance(m, str) else
+                                           {**m, "f": m.get("f", frame_teks(m.get("teks"), j, len(ps)))} for j, m in enumerate(ps)])
+                o["hp"] = hp
+            elif kk == "klip":
+                src = cari_file(vv, slug)
+                if not src:
+                    keluar(f"adegan {i}: klip '{vv}' tidak ditemukan (taruh di referensi/ atau raw-footage/)")
+                os.makedirs(os.path.join(pub, "klip"), exist_ok=True)
+                dst = os.path.join(pub, "klip", os.path.basename(src))
+                if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+                    shutil.copy2(src, dst)
+                o["klip"] = f"{pub_rel}/klip/{os.path.basename(src)}"
+                sisa = ffprobe_dur(src) - float(x.get("klipMulai", 0))
+                if sisa * FPS < a1 - a0:
+                    peringatan.append(f"adegan {i}: klip {sisa:.1f} dtk lebih pendek dari adegan {(a1 - a0) / FPS:.1f} dtk (frame terakhir akan diam)")
+            else:
+                o[kk] = urai(vv)
         adegan.append(o)
 
     # karakter & sumbernya
@@ -927,10 +1005,11 @@ def bangun(slug, perlu_vo=True):
             if os.path.exists(src):
                 shutil.copy2(src, os.path.join(pub, "fonts", fn))
                 fonts.append(fn)
+    takarir = susun_takarir(per, ad, TF)
     lebar, tinggi = (1920, 1080) if data.get("orientasi") == "16:9" else (1080, 1920)
     aktif = {
         "slug": slug, "fps": FPS, "width": lebar, "height": tinggi, "totalFrames": TF, "voMulai": voF, "gaya": g, "karakter": kar,
-        "mulut": amplop_mulut(vo, TF, voF) if vo else [0.0] * TF, "adegan": adegan, "dir": pub_rel, "fonts": sorted(set(fonts)),
+        "mulut": amplop_mulut(vo, TF, voF) if vo else [0.0] * TF, "adegan": adegan, "takarir": takarir, "dir": pub_rel, "fonts": sorted(set(fonts)),
     }
     with open(AKTIF, "w", encoding="utf-8") as f:
         json.dump(aktif, f, ensure_ascii=False, separators=(",", ":"))
@@ -945,6 +1024,36 @@ def bangun(slug, perlu_vo=True):
     for p in peringatan:
         print("  ! " + p)
     return aktif, vo, total, draf
+
+
+def susun_takarir(per, ad, TF):
+    """Takarir karaoke: frasa 1-3 kata (putus di tanda baca / jeda). Hanya adegan tanpa teks layar ("layar": "").
+    Kata kunci yang disorot permanen: kolom adegan "takarirTekan" (mis. "harta batu")."""
+    blok, kini = [], []
+    for i in sorted(per):
+        if parse_layar(ad[i]["layar"] if "layar" in ad[i] else (ad[i].get("teks") or "")):
+            if kini:
+                blok.append(kini)
+                kini = []
+            continue  # adegan yang sudah menampilkan teks layar tidak diberi takarir (hindari teks dobel)
+        tekan = {norm(w) for w, tk in parse_layar(ad[i].get("takarirTekan") or "") if tk} | {norm(w) for w in (ad[i].get("takarirTekan") or "").replace("*", "").split()}
+        for w, f0, f1 in per[i]:
+            if kini and (len(kini) >= 3 or f0 - kini[-1]["_f1"] > 12):
+                blok.append(kini)
+                kini = []
+            kini.append({"w": re.sub(r"[.,;:]+$", "", w), "f0": f0, "_f1": f1, **({"tekan": True} if norm(w) in tekan else {})})
+            if re.search(r"[.,?!;:]$", w):
+                blok.append(kini)
+                kini = []
+    if kini:
+        blok.append(kini)
+    out = []
+    for j, b in enumerate(blok):
+        akhir = b[-1]["_f1"] + 10
+        if j + 1 < len(blok):
+            akhir = min(max(akhir, blok[j + 1][0]["f0"] if blok[j + 1][0]["f0"] - b[-1]["_f1"] < 20 else akhir), blok[j + 1][0]["f0"])
+        out.append({"f0": b[0]["f0"], "f1": min(TF, max(akhir, b[0]["f0"] + 6)), "kata": [{k: v for k, v in z.items() if k != "_f1"} for z in b]})
+    return out
 
 
 def cmd_bangun(a):
@@ -1094,18 +1203,20 @@ def cmd_render(a):
     hasil = os.path.join(OUT, f"{a.slug}{'-DRAF' if draf else ''}.mp4")
     sh(["ffmpeg", "-v", "error", "-y", "-i", bisu, "-i", mix, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", str(total), "-movflags", "+faststart", hasil])
-    lapor = verifikasi(hasil, total)
-    if not lapor["lulus"]:  # salin video tidak tepat -> encode ulang dengan frame dipaksa
+    gelap = rentang_gelap(aktif)
+    lapor = verifikasi(hasil, total, gelap)
+    if not lapor["lulus"] and any("frame" in m and "hitam" not in m or "durasi" in m or "fps" in m for m in lapor["masalah"]):  # salin video tidak tepat -> encode ulang dengan frame dipaksa
         print("[nalarka] metadata meleset, encode ulang CFR 30 fps …")
         sh(["ffmpeg", "-v", "error", "-y", "-i", bisu, "-i", mix, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
             "-pix_fmt", "yuv420p", "-r", "30", "-frames:v", str(TF), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", str(total),
             "-movflags", "+faststart", hasil])
-        lapor = verifikasi(hasil, total)
+        lapor = verifikasi(hasil, total, gelap)
     tulis_qc(a.slug, hasil, lapor)
 
 
 # ================================================================== verifikasi
-def verifikasi(path, total):
+def verifikasi(path, total, gelap=()):
+    """gelap: rentang (dtk) adegan yang sengaja berlatar hitam; frame hitam di dalamnya hanya dicatat."""
     pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries",
                                     "format=duration:stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,duration,nb_frames,pix_fmt",
                                     "-of", "json", path], capture_output=True, text=True).stdout or "{}")
@@ -1151,17 +1262,32 @@ def verifikasi(path, total):
         masalah.append("codec bukan H.264 + AAC")
     if total > MAKS:
         masalah.append("melebihi 60 detik")
-    if hitam:
-        masalah.append(f"frame hitam di {hitam}")
+    hitam_f = [(float(x), float(y)) for x, y in hitam]
+    sengaja = [h for h in hitam_f if any(g0 - 0.6 <= h[0] and h[1] <= g1 + 0.6 for g0, g1 in gelap)]
+    liar = [h for h in hitam_f if h not in sengaja]
+    if liar:
+        masalah.append(f"frame hitam di {liar}")
     if cek["max_volume_db"] is not None and cek["max_volume_db"] >= -0.1:
         masalah.append("audio menyentuh 0 dB (clipping)")
     catatan = []
+    if hitam_f and len(liar) < len(hitam_f):
+        catatan.append(f"frame gelap di adegan berlatar hitam (disengaja): {[h for h in hitam_f if h not in liar]}")
     if beku:
         catatan.append(f"frame beku >1,5 dtk mulai {beku} — cek apakah disengaja")
     cek["masalah"] = masalah
     cek["catatan"] = catatan
     cek["lulus"] = not masalah
     return cek
+
+
+def rentang_gelap(aktif):
+    """Rentang waktu adegan yang sengaja gelap (latar hitam): jenis pil/klip, editorial gelap, preset ui/klip."""
+    out = []
+    pre = aktif.get("gaya", {}).get("preset")
+    for o in aktif.get("adegan", []):
+        if o["jenis"] in ("pil", "klip") or o.get("gelap") or (pre in ("ui", "klip") and o["jenis"] not in ("dinding", "hp", "kota")):
+            out.append((o["mulai"] / FPS, o["selesai"] / FPS))
+    return out
 
 
 def tulis_qc(slug, path, lapor):
@@ -1178,15 +1304,17 @@ def cmd_cek(a):
     path = a.file or os.path.join(OUT, f"{a.slug}.mp4")
     if not os.path.exists(path):
         keluar(f"tidak ada {path}")
-    total = json.load(open(AKTIF)).get("totalFrames", 0) // FPS if os.path.exists(AKTIF) else round(ffprobe_dur(path))
-    tulis_qc(a.slug, path, verifikasi(path, total))
+    akt = json.load(open(AKTIF)) if os.path.exists(AKTIF) else {}
+    total = akt.get("totalFrames", 0) // FPS if akt else round(ffprobe_dur(path))
+    tulis_qc(a.slug, path, verifikasi(path, total, rentang_gelap(akt) if akt else ()))
 
 
 # ================================================================== main
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="reditor nalarka", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
-    p = sp.add_parser("baru"); p.add_argument("slug"); p.add_argument("--topik"); p.add_argument("--orientasi", default="9:16", choices=["9:16", "16:9"]); p.set_defaults(fn=cmd_baru)
+    p = sp.add_parser("baru"); p.add_argument("slug"); p.add_argument("--topik"); p.add_argument("--orientasi", default="9:16", choices=["9:16", "16:9"])
+    p.add_argument("--preset", default="umum", choices=list(GAYA_PRESET)); p.set_defaults(fn=cmd_baru)
     p = sp.add_parser("referensi"); p.add_argument("slug"); p.add_argument("file", nargs="+"); p.add_argument("--terapkan", action="store_true"); p.set_defaults(fn=cmd_referensi)
     p = sp.add_parser("karakter"); p.add_argument("slug"); p.add_argument("gambar"); p.add_argument("--id", default="tokoh"); p.add_argument("--nama")
     p.add_argument("--kotak", help="x,y,w,h potongan di gambar"); p.add_argument("--detik", type=float, help="ambil frame dari video referensi"); p.set_defaults(fn=cmd_karakter)

@@ -13,7 +13,7 @@ Semua komunikasi dengan user memakai Bahasa Indonesia. Aturan keras skill `redit
 
 | Perintah | Fungsi |
 |---|---|
-| `reditor nalarka baru <slug> [--topik ..] [--orientasi 16:9\|9:16]` | Membuat `studio/projects/<slug>/nalarka.json` (naskah, aset, gaya, karakter, adegan) |
+| `reditor nalarka baru <slug> [--topik ..] [--preset malam\|arsip\|editorial\|ui\|klip\|umum] [--orientasi 9:16\|16:9]` | Membuat `studio/projects/<slug>/nalarka.json` (naskah, aset, gaya, karakter, adegan) dengan preset gaya |
 | `reditor nalarka referensi <slug> <video/gambar ...> --terapkan` | Mengukur gaya referensi: palet + peran warna, latar bergantian, tempo potongan, energi gerak, garis tepi, tekstur, orientasi → `gaya-referensi.json` + `referensi-sheet.jpg` |
 | `reditor nalarka karakter <slug> <gambar> --id <id> [--kotak x,y,w,h] [--detik t]` | Mengukur karakter dari gambar/frame referensi: proporsi kepala, lebar badan, warna kulit/rambut/baju/celana/sepatu, garis tepi, tebakan rambut & mata |
 | `reditor nalarka karakter-cek <slug>` | Lembar 6 pose/ekspresi karakter berdampingan dengan gambar referensi → `out/<slug>-karakter.jpg` |
@@ -23,7 +23,20 @@ Semua komunikasi dengan user memakai Bahasa Indonesia. Aturan keras skill `redit
 | `reditor nalarka render <slug> [--draf]` | Video bisu Remotion (`NalarkaExplainer`) + mix (`editor/mix_audio.py`) → `out/<slug>.mp4` → verifikasi otomatis |
 | `reditor nalarka cek <slug>` | Verifikasi ulang → `out/<slug>-qc.json` |
 
-Kode: `editor/nalarka.py`, `studio/src/nalarka/` (`NalarkaExplainer.tsx`, `Karakter.tsx`, `gerak.ts`, `tipe.ts`).
+Kode: `editor/nalarka.py`, `studio/src/nalarka/` (`NalarkaExplainer.tsx`, `Karakter.tsx`, `Takarir.tsx`, `bersama.tsx`, `gerak.ts`, `tipe.ts`, `dunia/` = Malam, Arsip, Editorial, UI, Kota).
+
+## Preset gaya (dari referensi pengguna, semua 9:16)
+
+| Preset | Kapan dipakai | Contoh proyek |
+|---|---|---|
+| `malam` | Cerita perbandingan sifat/kebiasaan dengan tokoh berwarna (siapa menggali paling dalam), motivasi | `studio/projects/contoh-malam` |
+| `arsip` | Sejarah, ekonomi, investigasi: peta, dokumen, foto lama, cap, benang merah | — (butuh foto pengguna) |
+| `editorial` | Opini/kutipan/branding: poster hitam-putih + lingkaran merah, tipografi raksasa | — |
+| `ui` | Produktivitas, kreator, teknologi: HP, catatan, chat, tombol neon, dinding teks | — |
+| `klip` | Cerita karakter 3D dari klip AI pengguna + kota isometrik | — (butuh klip pengguna) |
+| `umum` | Explainer editorial bersih / gaya hasil `referensi` | `studio/projects/contoh-nalarka` |
+
+Pilih preset dari isi naskah dan referensi user; kalau ragu, tawarkan 2 preset terdekat di Tahap 2 (satu pertanyaan). Detail kolom tiap dunia: `references/preset-gaya.md`.
 
 ## Spesifikasi tetap
 
@@ -74,7 +87,8 @@ Di pesan yang sama dengan naskah, tampilkan daftar media di bawah dan tanyakan m
 |---|---|---|---|
 | Suara voiceover (rekaman sendiri atau suara AI dari naskah yang sudah disetujui) | `VO/Suara Voiceover.mp3` | Sangat disarankan, karena jadi acuan timing | Lihat bagian "Tanpa voiceover" di bawah |
 | Gambar, ilustrasi, ikon pendukung | `referensi/gambar1.png`, `gambar2`, dst. | Opsional | Claude membuat elemen grafis motion graphic sendiri |
-| Video referensi gaya | `referensi/Referensi Motion Graphic.mp4` | Opsional | Pakai gaya editorial minimalis default (lihat `references/panduan-visual.md`) |
+| Video referensi gaya | `referensi/Referensi Motion Graphic.mp4` | Opsional | Pakai preset yang paling cocok dengan topik (lihat tabel preset) |
+| Klip video karakter 3D (buatan generator video AI) | `referensi/klip-<nama>.mp4` | Opsional, khusus preset `klip` | Tanpa klip: pakai preset 2D |
 | Gambar karakter referensi (tokoh/maskot yang ingin ditiru) | `referensi/karakter-<nama>.png` (atau tunjuk detik di video referensi) | Opsional | Karakter bawaan, atau tanpa karakter |
 | Musik latar | `Musik/Musik Latar.mp3` | Opsional | Claude membuat musik latar sintetis sederhana, atau render tanpa musik |
 | Orientasi layar | — | Tidak perlu ditanya | Bawaan portrait 9:16 (1080×1920) |
@@ -123,6 +137,7 @@ Baca file referensi sebelum membangun apa pun:
 - `references/panduan-visual.md` untuk arah kreatif, tipografi, animasi aset, transisi, dan mixing audio.
 - `references/referensi-dan-karakter.md` untuk meniru gaya referensi dan membuat karakter sesuai referensi.
 - `references/kosakata-adegan.md` untuk isi `nalarka.json`.
+- `references/preset-gaya.md` untuk preset & jenis adegan dunia (`gali`, `arsip`, `editorial`, `dinding`, `hp`, `pil`, `klip`, `kota`) dan takarir karaoke.
 - `references/render-dan-verifikasi.md` untuk cek lingkungan, render, perintah ffmpeg, dan cara verifikasi.
 
 Urutan: `reditor nalarka bangun <slug>` → baca peringatan → `reditor nalarka still <slug>` → lihat lembarnya, perbaiki → `reditor nalarka render <slug>` (di HP: `nohup reditor nalarka render <slug> > out/<slug>.log 2>&1 &`, ukur 60 frame dulu bila video panjang).

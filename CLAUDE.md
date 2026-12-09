@@ -67,6 +67,8 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
   (composition `NalarkaExplainer` + lembar `NalarkaKarakter`). `studio/src/nalarka/aktif.json` ditulis perkakas, jangan disunting tangan.
 - Gaya referensi diukur otomatis lalu WAJIB dicek mata (lembar kontak); karakter dibuat dari gambar referensi (rig SVG berpose,
   berekspresi, mulut ikut VO) dan dibandingkan lewat `reditor nalarka karakter-cek`. Karakter milik pihak lain: tiru gayanya, tokohnya orisinal.
+- Output bawaan **9:16**. Preset gaya (`--preset`): `malam` (gali malam 2D), `arsip` (kolase kertas + takarir sorot biru), `editorial`, `ui`,
+  `klip` (klip 3D AI pengguna + kota isometrik), `umum`. Detail: `references/preset-gaya.md` di skill.
 
 ## Studio Film (reditor-studio)
 - `bin/reditor-studio` + `kantor/studio_film.py` (+ `kantor/studio_film.json`): alur 17 tahap dengan hierarki kru film

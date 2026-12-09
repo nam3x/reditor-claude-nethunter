@@ -105,3 +105,43 @@ def test_bangun_sinkron_vo(tmp_path, monkeypatch):
             assert a["mulai"] <= k["f0"] < a["selesai"]
     assert len(aktif["mulut"]) == 300 and max(aktif["mulut"][:30]) == 0 and max(aktif["mulut"]) > 0.3
     assert aktif["width"] == 1080 and aktif["height"] == 1920 and aktif["voMulai"] == 30
+
+
+@pytest.mark.parametrize("preset", list(n.GAYA_PRESET))
+def test_preset_gaya_lengkap(preset):
+    g = n.gabung_gaya({"gaya": {"preset": preset}})
+    assert g["preset"] == preset
+    assert set(n.GAYA_BAWAAN) <= set(g)
+    for k in ("latar", "tinta", "aksen"):
+        assert g[k].startswith("#") and len(g[k]) == 7
+
+
+def test_preset_tidak_dikenal():
+    with pytest.raises(SystemExit):
+        n.gabung_gaya({"gaya": {"preset": "pixar"}})
+
+
+def test_takarir_hanya_adegan_tanpa_layar():
+    per = {0: [("Halo", 10, 20), ("dunia.", 22, 30), ("Ini", 40, 48)], 1: [("judul", 60, 70)]}
+    ad = [{"layar": "", "takarirTekan": "dunia"}, {"layar": "Judul *besar*"}]
+    t = n.susun_takarir(per, ad, 100)
+    assert [k["w"] for b in t for k in b["kata"]] == ["Halo", "dunia", "Ini"]
+    assert t[0]["kata"][1].get("tekan") is True
+    assert all(b["f0"] < b["f1"] <= 100 for b in t)
+
+
+def test_rentang_gelap():
+    akt = {"gaya": {"preset": "editorial"}, "adegan": [
+        {"jenis": "editorial", "mulai": 0, "selesai": 60}, {"jenis": "editorial", "gelap": True, "mulai": 60, "selesai": 120},
+        {"jenis": "pil", "mulai": 120, "selesai": 150}]}
+    assert n.rentang_gelap(akt) == [(2.0, 4.0), (4.0, 5.0)]
+
+
+def test_contoh_malam_valid():
+    d = json.load(open(os.path.join(n.STUDIO, "projects", "contoh-malam", "nalarka.json"), encoding="utf-8"))
+    assert d["gaya"]["preset"] == "malam" and d["orientasi"] == "9:16"
+    ids = set(d["karakter"])
+    for a in d["adegan"]:
+        assert a["jenis"] in n.JENIS
+        for t in a.get("tokoh", []):
+            assert t["id"] in ids

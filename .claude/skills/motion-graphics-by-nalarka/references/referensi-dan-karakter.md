@@ -47,14 +47,18 @@ Isi `pengamatan` (dipakai sebagai catatan desain di proyek):
 | `bentukKepala` | bawaan bulat | `bulat` `oval` `kotak` |
 | `baju`, `bajuAksen`, `rok` | bawaan kaos | `kaos` `kemeja` `jaket` `dress` `hoodie` `seragam` |
 | `alis`, `pipi`, `mataWarna` | bawaan | — |
-| `aksesori` | kosong | `tas` `topi` `dasi` `jam` `lanyard` |
+| `aksesori` | kosong | `tas` `topi` `dasi` `jam` `lanyard` `sekop` `lentera` `ikat-kepala` |
+| `wajah`, `aura` | bawaan lengkap | `wajah: "polos"` (figur kecil tanpa alis/mulut detail, gaya `malam`); `aura`: warna cahaya di sekitar tokoh & lentera |
 
 4. Tambahkan nama field yang sudah dikoreksi ke `"_kunci": ["rambut", "mata"]` agar tidak tertimpa bila perintah `karakter` dijalankan ulang.
 5. `reditor nalarka karakter-cek <slug>` → `out/<slug>-karakter.jpg` menampilkan referensi + 6 pose/ekspresi. Bandingkan: siluet & proporsi, warna, rambut, mata, garis. Ulangi sampai mirip; sebutkan ke user ciri yang belum bisa ditiru rig (mis. motif baju rumit).
 
-Rig karakter (`studio/src/nalarka/Karakter.tsx`): SVG vektor, bersendi bahu-siku dan pinggul-lutut, transisi pose berpegas, napas, angguk, kedip, ekspresi (alis, mata, mulut), gerak mulut dari amplitudo VO (`bicara: true`), lompat kecil saat `senang`, siklus `jalan`, bayangan tanah, hadap kiri/kanan.
+Rig karakter (`studio/src/nalarka/Karakter.tsx`): SVG vektor 2D, bersendi bahu-siku dan pinggul-lutut, 14 pose (termasuk gali, duduk, jongkok, rebah), transisi pose berpegas, napas, angguk, kedip, ekspresi (alis, mata, mulut), gerak mulut dari amplitudo VO (`bicara: true`), lompat kecil saat `senang`, siklus `jalan`, bayangan tanah, hadap kiri/kanan.
 
 ### Batas meniru karakter
 - Karakter milik user sendiri (maskot brand, tokoh channel, ilustrasi yang ia buat/beli lisensinya): tiru setia semua cirinya.
 - Karakter milik pihak lain yang terkenal (tokoh kartun, gim, film, maskot merek lain): ambil **gaya gambarnya** saja (proporsi, garis, gaya mata, palet), dengan tokoh orisinal (nama, rambut, pakaian, warna khas berbeda). Jangan membuat ulang tokoh itu, dan katakan ke user dalam satu kalimat bila hal ini terjadi.
 - Orang nyata: jangan membuat karikatur yang bisa dikenali sebagai orang tertentu tanpa persetujuan orang itu; buat tokoh generik dengan gaya yang sama.
+
+### Karakter 3D seperti film animasi
+Rig ini 2D. Karakter 3D realistis (rambut, kulit, pencahayaan sinematik) tidak bisa digambar kode di HP; untuk gaya itu pakai preset `klip`: user membuat klip di generator video AI dengan deskripsi tokoh yang konsisten, lalu Nalarka merangkainya. Jangan menjanjikan karakter 3D buatan kode.

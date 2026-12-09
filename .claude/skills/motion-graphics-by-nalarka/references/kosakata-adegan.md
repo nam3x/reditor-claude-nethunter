@@ -11,7 +11,7 @@ File proyek: `studio/projects/<slug>/nalarka.json`. Setelah diubah, jalankan `re
 | `musik` | path musik, `"sintetis"`, atau `null` (tanpa musik) |
 | `target_durasi` | detik, opsional (≤ 60 dan muat dengan VO) |
 | `sfx_transisi` | `true`: whoosh pelan di tiap transisi + pop di tiap item daftar/diagram |
-| `gaya` | lihat `referensi-dan-karakter.md` (diisi `referensi --terapkan`, boleh dikoreksi) |
+| `gaya` | `preset` + palet/font/takarir (lihat `preset-gaya.md` dan `referensi-dan-karakter.md`) |
 | `karakter` | `{ "<id>": spec }` dari `reditor nalarka karakter` |
 | `adegan` | daftar adegan (di bawah) |
 
@@ -46,6 +46,8 @@ File proyek: `studio/projects/<slug>/nalarka.json`. Setelah diubah, jalankan `re
 | `kutipan` | `sub` | Kutipan/pernyataan kuat |
 | `penutup` | `sub` | Ringkasan/CTA (tanpa logo kecuali kartu CTA) |
 
+Jenis dunia `gali`, `arsip`, `editorial`, `dinding`, `hp`, `pil`, `klip`, `kota` (latar & kolom sendiri): lihat `preset-gaya.md`. Kolom berakhiran `Kata` diubah menjadi frame ucapan kata itu.
+
 `transisi` (masuk ke adegan ini): `potong`, `wipe`, `whip`, `skala`, `bentuk`, `mask`, `geser`. Variasikan; jangan sama dua kali berturut-turut.
 
 ## Karakter di adegan
@@ -53,7 +55,7 @@ File proyek: `studio/projects/<slug>/nalarka.json`. Setelah diubah, jalankan `re
 | Kolom | Pilihan |
 |---|---|
 | `id` | id di `karakter` (`_bawaan` = karakter bawaan) |
-| `pose` / `poseAkhir` | `berdiri` `tunjuk` `lambai` `pikir` `jalan` `bahu` `tepuk` `senang` `presentasi` `silang` |
+| `pose` / `poseAkhir` | `berdiri` `tunjuk` `lambai` `pikir` `jalan` `bahu` `tepuk` `senang` `presentasi` `silang` `gali` `duduk` `jongkok` `rebah` |
 | `gantiKata` | kata yang memicu pergantian ke `poseAkhir` (default: tengah adegan) |
 | `ekspresi` | `netral` `senang` `kaget` `bingung` `sedih` `serius` `yakin` |
 | `posisi` | `kiri` `kanan` `tengah` (teks otomatis menghindar) |

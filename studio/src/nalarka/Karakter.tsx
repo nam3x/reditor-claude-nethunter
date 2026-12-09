@@ -12,7 +12,7 @@ import type { Ekspresi, KarakterSpec, Pose } from './tipe';
  */
 
 type Sudut = [number, number]; // [sendi1 dari bawah, keluar = +] [sendi2 relatif]
-type PoseDef = { L: Sudut; R: Sudut; KL: Sudut; KR: Sudut; badan: number; kepala: number; bahuNaik: number; depan?: boolean };
+type PoseDef = { L: Sudut; R: Sudut; KL: Sudut; KR: Sudut; badan: number; kepala: number; bahuNaik: number; depan?: boolean; turun?: number; rebah?: boolean };
 
 const POSE: Record<Pose, PoseDef> = {
   berdiri: { L: [9, 8], R: [9, 8], KL: [4, 0], KR: [4, 0], badan: 0, kepala: 0, bahuNaik: 0 },
@@ -25,6 +25,10 @@ const POSE: Record<Pose, PoseDef> = {
   senang: { L: [152, 18], R: [152, 18], KL: [6, 0], KR: [6, 0], badan: 0, kepala: 4, bahuNaik: 4 },
   presentasi: { L: [10, 10], R: [62, 42], KL: [4, 0], KR: [5, 0], badan: 2, kepala: 3, bahuNaik: 0 },
   silang: { L: [12, 204], R: [12, 204], KL: [5, 0], KR: [5, 0], badan: 0, kepala: -3, bahuNaik: 0, depan: true },
+  gali: { L: [-28, -4], R: [18, -30], KL: [10, -6], KR: [-4, -10], badan: 10, kepala: 8, bahuNaik: 0, depan: true },
+  duduk: { L: [22, 34], R: [22, 34], KL: [70, -128], KR: [70, -128], badan: 0, kepala: 12, bahuNaik: 0, turun: 0.62 },
+  jongkok: { L: [-30, -20], R: [-30, -20], KL: [48, -100], KR: [48, -100], badan: 6, kepala: 6, bahuNaik: 0, turun: 0.45, depan: true },
+  rebah: { L: [9, 8], R: [9, 8], KL: [4, 0], KR: [4, 0], badan: 0, kepala: 0, bahuNaik: 0, rebah: true },
 };
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -35,6 +39,8 @@ function campurPose(a: PoseDef, b: PoseDef, t: number): PoseDef {
     L: m(a.L, b.L), R: m(a.R, b.R), KL: m(a.KL, b.KL), KR: m(a.KR, b.KR),
     badan: lerp(a.badan, b.badan, t), kepala: lerp(a.kepala, b.kepala, t), bahuNaik: lerp(a.bahuNaik, b.bahuNaik, t),
     depan: t < 0.5 ? a.depan : b.depan,
+    turun: lerp(a.turun ?? 0, b.turun ?? 0, t),
+    rebah: t < 0.5 ? a.rebah : b.rebah,
   };
 }
 
@@ -96,6 +102,10 @@ export const Karakter: React.FC<KarakterProps> = ({ spec, idk, t, pose = 'berdir
   const KR: Sudut = [...P.KR];
   if (aktifPose === 'lambai') R[1] += Math.sin(t / 3) * 24;
   if (aktifPose === 'tepuk') { const k = Math.abs(Math.sin(t / 3.2)); L[1] -= k * 22; R[1] -= k * 22; }
+  if (aktifPose === 'gali') {
+    const k = Math.sin(t / 4.2);
+    L[0] += k * 18; R[0] += k * 22; R[1] += k * 14;
+  }
   if (aktifPose === 'jalan') {
     const s = Math.sin(t / 5.5);
     L[0] = 16 * s; R[0] = -16 * s; KL[0] = 20 * s; KR[0] = -20 * s;
@@ -104,7 +114,8 @@ export const Karakter: React.FC<KarakterProps> = ({ spec, idk, t, pose = 'berdir
   const loncat = aktifPose === 'senang' ? Math.abs(Math.sin(t / 5)) * 14 : aktifPose === 'jalan' ? Math.abs(Math.sin(t / 5.5)) * 6 : 0;
 
   // ---- titik rangka
-  const pinggulY = tanah - kaki;
+  const pinggulY = tanah - kaki + kaki * (P.turun ?? 0);
+  const galiTilt = aktifPose === 'gali' ? Math.sin(t / 4.2) * 7 : 0;
   const bahuY = pinggulY - torso - P.bahuNaik + napas * torso * -1;
   const kepalaCY = bahuY - leher - headH / 2 + 4;
   const bahuXL = cx - bahuW / 2 + tebalLengan * 0.45;
@@ -356,11 +367,19 @@ export const Karakter: React.FC<KarakterProps> = ({ spec, idk, t, pose = 'berdir
         {grad('kulit', spec.kulit)}
         {grad('rambut', spec.rambutWarna)}
         {grad('baju', spec.bajuWarna)}
+        {spec.aura && (
+          <radialGradient id={`${idk}-aura`}>
+            <stop offset="0" stopColor={spec.aura} stopOpacity={0.55} />
+            <stop offset="0.55" stopColor={spec.aura} stopOpacity={0.18} />
+            <stop offset="1" stopColor={spec.aura} stopOpacity={0} />
+          </radialGradient>
+        )}
       </defs>
       {/* bayangan tanah */}
       <ellipse cx={cx} cy={tanah + 8} rx={pinggulW * (0.9 - loncat / 60)} ry={14} fill="#000" opacity={0.13} />
-      <g transform={`translate(0 ${-loncat}) scale(${hadap} 1) translate(${hadap === -1 ? -400 : 0} 0)`}>
-        <g transform={`rotate(${P.badan} ${cx} ${pinggulY})`}>
+      <g transform={`translate(0 ${-loncat}) ${P.rebah ? `rotate(-84 ${cx} ${tanah - 10}) translate(${-H * 0.05} ${H * 0.02})` : ''} scale(${hadap} 1) translate(${hadap === -1 ? -400 : 0} 0)`}>
+        <g transform={`rotate(${P.badan + galiTilt} ${cx} ${pinggulY})`}>
+          {spec.aura && <ellipse cx={cx} cy={pinggulY - torso * 0.3} rx={bahuW * 1.4} ry={H * 0.42} fill={`url(#${idk}-aura)`} />}
           {rambutBelakang() && spec.rambut !== 'jilbab' && <g transform={`rotate(${P.kepala + angguk} ${kx} ${ky + ry})`}>{rambutBelakang()}</g>}
           {kakiSVG(kkL, pXL, -1, 'kl')}
           {kakiSVG(kkR, pXR, 1, 'kr')}
@@ -392,8 +411,17 @@ export const Karakter: React.FC<KarakterProps> = ({ spec, idk, t, pose = 'berdir
               kepalaShape
             )}
             {spec.pipi && <g fill="#ff7a8a" opacity={0.35}><ellipse cx={kx - rx * 0.58} cy={mataY + uMata * 1.9} rx={rx * 0.15} ry={rx * 0.08} /><ellipse cx={kx + rx * 0.58} cy={mataY + uMata * 1.9} rx={rx * 0.15} ry={rx * 0.08} /></g>}
-            {satuMata(kx - jarakMata, 'mk')}
-            {satuMata(kx + jarakMata, 'mn')}
+            {spec.wajah === 'polos' ? (
+              <g fill={gw} opacity={0.85}>
+                <ellipse cx={kx - jarakMata * 0.8} cy={mataY} rx={rx * 0.07} ry={rx * 0.09 * kedip} />
+                <ellipse cx={kx + jarakMata * 0.8} cy={mataY} rx={rx * 0.07} ry={rx * 0.09 * kedip} />
+              </g>
+            ) : (
+              <>
+                {satuMata(kx - jarakMata, 'mk')}
+                {satuMata(kx + jarakMata, 'mn')}
+              </>
+            )}
             {spec.mata === 'kacamata' && (
               <g fill="none" stroke={gw} strokeWidth={Math.max(4, g * 0.8)}>
                 <circle cx={kx - jarakMata} cy={mataY} r={uMata * 1.5} />
@@ -401,12 +429,41 @@ export const Karakter: React.FC<KarakterProps> = ({ spec, idk, t, pose = 'berdir
                 <line x1={kx - jarakMata + uMata * 1.5} y1={mataY} x2={kx + jarakMata - uMata * 1.5} y2={mataY} />
               </g>
             )}
-            {alis()}
-            {mulut()}
+            {spec.wajah !== 'polos' && alis()}
+            {spec.wajah !== 'polos' ? mulut() : buka > 0.15 ? <ellipse cx={kx} cy={mulutY} rx={rx * 0.1} ry={rx * 0.08 * buka} fill={nada(spec.kulit, -0.6)} /> : null}
             {rambutDepan()}
+            {aks.has('ikat-kepala') && <rect x={kx - rx * 1.02} y={ky - ry * 0.42} width={rx * 2.04} height={ry * 0.14} rx={ry * 0.05} fill={spec.bajuAksen || '#e74c3c'} />}
             {aks.has('topi') && <path d={`M ${kx - rx * 1.05} ${ky - ry * 0.45} Q ${kx} ${ky - ry * 1.45} ${kx + rx * 1.05} ${ky - ry * 0.45} Z M ${kx + rx * 0.2} ${ky - ry * 0.5} L ${kx + rx * 1.55} ${ky - ry * 0.42} L ${kx + rx * 1.0} ${ky - ry * 0.6} Z`} fill={spec.bajuAksen || '#2d6cdf'} stroke={gw} strokeWidth={g} strokeLinejoin="round" />}
           </g>
           {!lenganBelakang && susunLengan}
+          {aks.has('sekop') && (() => {
+            const dx = lenR.ex - lenR.mx, dy = lenR.ey - lenR.my;
+            const n = Math.hypot(dx, dy) || 1;
+            const ux = dx / n, uy = dy / n;
+            const pj = H * 0.34;
+            const x0 = lenR.ex - ux * pj * 0.25, y0 = lenR.ey - uy * pj * 0.25;
+            const x1 = lenR.ex + ux * pj * 0.75, y1 = lenR.ey + uy * pj * 0.75;
+            const ang = (Math.atan2(uy, ux) * 180) / Math.PI - 90;
+            return (
+              <g>
+                <line x1={x0} y1={y0} x2={x1} y2={y1} stroke="#b08850" strokeWidth={tebalLengan * 0.32} strokeLinecap="round" />
+                <path d={`M ${-tebalLengan * 0.7} 0 L ${tebalLengan * 0.7} 0 L ${tebalLengan * 0.55} ${tebalLengan * 1.3} Q 0 ${tebalLengan * 1.9} ${-tebalLengan * 0.55} ${tebalLengan * 1.3} Z`}
+                  transform={`translate(${x1} ${y1}) rotate(${ang})`} fill="#c9ced6" stroke={nada('#c9ced6', -0.4)} strokeWidth={2} />
+              </g>
+            );
+          })()}
+          {aks.has('lentera') && (() => {
+            const lx = cx - pinggulW * 0.42, ly = pinggulY - 6;
+            const c = spec.aura || '#ffd27a';
+            const kelip = 0.85 + Math.sin(t / 2.3) * 0.08 + Math.sin(t / 5.1) * 0.05;
+            return (
+              <g>
+                <circle cx={lx} cy={ly + 14} r={tebalLengan * 1.9 * kelip} fill={c} opacity={0.22} />
+                <rect x={lx - tebalLengan * 0.32} y={ly} width={tebalLengan * 0.64} height={tebalLengan * 0.95} rx={4} fill={nada(c, 0.35)} stroke="#2a2a2a" strokeWidth={3} />
+                <rect x={lx - tebalLengan * 0.18} y={ly + 5} width={tebalLengan * 0.36} height={tebalLengan * 0.6} rx={3} fill="#fff6d8" opacity={kelip} />
+              </g>
+            );
+          })()}
         </g>
       </g>
     </svg>
