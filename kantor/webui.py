@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """webui.py — SATU WebUI reditor (stdlib, tanpa animasi berat). `reditor kantor` (= `reditor web`) -> http://127.0.0.1:5173/?t=<token>
-Dua tab, satu server/port/token: "Pantau" (halaman ini) dan "Studio" (/studio: unggah bahan, chat Claude, file, job;
+Dua tab, satu server/port/token: "Pantau" (halaman ini) dan "Studio" (/studio: unggah bahan, chat Hermes, file, job;
 API-nya di kantor/studio_api.py).
 
-Pantau (live lewat SSE tiap 2 dtk): proses (PID, CPU, RAM, uptime) claude/ffmpeg/node/remotion/chromium/whisper/python/yt-dlp,
+Pantau (live lewat SSE tiap 2 dtk): proses (PID, CPU, RAM, uptime) hermes/ffmpeg/node/remotion/chromium/whisper/python/yt-dlp,
 progres produksi (frame, %, ETA), papan 6 tahap (Ide->SFX + Kepala), kesiapan aset (durasi & spesifikasi VO/footage/musik),
 QC audio-video (LUFS, dBTP, VO vs musik, resolusi, ukuran), pratinjau out/<slug>.mp4 + paket SEO (tombol salin).
 Kendali (POST /api/aksi, butuh token): render proyek, matikan proses macet, bersihkan file sementara, sinkron channel,
@@ -16,7 +16,7 @@ from urllib.parse import parse_qs, urlparse
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import studio_api as ST  # noqa: E402  (tab Studio: unggah, chat Claude, file, job)
+import studio_api as ST  # noqa: E402  (tab Studio: unggah, chat Hermes, file, job)
 WORK = os.path.join(ROOT, ".reditor-work")
 LOGS = os.path.join(WORK, "logs")
 OUT = os.path.join(ROOT, "out")
@@ -43,7 +43,7 @@ TOKEN = None
 
 # ------------------------------------------------------------------ data
 def classify(args):
-    """Nama proses dari program yang dijalankan (bukan dari path folder, yang bisa memuat kata 'claude')."""
+    """Nama proses dari program yang dijalankan (bukan dari path folder, yang bisa memuat kata 'hermes')."""
     toks = args.split()
     if not toks:
         return None
@@ -51,14 +51,14 @@ def classify(args):
     rest = " ".join(os.path.basename(t) for t in toks[1:4]).lower()
     if exe in ("ffmpeg", "ffprobe", "yt-dlp"):
         return exe
+    if exe in ("hermes", "hermes-agent"):
+        return "hermes"
     if exe.startswith("python"):
+        if re.search(r"(^|\s)(hermes|hermes-agent|hermes_cli)(\s|$)", rest):
+            return "hermes"
         return "whisper" if re.search(r"transcribe|whisper", rest) else "python"
     if exe == "node" or exe.endswith("/node"):
-        if "claude" in rest or "claude-code" in args:
-            return "claude"
         return "remotion" if "remotion" in args else "node"
-    if exe == "claude":
-        return "claude"
     if exe.startswith(("chrom", "headless_shell", "chrome")):
         return "chromium"
     return None
@@ -509,7 +509,7 @@ td.cmd{max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 <section class="card"><h2>Referensi YouTube</h2><div id="gaya"></div>
 <div class="row"><input type="text" id="src" class="grow" placeholder="link video / shorts / playlist / channel, atau kata kunci"></div>
 <div class="row"><input type="text" id="nm" class="grow" placeholder="nama profil (opsional)"><label class="ck">maks <select id="mx"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></label>
-<label class="ck"><input type="checkbox" id="akt" checked> aktifkan</label><label class="ck" title="Claude membaca lembar frame lalu menulis skill gaya animasi"><input type="checkbox" id="skl" checked> skill animasi</label><button class="pri" onclick="act({aksi:'belajar',sumber:val('src'),nama:val('nm'),maks:val('mx'),aktifkan:chk('akt'),skill:chk('skl')})">Pelajari</button></div>
+<label class="ck"><input type="checkbox" id="akt" checked> aktifkan</label><label class="ck" title="Hermes membaca lembar frame lalu menulis skill gaya animasi"><input type="checkbox" id="skl" checked> skill animasi</label><button class="pri" onclick="act({aksi:'belajar',sumber:val('src'),nama:val('nm'),maks:val('mx'),aktifkan:chk('akt'),skill:chk('skl')})">Pelajari</button></div>
 <div class="row"><select id="prof" class="grow"></select><button onclick="act({aksi:'aktifkan',slug:val('prof')})">Jadikan aktif</button></div></section>
 <section class="card"><h2>Channel</h2><div id="ch"></div><div class="row"><button onclick="act({aksi:'sync'})">⟳ Sinkron channel YouTube</button></div></section>
 <section class="card"><h2>Kesiapan aset</h2><div id="aset"></div></section>

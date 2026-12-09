@@ -1,5 +1,5 @@
 {
-  "_tentang": "Studio Film Cetakinds untuk reditor: tahap, kru (hierarki kru film), alat, gerbang, combo 9Router. Film = studio/projects/<slug>/, hasil = out/<slug>.mp4. jenis: ai = kru AI (claude -p lewat 9Router), otomatis = skrip tanpa AI, gerbang = keputusan pemilik studio.",
+  "_tentang": "Studio Film Cetakinds untuk reditor: tahap, kru (hierarki kru film), alat, gerbang, combo 9Router. Film = studio/projects/<slug>/, hasil = out/<slug>.mp4. jenis: ai = kru AI (Hermes Agent lewat 9Router), otomatis = skrip tanpa AI, gerbang = keputusan pemilik studio.",
   "combo": {
     "gratis": "combo-gratis",
     "berbayar": "combo-bayar"

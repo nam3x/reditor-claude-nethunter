@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """reditor nalarka — motion graphic explainer <=60 detik yang durasinya mengikuti voiceover
-(skill .claude/skills/motion-graphics-by-nalarka), gaya & karakter meniru referensi.
+(skill .agents/skills/motion-graphics-by-nalarka), gaya & karakter meniru referensi.
 
   reditor nalarka baru <slug> [--topik "..."] [--orientasi 16:9|9:16]   buat studio/projects/<slug>/nalarka.json
   reditor nalarka referensi <slug> <video|gambar ...> [--terapkan]     baca gaya referensi -> gaya-referensi.json + lembar kontak
@@ -419,7 +419,7 @@ def cmd_referensi(a):
         "latar_terang": terang_latar > 128,
         "saran_gaya": saran,
         "catatan": [
-            "Angka di atas hasil ukur otomatis. Claude WAJIB melihat lembar kontak (referensi-sheet.jpg) lalu melengkapi/mengoreksi "
+            "Angka di atas hasil ukur otomatis. Hermes WAJIB melihat lembar kontak (referensi-sheet.jpg) lalu melengkapi/mengoreksi "
             "'pengamatan' (tipografi, komposisi, jenis transisi, gaya karakter) sebelum membangun adegan.",
             "Tiru prinsip & teknik referensi, bukan adegan/urutan/penempatan teksnya.",
         ],

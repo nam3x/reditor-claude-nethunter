@@ -7,7 +7,7 @@
 
 Analisis: performa tinggi vs rendah per format (Shorts <= 180 dtk / panjang) memakai skor relatif terhadap median
 format itu; pola judul (angka, tanda tanya/seru, kata 'Part', panjang), hari/jam unggah, rasio suka & komentar,
-dan konsistensi jadwal. Brief dipakai agen (.claude/skills/reditor-nethunter/references/tim-agen.md) untuk menulis
+dan konsistensi jadwal. Brief dipakai agen (.agents/skills/reditor-nethunter/references/tim-agen.md) untuk menulis
 5 judul high-CTR, konsep thumbnail, evaluasi hook 3 detik, deskripsi & tag SEO, serta ide konten.
 """
 import datetime as dt, json, os, re, statistics, sys

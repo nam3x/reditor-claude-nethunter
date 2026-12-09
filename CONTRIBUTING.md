@@ -16,7 +16,7 @@ shellcheck -S error install/*.sh editor/*.sh studio/scripts/*.sh bin/reditor bin
 Semua pemeriksaan ini juga dijalankan GitHub Actions (`.github/workflows/ci.yml`).
 
 ## Aturan
-- Cek peta kode dulu (`reditor graph`, `graphify explain`) sebelum mengubah kode — lihat `CLAUDE.md`.
+- Cek peta kode dulu (`reditor graph`, `graphify explain`) sebelum mengubah kode — lihat `AGENTS.md`.
 - Jangan commit media pribadi (raw-footage, VO, Musik, naskah) maupun kunci API.
 - Fungsi baru di `editor/` yang berisi logika (bukan sekadar memanggil ffmpeg) sebaiknya punya tes di `tests/`.
 - Catat perubahan yang terlihat pengguna di `CHANGELOG.md`.

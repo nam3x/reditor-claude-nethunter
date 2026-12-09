@@ -6,7 +6,7 @@ Pemasangan atau pembaruan: lihat `README.md` di folder ini (`install/studio-setu
 cd /root/reditor-claude-nethunter
 mkdir -p ~/.config/reditor
 cp kantor/studio.env.contoh ~/.config/reditor/studio.env
-nano ~/.config/reditor/studio.env                    # isi ANTHROPIC_AUTH_TOKEN (kunci 9Router)
+nano ~/.config/reditor/studio.env                    # opsional; model diatur lewat `hermes model` (9Router)
 reditor-studio cek
 ```
 
@@ -48,6 +48,6 @@ $S status hp-panas
 1. Pastikan 9Router jalan di chroot yang sama dan kedua combo (`combo-gratis`, `combo-bayar`) muncul di daftar modelnya.
 2. **Node 22.19+** untuk HyperFrames. Node dari apt Kali mungkin lebih lama, jadi cek dengan `reditor-studio cek`. Remotion dan pixelfx cukup Node 18+.
 3. **ffmpeg 7+** khusus untuk lemo-opuscar. Reditor dan studio film ini tetap jalan di ffmpeg 6.
-4. `npx impeccable install` (interaktif) bila ingin design hook otomatis di Claude Code.
-5. `~/.claude/youtube/voice.md` dari `youtube-agent-skill/templates/voice.md`, diisi gaya bicaramu.
+4. `npx impeccable install` (interaktif) bila ingin design hook otomatis di Hermes.
+5. `~/.hermes/youtube/voice.md` dari `youtube-agent-skill/templates/voice.md`, diisi gaya bicaramu.
 6. VLM untuk rea-video (opsional): isi baris `REA_VLM_*` di `studio.env`, misalnya ke 9Router bila ada combo yang bisa membaca gambar. Tanpa VLM, rea-video hanya memakai statistik piksel.

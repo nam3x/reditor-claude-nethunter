@@ -8,7 +8,7 @@
 #   2. Salin berkas Studio Film ke repo. Berkas/folder dengan nama sama DIGANTI versi baru; yang lama diarsipkan
 #      ke .reditor-work/arsip-studio/<waktu>/ (bisa dipulihkan).
 #   3. Rapikan sisa versi lama: pipeline/ (diarsipkan), film/<slug> (dipindah ke studio/projects/<slug>), vendor-repos/ (-> vendor/).
-#   4. Skill dengan nama sama di .claude/skills proyek atau ~/.claude/skills DIGANTI (yang lama diarsipkan).
+#   4. Skill dengan nama sama di .agents/skills proyek atau ~/.hermes/skills DIGANTI (yang lama diarsipkan).
 #   5. Repo sumber ke vendor/, alat npm ke vendor/node, kompositor (editor/kompositor), rea-video, gallery-dl, yt-dlp.
 #   --apt     ikut apt-get install ffmpeg git python3-venv chromium (butuh root di chroot)
 #   --kering  hanya tampilkan apa yang akan dilakukan
@@ -27,7 +27,7 @@ ada_reditor "$TARGET" || { echo "[gagal] repo reditor tidak ditemukan (tidak ada
 TS="$(date +%Y%m%d-%H%M%S)"
 ARSIP="$TARGET/.reditor-work/arsip-studio/$TS"
 VENDOR="$TARGET/vendor"
-SKILLS="$TARGET/.claude/skills"
+SKILLS="$TARGET/.agents/skills"
 LOG="$TARGET/.reditor-work/studio-setup.log"
 mkdir -p "$TARGET/.reditor-work"; : > "$LOG"
 ok(){ echo "[ok] $*" | tee -a "$LOG"; }
@@ -106,7 +106,7 @@ pasang_skill(){ local src="$VENDOR/$1" n; n=$(basename "$1"); SKILL_PASANG+=("$n
   [ -f "$src/SKILL.md" ] || { [ "$KERING" = 1 ] && { echo "  (kering) skill $n"; return; }; gagal "skill $1 tidak ada SKILL.md"; return; }
   local lama=""
   [ -e "$SKILLS/$n" ] && { arsipkan "$SKILLS/$n"; lama="proyek"; }
-  [ -e "$HOME/.claude/skills/$n" ] && [ "$HOME/.claude/skills" != "$SKILLS" ] && { arsipkan "$HOME/.claude/skills/$n"; lama="${lama:+$lama+}global"; }
+  [ -e "$HOME/.hermes/skills/$n" ] && [ "$HOME/.hermes/skills" != "$SKILLS" ] && { arsipkan "$HOME/.hermes/skills/$n"; lama="${lama:+$lama+}global"; }
   run cp -r "$src" "$SKILLS/$n" && { [ -n "$lama" ] && ganti_log "skill $n (lama: $lama)" || ok "skill $n"; }
 }
 for s in remotion-best-practices remotion-markup remotion-render remotion-captions remotion-maps remotion-create; do pasang_skill "remotion-skills/skills/$s"; done
@@ -120,7 +120,7 @@ pasang_skill lemo-opuscar/plugin/skills/lemo-opuscar
 pasang_skill anthropic-skills/skills/frontend-design
 pasang_skill anthropic-skills/skills/skill-creator
 manual "impeccable: 'npx impeccable install' di repo bila ingin design hook otomatis (interaktif). Detektor CLI sudah bisa dipakai."
-manual "youtube-agent-skill: salin vendor/youtube-agent-skill/templates/voice.md ke ~/.claude/youtube/voice.md lalu isi gaya bicaramu."
+manual "youtube-agent-skill: salin vendor/youtube-agent-skill/templates/voice.md ke ~/.hermes/youtube/voice.md lalu isi gaya bicaramu."
 
 # 5. alat npm (lokal di vendor/node) + kompositor
 mkdir -p "$VENDOR/node"; [ -f "$VENDOR/node/package.json" ] || (cd "$VENDOR/node" && run npm init -y)
@@ -147,7 +147,7 @@ POLA=("# studio film (reditor-studio): salinan repo sumber, media & berkas priba
   "studio/projects/*/prompt/" "studio/projects/*/adegan/renders/" "studio/projects/*/kompositor/*.mp4" "studio/projects/*/kompositor/*.mkv"
   "studio/projects/*/cek-vo.log" "studio/projects/*/kompositor/daftar.txt" "studio/projects/*/qc-desain.json"
   "editor/kompositor/node_modules/" "# skill pihak ketiga yang dipasang install/studio-setup.sh (pasang ulang, jangan di-commit)")
-for n in "${SKILL_PASANG[@]}"; do POLA+=(".claude/skills/$n/"); done
+for n in "${SKILL_PASANG[@]}"; do POLA+=(".agents/skills/$n/"); done
 for pola in "${POLA[@]}"; do grep -qxF "$pola" "$GI" 2>/dev/null || { [ "$KERING" = 1 ] && echo "  (kering) .gitignore: $pola" || echo "$pola" >> "$GI"; }; done
 ok ".gitignore reditor diperbarui"
 

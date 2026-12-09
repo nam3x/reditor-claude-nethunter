@@ -4,7 +4,7 @@ studio_api.py — tab "Studio" WebUI kantor (dilayani kantor/webui.py; satu serv
 
 Fitur: unggah bahan ke raw-footage/ referensi/ VO/ Musik/ VFX/, edit manifest/plan/edit.json,
 pratinjau frame (remotion still) & hasil render, jalankan perintah reditor sebagai job latar,
-dan chat dengan Claude Code (claude -p, sesi bisa dilanjutkan) di folder proyek yang sama.
+dan chat dengan Hermes Agent (hermes chat, sesi bisa dilanjutkan) di folder proyek yang sama.
 
 Keamanan: hanya stdlib; default hanya 127.0.0.1. Semua API butuh token (cookie) — link berisi token
 dicetak saat server mulai. Akses file dibatasi ke folder yang di-whitelist; hapus = pindah ke tempat sampah.
@@ -36,19 +36,20 @@ COMPS = ["ShortVertical", "MainStory", "HighlightVertical", "ShortsBeat"]
 
 TOKEN = None  # diisi kantor/webui.py (token tunggal .reditor-work/webui.token)
 
-CLAUDE_BIN = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
-CLAUDE_SYS = (
-    "Pengguna mengobrol lewat WebUI reditor (tab Studio di `reditor kantor`) dari browser HP, bukan terminal. "
-    "Ia tidak bisa menjawab prompt izin atau AskUserQuestion: bila butuh keputusan, tulis pertanyaan singkat "
-    "dengan pilihan bernomor di jawabanmu lalu berhenti. Bahan yang diunggah ada di raw-footage/ referensi/ VO/ "
-    "Musik/ VFX/; hasil final `reditor produksi <slug>` ada di out/ dan tampil di tab Pantau. Render panjang jalankan di latar "
-    "(nohup ... &) dan sebutkan file log-nya. Jawab ringkas dalam Bahasa Indonesia.")
-CLAUDE_MODES = ["auto", "acceptEdits", "plan", "bypassPermissions"]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hermes  # noqa: E402
+
+AGEN_SYS = (
+    "[Konteks WebUI] Pengguna mengobrol lewat WebUI reditor (tab Studio di `reditor kantor`) dari browser HP, bukan terminal. "
+    "Ia tidak bisa menjawab prompt konfirmasi: bila butuh keputusan, tulis pertanyaan singkat dengan pilihan bernomor lalu "
+    "berhenti. Bahan yang diunggah ada di raw-footage/ referensi/ VO/ Musik/ VFX/; hasil final `reditor produksi <slug>` ada di "
+    "out/ dan tampil di tab Pantau. Render panjang jalankan di latar (nohup ... &) dan sebutkan file log-nya. Jawab ringkas "
+    "dalam Bahasa Indonesia.\n\n[Pesan pengguna]\n")
 
 LOCK = threading.Lock()
 JOBS = {}      # id -> dict(proc, log, action, label, started, ended, code)
 RUNS = {}      # id -> dict(proc, events, done)
-SESSION_FILE = os.path.join(STATE, "claude_session")
+SESSION_FILE = os.path.join(STATE, "hermes_session")
 CHAT_LOG = os.path.join(STATE, "chat.jsonl")
 
 
@@ -215,7 +216,7 @@ def job_info(jid, j):
             "code": j["code"], "running": j["code"] is None, "product": j["product"]}
 
 
-# ---------- Claude Code (claude -p, stream-json) ----------
+# ---------- Hermes Agent (hermes chat) ----------
 def chat_append(ev):
     ev = dict(ev, t=time.time())
     with open(CHAT_LOG, "a") as f:
@@ -236,13 +237,6 @@ def chat_history(n=300):
     return out
 
 
-def session_id():
-    try:
-        return open(SESSION_FILE).read().strip() or None
-    except OSError:
-        return None
-
-
 def tool_summary(name, inp):
     inp = inp or {}
     for k in ("command", "file_path", "pattern", "url", "query", "description", "prompt"):
@@ -252,28 +246,36 @@ def tool_summary(name, inp):
     return name
 
 
-def start_claude(message, mode):
-    if not os.path.exists(CLAUDE_BIN):
-        raise ValueError("perintah claude tidak ditemukan")
-    mode = mode if mode in CLAUDE_MODES else "auto"
-    argv = [CLAUDE_BIN, "-p", message, "--output-format", "stream-json", "--verbose",
-            "--permission-mode", mode, "--append-system-prompt", CLAUDE_SYS]
-    sid = session_id()
+def session_id():
+    try:
+        return open(SESSION_FILE).read().strip() or None
+    except OSError:
+        return None
+
+
+def _simpan_sesi(sid):
     if sid:
-        argv += ["--resume", sid]
+        with open(SESSION_FILE, "w") as f:
+            f.write(sid)
+
+
+def start_agen(message):
+    if not hermes.bin_hermes():
+        raise ValueError("perintah hermes tidak ditemukan (pasang Hermes Agent)")
+    argv = hermes.perintah(AGEN_SYS + message, skill=hermes.SKILL_UTAMA, sesi=session_id(), diam=False, format_json=True)
     rid = uuid.uuid4().hex[:8]
     run = {"events": [], "done": False, "proc": None}
     with LOCK:
         if any(not r["done"] for r in RUNS.values()):
-            raise ValueError("Claude masih mengerjakan pesan sebelumnya")
+            raise ValueError("Hermes masih mengerjakan pesan sebelumnya")
         RUNS[rid] = run
-    ev = {"kind": "user", "text": message, "mode": mode}
+    ev = {"kind": "user", "text": message}
     run["events"].append(ev)
     chat_append(ev)
     proc = subprocess.Popen(argv, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL,
                             start_new_session=True, text=True, bufsize=1)
     run["proc"] = proc
-    threading.Thread(target=_read_claude, args=(rid,), daemon=True).start()
+    threading.Thread(target=_read_agen, args=(rid,), daemon=True).start()
     return rid
 
 
@@ -283,47 +285,43 @@ def _emit(run, ev):
     chat_append(ev)
 
 
-def _read_claude(rid):
+def _teks_dari(m):
+    return hermes.teks_event(m)
+
+
+def urai_event(line):
+    """Satu baris keluaran Hermes -> event UI tab Studio (delta disambung jadi teks biasa)."""
+    evs, sid = hermes.urai_baris(line)
+    out = []
+    for ev in evs:
+        if ev["kind"] == "delta":
+            out.append({"kind": "text", "text": ev["text"]})
+        elif ev["kind"] == "result":
+            if ev["text"]:
+                out.append({"kind": "text", "text": ev["text"]})
+            out.append({"kind": "result", "text": "selesai"})
+        else:
+            out.append(ev)
+    return out, sid
+
+
+def _read_agen(rid):
     run = RUNS[rid]
     proc = run["proc"]
-    got_result = False
+    ada_hasil = False
     for line in proc.stdout:
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            m = json.loads(line)
-        except ValueError:
-            continue
-        t = m.get("type")
-        if m.get("session_id") and t in ("system", "result"):
-            with open(SESSION_FILE, "w") as f:
-                f.write(m["session_id"])
-        if t == "assistant":
-            for c in (m.get("message") or {}).get("content") or []:
-                if c.get("type") == "text" and c.get("text", "").strip():
-                    _emit(run, {"kind": "text", "text": c["text"]})
-                elif c.get("type") == "tool_use":
-                    _emit(run, {"kind": "tool", "text": tool_summary(c.get("name", "?"), c.get("input"))})
-        elif t == "user":
-            for c in (m.get("message") or {}).get("content") or []:
-                if isinstance(c, dict) and c.get("type") == "tool_result" and c.get("is_error"):
-                    txt = c.get("content")
-                    if isinstance(txt, list):
-                        txt = " ".join(x.get("text", "") for x in txt if isinstance(x, dict))
-                    _emit(run, {"kind": "toolerr", "text": str(txt)[:400]})
-        elif t == "result":
-            got_result = True
-            cost = m.get("total_cost_usd")
-            dur = (m.get("duration_ms") or 0) / 1000
-            info = f"selesai {dur:.0f} dtk" + (f" · ${cost:.3f}" if cost else "")
-            if m.get("is_error") or m.get("subtype") not in (None, "success"):
-                _emit(run, {"kind": "error", "text": (m.get("result") or m.get("subtype") or "gagal")[:600]})
-            _emit(run, {"kind": "result", "text": info})
+        evs, sid = urai_event(line)
+        _simpan_sesi(sid)
+        for ev in evs:
+            ada_hasil = ada_hasil or ev["kind"] in ("result", "text")
+            _emit(run, ev)
     err = proc.stderr.read()
     code = proc.wait()
-    if not got_result:
-        _emit(run, {"kind": "error", "text": (err.strip() or f"claude keluar dengan kode {code}")[-800:]})
+    _simpan_sesi(hermes.id_sesi(err))
+    if code != 0 or not ada_hasil:
+        _emit(run, {"kind": "error", "text": (err.strip() or f"hermes keluar dengan kode {code}")[-800:]})
+    if not any(e["kind"] == "result" for e in run["events"]):
+        _emit(run, {"kind": "result", "text": "selesai" if code == 0 else f"berhenti (kode {code})"})
     with LOCK:
         run["done"] = True
 
@@ -333,7 +331,7 @@ class H(BaseHTTPRequestHandler):
     server_version = "reditor-web/1"
 
     def log_message(self, fmt, *a):
-        if "/api/job/" in self.path or "/api/claude/run" in self.path:
+        if "/api/job/" in self.path or "/api/agen/run" in self.path:
             return
         sys.stderr.write("[web] " + (fmt % a) + "\n")
 
@@ -439,7 +437,7 @@ class H(BaseHTTPRequestHandler):
             txt = data.decode("utf-8", "replace")
             txt = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", txt)
             return self.send_json(dict(job_info(m.group(1), j), text=txt, offset=off + len(data)))
-        m = re.fullmatch(r"/api/claude/run/(\w+)", u.path)
+        m = re.fullmatch(r"/api/agen/run/(\w+)", u.path)
         if m:
             r = RUNS.get(m.group(1))
             if not r:
@@ -448,7 +446,7 @@ class H(BaseHTTPRequestHandler):
             with LOCK:
                 evs = r["events"][n:]
             return self.send_json({"events": evs, "next": n + len(evs), "done": r["done"]})
-        if u.path == "/api/claude/history":
+        if u.path == "/api/agen/history":
             return self.send_json({"events": chat_history(), "session": session_id(),
                                    "running": next((k for k, r in RUNS.items() if not r["done"]), None)})
         self.send_json({"error": "tidak ada"}, 404)
@@ -533,17 +531,17 @@ class H(BaseHTTPRequestHandler):
                 if j and j["code"] is None:
                     os.killpg(j["proc"].pid, signal.SIGTERM)
                 return self.send_json({"ok": True})
-            if u.path == "/api/claude":
+            if u.path == "/api/agen":
                 msg = (data.get("message") or "").strip()
                 if not msg:
                     return self.send_json({"error": "pesan kosong"}, 400)
-                return self.send_json({"id": start_claude(msg, data.get("mode"))})
-            if u.path == "/api/claude/stop":
+                return self.send_json({"id": start_agen(msg)})
+            if u.path == "/api/agen/stop":
                 for r in RUNS.values():
                     if not r["done"] and r["proc"]:
                         os.killpg(r["proc"].pid, signal.SIGTERM)
                 return self.send_json({"ok": True})
-            if u.path == "/api/claude/new":
+            if u.path == "/api/agen/new":
                 if os.path.exists(SESSION_FILE):
                     os.remove(SESSION_FILE)
                 chat_append({"kind": "result", "text": "— sesi baru —"})
@@ -568,7 +566,7 @@ class H(BaseHTTPRequestHandler):
             "editable": [{"path": p, "exists": os.path.exists(os.path.join(ROOT, p))} for p in EDITABLE],
             "comps": comp_frames(),
             "jobs": jobs,
-            "claude": {"available": os.path.exists(CLAUDE_BIN), "session": session_id(), "modes": CLAUDE_MODES},
+            "agen": {"available": bool(hermes.bin_hermes()), "session": session_id(), "nama": "Hermes"},
         }
 
     def serve_file(self, path, ctype):

@@ -31,18 +31,18 @@ reditor produksi <slug>                 # composition GayaKombinasi + kolom "gay
 | `kartun-cerah` | 2D | pembawa* | kanvas (renderFrame) | explainer bertokoh, "kok bisa" sehari-hari |
 | `remotion-kit` | 2D | — | Remotion | seluruh video gaya Cetakinds yang sudah ada (tidak dicampur) |
 
-\* templatnya satu adegan contoh: topik baru perlu adegan baru ditulis (biaya kerja Claude, bukan CPU).
+\* templatnya satu adegan contoh: topik baru perlu adegan baru ditulis (biaya kerja Hermes, bukan CPU).
 
 - **Pembawa** bisa membawa seluruh cerita (banyak shot). **Sisipan** = satu animasi ~4 dtk untuk bagian naskah tertentu;
   segmen lebih panjang dari animasi + 2 dtk diisi beberapa spek (`"spec": [ {...}, {...} ]`).
 
-## Aturan memilih (dipakai `rekomendasi`, lalu DIPERIKSA Claude terhadap isi naskah)
+## Aturan memilih (dipakai `rekomendasi`, lalu DIPERIKSA Hermes terhadap isi naskah)
 
 1. Gaya pembawa = `kartun-3d` bila kalimat uji-fisik berbukti kuat menguasai ≥ 40% durasi; selain itu `kartun-cerah`.
 2. Kalimat pindah ke gaya sisipan hanya bila buktinya kuat (skor ≥ 2: satu kata kunci spesifik, atau dua kata biasa).
 3. Segmen sisipan < 3 dtk dilebur kembali ke pembawa (ganti gaya sependek itu hanya menambah biaya & mengganggu).
 4. Maksimal 3 gaya per video. Kombinasi hanya bila isi naskah memang berpindah jenis (angka → lokasi → benda fisik).
-5. Rekomendasi adalah draf berbasis kata kunci. Claude membaca naskahnya: buang sisipan yang hanya kebetulan
+5. Rekomendasi adalah draf berbasis kata kunci. Hermes membaca naskahnya: buang sisipan yang hanya kebetulan
    menyebut kata kunci; tambahkan bila visual jelas lebih kuat (mis. komponen HP → `urai-lapisan`).
 
 ## Efisiensi CPU

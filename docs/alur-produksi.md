@@ -5,12 +5,12 @@ Semua langkah berat sudah otomatis dan ber-cache; tugas manusia/agen ada di kolo
 
 | # | Tahap | Siapa | Perintah / file | Hasil |
 |---|---|---|---|---|
-| 0 | Data channel & gaya referensi | Claude | `reditor channel sync` · `reditor belajar "<link/topik>" --aktifkan --skill` | `kantor/yt-channel-brief.md`, `referensi/active-style.json`, `referensi/learned-styles/<slug>-animasi.md` |
-| 1 | Ide → niche → naskah (+ tabel klaim→sumber) | Claude (agen ide/niche/naskah) | `references/tim-agen.md`; naskah di `naskah/<slug>.txt` (format "TEKS VO") | naskah + 5 judul + konsep thumbnail + evaluasi hook di manifest `seo` |
+| 0 | Data channel & gaya referensi | Hermes | `reditor channel sync` · `reditor belajar "<link/topik>" --aktifkan --skill` | `kantor/yt-channel-brief.md`, `referensi/active-style.json`, `referensi/learned-styles/<slug>-animasi.md` |
+| 1 | Ide → niche → naskah (+ tabel klaim→sumber) | Hermes (agen ide/niche/naskah) | `references/tim-agen.md`; naskah di `naskah/<slug>.txt` (format "TEKS VO") | naskah + 5 judul + konsep thumbnail + evaluasi hook di manifest `seo` |
 | 2 | Rekam VO | **Pengguna** | taruh di `VO/` | `VO/<file>` (asli tidak pernah ditimpa) |
-| 3 | Gaya animasi | **Pengguna memilih** (Claude menawarkan 3–4, tanpa memilih sendiri) | — | `style` di manifest, komposisi di `studio/src/<gaya>/` memakai `studio/src/kit` |
-| 4 | Produksi | Claude / tombol Render di WebUI | `reditor produksi <slug> [--galeri]` | `out/<slug>.mp4`, `-seo.json/.md`, `-qc.json` |
-| 5 | Periksa | Claude + pengguna | WebUI `reditor kantor` / `reditor web` (tab Pantau: pratinjau, QC, SEO; tab Studio: unggah, chat Claude) · `reditor sfx hp out/<slug>.mp4` | revisi → ulangi 4 (hanya tahap yang berubah diproses ulang) |
+| 3 | Gaya animasi | **Pengguna memilih** (Hermes menawarkan 3–4, tanpa memilih sendiri) | — | `style` di manifest, komposisi di `studio/src/<gaya>/` memakai `studio/src/kit` |
+| 4 | Produksi | Hermes / tombol Render di WebUI | `reditor produksi <slug> [--galeri]` | `out/<slug>.mp4`, `-seo.json/.md`, `-qc.json` |
+| 5 | Periksa | Hermes + pengguna | WebUI `reditor kantor` / `reditor web` (tab Pantau: pratinjau, QC, SEO; tab Studio: unggah, chat Hermes) · `reditor sfx hp out/<slug>.mp4` | revisi → ulangi 4 (hanya tahap yang berubah diproses ulang) |
 | 6 | Unggah | **Pengguna** | salin judul/deskripsi/tag dari WebUI atau `out/<slug>-seo.md` | — |
 
 ## Isi `reditor produksi` (editor/produksi.py)

@@ -177,6 +177,14 @@ def main():
     ff("-i", pre, "-af", f"{ln},alimiter=limit=0.891:level=false:attack=3:release=50", "-ar", "48000", a.out)
     report["sfx"] = {**loud(sfx), "cues": len(cues)}
     report["master"] = loud(a.out)
+    # loudnorm linear pada klip pendek bisa meleset ±1 LU: koreksi gain sekali, puncak tetap dijaga limiter
+    meleset = TARGET["I"] - (report["master"]["I"] or TARGET["I"])
+    if abs(meleset) > 0.3:
+        koreksi = a.out + ".koreksi.wav"
+        ff("-i", a.out, "-af", f"volume={meleset:.2f}dB,alimiter=limit=0.891:level=false:attack=3:release=50", "-ar", "48000", koreksi)
+        os.replace(koreksi, a.out)
+        report["master"] = loud(a.out)
+        report["master"]["koreksi_db"] = round(meleset, 2)
     vo_peak = L_vo["TP"] or 0
     m = report.get("music", {})
     report["lulus"] = {

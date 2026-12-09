@@ -3,10 +3,21 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
 ## [Belum dirilis]
+### Diubah (semua AI pindah ke Hermes Agent)
+- Semua jalur AI memakai **Hermes Agent** (provider 9Router lokal, `combo-gratis`/`combo-bayar`) lewat satu adaptor
+  `kantor/hermes.py`: chat tab Studio WebUI (stream-json + `--resume`), `reditor multi`, kru Studio Film, `reditor belajar --skill`,
+  dan `reditor skill uji` (deteksi `skill_view`). Claude Code dan Groq dihapus (`cadangan/`, `reditor cadangan|duet`).
+- `.claude/skills` → `.agents/skills`, `CLAUDE.md` → `AGENTS.md`; installer memasang Hermes dan menautkan skill ke `~/.hermes/skills`.
+- Skill: `motion-graphics-by-nalarka` 1.2.0, `reditor-nethunter` 1.1.0.
 ### Ditambahkan
+- `reditor hermes|tanya|riset` (`kantor/agen.py`).
+- `reditor app start|stop|status` (`kantor/app_server.py`, port 5174): API percakapan + SSE untuk aplikasi Android.
+- Aplikasi Android `android/` (Kotlin + Compose): UI chat ala aplikasi chat AI (laci percakapan, streaming, markdown, stop,
+  pilihan combo), layar NetHunter (status root/chroot/server/Hermes/9Router, nyalakan server lewat `su`, terminal chroot),
+  pengaturan, mode gelap. APK dibangun workflow `Android APK`; tangkapan layar Paparazzi di `android/app/src/test/snapshots`.
 - `reditor skill cek|uji` (`editor/skill_uji.py`): pemeriksaan skill ala pedoman production-ready (frontmatter name ≤64,
   description ≤1024, version semver, SKILL.md ≤500 baris, referensi disebut, evals valid, tanpa kunci API) dan uji pemicu lewat
-  `claude -p` dengan `evals/pemicu.json`. Field `version` di kedua skill; kasus pemicu untuk `motion-graphics-by-nalarka` (20) dan
+  agen dengan `evals/pemicu.json`. Field `version` di kedua skill; kasus pemicu untuk `motion-graphics-by-nalarka` (20) dan
   `reditor-nethunter` (15); tes `tests/test_skill.py`.
 ### Diperbaiki
 - Deskripsi skill `motion-graphics-by-nalarka` dipangkas dari 1.182 ke 853 karakter (batas 1.024) dan dikutip agar YAML valid.

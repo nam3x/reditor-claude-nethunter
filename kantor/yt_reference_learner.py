@@ -15,7 +15,7 @@ Yang diukur per video (file sementara di .reditor-work/ref/, SELALU dihapus sete
              porsi latar datar (motion graphic vs footage), palet dominan, lembar frame (ikhtisar + hook 0-3 dtk)
 Hasil: referensi/learned-styles/<slug>.md (dibaca manusia & agen) + <slug>.json (parameter)
        + <slug>/lembar-*.jpg (frame kecil untuk dianalisis, tidak di-commit)
-       + <slug>-animasi.md (skill gaya animasi; ditulis Claude dari lembar frame bila --skill, `claude -p` hanya boleh Read).
+       + <slug>-animasi.md (skill gaya animasi; ditulis Hermes Agent dari lembar frame bila --skill).
 --aktifkan menulis referensi/active-style.json -> `reditor produksi` menyalinnya ke studio/src/kit/style.json.
 Profil adalah POLA (angka & struktur), bukan salinan: jangan meniru teks, aset, atau desain kanal lain.
 """
@@ -26,6 +26,9 @@ sys.path.insert(0, os.path.join(ROOT, "editor"))
 sys.path.insert(0, os.path.join(ROOT, "kantor"))
 from yt import get, n  # noqa: E402
 from youtube_channel import iso_sec, resolve, videos_of  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hermes  # noqa: E402
 
 REF = os.path.join(ROOT, "referensi")
 STY = os.path.join(REF, "learned-styles")
@@ -418,26 +421,23 @@ Hanya yang terlihat di frame atau data; tandai dugaan dengan '(dugaan)'. Keluark
 
 
 def write_skill(slug, P):
-    """Minta Claude Code (claude -p, hanya tool Read) menulis <slug>-animasi.md dari lembar frame + data terukur."""
-    claude = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
+    """Minta Hermes Agent menulis <slug>-animasi.md dari lembar frame (dilampirkan sebagai gambar) + data terukur."""
     if not P.get("lembar"):
         log("skill animasi dilewati: tidak ada lembar frame (video tidak terunduh)")
         return None
-    if not os.path.exists(claude):
-        log("skill animasi dilewati: perintah claude tidak ditemukan")
+    if not hermes.bin_hermes():
+        log("skill animasi dilewati: Hermes Agent tidak ditemukan")
         return None
     data = {"ringkas": P["ringkas"], "anim": P.get("anim"), "video": [v["judul"] for v in P["video"]]}
     prompt = SKILL_PROMPT.format(lembar=", ".join(P["lembar"]), data=json.dumps(data, ensure_ascii=False), slug=slug)
-    log("menulis skill animasi (Claude membaca lembar frame)")
-    try:
-        p = subprocess.run([claude, "-p", prompt, "--output-format", "text", "--allowedTools", "Read"], cwd=ROOT,
-                           capture_output=True, text=True, timeout=900, stdin=subprocess.DEVNULL)
-    except subprocess.TimeoutExpired:
-        log("skill animasi gagal: batas waktu habis")
-        return None
-    txt = p.stdout.strip()
-    if p.returncode != 0 or not txt.startswith("#"):
-        log("skill animasi gagal: " + (p.stderr.strip() or txt)[-200:])
+    prompt += "\nJangan mengubah file apa pun; cukup balas isi Markdown-nya."
+    log("menulis skill animasi (Hermes membaca lembar frame)")
+    kode, out = hermes.jalankan(prompt, gambar=P["lembar"][0], timeout=900, max_turns=8)
+    txt = hermes.bersihkan(out)
+    i = txt.find("#")
+    txt = txt[i:].strip() if i >= 0 else ""
+    if kode != 0 or not txt.startswith("#"):
+        log("skill animasi gagal: " + (out.strip() or f"kode {kode}")[-200:])
         return None
     path = os.path.join(STY, slug + "-animasi.md")
     open(path, "w").write(txt + "\n")
@@ -451,7 +451,7 @@ def main():
     ap.add_argument("--maks", type=int, default=3)
     ap.add_argument("--nama")
     ap.add_argument("--aktifkan", action="store_true")
-    ap.add_argument("--skill", action="store_true", help="minta Claude menulis <slug>-animasi.md (skill gaya animasi) dari lembar frame")
+    ap.add_argument("--skill", action="store_true", help="minta Hermes menulis <slug>-animasi.md (skill gaya animasi) dari lembar frame")
     ap.add_argument("--aktif")
     ap.add_argument("--daftar", action="store_true")
     ap.add_argument("--out-md", help="tulis md ke path ini (mis. referensi/cetakinds-base-style.md)")

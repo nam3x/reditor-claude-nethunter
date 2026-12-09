@@ -8,7 +8,7 @@ Dijalankan di workspace cloud Linux x86_64 (Node 22.23, Python 3.13, ffmpeg 6.1,
   - `pipeline/` diarsipkan
   - `vendor-repos/` menjadi `vendor/`
   - `film/lama-01` pindah ke `studio/projects/lama-01` (`status.json` menjadi `status-studio.json`, `referensi-pin/` menjadi `referensi-unduh/`)
-  - skill `hyperframes` lama di proyek dan skill `yt-script` lama di `~/.claude/skills` global
+  - skill `hyperframes` lama di proyek dan skill `yt-script` lama di `~/.hermes/skills` global
   - skill `reditor-nethunter` tidak disentuh
 - **Pemasangan ulang dari paket yang sama:** 7 berkas/folder Studio Film dan 25 skill diganti, versi lama diarsipkan. `editor/kompositor/node_modules` tetap dipakai (tidak diunduh ulang).
 - **`git status` setelahnya:** yang muncul hanya berkas Studio Film dan definisi film (brief, naskah teks, storyboard, komposisi). Media, VO, referensi unduhan, hasil render, `vendor/`, dan skill pihak ketiga masuk `.gitignore`.

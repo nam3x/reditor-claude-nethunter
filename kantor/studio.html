@@ -75,7 +75,7 @@ nav button span{display:block;font-size:19px}
 .dot.run{background:var(--acc);animation:pulse 1s infinite}.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
 @keyframes pulse{50%{opacity:.3}}
 pre.log{background:#05080c;color:#cfd8e3;border-radius:10px;padding:10px;max-height:55vh;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:10px 0 0}
-/* Claude */
+/* Hermes */
 #chat{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
 #chat.open{display:flex}
 #chat .top{display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
@@ -215,17 +215,16 @@ pre.log{background:#05080c;color:#cfd8e3;border-radius:10px;padding:10px;max-hei
   </section>
 </main>
 
-<!-- CLAUDE -->
+<!-- HERMES -->
 <aside id="chat">
   <div class="top">
-    <h3>Claude <small class="muted" id="sess"></small></h3>
-    <select id="mode" title="Izin Claude"></select>
+    <h3>Hermes <small class="muted" id="sess"></small></h3>
     <button id="newSess" title="Mulai sesi baru">Baru</button>
     <button id="chatClose">✕</button>
   </div>
   <div id="msgs"></div>
   <div class="bar">
-    <textarea id="prompt" rows="2" placeholder="Minta Claude… mis. &quot;render v3 dengan VO dipercepat&quot;"></textarea>
+    <textarea id="prompt" rows="2" placeholder="Minta Hermes… mis. &quot;render v3 dengan VO dipercepat&quot;"></textarea>
     <div class="row" style="margin-top:8px">
       <span class="muted grow" id="chatInfo">Enter = baris baru · tombol Kirim untuk mengirim</span>
       <button class="danger" id="chatStop" style="display:none">Stop</button>
@@ -234,7 +233,7 @@ pre.log{background:#05080c;color:#cfd8e3;border-radius:10px;padding:10px;max-hei
   </div>
 </aside>
 </div>
-<button id="fab">Claude</button>
+<button id="fab">Hermes</button>
 <div id="viewer"><div class="c" id="viewerC"></div><button style="margin-top:12px" onclick="closeViewer()">Tutup</button></div>
 <div id="toast"></div>
 
@@ -277,7 +276,7 @@ async function load(){
   renderEditList();renderComps();renderJobs();
   const run=S.jobs.filter(j=>j.running);
   $('#busy').textContent=run.length?('⏳ '+run.map(j=>j.label).join(', ')):'';
-  $('#sess').textContent=S.claude.session?'· lanjut sesi':'· sesi baru';
+  $('#sess').textContent=S.agen.session?'· lanjut sesi':'· sesi baru';
 }
 
 /* ---------- bahan ---------- */
@@ -523,7 +522,7 @@ async function saveEdit(){
 }
 $('#editSave').onclick=saveEdit;
 
-/* ---------- Claude ---------- */
+/* ---------- Hermes ---------- */
 let runId=null,runNext=0;
 const chat=$('#chat');
 $('#fab').onclick=()=>{chat.classList.add('open');scrollMsgs()};
@@ -557,16 +556,16 @@ function addMsg(e){
   $('#msgs').appendChild(d);
 }
 function scrollMsgs(){const m=$('#msgs');m.scrollTop=m.scrollHeight}
-function setBusy(b){$('#send').disabled=b;$('#chatStop').style.display=b?'':'none';$('#fab').classList.toggle('busy',b);$('#chatInfo').textContent=b?'Claude sedang bekerja…':'Enter = baris baru · tombol Kirim untuk mengirim'}
+function setBusy(b){$('#send').disabled=b;$('#chatStop').style.display=b?'':'none';$('#fab').classList.toggle('busy',b);$('#chatInfo').textContent=b?'Hermes sedang bekerja…':'Enter = baris baru · tombol Kirim untuk mengirim'}
 async function loadChat(){
-  const h=await api('/api/claude/history');$('#msgs').innerHTML='';h.events.forEach(addMsg);scrollMsgs();
-  if(!h.events.length)$('#msgs').innerHTML='<p class="muted">Claude bekerja di folder proyek ini (membaca CLAUDE.md & skill reditor). Minta apa saja: edit, render, revisi takarir. Hasil render muncul di tab Pratinjau.</p>';
-  if(h.running){runId=h.running;const r=await api(`/api/claude/run/${runId}?from=0`);runNext=r.events.length;setBusy(true);pollRun()}
+  const h=await api('/api/agen/history');$('#msgs').innerHTML='';h.events.forEach(addMsg);scrollMsgs();
+  if(!h.events.length)$('#msgs').innerHTML='<p class="muted">Hermes bekerja di folder proyek ini (membaca AGENTS.md & skill reditor). Minta apa saja: edit, render, revisi takarir. Hasil render muncul di tab Pratinjau.</p>';
+  if(h.running){runId=h.running;const r=await api(`/api/agen/run/${runId}?from=0`);runNext=r.events.length;setBusy(true);pollRun()}
 }
 $('#send').onclick=async()=>{
   const msg=$('#prompt').value.trim();if(!msg)return;
   try{
-    const {id}=await post('/api/claude',{message:msg,mode:$('#mode').value});
+    const {id}=await post('/api/agen',{message:msg});
     $('#prompt').value='';if($('#msgs .muted:only-child'))$('#msgs').innerHTML='';
     runId=id;runNext=0;setBusy(true);pollRun();
   }catch(e){toast(e.message)}
@@ -574,23 +573,16 @@ $('#send').onclick=async()=>{
 async function pollRun(){
   if(!runId)return;
   try{
-    const r=await api(`/api/claude/run/${runId}?from=${runNext}`);runNext=r.next;
+    const r=await api(`/api/agen/run/${runId}?from=${runNext}`);runNext=r.next;
     const m=$('#msgs'),atEnd=m.scrollTop+m.clientHeight>=m.scrollHeight-60;
     r.events.forEach(addMsg);if(r.events.length&&atEnd)scrollMsgs();
     if(r.done){runId=null;setBusy(false);load();return}
   }catch(e){}
   setTimeout(pollRun,1200);
 }
-$('#chatStop').onclick=async()=>{await post('/api/claude/stop');toast('Dihentikan')};
-$('#newSess').onclick=async()=>{if(!confirm('Mulai sesi Claude baru? (riwayat lama tetap tersimpan di layar)'))return;await post('/api/claude/new');load();loadChat()};
-const MODE_LABEL={auto:'Otomatis (aman)',acceptEdits:'Edit file saja',plan:'Rencana (tanpa ubah)',bypassPermissions:'Bebas penuh ⚠'};
-function initModes(){
-  const s=$('#mode');s.innerHTML=S.claude.modes.map(m=>`<option value="${m}">${MODE_LABEL[m]||m}</option>`).join('');
-  try{s.value=localStorage.getItem('mode')||'auto'}catch(e){}
-  s.onchange=()=>{if(s.value==='bypassPermissions'&&!confirm('Mode bebas penuh: Claude bisa menjalankan perintah apa pun tanpa pemeriksaan. Lanjut?')){s.value='auto'}try{localStorage.setItem('mode',s.value)}catch(e){}};
-}
-
-(async()=>{await load();if(!S)return;initModes();if(!S.claude.available){$('#msgs').innerHTML='<p class="m error">Perintah claude tidak ditemukan di server.</p>';$('#send').disabled=true}else loadChat();
+$('#chatStop').onclick=async()=>{await post('/api/agen/stop');toast('Dihentikan')};
+$('#newSess').onclick=async()=>{if(!confirm('Mulai sesi Hermes baru? (riwayat lama tetap tersimpan di layar)'))return;await post('/api/agen/new');load();loadChat()};
+(async()=>{await load();if(!S)return;if(!S.agen.available){$('#msgs').innerHTML='<p class="m error">Perintah hermes tidak ditemukan di server (pasang Hermes Agent).</p>';$('#send').disabled=true}else loadChat();
   setInterval(()=>{if(document.visibilityState==='visible'&&!$('#tab-edit').classList.contains('on'))load()},15000)})();
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer()});
 </script>
