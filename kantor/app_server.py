@@ -390,6 +390,20 @@ class H(BaseHTTPRequestHandler):
         self.rute("DELETE")
 
 
+def ringankan():
+    """Server + Hermes (diwarisi proses anak) mengalah ke aplikasi Android lain: prioritas CPU rendah, dan bila memori
+    HP menipis, proses ini yang dihentikan lebih dulu oleh Android (oom_score_adj tinggi), bukan aplikasi lain."""
+    try:
+        os.nice(10)
+    except OSError:
+        pass
+    try:
+        with open("/proc/self/oom_score_adj", "w") as f:
+            f.write("900")
+    except OSError:
+        pass
+
+
 def buat_server(host=HOST, port=PORT):
     srv = ThreadingHTTPServer((host, port), H)
     srv.daemon_threads = True
@@ -436,6 +450,7 @@ def main():
             return 1
         print(f"server aplikasi jalan (pid {p.pid}) di http://{a.host}:{a.port}\ntoken: {token()}")
         return 0
+    ringankan()
     srv = buat_server(a.host, a.port)
     os.makedirs(WORK, exist_ok=True)
     with open(PIDF, "w") as f:
