@@ -70,6 +70,12 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
 - Output bawaan **9:16**. Preset gaya (`--preset`): `malam` (gali malam 2D), `arsip` (kolase kertas + takarir sorot biru), `editorial`, `ui`,
   `klip` (klip 3D AI pengguna + kota isometrik), `umum`. Detail: `references/preset-gaya.md` di skill.
 
+## Perawatan skill (.claude/skills)
+- Tiap mengubah skill: `description` ≤ 1024 karakter (YAML dikutip bila ada `: `), naikkan `version` (semver), SKILL.md ≤ 500 baris,
+  setiap file `references/` disebut di SKILL.md, tanpa kunci API. Cek: `reditor skill cek` (juga dijalankan tes CI).
+- Kasus pemicu di `<skill>/evals/pemicu.json` (prompt santai/salah ketik, memicu & tidak memicu). Laporan "skill tidak jalan" →
+  tambahkan sebagai kasus baru. Uji sungguhan (memakai kuota): `reditor skill uji <nama>` → `out/skill-uji-<nama>.json`.
+
 ## Studio Film (reditor-studio)
 - `bin/reditor-studio` + `kantor/studio_film.py` (+ `kantor/studio_film.json`): alur 17 tahap dengan hierarki kru film
   (Periset, Analis, Penulis+Script Supervisor, Sutradara/DP/Production Designer/Art Director, Animator, Tim Rilis) dan gerbang

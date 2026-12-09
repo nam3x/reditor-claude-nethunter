@@ -1,0 +1,21 @@
+{
+  "skill": "reditor-nethunter",
+  "catatan": "Kasus uji pemicu skill utama reditor. harus_memicu=true berarti skill ini yang seharusnya dimuat (atau skill nalarka bila disebut di skill_benar).",
+  "kasus": [
+    {"prompt": "edit raw footage di folder raw-footage jadi shorts 30 dtk", "harus_memicu": true},
+    {"prompt": "potong video ini sinkron beat musiknya, goyang kamera dikit aja", "harus_memicu": true},
+    {"prompt": "kasih takarir karaoke per kata ke video aku", "harus_memicu": true},
+    {"prompt": "tambahin efek teks di belakang orang kaya capcut", "harus_memicu": true},
+    {"prompt": "musiknya kekencengan, vo ga kedengeran, benerin mixnya", "harus_memicu": true},
+    {"prompt": "cari ide video buat channel cetakinds minggu ini", "harus_memicu": true},
+    {"prompt": "bikin naskah shorts ttg kertas art paper vs ivory", "harus_memicu": true},
+    {"prompt": "sound design buat video aku dong, whoosh pas transisi", "harus_memicu": true},
+    {"prompt": "render di hp lama banget, gimana biar cepet di nethunter", "harus_memicu": true},
+    {"prompt": "reditor produksi gagal qc, cek kenapa", "harus_memicu": true},
+    {"prompt": "video stickman kok bisa ttg kenapa langit biru", "harus_memicu": true},
+    {"prompt": "bikin motion graphic 9:16 tiru gaya referensi ini", "harus_memicu": false, "skill_benar": "motion-graphics-by-nalarka"},
+    {"prompt": "berapa harga poco x6 pro sekarang", "harus_memicu": false},
+    {"prompt": "terjemahin teks ini ke bahasa inggris", "harus_memicu": false},
+    {"prompt": "setting 9router combo gratis", "harus_memicu": false}
+  ]
+}

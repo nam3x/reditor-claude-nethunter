@@ -4,6 +4,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
 ## [Belum dirilis]
 ### Ditambahkan
+- `reditor skill cek|uji` (`editor/skill_uji.py`): pemeriksaan skill ala pedoman production-ready (frontmatter name ≤64,
+  description ≤1024, version semver, SKILL.md ≤500 baris, referensi disebut, evals valid, tanpa kunci API) dan uji pemicu lewat
+  `claude -p` dengan `evals/pemicu.json`. Field `version` di kedua skill; kasus pemicu untuk `motion-graphics-by-nalarka` (20) dan
+  `reditor-nethunter` (15); tes `tests/test_skill.py`.
+### Diperbaiki
+- Deskripsi skill `motion-graphics-by-nalarka` dipangkas dari 1.182 ke 853 karakter (batas 1.024) dan dikutip agar YAML valid.
 - Nalarka: output bawaan 9:16; preset gaya `malam` (langit malam, potongan tanah, tokoh menggali berlabel + aura + lentera + sekop,
   gelembung komik, kata efek suara, guci harta bersinar, kamera turun), `arsip` (peta & kertas tua, foto robek, selotip, pin, cap,
   tag, benang merah), `editorial` (lingkaran merah, grid, label mikro, tipografi raksasa, dinding teks), `ui` (mockup HP jam/chat/catatan,
