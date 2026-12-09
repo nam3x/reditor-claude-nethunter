@@ -13,7 +13,7 @@
   reditor nalarka render <slug>                                      video bisu Remotion + mix audio -> out/<slug>.mp4 -> cek
   reditor nalarka cek <slug> [file.mp4]                              verifikasi metadata & cacat -> out/<slug>-qc.json
   reditor nalarka musik <slug>                                       musik latar sintetis sederhana (bila tidak ada musik)
-  reditor nalarka gambar <slug> [--jumlah N] [--ulang]               gambar AI dari kolom adegan "gambarAi" (text-to-image) -> ai/
+  reditor nalarka gambar <slug> [--jumlah N] [--ulang] [--coba 3]    gambar AI (lewat Hermes) dari kolom adegan "gambarAi" -> ai/
 
 Aturan durasi: total = durasi VO + ~1 dtk pembuka + ~1,5 dtk penutup, dibulatkan ke atas ke detik penuh; maks 60 dtk; 30 fps CFR.
 """
@@ -926,7 +926,12 @@ def bangun(slug, perlu_vo=True):
                         gambar_ai_dipakai.append({"file": os.path.relpath(src, ROOT), "penyedia": m_ai.get("penyedia"),
                                                   "watermark": bool(m_ai.get("watermark"))})
                         if m_ai.get("watermark"):
-                            peringatan.append(f"adegan {i}: {os.path.basename(src)} ber-watermark (pollinations tanpa token) — QC final akan GAGAL")
+                            peringatan.append(f"adegan {i}: {os.path.basename(src)} mengandung teks/watermark menurut juri — QC final akan GAGAL")
+                        elif m_ai.get("juri") and not m_ai.get("lulus_juri"):
+                            peringatan.append(f"adegan {i}: {os.path.basename(src)} belum lolos juri gambar "
+                                              f"(cocok {m_ai['juri'].get('cocok')}, kualitas {m_ai['juri'].get('kualitas')}) — pertimbangkan buat ulang")
+                        elif not m_ai.get("juri"):
+                            peringatan.append(f"adegan {i}: {os.path.basename(src)} belum dinilai juri — lihat gambarnya sendiri sebelum render")
                 dst = os.path.join(pub, "img", os.path.basename(src))
                 shutil.copy2(src, dst)
                 gs.append(f"{pub_rel}/img/{os.path.basename(src)}")
@@ -1184,15 +1189,16 @@ def cmd_gambar(a):
             nama = f"{x.get('id') or f'a{i:02d}'}-{j + 1}-{gambar_ai.slug(pr, 20)}"
             pertama = os.path.join(ke, f"{nama}-1.png")
             meta = pertama[:-4] + ".json"
-            sama = os.path.exists(meta) and json.load(open(meta, encoding="utf-8")).get("prompt") == pr
+            sama = os.path.exists(meta) and json.load(open(meta, encoding="utf-8")).get("subjek") == pr
             if a.ulang or not (os.path.exists(pertama) and sama):
-                gambar_ai.buat(pr, nama=nama, rasio="1:1" if potong else rasio, gaya=gaya, jumlah=a.jumlah, potong=potong, ke=ke)
+                gambar_ai.buat(pr, nama=nama, rasio="1:1" if potong else rasio, gaya=gaya, jumlah=a.jumlah, potong=potong, ke=ke,
+                               coba=a.coba, juri=not a.tanpa_juri)
             hasil.append(os.path.relpath(pertama, proj_dir(a.slug)))
         x["gambar"] = hasil
         ada += len(hasil)
     simpan(a.slug, data)
-    print(f"OK {ada} gambar AI di {os.path.relpath(ke, ROOT)} -> kolom gambar terisi. Lihat hasilnya (dan lembar pilihan bila --jumlah > 1); "
-          "ganti nomor file di kolom gambar bila memilih variasi lain.")
+    print(f"OK {ada} gambar AI di {os.path.relpath(ke, ROOT)} -> kolom gambar terisi. LIHAT tiap gambar (dan lembar pilihan bila "
+          "--jumlah > 1) sebelum render; ganti nomor file di kolom gambar bila memilih variasi lain.")
 
 
 def cmd_musik(a):
@@ -1334,9 +1340,9 @@ def verifikasi(path, total, gelap=(), gambar_ai=()):
 
 
 def masalah_watermark(gambar_ai):
-    """Aturan repo: video tanpa watermark. Gambar AI bertanda watermark (pollinations tanpa token) menggagalkan QC."""
+    """Aturan repo: video tanpa watermark. Gambar AI yang menurut juri mengandung teks/watermark menggagalkan QC."""
     wm = [g["file"] for g in gambar_ai or () if g.get("watermark")]
-    return [f"gambar AI ber-watermark dipakai (aturan: video tanpa watermark): {wm} — buat ulang dengan HF_TOKEN/Cloudflare"] if wm else []
+    return [f"gambar AI ber-watermark dipakai (aturan: video tanpa watermark): {wm} — buat ulang: reditor nalarka gambar <slug> --ulang"] if wm else []
 
 
 def rentang_gelap(aktif):
@@ -1385,6 +1391,7 @@ def main(argv=None):
     p = sp.add_parser("cek"); p.add_argument("slug"); p.add_argument("file", nargs="?"); p.set_defaults(fn=cmd_cek)
     p = sp.add_parser("musik"); p.add_argument("slug"); p.set_defaults(fn=cmd_musik)
     p = sp.add_parser("gambar"); p.add_argument("slug"); p.add_argument("--jumlah", type=int, default=1); p.add_argument("--ulang", action="store_true")
+    p.add_argument("--coba", type=int, default=3); p.add_argument("--tanpa-juri", action="store_true")
     p.set_defaults(fn=cmd_gambar)
     a = ap.parse_args(argv)
     a.fn(a)

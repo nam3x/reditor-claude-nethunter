@@ -23,7 +23,7 @@ Semua komunikasi dengan user memakai Bahasa Indonesia. Aturan keras skill `redit
 | `reditor nalarka still <slug> [frame ...]` | Frame inspeksi → `out/<slug>-sheet.jpg` |
 | `reditor nalarka render <slug> [--draf]` | Video bisu Remotion (`NalarkaExplainer`) + mix (`editor/mix_audio.py`) → `out/<slug>.mp4` → verifikasi otomatis |
 | `reditor nalarka cek <slug>` | Verifikasi ulang → `out/<slug>-qc.json` |
-| `reditor nalarka gambar <slug> [--jumlah N]` / `reditor gambar buat "<prompt>"` | Gambar dari teks (AI) untuk adegan berkolom `gambarAi` → `ai/`; QC menolak gambar ber-watermark |
+| `reditor gambar siapkan\|cek` lalu `reditor nalarka gambar <slug> [--jumlah N]` | Gambar dari teks lewat Hermes (→ 9Router) untuk adegan berkolom `gambarAi` → `ai/`, dinilai juri otomatis; QC menolak gambar bertanda teks/watermark |
 
 Kode: `editor/nalarka.py`, `studio/src/nalarka/` (`NalarkaExplainer.tsx`, `Karakter.tsx`, `Takarir.tsx`, `bersama.tsx`, `gerak.ts`, `tipe.ts`, `dunia/` = Malam, Arsip, Editorial, UI, Kota).
 
@@ -104,7 +104,7 @@ Tawarkan juga secara eksplisit opsi "serahkan saja ke Claude, buat acak/otomatis
 - **User memilih tidak memberi referensi/aset atau meminta acak**: lanjut dengan default, tulis asumsinya dalam satu kalimat.
 - **File penting tidak bisa dibuka atau rusak**: beri tahu user. Jangan pura-pura sudah memprosesnya.
 
-Kalau user mengupload gambar, semua visual dibangun dari gambar itu (adegan `gambar`) dan disesuaikan dengan voiceover. Jangan menggantinya dengan stok generik atau visual yang tidak berhubungan. Kalau tidak ada gambar, buat elemen grafis sendiri lewat kode (bentuk, ikon, diagram, angka, tipografi, karakter) **atau buat gambar dari teks (text-to-image)** untuk ilustrasi, metafora, dan latar, misalnya "tikus berdasi" untuk koruptor: kolom `gambarAi` + `reditor nalarka gambar <slug>`. Aturan, batas (tanpa orang nyata, tanpa merek/tokoh berhak cipta, bukan bukti fakta, tanpa watermark), dan cara menulis prompt: `references/gambar-ai.md`. Selalu jujur mana yang grafis kode, mana yang gambar AI.
+Kalau user mengupload gambar, semua visual dibangun dari gambar itu (adegan `gambar`) dan disesuaikan dengan voiceover. Jangan menggantinya dengan stok generik atau visual yang tidak berhubungan. Kalau tidak ada gambar, buat elemen grafis sendiri lewat kode (bentuk, ikon, diagram, angka, tipografi, karakter) **atau buat gambar dari teks (text-to-image)** untuk ilustrasi, metafora, dan latar, misalnya "tikus berdasi" untuk koruptor: kolom `gambarAi` + `reditor nalarka gambar <slug>`. Gambar dibuat lewat Hermes saja. Alur (siapkan → subjek → buat → cek lokal → juri → pilih → pakai → kredit), batas (tanpa orang nyata, tanpa merek/tokoh berhak cipta, bukan bukti fakta, tanpa teks/watermark), dan tips agar tidak jelek: `references/gambar-ai.md`. Selalu jujur mana yang grafis kode, mana yang gambar AI.
 
 **Tanpa voiceover.** Cek dulu apakah ada TTS di lingkungan (`which espeak-ng`). Kalau tidak ada, jangan berpura-pura bisa: sarankan user membuat suara dari naskah yang sudah disetujui lalu mengupload hasilnya. Kalau user tetap ingin lanjut, `reditor nalarka render <slug> --draf` membuat versi draf tanpa suara dengan timing perkiraan (file `out/<slug>-DRAF.mp4`); sebut jelas bahwa itu draf, bukan hasil final yang tersinkron.
 
@@ -139,7 +139,7 @@ Baca file referensi sebelum membangun apa pun:
 - `references/panduan-visual.md` untuk arah kreatif, tipografi, animasi aset, transisi, dan mixing audio.
 - `references/referensi-dan-karakter.md` untuk meniru gaya referensi dan membuat karakter sesuai referensi.
 - `references/kosakata-adegan.md` untuk isi `nalarka.json`.
-- `references/gambar-ai.md` sebelum membuat gambar dari teks (aturan, batas, prompt, penyedia).
+- `references/gambar-ai.md` sebelum membuat gambar dari teks (alur Hermes, juri, batas, tips prompt).
 - `references/preset-gaya.md` untuk preset & jenis adegan dunia (`gali`, `arsip`, `editorial`, `dinding`, `hp`, `pil`, `klip`, `kota`) dan takarir karaoke.
 - `references/render-dan-verifikasi.md` untuk cek lingkungan, render, perintah ffmpeg, dan cara verifikasi.
 

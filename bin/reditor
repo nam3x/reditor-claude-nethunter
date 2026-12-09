@@ -67,7 +67,8 @@ STICK EXPLAINER (preset S1 Cetakinds, cukup isi manifest — tanpa kode baru):
   reditor nalarka referensi <slug> <f..>  baca gaya video/gambar referensi (palet, tempo, garis) [--terapkan]
   reditor nalarka karakter <slug> <img>   karakter dari gambar referensi (--id, --kotak x,y,w,h) ; karakter-cek
   reditor nalarka render <slug>           sinkron VO -> render -> mix -> verifikasi durasi/frame (out/<slug>.mp4)
-  reditor gambar buat "<prompt>"          gambar dari teks (AI) -> referensi/ai/ [--gaya, --rasio, --jumlah, --potong]
+  reditor gambar siapkan|cek              arahkan image_generate Hermes ke 9Router / periksa kesiapan
+  reditor gambar buat "<subjek>"          gambar dari teks lewat Hermes + juri otomatis -> referensi/ai/
   reditor skill cek [nama]                periksa skill .claude/skills (frontmatter, panjang, referensi, evals, rahasia)
   reditor skill uji <nama>                uji pemicu skill dgn evals/pemicu.json lewat claude -p (pakai kuota)
 

@@ -59,12 +59,14 @@ Komunikasi dengan pengguna memakai **Bahasa Indonesia**.
   Pengguna yang memilih klip; Claude hanya mencarikan/mengunduh pilihan pengguna. Kredit tercatat di
   `raw-footage/.kredit.json` → masukkan `reditor stok kredit` ke caption.txt bila footage stok dipakai.
 
-## Gambar dari teks (AI)
-- **Boleh** membuat gambar dari teks untuk ilustrasi, metafora (mis. "tikus berdasi" = koruptor), karakter orisinal, latar:
-  `reditor gambar buat "<prompt bahasa Inggris>" [--gaya --jumlah --potong]` (`editor/gambar_ai.py`) → `referensi/ai/` + `.json` asal-usul;
-  di Nalarka kolom `gambarAi` + `reditor nalarka gambar <slug>`. Kunci di `~/.config/reditor/keys`: `HF_TOKEN` atau `CF_ACCOUNT_ID`+`CF_API_TOKEN`.
-- Batas: tanpa orang nyata yang bisa dikenali, tanpa merek/tokoh berhak cipta, bukan bukti fakta, tanpa watermark (Pollinations tanpa token
-  = draf saja, QC menolak), aset pengguna tetap utama, kredit `reditor gambar kredit` di deskripsi. Rincian: `.claude/skills/motion-graphics-by-nalarka/references/gambar-ai.md`.
+## Gambar dari teks (AI) — lewat Hermes saja
+- **Boleh** membuat gambar dari teks untuk ilustrasi, metafora (mis. "tikus berdasi" = koruptor), karakter orisinal, latar.
+  Jalurnya hanya `reditor` → Hermes Agent (`image_generate`) → 9Router; tanpa layanan/token pihak ketiga lain.
+- Alur: `reditor gambar siapkan --terapkan` (sekali) → `reditor gambar cek` (harus LULUS) → `reditor gambar buat "<subjek bahasa Inggris>" --gaya <preset> --jumlah 3`
+  → cek lokal + juri Hermes (skor cocok & kualitas, ulang otomatis bila < 7) → Claude melihat lembar & memilih → di Nalarka kolom `gambarAi`
+  + `reditor nalarka gambar <slug>` → `reditor gambar kredit` di deskripsi. Kode: `editor/gambar_ai.py`.
+- Batas: tanpa orang nyata yang bisa dikenali, tanpa merek/tokoh berhak cipta, bukan bukti fakta, tanpa teks/watermark (QC menolak),
+  aset pengguna tetap utama. Hermes/9Router tidak siap → grafis kode. Rincian: `.claude/skills/motion-graphics-by-nalarka/references/gambar-ai.md`.
 
 ## Motion graphic explainer Nalarka (≤60 dtk, durasi mengikuti VO)
 - Skill: `.claude/skills/motion-graphics-by-nalarka/SKILL.md` — dipakai untuk video explainer/motion graphic singkat dari topik,
