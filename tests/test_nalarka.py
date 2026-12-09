@@ -41,6 +41,7 @@ def test_peran_warna_kontras():
 
 
 def _gambar_karakter():
+    pytest.importorskip("PIL")
     from PIL import Image, ImageDraw
     im = Image.new("RGB", (400, 800), (255, 255, 255))
     d = ImageDraw.Draw(im)
